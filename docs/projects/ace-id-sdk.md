@@ -1,141 +1,75 @@
 ---
-title: "Ace ID SDK Guide"
-description: "JavaScript, TypeScript, Swift and Android integration guide for the Ace ID SDK."
+title: "Ace ID SDK"
+description: "Install and configure the Ace ID JavaScript, TypeScript, Android, and iOS SDKs."
 ---
 
-# Ace ID SDK Guide
+# Ace ID SDK
 
-The official JavaScript/TypeScript package is:
+The SDK implements OpenID Connect (OIDC) sign-in with Authorization Code and PKCE. Use it to authenticate users with Ace ID. Application permissions and authorization decisions still belong on your server.
 
-```text
-ace-id-sdk
-```
+**Repository:** [aceyash-dev/ace-id-sdk](https://github.com/aceyash-dev/ace-id-sdk)
 
-Install:
+> **Release status:** version `0.2.3` is the planned release for the current SDK work and is not published yet. Do not install or distribute that version until the corresponding package and platform artifacts are available from an official release.
+
+## JavaScript and TypeScript
+
+### Install
+
+After the version is published:
 
 ```bash
 npm install ace-id-sdk
 ```
 
-The planned `0.2.3` release line includes JavaScript/TypeScript, an iOS Swift Package, and a native Android library. Version `0.2.3` is a release candidate until tagged builds pass and the release is published.
+The package provides ESM, CommonJS, TypeScript declarations, a browser bundle, and separate `./server`, `./react`, `./testing`, and `./diagnostics` exports.
 
-The current JavaScript package provides:
+### Browser sign-in
 
-- ESM
-- CommonJS
-- TypeScript declarations
-- Browser/Vanilla build support
-- A dedicated `./server` export
-
-The package targets Node.js 18 or newer for its package tooling.
-
-## Provider configuration
-
-Production issuer:
-
-```text
-https://identity.ace-base.cc
-```
-
-Configure the client with the issuer and the exact registered redirect URI.
-
-Do not put a confidential client secret in browser code.
-
-## Authorization Code + PKCE
-
-The SDK uses Authorization Code + PKCE with S256.
-
-The browser authentication sequence is:
-
-```text
-signIn()
-   |
-   | state + nonce + code_verifier
-   | S256 code_challenge
-   v
-Ace ID
-   |
-   | login + MFA + consent as required
-   v
-callback URL
-   |
-   | handleCallback()
-   v
-authenticated session
-```
-
-The SDK generates the authorization transaction values and stores the browser transaction state using its configured storage.
-
-## Transaction validation
-
-The callback handler validates the transaction before exchanging the authorization code.
-
-It checks:
-
-- OAuth error responses
-- Required code and state values
-- Stored transaction presence
-- Transaction expiration
-- State equality
-- PKCE verifier
-- ID-token signature and claims when an ID token is returned
-
-Applications should always use the SDK callback handler rather than implementing a second callback validation path.
-
-## Basic integration
-
-The exact constructor and options are versioned. Use the TypeScript declarations from the installed package for the current signature.
-
-The browser client is `AID`:
+Register the exact redirect URI with Ace ID before using it in the client.
 
 ```ts
 import { AID } from "ace-id-sdk";
 
 const aid = new AID({
   issuer: "https://identity.ace-base.cc",
-  clientId: "my-public-client",
-  redirectUri: "https://example.com/callback"
+  clientId: "your-public-client-id",
+  redirectUri: "https://app.example.com/callback",
+  requestTimeoutMs: 10_000,
 });
-```
 
-Start authentication:
-
-```ts
 await aid.signIn();
-```
 
-Handle the callback:
-
-```ts
+// Run this on the registered callback route.
 const session = await aid.handleCallback();
 console.log(session.user);
 ```
 
-The current browser client exposes:
+Call `handleCallback()` only on the callback route, and let the SDK validate the stored transaction and state before using the resulting session. The exact API and option types shipped with the installed package are authoritative.
 
-- `signIn()`
-- `handleCallback()`
-- `getSession()`
-- `isAuthenticated()`
-- `getUser()`
-- `getAccessToken()`
-- `getValidAccessToken()`
-- `signOut()`
+The browser client includes `signIn()`, `handleCallback()`, `getSession()`, `isAuthenticated()`, `getUser()`, `getAccessToken()`, `getValidAccessToken()`, `signOut()`, and `refresh()`.
 
-The installed package's exported TypeScript declarations remain authoritative for exact overloads and option types.
+### Storage and timeouts
 
-## AIDC project configuration
+Browser storage defaults to `sessionStorage`. In Node.js or tests, provide an explicit storage implementation such as `MemoryStorage`. The request timeout must be a positive finite number; the default is 10 seconds.
 
-AIDC projects can store their Ace ID integration configuration in a `.aid.json` file. AIDC owns this project configuration; the SDK consumes the configuration supplied by the application.
+Do not store confidential client secrets in browser code. Browser and mobile applications are public clients.
 
-Example:
+### Step-up authentication options
+
+The browser client supports OIDC authorization hints including `prompt`, `loginHint`, `maxAge`, `acrValues`, and `uiLocales`, plus provider-specific `additionalParameters` that do not override reserved OAuth parameters.
+
+These options ask the identity provider to change the authentication flow. They are not proof that a user completed MFA or met a risk policy. When `maxAge` is set, the SDK checks the returned ID token's `auth_time` against the requested age. Enforce sensitive actions and permissions on the server.
+
+### AIDC project configuration
+
+AIDC can store project settings in `.aid.json` and pass them to the SDK:
 
 ```json
 {
   "issuer": "https://identity.ace-base.cc",
   "app_id": "your-app-id",
   "client_id": "your-client-id",
-  "redirect_uri": "https://example.com/callback",
+  "redirect_uri": "https://app.example.com/callback",
   "scopes": ["openid", "profile", "email", "offline_access"],
   "project_type": "web",
   "framework": "Vite",
@@ -143,123 +77,11 @@ Example:
 }
 ```
 
-The SDK exposes `AIDProjectConfig` and `createAIDFromProjectConfig()`:
+Use `createAIDFromProjectConfig()` to create a client from a configuration object. The SDK does not read `.aid.json` from disk or load `.env` files. AIDC owns those tasks; the SDK consumes the configuration passed to it.
 
-```ts
-import {
-  createAIDFromProjectConfig,
-} from "ace-id-sdk";
+### Server-side integration
 
-const aid = createAIDFromProjectConfig(projectConfig);
-```
-
-The adapter maps the AIDC fields to the browser client's configuration:
-
-| AIDC field | SDK field |
-| --- | --- |
-| `issuer` | `issuer` |
-| `client_id` | `clientId` |
-| `redirect_uri` | `redirectUri` |
-| `scopes` | `scope` (space-separated) |
-
-`app_id`, `project_type`, `framework`, and `sdk` remain AIDC project metadata and are not passed to the `AID` constructor.
-
-The SDK does not read `.aid.json` from the filesystem and does not load `.env` files. Project setup, configuration files, and environment synchronization belong to AIDC tooling.
-
-For Node.js or tests, inject an explicit storage implementation:
-
-```ts
-import { AID, MemoryStorage } from "ace-id-sdk";
-
-const aid = new AID({
-  issuer: "https://identity.ace-base.cc",
-  clientId: "test-client",
-  redirectUri: "http://localhost:3000/callback",
-  storage: new MemoryStorage(),
-});
-```
-
-Browser applications use `SessionStorage` by default.
-
-## Sessions
-
-The SDK exposes session helpers for the authenticated application integration.
-
-Typical operations include:
-
-```js
-client.getSession();
-client.isAuthenticated();
-client.getAccessToken();
-client.getValidAccessToken();
-```
-
-Use `getValidAccessToken()` when the application needs an access token that may need refreshing.
-
-## Token refresh
-
-The SDK can refresh an expired access token when the session contains a refresh token and the provider/client configuration supports refresh tokens.
-
-The refresh flow:
-
-1. Reads the current session.
-2. Checks for a refresh token.
-3. Checks provider support for refresh-token grants.
-4. Exchanges the refresh token at the token endpoint.
-5. Validates a returned ID token when present.
-6. Persists the updated session.
-
-Concurrent refresh requests share the same in-flight refresh operation to avoid duplicate token exchanges.
-
-## Storage
-
-The SDK can use a configurable storage implementation. Browser integrations should use a storage mechanism appropriate for the application's security model.
-
-Do not place long-lived confidential credentials in browser storage.
-
-## Server integration
-
-The package exposes a dedicated server entry point:
-
-```text
-ace-id-sdk/server
-```
-
-Use the server export for server-side integration patterns supported by the installed package. Keep confidential credentials and server-side session material out of browser bundles.
-
-## Vanilla JavaScript
-
-The package also provides a browser bundle for applications that do not use npm or a bundler.
-
-The bundle exposes the SDK through the global `AceID` object and includes the browser client and storage/helpers.
-
-Do not use a browser bundle for server-side credentials.
-
-## Android
-
-The repository also contains a native Kotlin Android SDK under `android/`.
-
-Current SDK properties:
-
-- Namespace: `tab.aid.sdk`
-- Minimum Android version: API 23
-- Compile SDK: API 36
-- Authentication: Authorization Code + PKCE (S256)
-- Distribution: Android Archive (AAR)
-
-The Android SDK is native Android code. It is not a WebView wrapper.
-
-For a `0.2.3` AAR integration, use `ace-id-sdk-android-0.2.3.aar` from the GitHub Release once published. Verify the SHA-256 listed on the release page before vendoring the binary. Do not use an Actions artifact as a substitute for a tagged release.
-
-The Android workflow uses Authorization Code + PKCE with S256. Keep application secrets out of the Android client because Android applications are public clients.
-
-::: warning Android releases
-Use published Android SDK releases for application builds. Release `0.2.3` must not be treated as published until its GitHub Release and AAR asset are present. CI artifacts are development outputs and should not be treated as stable releases.
-:::
-
-## Server
-
-The package provides a server-specific export:
+Use the server export only in a trusted server runtime:
 
 ```ts
 import { AIDServer } from "ace-id-sdk/server";
@@ -267,73 +89,64 @@ import { AIDServer } from "ace-id-sdk/server";
 const aid = new AIDServer({
   issuer: "https://identity.ace-base.cc",
   clientId: process.env.ACE_ID_CLIENT_ID!,
-  clientSecret: process.env.ACE_ID_CLIENT_SECRET!
+  clientSecret: process.env.ACE_ID_CLIENT_SECRET!,
 });
 
 const tokens = await aid.exchangeCode(code, redirectUri);
 const user = await aid.userInfo(tokens.accessToken);
 ```
 
-Never import `ace-id-sdk/server` into browser code.
+Never import `ace-id-sdk/server` into a browser bundle or expose the client secret through public environment variables, props, or serialized page data. The server SDK exchanges protocol tokens; it does not create your application's session-cookie system.
 
-## Direct OIDC fallback
+### React and SSR
 
-The SDK is not mandatory. A standards-compliant application can integrate directly with Ace ID using:
+The optional React adapter is exported from `ace-id-sdk/react`. Install React 18 or newer in the application. Create the browser client in a client-only module and use the adapter's authentication state rather than duplicating the SDK callback flow.
 
-```text
-https://identity.ace-base.cc/.well-known/openid-configuration
-```
+For Next.js, SSR, cookie sessions, CSRF, and safe diagnostics, see the [framework and SSR guide](/projects/ace-id-sdk-framework-adapters).
 
-Prefer provider discovery so authorization, token, JWKS, UserInfo, revocation, and logout endpoints remain configuration-driven.
+## Android
 
-## Browser security rules
+The native Kotlin SDK is in the repository's `android/` directory.
 
-For browser applications:
+- Namespace: `tab.aid.sdk`
+- Minimum Android: API 23
+- Compile SDK: API 36
+- Authentication: Authorization Code + PKCE (S256)
+- Distribution: Android Archive (AAR)
 
-- Use a public-client registration.
-- Use PKCE S256.
-- Never embed a confidential client secret.
-- Register exact redirect URIs.
-- Validate the callback through the SDK.
-- Use `sub` as the stable identity key.
-- Keep application authorization separate from authentication.
-- Use HTTPS in production.
+The Android SDK uses public-client authentication. Do not embed client secrets in an APK. Use a published release AAR and verify its checksum; workflow artifacts are build outputs, not stable releases.
+
+See the [Android SDK guide](/projects/ace-id-sdk-android) for setup, sessions, token refresh, and release instructions.
+
+## iOS
+
+The repository includes a Swift Package with product `AceID`, targeting iOS 15 and newer. It uses AppAuth-iOS for OIDC authorization and Keychain-backed storage.
+
+See the [iOS SDK guide](/projects/ace-id-sdk-ios) for package setup, redirect handling, token refresh, logout, and revocation.
+
+## Security checklist
+
+- Use HTTPS issuer and redirect URIs in production.
+- Register exact callback URIs with the identity provider.
+- Use Authorization Code with PKCE S256.
+- Never ship a client secret in a browser or mobile application.
+- Let the SDK validate authorization state and ID-token claims.
+- Validate access tokens and enforce application permissions on the server.
+- Keep tokens out of logs, URLs, and client-visible diagnostics.
+- Test logout, refresh-token rotation, callback errors, and expired sessions before release.
 
 ## Troubleshooting
 
-### Callback rejected
+**Callback rejected:** check that the redirect URI matches the provider registration exactly, the issuer is unchanged, and browser transaction storage is available.
 
-Check:
+**Refresh fails:** confirm the client is configured to receive refresh tokens, the required scopes are registered, and the refresh token has not expired or been revoked.
 
-- The callback URL exactly matches the registered redirect URI.
-- The same issuer is used during authorization and callback handling.
-- The transaction has not expired.
-- The browser has retained the SDK transaction state.
+**Session disappears:** check the configured storage, browser storage policies, expiration, and whether the provider invalidated the session.
 
-### Token refresh fails
+## Other references
 
-Check:
-
-- The client is configured to receive refresh tokens where appropriate.
-- `offline_access` is included when the application's provider configuration requires it.
-- The refresh token has not been revoked or expired.
-- The provider discovery metadata advertises refresh-token support.
-
-### User appears signed out
-
-Check:
-
-- The application's storage implementation.
-- Session expiration.
-- Whether a password/security change invalidated the session.
-- Whether the browser cleared the configured storage.
-
-
-
-## Native package guides
-
-- [Android SDK 0.2.3 guide](/projects/ace-id-sdk-android)
-- [iOS Swift Package 0.2.3 guide](/projects/ace-id-sdk-ios)
-- [Framework and SSR integration](/projects/ace-id-sdk-framework-adapters)
-
-The Swift Package is defined by `Package.swift`, with product `AceID` and minimum deployment target iOS 15. Swift Package Manager resolves AppAuth-iOS as a dependency. The package source is versioned with the same `0.2.3` source tag as the Android AAR release. After the release PR is merged, the unified **SDK Release Build** workflow can publish the artifacts once the npm package, Android tests/AAR, and iOS Simulator tests all pass.
+- [Ace ID overview](/projects/ace-id)
+- [Ace ID API](/projects/ace-id-api)
+- [Ace ID security](/projects/ace-id-security)
+- [Framework and SSR guide](/projects/ace-id-sdk-framework-adapters)
+- [SDK source and release workflows](https://github.com/aceyash-dev/ace-id-sdk)
