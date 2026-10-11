@@ -1,10 +1,14 @@
-# Ace ID iOS SDK 0.2.3
+# Ace ID iOS SDK
 
-The native Swift Package uses [AppAuth-iOS](https://github.com/openid/AppAuth-iOS) for OIDC discovery and Authorization Code + PKCE. It targets iOS 15 and newer.
+The `AceID` Swift Package uses [AppAuth-iOS](https://github.com/openid/AppAuth-iOS) for OIDC authorization. It targets iOS 15 and newer. Version `0.2.3` is not released yet.
 
 ## Add the package
 
-In Xcode, choose **File → Add Package Dependencies** and enter `https://github.com/aceyash-dev/ace-id-sdk`. Select the `AceID` product and pin version `0.2.3` after publication. The package uses Keychain storage by default.
+In Xcode, choose **File → Add Package Dependencies** and enter:
+
+`https://github.com/aceyash-dev/ace-id-sdk`
+
+Select the `AceID` product and choose version `0.2.3` after it is published. The package uses Keychain-backed storage.
 
 ## Configure a client
 
@@ -12,7 +16,7 @@ In Xcode, choose **File → Add Package Dependencies** and enter `https://github
 import AceID
 
 let configuration = try AceIDConfiguration(
-    issuer: URL(string: "https://identity.example.com")!,
+    issuer: URL(string: "https://identity.ace-base.cc")!,
     clientID: "your-public-client-id",
     redirectURI: URL(string: "com.example.app:/oauth/callback")!,
     scopes: ["openid", "profile", "email", "offline_access"]
@@ -20,40 +24,46 @@ let configuration = try AceIDConfiguration(
 let client = AceIDClient(configuration: configuration)
 ```
 
-Register the exact redirect URI with the identity provider and configure its URL scheme in your application target's URL Types.
+Register the exact redirect URI with Ace ID and add the corresponding URL scheme to the app target.
 
-## Sign in and refresh
+## Sign in and refresh tokens
 
-Call `signIn(presenting:completion:)` on the main actor. Forward the incoming redirect URL from the app or scene delegate to `resumeAuthorizationFlow(with:)`. AppAuth generates and validates state and PKCE values.
+Call `signIn(presenting:completion:)` on the main actor. Forward the redirect URL received by the app or scene delegate to `resumeAuthorizationFlow(with:)`.
 
 ```swift
 client.signIn(presenting: viewController) { result in
     switch result {
     case .success(let session):
-        print("Signed in. Token expires at \(session.expirationDate)")
+        print("Signed in. Token expires at \\(session.expirationDate)")
     case .failure(let error):
-        print("Sign-in failed: \(error.localizedDescription)")
+        print("Sign-in failed: \\(error.localizedDescription)")
     }
 }
 
-// In the app/scene URL callback:
+// In the app or scene URL callback:
 _ = client.resumeAuthorizationFlow(with: url)
 
-// Get a fresh token. AppAuth refreshes when needed and rotates persisted state.
 client.validAccessToken { result in
     // Use the token or handle the authentication error.
 }
 ```
 
+AppAuth handles the authorization state and PKCE exchange. Do not log access or refresh tokens.
+
 ## Logout and revocation
 
-- `signOut(presenting:postLogoutRedirectURI:completion:)` uses the provider's discovered end-session endpoint when available and a registered post-logout redirect URI is supplied. Without that URI, it performs local-only logout. Local state is cleared before the browser flow begins.
-- `revokeTokens(completion:)` posts refresh and access tokens to the provider's advertised RFC 7009 revocation endpoint. It fails closed when the endpoint is absent; once revocation is attempted, local state is cleared even if the provider/network reports an error.
-- `clearSession()` clears only local state; use it when offline logout is intended.
-- The Keychain store uses `WhenUnlockedThisDeviceOnly` and AppAuth's `OIDAuthState` is archived using secure coding, so refresh-token rotation and authorization state survive app restarts.
+- `signOut(presenting:postLogoutRedirectURI:completion:)` uses the discovered end-session endpoint when available and a post-logout URI is supplied. Without that URI, logout is local only.
+- `revokeTokens(completion:)` calls the provider's advertised RFC 7009 endpoint. If the endpoint is unavailable, revocation fails closed.
+- `clearSession()` clears local state only.
 
-## Security notes
+The Keychain store uses `WhenUnlockedThisDeviceOnly`; AppAuth authorization state is archived with secure coding.
 
-- Use HTTPS issuers and exact registered callback URIs in production.
-- Treat access and refresh tokens as secrets; never log them or store them in `UserDefaults`.
-- The SDK verifies RS256 and ES256 ID-token signatures against the issuer's HTTPS JWKS, and checks issuer, audience, authorized party, expiry, issued-at, and the authorization nonce. Unsupported signing algorithms fail closed. Your API must still validate access tokens server-side.
+## Token validation
+
+The SDK verifies RS256 and ES256 ID-token signatures against the issuer's HTTPS JWKS and checks issuer, audience, authorized party, expiration, issued-at time, and the authorization nonce. Unsupported signing algorithms are rejected.
+
+Your API must validate access tokens and enforce permissions independently.
+
+## Release status
+
+Do not pin version `0.2.3` or distribute a package archive until the official SDK release is available. See the [SDK overview](/projects/ace-id-sdk) for current status and the [source repository](https://github.com/aceyash-dev/ace-id-sdk) for release artifacts.
