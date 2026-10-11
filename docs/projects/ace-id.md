@@ -28,7 +28,6 @@ Ace ID is a hosted integration service. Applications normally integrate through 
 - Browser security protections for state-changing mutations
 - Risk-based step-up verification for high-risk password sign-ins
 - Transactional email alerts for new-device sign-ins and security-sensitive account changes
-- Trusted-device and authentication-challenge revocation during password recovery
 - A first-run onboarding flow for new accounts
 
 ## Documentation map
