@@ -34,9 +34,9 @@ Call `signIn(presenting:completion:)` on the main actor. Forward the redirect UR
 client.signIn(presenting: viewController) { result in
     switch result {
     case .success(let session):
-        print("Signed in. Token expires at \\(session.expirationDate)")
+        print("Signed in. Token expires at \(session.expirationDate)")
     case .failure(let error):
-        print("Sign-in failed: \\(error.localizedDescription)")
+        print("Sign-in failed: \(error.localizedDescription)")
     }
 }
 
