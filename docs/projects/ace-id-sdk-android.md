@@ -1,6 +1,6 @@
-# Android SDK 0.2.3
+# Ace ID Android SDK
 
-The Ace ID Android SDK provides native OpenID Connect authentication and account/session APIs for Android applications.
+The Android library provides OIDC sign-in and account/session APIs for native Android apps. Version `0.2.3` is not released yet.
 
 ## Compatibility
 
@@ -8,14 +8,14 @@ The Ace ID Android SDK provides native OpenID Connect authentication and account
 - Minimum Android: API 23
 - Compile SDK: API 36
 - Java/Kotlin target: Java 17
-- Authentication: Authorization Code + PKCE (S256)
-- Distribution: AAR
+- Flow: Authorization Code with PKCE S256
+- Artifact: AAR
 
-## Basic authentication
+## Sign in
 
 ```kotlin
 val ace = AceID(
-    issuer = "https://id.example.com",
+    issuer = "https://identity.ace-base.cc",
     clientId = BuildConfig.ACE_CLIENT_ID,
     redirectUri = "com.example.app:/oauth/callback"
 )
@@ -26,15 +26,9 @@ lifecycleScope.launch {
 }
 ```
 
-The callback-based API remains available for integrations that prefer callbacks:
+Register the exact redirect URI with Ace ID and configure the app to receive it. The callback-based login API is also available for apps that use callbacks rather than coroutines.
 
-```kotlin
-ace.login(this) { session ->
-    // Route the redirect URI to the SDK callback handler.
-}
-```
-
-## Account and access tokens
+## Account and tokens
 
 ```kotlin
 lifecycleScope.launch {
@@ -43,33 +37,31 @@ lifecycleScope.launch {
 }
 ```
 
-The SDK coordinates concurrent token refreshes so callers do not create a refresh storm. Rotated refresh tokens are persisted securely.
+The SDK coordinates concurrent refresh requests and persists rotated refresh tokens securely.
 
 ## Session state
 
-The SDK exposes headless state flows and does not require Jetpack Compose:
+The SDK exposes state flows and can be used without Jetpack Compose:
 
 ```kotlin
 val account by ace.account.collectAsState()
 val sessionState by ace.sessionState.collectAsState()
 ```
 
-## Security model
+Use the relevant lifecycle-aware collection API for the UI framework in your app.
 
-- Authorization Code + PKCE S256 only.
-- Authorization state is validated on callback.
-- ID tokens are verified against provider JWKS.
-- Issuer, audience, expiration, subject, and applicable nonce checks are enforced.
-- Discovery metadata is issuer-validated before use.
-- Authentication/session data is scoped by issuer and client ID.
-- Sensitive session material uses encrypted Android storage.
-- Client secrets must never be embedded in Android or browser applications.
+## Security
 
-## Caching and performance
+- Authorization Code with PKCE S256 is used for sign-in.
+- Callback state and ID-token claims are checked.
+- ID-token signatures are verified against the provider's JWKS.
+- Discovery metadata is checked against the configured issuer.
+- Session data is scoped to the issuer and client ID.
+- Client secrets must not be included in Android apps.
 
-The SDK uses bounded, issuer/client-scoped caches for OIDC discovery and short-lived account data. Token refresh uses a single-flight mutex to avoid duplicate refresh requests when multiple callers need a valid token at the same time.
+Your API must validate access tokens and enforce permissions itself.
 
-Default timings:
+## Cache defaults
 
 | Setting | Default |
 | --- | ---: |
@@ -78,20 +70,18 @@ Default timings:
 | Account cache TTL | 30 seconds |
 | Token expiry leeway | 60 seconds |
 
-## Build and release the AAR
+## Build artifacts
 
-For a versioned AAR build, open GitHub Actions and run **Android SDK** with:
+The Android workflow builds and tests the library, then uploads an AAR as a workflow artifact. That artifact is for CI inspection and is not a versioned public release.
 
-- `release_tag: 0.2.3`
+After the SDK release is approved, use the AAR attached to the official GitHub Release and verify its SHA-256 checksum. Do not distribute an artifact from a feature-branch workflow as a stable SDK release.
 
-This workflow runs Android unit tests, assembles `library-release.aar`, then uploads `ace-id-sdk-android-0.2.3.aar` and its SHA-256 file as a workflow artifact. That artifact is a CI build output, not yet a public release.
+## Scope
 
-The unified **SDK Release Build** workflow additionally checks the npm package, Android AAR, and iOS Swift Package in one run. After its build/test jobs pass and the release PR is merged, dispatch it from `main` with `version: 0.2.3` and `publish_release: true` to publish the tagged GitHub Release and verified checksums. Do not publish directly from a feature branch.
+This library handles authentication and account/session operations. AIDC project setup, application provisioning, and CLI configuration are managed separately.
 
-## What the SDK does not do
+## Related pages
 
-The Android SDK does not create or manage AIDC clients, applications, programs, provisioning resources, or project configuration. Those concerns belong to AIDC/CLI tooling.
-
-## Versioning
-
-This document describes the Android SDK for the **0.2.3** release line.
+- [SDK overview](/projects/ace-id-sdk)
+- [iOS SDK](/projects/ace-id-sdk-ios)
+- [Framework and SSR integration](/projects/ace-id-sdk-framework-adapters)
