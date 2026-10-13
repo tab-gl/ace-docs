@@ -27,6 +27,8 @@ It provides hosted identity infrastructure for account management and authentica
 
 [Framework and SSR integration →](/projects/ace-id-sdk-framework-adapters)
 
+[Mobile app architecture and rollout →](/projects/ace-id-mobile)
+
 ---
 
 ## AIDC
