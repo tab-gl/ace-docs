@@ -9,7 +9,7 @@ Ace ID Mobile is a Flutter client being added to the existing `aceyash-dev/ace-i
 
 **Implementation status:** foundation in progress. The first milestone is the shared mobile UI shell and repeatable Android/iOS/web build jobs. Live account authentication and mutations are not considered implemented until the OIDC and API contracts are tested.
 
-**Source:** [aceyash-dev/ace-id](https://github.com/aceyash-dev/ace-id/tree/feat/mobile-foundation/mobile)
+**Source:** [aceyash-dev/ace-id](https://github.com/aceyash-dev/ace-id/tree/master/mobile)
 
 ## Decisions
 
