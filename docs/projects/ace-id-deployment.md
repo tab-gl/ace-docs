@@ -5,7 +5,7 @@ description: "Deployment, origin validation, runtime configuration, and operatio
 
 # Ace ID Deployment and Operations
 
-This runbook applies to the Node.js / Express / OpenID Connect service in [aceyash-dev/ace-id](https://github.com/aceyash-dev/ace-id). The Flutter client lives in the same repository under `mobile/`, but has an independent CI workflow and must not trigger website deployments when only mobile files change.
+This runbook applies to the Node.js / Express / OpenID Connect service in [aceyash-dev/ace-id](https://github.com/aceyash-dev/ace-id), deployed on Deplexo. The Flutter Android app lives in the separate [aceyash-dev/AceID](https://github.com/aceyash-dev/AceID) repository. The web frontend is configured as a separate Vercel project; Vercel is not the production host for this OIDC backend.
 
 ## Required configuration
 
@@ -13,20 +13,16 @@ This runbook applies to the Node.js / Express / OpenID Connect service in [aceya
 - `DATABASE_URL`: PostgreSQL connection string from the secret manager.
 - `SESSION_SECRET`: high-entropy secret shared by instances that must validate the same sessions.
 - `JWKS_JSON`: current OIDC signing keys. Never commit private key material.
+- `ACEID_MOBILE_CLIENT_ID`: the exact registered public OIDC client ID permitted to use bearer tokens with account-management APIs. Keep this aligned with the public client configured in the Android repository. If unset, bearer-token account API authentication fails closed; browser cookie sessions are unaffected.
 - `AUDIT_IP_HASH_KEY`: recommended independent high-entropy secret for keyed IP pseudonyms. If omitted, Ace ID falls back to `SESSION_SECRET`; rotation of that fallback changes pseudonyms.
 
 Keep secrets out of logs, source control, client bundles and mobile packages.
 
 ## CI and deployment isolation
 
-The repository has separate web and mobile workflows:
+Backend CI runs in `aceyash-dev/ace-id` for backend changes and validates the Node.js syntax, UI checks, security tests, OIDC contract, and configured live issuer smoke test. Android CI and APK artifacts live in `aceyash-dev/AceID` and are independent of the backend deployment.
 
-- Root application CI runs on web/server changes and ignores changes confined to `mobile/**` and `.github/workflows/mobile-ci.yml`.
-- Mobile CI is triggered by `mobile/**`, its workflow, and shared source brand assets.
-- Vercel uses `scripts/vercel-ignore-build.sh` through `vercel.json`. A diff consisting only of `mobile/**` and `.github/workflows/mobile-ci.yml` is skipped. Missing comparison metadata fails open and builds normally.
-- Changes to shared website assets such as `public/icon.png` or `public/fonts/**` still deploy the website.
-
-After changing Vercel project settings, verify a mobile-only commit is skipped and a root `src/` or `public/` change builds normally.
+Deploy the OIDC backend through Deplexo. The Vercel project is for the frontend and must not be treated as the backend deployment or used to change the backend issuer configuration.
 
 ## Pre-deployment checklist
 
@@ -51,4 +47,4 @@ The browser Origin check is a CSRF defense, not authorization. Do not trust arbi
 
 ## Mobile client boundary
 
-The mobile app must use the existing Ace ID issuer with Authorization Code + PKCE and registered redirect URIs. Never embed a client secret, database credential, session secret or signing key in an APK/IPA. Existing cookie-authenticated browser APIs must not be assumed to accept mobile bearer tokens; document and test each API authorization contract before enabling it.
+The mobile app must use the existing Ace ID issuer with Authorization Code + PKCE and the registered redirect URI `app.tab.aid:/oauth2redirect`. Never embed a client secret, database credential, session secret or signing key in an APK/IPA. Account-management APIs accept bearer tokens only when the token belongs to the exact `ACEID_MOBILE_CLIENT_ID` configured on the backend, has a valid expiry, and is bound to an account. Third-party OIDC client tokens must not inherit account-management privileges. Browser cookie-session authentication remains unchanged.
