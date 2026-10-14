@@ -14,8 +14,8 @@ Ace ID Mobile is an Android-first Flutter client in the existing `aceyash-dev/ac
 ## Current implementation
 
 - **Framework:** Flutter.
-- **Android application ID:** `cc.acebase.identity` (in `mobile/android/app/build.gradle`).
-- **OIDC redirect URI:** `cc.acebase.identity:/oauth2redirect`.
+- **Android application ID:** `app.tab.aid` (in `mobile/android/app/build.gradle`).
+- **OIDC redirect URI:** `app.tab.aid:/oauth2redirect`.
 - **Issuer default:** `https://identity.ace-base.cc`.
 - **Authentication package:** `flutter_appauth`, using the system browser and Authorization Code + PKCE.
 - **Local credential storage:** `flutter_secure_storage`.
@@ -23,7 +23,7 @@ Ace ID Mobile is an Android-first Flutter client in the existing `aceyash-dev/ac
 - **Account management:** current management links open the existing web account surface. Native sessions, activity, passkey, MFA, and connected-app APIs are not wired into the app yet.
 - **CI targets:** Android APK only. iOS, Flutter web, desktop builds and store signing are not part of the current workflow.
 
-The current package identity differs from the earlier proposed `app.tab.aid`. Confirm the final Android application ID and matching redirect scheme before publishing or registering the mobile client; changing either later requires coordinating app identity and OIDC redirect registration.
+The Android application ID is `app.tab.aid`. Keep `app.tab.aid:/oauth2redirect` registered on the public client. Changing either later requires coordinating the installed app identity and OIDC redirect registration.
 
 ## OIDC configuration
 
@@ -33,23 +33,23 @@ The app reads the following compile-time values:
 |---|---|---|
 | `ACEID_ISSUER` | `https://identity.ace-base.cc` | Canonical OIDC issuer |
 | `ACEID_MOBILE_CLIENT_ID` | empty | Registered public OIDC client ID |
-| `ACEID_MOBILE_REDIRECT_URI` | `cc.acebase.identity:/oauth2redirect` | Native authorization callback |
+| `ACEID_MOBILE_REDIRECT_URI` | `app.tab.aid:/oauth2redirect` | Native authorization callback |
 
 The Android APK workflow passes the repository Actions variable `ACEID_MOBILE_CLIENT_ID` to `flutter build`. It is a **public client ID**, not a secret. Native clients must use the registered public-client configuration with Authorization Code + PKCE and must not embed a client secret, database URL, session secret, or signing key in the APK.
 
-If `ACEID_MOBILE_CLIENT_ID` is empty, the application deliberately refuses native sign-in and tells the user that configuration is missing. The current build workflow does not yet fail fast on an empty value, so a green APK build alone does not prove that sign-in is configured. Configure the repository variable to the intended public client ID and verify that the exact redirect URI above is registered for that client.
+If `ACEID_MOBILE_CLIENT_ID` is empty, the app refuses native sign-in and the Android APK workflow fails before packaging. The repository variable is now configured; keep it set to the registered public client ID and verify the exact redirect URI above remains registered.
 
 The code uses `flutter_appauth` to manage the authorization-code exchange. Do not treat locally decoded ID-token fields as authorization to call protected APIs. Server-side authorization, client registration, token audience/scopes, and exact redirect-URI validation remain authoritative.
 
 ## Token lifecycle and unfinished work
 
-Current source stores an access token, an ID-token-derived profile snapshot, and the access-token expiry in platform secure storage. It drops the local stored session once the access token expires. The current implementation does **not** persist or refresh a refresh token, and sign-out clears local app storage rather than performing a complete RP-initiated logout at the issuer.
+Current source stores access, refresh and ID tokens plus the profile snapshot and access-token expiry in platform secure storage. It refreshes expiring access tokens and attempts RP-initiated logout using the ID-token hint and registered post-logout redirect. Local credentials are cleared even if provider logout fails or is cancelled.
 
-Before describing native login as production-ready, test a real authorization-code + PKCE round trip against a registered public client and verify login, callback, token exchange, issuer/audience/nonce handling, expiry, cancellation, and logout. The server CI's live issuer smoke test is skipped unless its dedicated `OIDC_TEST_ISSUER`, `OIDC_TEST_CLIENT_ID`, and `OIDC_TEST_REDIRECT_URI` variables are set; it is not production proof.
+Before describing native login as production-ready, test a real authorization-code + PKCE round trip against a registered public client and verify login, callback, token exchange, issuer/audience/nonce handling, expiry, cancellation, and logout. The server CI live issuer smoke test currently passes with its configured `OIDC_TEST_ISSUER`, `OIDC_TEST_CLIENT_ID`, and `OIDC_TEST_REDIRECT_URI` values. This verifies issuer discovery/endpoint contracts, not a full native authorization-code round trip.
 
 ## Current screens versus live features
 
-The Overview renders profile claims from the local sign-in result. Security and Connected apps currently route management actions to the existing web account page. The native app does not yet fetch the server's sessions, account logs, passkeys, MFA state, connected-app grants, or subscription state.
+The Overview fetches account and subscription state. Security fetches device sessions and account activity; Connected apps lists grants and can revoke an owned grant. Password, passkey, MFA and other sensitive security settings still open the authenticated web account surface.
 
 Existing server APIs include:
 
@@ -61,7 +61,7 @@ Existing server APIs include:
 | Passkeys | Existing `/api/account/passkeys/*` routes |
 | Subscription | Existing `/api/subscription/*` routes |
 
-This is an inventory, not a promise that each route supports bearer-token auth. Several browser endpoints use cookies and same-origin protections. Before a native screen calls an API, document and test the request/response contract, required audience and scopes, access-token validation, authorization and ownership checks, error handling, rate limits, and reauthentication requirements. Do not weaken browser protections just to make a native request work.
+The account read APIs resolve the current user from either the existing browser session or an opaque OIDC access token looked up by the provider. The connected-app revoke route checks the current user and grant ownership, and retains same-origin protection for browser requests. Keep server-side token expiry, authorization, ownership, error handling and rate limits authoritative.
 
 ## Security requirements
 
@@ -69,7 +69,7 @@ This is an inventory, not a promise that each route supports bearer-token auth. 
 2. Use the registered public client ID and exact registered redirect URI. Never include a client secret in the client app.
 3. Keep access/refresh tokens in platform secure storage, not preferences, logs, screenshots, or a general offline cache.
 4. Implement token refresh or require a clean reauthentication when tokens expire; never let a cached profile authorize a protected operation.
-5. Implement issuer logout if the app promises sign-out across the identity-provider session; test local logout, issuer logout, and subsequent sign-in behavior separately.
+5. Test issuer logout, local credential clearing and subsequent SSO sign-in behavior separately. Provider logout failure must never prevent local credential clearing.
 6. Keep API authorization and resource ownership enforcement on the server. A JWT payload decoded for UI display is not a substitute for server-side checks.
 7. Do not advertise passkeys, session management, activity, MFA or revocation as native capabilities until the relevant API flow and failure cases are tested.
 
@@ -83,12 +83,12 @@ Production release signing and store publishing require a separate protected sig
 
 ## Next milestones
 
-1. Make the build fail fast when the public client ID is absent; pin Flutter dependencies in a committed lockfile.
-2. Verify the registered public client ID, exact mobile callback, and real production/staging authorization-code + PKCE round trip.
-3. Add refresh/expiry and issuer logout behavior with tests.
+1. Pin Flutter dependencies in a committed lockfile and verify repeatable builds.
+2. Verify the registered public client ID, exact mobile callback, and real production/staging authorization-code + PKCE round trip on an Android device.
+3. Add integration tests for refresh/expiry, issuer logout and subsequent sign-in.
 4. Define bearer-token API contracts and wire Overview, Security and Connected apps to live authorized APIs.
 5. Add tests for invalid/expired/revoked tokens, account switching, sign-out, authorization failures, and offline mutation prevention.
-6. Decide whether `cc.acebase.identity` or the earlier `app.tab.aid` identity is the final package ID before distributing builds.
+6. Preserve `app.tab.aid` as the final package ID and keep the matching redirect URI registered.
 7. Add iOS support only when its project, redirect URI registration and CI build are implemented and verified.
 
 ## Acceptance criteria
