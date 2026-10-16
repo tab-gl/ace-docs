@@ -34,8 +34,9 @@
 - [Typace LLM documentation](https://typace.ace-base.cc/llms.txt): Machine-readable service and API reference.
 - [Typace OpenAPI](https://typace.ace-base.cc/api/openapi.json): Machine-readable API specification.
 - [Typace font catalog](https://typace.ace-base.cc/api/fonts): Live JSON catalog of published fonts.
-- [Typace search](https://typace.ace-base.cc/api/search?q=Spectral): Search the live catalog by query.
-- Covers: CSS @font-face, WOFF2, WOFF, OTF, TTF, font weights and styles, HTML, React, Vue, Next.js, Vite, dynamic catalog discovery, font metadata, generated CSS, current commit metadata, caching, performance, HTTPS, CORS, troubleshooting, and licensing considerations.
+- [Typace search](https://typace.ace-base.cc/api/search Search the live catalog by query.
+- Typace specimen deep links: https://typace.ace-base.cc/browse/font/{slug}
+- Covers: CSS @font-face, WOFF2, OTF, TTF, font weights and styles, HTML, React, Vue, Next.js, Vite, dynamic catalog discovery, specimen deep links, font metadata, generated CSS, current commit metadata, caching, performance, HTTPS, CORS, troubleshooting, and licensing considerations.
 
 ### Typace API endpoints
 
@@ -46,7 +47,7 @@
 - `GET /api/commit`: Current deployment/source commit metadata, including short SHA, message, timestamp when available, and source.
 - `GET /api/openapi.json`: OpenAPI 3 specification.
 
-The Typace catalog is generated from the font assets published by the deployment. Use `/api/fonts` as the source of truth. Do not assume raw font asset URLs are HTML pages, or infer a font category from its filename. The `category` field is `serif`, `sans-serif`, or `unknown`; source dates can be null when reliable timestamps are unavailable. Prefer the live API over hardcoded inventories.
+The Typace catalog is generated from the font assets published by the deployment. Use `/api/fonts` as the source of truth. Do not assume raw font asset URLs are HTML pages, or infer a font category from its filename. The `category` field is `serif`, `sans-serif`, or `unknown`; `sizeBytes` and source dates can be null when unavailable; `isNew` flags assets from a recent catalog batch. Prefer the live API over hardcoded inventories.
 
 ## Organization
 
