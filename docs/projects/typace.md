@@ -24,13 +24,14 @@ The catalog is dynamic. A filename shown in an example is illustrative unless it
 
 ## Discovery and specimen pages
 
-Typace publishes browsable pages for every format and for each individual font:
+Typace publishes server-rendered pages for every format and for each individual font, so the content is readable without JavaScript:
 
-- All fonts: [typace.ace-base.cc/browse](https://typace.ace-base.cc/browse)
-- By format: [/browse/woff2](https://typace.ace-base.cc/browse/woff2), [/browse/ttf](https://typace.ace-base.cc/browse/ttf), [/browse/otf](https://typace.ace-base.cc/browse/otf)
-- Font specimen deep link: `https://typace.ace-base.cc/browse/font/{slug}`
+- All fonts (interactive): [typace.ace-base.cc/browse](https://typace.ace-base.cc/browse)
+- Fonts by format: [typace.ace-base.cc/formats](https://typace.ace-base.cc/formats) — [/formats/woff2](https://typace.ace-base.cc/formats/woff2), [/formats/ttf](https://typace.ace-base.cc/formats/ttf), [/formats/otf](https://typace.ace-base.cc/formats/otf)
+- Font page (per font): `https://typace.ace-base.cc/font/{slug}`
+- Interactive specimen: `https://typace.ace-base.cc/browse/font/{slug}`
 
-A specimen page opens the interactive preview for one font. From there the CSS can be copied as an `@font-face` rule, an `@import`, a `<link>` tag, or the plain asset URL.
+Each `/font/{slug}` page is server-rendered HTML with a facts list, a ready-to-use `@font-face` rule, and an FAQ. The interactive specimen opens the live preview, where the CSS can be copied as an `@font-face` rule, an `@import`, a `<link>` tag, or the plain asset URL.
 
 ## Find an available font
 
