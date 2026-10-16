@@ -35,7 +35,8 @@
 - [Typace OpenAPI](https://typace.ace-base.cc/api/openapi.json): Machine-readable API specification.
 - [Typace font catalog](https://typace.ace-base.cc/api/fonts): Live JSON catalog of published fonts.
 - [Typace search](https://typace.ace-base.cc/api/search Search the live catalog by query.
-- Typace specimen deep links: https://typace.ace-base.cc/browse/font/{slug}
+- Typace font pages (server-rendered): https://typace.ace-base.cc/font/{slug}
+- Typace formats: https://typace.ace-base.cc/formats
 - Covers: CSS @font-face, WOFF2, OTF, TTF, font weights and styles, HTML, React, Vue, Next.js, Vite, dynamic catalog discovery, specimen deep links, font metadata, generated CSS, current commit metadata, caching, performance, HTTPS, CORS, troubleshooting, and licensing considerations.
 
 ### Typace API endpoints
