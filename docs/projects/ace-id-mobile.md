@@ -18,6 +18,7 @@ Ace ID Mobile is the Flutter Android account client in the public [`aceyash-dev/
 - **Authentication package:** `flutter_appauth`, using the system browser and Authorization Code + PKCE.
 - **Local credential storage:** `flutter_secure_storage`.
 - **Native screens:** Overview, Security and devices, Connected apps, Account, and subscription/billing information.
+- **Sign-in UI:** Ace ID branding in Satoshi, a light/dark theme toggle with a persisted preference, and Privacy/Terms links. The sign-in screen does not offer a “Continue on the web” button.
 - **Native API calls:** account/profile, subscription and plans, devices, activity logs, connected-app listing, and connected-app revocation.
 - **Web account controls:** password, passkeys, MFA, device/session management, and account deletion open the authenticated Ace ID website.
 - **CI targets:** Android APK only. iOS, Flutter web, desktop builds and store signing are not part of the current workflow.
@@ -36,7 +37,7 @@ The app reads these compile-time Dart defines:
 
 Set the GitHub Actions repository variable `ACEID_MOBILE_CLIENT_ID` to the registered public client ID. The Android workflow passes it to Flutter during packaging. A public client ID is not a secret. Never embed a client secret, database URL, session secret, or signing key in an APK.
 
-If the variable is empty, native sign-in is unavailable and the app offers the existing web login as a fallback. Backend API authorization, token expiry, account ownership, and registered client restrictions remain authoritative. Do not treat locally decoded ID-token fields as authorization to call protected APIs.
+If the variable is empty, native sign-in is unavailable and the app reports that the OIDC client is not configured. There is no “Continue on the web” sign-in fallback. The hosted website remains available for account-security controls that are not implemented natively, but those links are not a replacement sign-in flow. Backend API authorization, token expiry, account ownership, and registered client restrictions remain authoritative. Do not treat locally decoded ID-token fields as authorization to call protected APIs.
 
 ## Token lifecycle and end-to-end validation
 
@@ -75,7 +76,7 @@ The native password, passkey and MFA controls currently open the web account sur
 
 The canonical workflow is [`.github/workflows/android.yml`](https://github.com/aceyash-dev/AceID/blob/main/.github/workflows/android.yml). It runs for pushes and pull requests targeting `main` when `mobile/**` or the workflow file changes, and supports manual dispatch.
 
-CI runs dependency installation, launcher-icon generation, Dart formatting and analysis, widget tests, Android Gradle wrapper generation, and release packaging. It builds split APKs for `armeabi-v7a` and `arm64-v8a` only. The workflow uploads them as the `ace-id-android-apks` artifact for 14 days; these are temporary workflow artifacts, not versioned GitHub Releases. No universal or x86_64 APK is produced by CI.
+CI runs dependency installation, launcher-icon generation, Dart formatting and analysis, widget tests, Android Gradle wrapper generation, and release packaging. It builds only the `armeabi-v7a` APK. The workflow uploads it as the `ace-id-armeabi-v7a-test-apk` artifact for 14 days; it is a temporary workflow artifact, not a versioned GitHub Release. No `arm64-v8a`, universal, or x86_64 APK is produced by CI.
 
 Build dependencies are declared in `mobile/pubspec.yaml`. A `mobile/pubspec.lock` file is not currently tracked, so dependency resolution can change as compatible package releases change. Commit and enforce the application lockfile before treating artifacts as reproducible release inputs.
 
