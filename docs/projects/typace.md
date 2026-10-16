@@ -30,6 +30,7 @@ Typace publishes server-rendered pages for every format and for each individual 
 - Fonts by format: [typace.ace-base.cc/formats](https://typace.ace-base.cc/formats) — [/formats/woff2](https://typace.ace-base.cc/formats/woff2), [/formats/ttf](https://typace.ace-base.cc/formats/ttf), [/formats/otf](https://typace.ace-base.cc/formats/otf)
 - Font page (per font): `https://typace.ace-base.cc/font/{slug}`
 - Interactive specimen: `https://typace.ace-base.cc/browse/font/{slug}`
+- FAQ (answers): [typace.ace-base.cc/faq](https://typace.ace-base.cc/faq)
 
 Each `/font/{slug}` page is server-rendered HTML with a facts list, a ready-to-use `@font-face` rule, and an FAQ. The interactive specimen opens the live preview, where the CSS can be copied as an `@font-face` rule, an `@import`, a `<link>` tag, or the plain asset URL.
 
