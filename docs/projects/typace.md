@@ -22,6 +22,16 @@ Typace is a font library and font delivery service from The Ace Base. It helps d
 
 The catalog is dynamic. A filename shown in an example is illustrative unless it appears in the current API response.
 
+## Discovery and specimen pages
+
+Typace publishes browsable pages for every format and for each individual font:
+
+- All fonts: [typace.ace-base.cc/browse](https://typace.ace-base.cc/browse)
+- By format: [/browse/woff2](https://typace.ace-base.cc/browse/woff2), [/browse/ttf](https://typace.ace-base.cc/browse/ttf), [/browse/otf](https://typace.ace-base.cc/browse/otf)
+- Font specimen deep link: `https://typace.ace-base.cc/browse/font/{slug}`
+
+A specimen page opens the interactive preview for one font. From there the CSS can be copied as an `@font-face` rule, an `@import`, a `<link>` tag, or the plain asset URL.
+
 ## Find an available font
 
 ```js
@@ -37,7 +47,7 @@ console.table(fonts.map(({ name, type, format, category, url }) => ({
 })));
 ```
 
-To search, use `GET https://typace.ace-base.cc/api/search?q=QUERY`. Search uses normalized token-prefix matching to avoid arbitrary substring false positives. See the [API reference](/projects/typace-api) for endpoint parameters, error responses, and the current commit endpoint.
+To search, use `GET https://typace.ace-base.cc/api/search Search uses normalized token-prefix matching to avoid arbitrary substring false positives. See the [API reference](/projects/typace-api) for endpoint parameters, error responses, and the current commit endpoint.
 
 ## Use a font in CSS
 
@@ -108,7 +118,7 @@ If your framework provides a first-party font optimization system, compare its s
 
 ## Metadata accuracy
 
-Catalog records expose the asset's name, path, file type, CSS format, category, URL, and source dates where reliable data is available.
+Catalog records expose the asset's name, path, file type, CSS format, category, URL, size, source dates where reliable data is available, and a `isNew` batch flag.
 
 - Categories are read from supported embedded font metadata. They are not guessed from filenames.
 - `unknown` means there is not enough reliable metadata to classify the font.
