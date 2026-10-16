@@ -38,14 +38,16 @@ Returns a JSON array of published font records.
 | --- | --- | --- |
 | `name` | string | Display name derived from the asset filename |
 | `file` | string | Repository-relative asset path |
-| `type` | string | File extension: `ttf`, `otf`, `woff`, or `woff2` |
-| `format` | string | CSS format label: `truetype`, `opentype`, `woff`, or `woff2` |
+| `type` | string | File extension: `ttf`, `otf`, or `woff2` |
+| `format` | string | CSS format label: `truetype`, `opentype`, or `woff2` |
 | `category` | string | `serif`, `sans-serif`, or `unknown` |
 | `url` | string | Relative URL for the published asset |
+| `sizeBytes` | number or null | Published asset size in bytes |
 | `createdAt` | null in the current implementation | Per-asset source creation time is not currently available |
 | `updatedAt` | null in the current implementation | Per-asset source update time is not currently available |
+| `isNew` | boolean | True for assets added in a recent catalog batch |
 
-Categories are derived from supported embedded font metadata. Typace does not guess a category from a filename. `unknown` means the asset did not provide enough reliable metadata. In the current implementation, `createdAt` and `updatedAt` are always `null` because no reliable per-asset timestamp source is wired into the catalog. Do not use these fields to implement a newest-first sort until timestamp data is added and verified.
+Categories are derived from supported embedded font metadata. Typace does not guess a category from a filename. `unknown` means the asset did not provide enough reliable metadata. In the current implementation, `createdAt` and `updatedAt` are always `null` because no reliable per-asset timestamp source is wired into the catalog. Do not use these fields to implement a newest-first sort until timestamp data is added and verified. `sizeBytes` reports the published file size and may be `null` when it cannot be read. `isNew` marks assets from a recent catalog batch and should not be read as a popularity or quality signal.
 
 ### Example
 
@@ -113,7 +115,7 @@ const font = await response.json();
 GET https://typace.ace-base.cc/api/css/{slug}
 ```
 
-Returns a CSS `@font-face` declaration with the resolved asset URL and its actual format. The generated declaration uses `font-display: swap`; applications should still define appropriate weight, style, and fallback families based on the actual font file.
+Returns a CSS `@font-face` declaration with the resolved asset URL and its actual format. The `src` URL is absolute, so the rule can be pasted into any stylesheet. The generated declaration uses `font-display: swap`; applications should still define appropriate weight, style, and fallback families based on the actual font file.
 
 ```js
 const response = await fetch(
