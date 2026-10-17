@@ -6,7 +6,7 @@ const BLUESKY = 'https://bsky.app/profile/ace-base.cc'
 
 export default defineConfig({
   title: 'ACE-DOCS',
-  description: 'Technical documentation for The Ace Base, including AceID, AIDC, Typace, and SYT.',
+  description: 'Technical documentation for The Ace Base, including Typace and SYT.',
   lang: 'en-US',
   cleanUrls: true,
   lastUpdated: false,
@@ -29,13 +29,9 @@ export default defineConfig({
     const cleanPage = page === 'index.md' ? '' : page.replace(/\.md$/, '').replace(/\/index$/, '')
     const canonical = cleanPage ? `${SITE}/${cleanPage}` : `${SITE}/`
     const project =
-      page === 'projects/ace-id.md'
-        ? 'AceID'
-        : page === 'projects/aidc.md'
-          ? 'AIDC'
-          : page === 'projects/typace.md' || page === 'projects/typace-api.md'
-            ? 'Typace'
-            : null
+      page === 'projects/typace.md' || page === 'projects/typace-api.md'
+        ? 'Typace'
+        : null
 
     const graph = [
       {
@@ -75,11 +71,7 @@ export default defineConfig({
         url:
           project === 'Typace'
             ? 'https://typace.ace-base.cc/'
-            : project === 'AIDC'
-              ? 'https://aidc.ace-base.cc/'
-              : project === 'SYT'
-                ? 'https://syt.ace-base.cc/'
-                : 'https://identity.ace-base.cc/',
+            : 'https://syt.ace-base.cc/',
         documentation: canonical,
         provider: { '@id': `${SITE}/#organization` }
       })
@@ -163,29 +155,6 @@ export default defineConfig({
               { text: 'API', link: '/projects/typace-api' }
             ]
           },
-          {
-            text: 'Ace ID',
-            collapsed: true,
-            items: [
-              { text: 'Overview', link: '/projects/ace-id' },
-              { text: 'API', link: '/projects/ace-id-api' },
-              { text: 'Security', link: '/projects/ace-id-security' },
-              { text: 'Mobile', link: '/projects/ace-id-mobile' },
-              { text: 'Deployment', link: '/projects/ace-id-deployment' },
-              { text: 'Signing-key rotation', link: '/projects/ace-id-key-rotation' },
-              { text: 'SDK', link: '/projects/ace-id-sdk' },
-              { text: 'Android SDK', link: '/projects/ace-id-sdk-android' },
-              { text: 'iOS SDK', link: '/projects/ace-id-sdk-ios' },
-              { text: 'Framework and SSR', link: '/projects/ace-id-sdk-framework-adapters' },
-            ]
-          },
-          {
-            text: 'AIDC',
-            collapsed: true,
-            items: [
-              { text: 'Overview', link: '/projects/aidc' }
-            ]
-          }
         ]
       }
     ],

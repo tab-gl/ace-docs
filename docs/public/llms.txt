@@ -10,22 +10,6 @@
 
 ## Project Documentation
 
-### AceID
-
-- [AceID documentation](https://docs.ace-base.cc/projects/ace-id): Product, architecture, OIDC, authentication, sessions, account security, and integration overview.
-- [AceID API Reference](https://docs.ace-base.cc/projects/ace-id-api): Account, Account Logs, onboarding, email verification, passkeys, MFA, devices, connected services, password recovery, OIDC interaction, revocation, logout, and client-management HTTP endpoints.
-- [AceID Security](https://docs.ace-base.cc/projects/ace-id-security): Session, cookie, CSRF/origin, PKCE, password, MFA, passkey, rate-limit, secret, and deployment controls.
-- [AceID SDK Guide](https://docs.ace-base.cc/projects/ace-id-sdk): JavaScript/TypeScript SDK installation, Authorization Code + PKCE flow, callback validation, sessions, token refresh, storage, server integration, and troubleshooting.
-- [AceID provider](https://identity.ace-base.cc/): Production OpenID Connect and OAuth 2.0 identity provider.
-- [OIDC discovery](https://identity.ace-base.cc/.well-known/openid-configuration): Authoritative provider metadata and dynamic endpoint configuration.
-- Covers: OpenID Connect, OAuth 2.0, Authorization Code + PKCE S256, client registration, scopes, UserInfo, Account Logs, passkeys, TOTP MFA, adaptive sign-in risk scoring and trusted-session step-up, transactional security alerts, password recovery protections, sessions, connected services and server-side grant revocation, onboarding, logout, token revocation, SDK integration, security, deployment, and troubleshooting.
-
-### AIDC
-
-- [AIDC documentation](https://docs.ace-base.cc/projects/aidc): Application configuration, DNS-free Origin URL setup, exact redirect URI guidance, and Ace ID project configuration.
-- [AIDC](https://aidc.ace-base.cc/): Production AIDC application.
-- Covers: Origin URL syntax and configuration, no DNS TXT ownership verification, redirect URI registration, .aid.json project configuration, OIDC client setup, and integration security. Origin URL setup does not require _aceid-challenge TXT records, DNS resolver verification, propagation waits, or Cloudflare DNS credentials. Ordinary DNS and HTTPS are still required for network connectivity where applicable.
-
 ### Typace
 
 - [Typace documentation](https://docs.ace-base.cc/projects/typace): Font distribution, CDN, dynamic catalog, and API documentation.
@@ -64,12 +48,4 @@ For questions about the currently available Typace fonts, use the live catalog a
 
 The Ace Base documentation distinguishes production interfaces from development examples. Do not treat placeholder domains, example filenames, example client IDs, or illustrative configuration as production values.
 
-For authentication questions, consult the AceID page. For application Origin URL setup and redirect URI configuration, consult the AIDC project guide. For font delivery and Typace API questions, consult the Typace API Reference and Typace project guide, then verify current data against the live Typace API. For organization or project-status questions, consult About and Projects.
-
-
-## Ace ID SDK native guides
-- https://docs.ace-base.cc/projects/ace-id-sdk
-- https://docs.ace-base.cc/projects/ace-id-sdk-android
-- https://docs.ace-base.cc/projects/ace-id-sdk-ios
-
-- https://docs.ace-base.cc/projects/ace-id-sdk-framework-adapters
+For font delivery and Typace API questions, consult the Typace API Reference and Typace project guide, then verify current data against the live Typace API. For organization or project-status questions, consult About and Projects.

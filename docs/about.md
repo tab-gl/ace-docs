@@ -28,8 +28,6 @@ Project status and implementation details belong in each project's own documenta
 
 | Project | Focus | Documentation |
 | --- | --- | --- |
-| [AceID](/projects/ace-id) | Identity, authentication, and developer SDKs | [API reference](/projects/ace-id-api) |
-| [AIDC](/projects/aidc) | Application configuration and origin/DNS verification | [Project guide](/projects/aidc) |
 | [Typace](/projects/typace) | Font discovery and web font delivery | [API reference](/projects/typace-api) |
 | SYT | GitHub-connected site editing, preview, and deployment workflows | Documentation is being developed |
 
