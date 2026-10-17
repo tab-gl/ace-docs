@@ -1,6 +1,6 @@
 ---
 title: "Projects"
-description: "Software, tools, and technology projects built and maintained by The Ace Base, including Typace and SYT."
+description: "Software, tools, and technology projects built and maintained by The Ace Base, including Typace."
 ---
 
 # Projects
@@ -21,14 +21,6 @@ Font files are served through the Typace CDN using the following URL structure:
 
     https://typace.ace-base.cc/{fontname}.{ext}
 
----
-
-## SYT
-
-### Site editing and deployment control plane
-
-SYT is a GitHub-connected site editing, preview, and deployment platform. It acts as the control plane while keeping user-site deployments isolated from the SYT deployment.
-
-**Production:** https://syt.ace-base.cc
+**Production:** https://typace.ace-base.cc
 
 **Status:** Active
