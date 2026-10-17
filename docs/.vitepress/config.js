@@ -6,7 +6,7 @@ const BLUESKY = 'https://bsky.app/profile/ace-base.cc'
 
 export default defineConfig({
   title: 'ACE-DOCS',
-  description: 'Technical documentation for The Ace Base, including Typace and SYT.',
+  description: 'Technical documentation for The Ace Base and its projects, including Typace.',
   lang: 'en-US',
   cleanUrls: true,
   lastUpdated: false,
@@ -68,10 +68,7 @@ export default defineConfig({
         '@id': `${canonical}#software`,
         name: project,
         applicationCategory: 'DeveloperApplication',
-        url:
-          project === 'Typace'
-            ? 'https://typace.ace-base.cc/'
-            : 'https://syt.ace-base.cc/',
+        url: 'https://typace.ace-base.cc/',
         documentation: canonical,
         provider: { '@id': `${SITE}/#organization` }
       })
@@ -154,7 +151,7 @@ export default defineConfig({
               { text: 'Overview', link: '/projects/typace' },
               { text: 'API', link: '/projects/typace-api' }
             ]
-          },
+          }
         ]
       }
     ],
