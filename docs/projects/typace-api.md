@@ -22,7 +22,7 @@ The catalog is derived from the font assets published by the deployment. Use the
 | `GET` | `/api/commit` | Read current source revision metadata |
 | `GET` | `/api/openapi.json` | Read the OpenAPI contract |
 
-All documented endpoints respond to `GET` and `OPTIONS` for cross-origin preflight. Unsupported methods return `405 Method Not Allowed` with an `Allow` header and a machine-readable error where the response is JSON. API endpoints are limited to **10 requests per minute per client IP**. Excess requests receive `429 Too Many Requests`, `Retry-After`, `RateLimit-Limit`, `RateLimit-Remaining`, and `RateLimit-Reset` headers, plus a JSON error with code `RATE_LIMIT_EXCEEDED`. CORS preflight requests are not counted. The limiter is in-memory per serverless runtime, so this is best-effort across multiple Vercel instances rather than a globally coordinated quota.
+All documented endpoints respond to `GET`, `HEAD`, and `OPTIONS` for cross-origin preflight. `HEAD` returns the same headers with no body. Unsupported methods return `405 Method Not Allowed` with an `Allow` header and a machine-readable error where the response is JSON. API endpoints are limited to **60 requests per minute per client IP** by default; set the `TYPACE_RATE_LIMIT` environment variable to change it. Excess requests receive `429 Too Many Requests`, `Retry-After`, `RateLimit-Limit`, `RateLimit-Remaining`, and `RateLimit-Reset` headers, plus a JSON error with code `RATE_LIMIT_EXCEEDED`. CORS preflight requests are not counted. The limiter is in-memory per serverless runtime, so this is best-effort across multiple Vercel instances rather than a globally coordinated quota.
 
 ## List fonts
 
@@ -30,7 +30,24 @@ All documented endpoints respond to `GET` and `OPTIONS` for cross-origin preflig
 GET https://typace.ace-base.cc/api/fonts
 ```
 
-Returns a JSON array of published font records.
+Returns a JSON array of published font records. The response is filterable and pageable, and carries a weak `ETag`.
+
+| Query parameter | Meaning |
+| --- | --- |
+| `format` | Filter by file format: `ttf`, `otf`, or `woff2` |
+| `category` | Filter by category: `serif`, `sans-serif`, or `unknown` |
+| `limit` | Maximum records to return (1-500) |
+| `offset` | Number of records to skip |
+
+Every response includes an `X-Total-Count` header with the number of fonts matching the filters, so `limit`/`offset` can drive pagination without a second request. When `If-None-Match` matches the current `ETag`, the endpoint returns `304 Not Modified` with no body, so repeat clients revalidate the catalog for the cost of a header exchange.
+
+```js
+// WOFF2 files only, second page of 50
+const response = await fetch(
+  "https://typace.ace-base.cc/api/fonts?format=woff2&limit=50&offset=50"
+);
+const total = Number(response.headers.get("X-Total-Count"));
+```
 
 ### Font record
 
@@ -115,7 +132,7 @@ const font = await response.json();
 GET https://typace.ace-base.cc/api/css/{slug}
 ```
 
-Returns a CSS `@font-face` declaration with the resolved asset URL and its actual format. The `src` URL is absolute, so the rule can be pasted into any stylesheet. The generated declaration uses `font-display: swap`; applications should still define appropriate weight, style, and fallback families based on the actual font file.
+Returns a CSS `@font-face` declaration with the resolved asset URL and its actual format. The `src` URL is absolute, so the rule can be pasted into any stylesheet. The generated declaration uses `font-display: swap`; applications should still define appropriate weight, style, and fallback families based on the actual font file. The response also sends `Link: <asset>; rel=preload; as=font; crossorigin` — an early hint that lets the browser begin fetching the font before it parses the CSS. It is cacheable for an hour at the edge (`s-maxage=3600`) with `stale-while-revalidate` and `stale-if-error`, so a temporary origin error keeps serving the last good rule.
 
 ```js
 const response = await fetch(
@@ -169,8 +186,11 @@ Use this document for client generation and schema-aware integrations. If this h
 
 ## CORS, caching, and errors
 
-- Public read endpoints allow cross-origin requests.
-- Successful catalog/search and commit responses use short public cache lifetimes with stale-while-revalidate behavior.
+- Public read endpoints allow cross-origin requests. Font files under `/fonts/` send `Access-Control-Allow-Origin: *` and `Cross-Origin-Resource-Policy: cross-origin` so they can be embedded from any origin.
+- Successful catalog and search responses send a weak `ETag` and return `304` when `If-None-Match` matches.
+- Successful responses use a short browser `max-age` with longer `s-maxage`, `stale-while-revalidate`, and `stale-if-error` directives, plus a `CDN-Cache-Control` header that sets the edge cache lifetime independently of the browser.
+- Published font files are content-stable and served with `Cache-Control: public, max-age=31536000, immutable` and explicit `font/ttf`, `font/otf`, or `font/woff2` content types.
+- CORS preflight responses are cached for 86400 seconds via `Access-Control-Max-Age`.
 - Unsupported methods return `405` and an `Allow` header.
 - Font lookup returns `404` when the requested font is not in the current catalog.
 - Unexpected catalog/search errors return JSON with a stable `code` field.
