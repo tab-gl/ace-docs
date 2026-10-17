@@ -29,7 +29,6 @@ Project status and implementation details belong in each project's own documenta
 | Project | Focus | Documentation |
 | --- | --- | --- |
 | [Typace](/projects/typace) | Font discovery and web font delivery | [API reference](/projects/typace-api) |
-| SYT | GitHub-connected site editing, preview, and deployment workflows | Documentation is being developed |
 
 Projects can be active, experimental, archived, or discontinued. A project description should not be read as a guarantee of uptime, support level, or release status.
 
