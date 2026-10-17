@@ -49,7 +49,7 @@ console.table(fonts.map(({ name, type, format, category, url }) => ({
 })));
 ```
 
-To search, use `GET https://typace.ace-base.cc/api/search Search uses normalized token-prefix matching to avoid arbitrary substring false positives. See the [API reference](/projects/typace-api) for endpoint parameters, error responses, and the current commit endpoint.
+To search, use `GET https://typace.ace-base.cc/api/search?q=QUERY`. Search uses normalized token-prefix matching to avoid arbitrary substring false positives. See the [API reference](/projects/typace-api) for endpoint parameters, error responses, and the current commit endpoint.
 
 ## Use a font in CSS
 
@@ -136,7 +136,8 @@ Treat the API response as authoritative for published assets, but check the appl
 - Use `font-display: swap` for a readable fallback during font loading.
 - Include a system fallback in every font stack.
 - Avoid requesting the same font file through multiple URLs.
-- Let the service's response headers govern cache behavior; don't assume an asset is immutable unless its URL/versioning guarantees that.
+- Typace serves published font files with `Cache-Control: public, max-age=31536000, immutable` and explicit `font/ttf`, `font/otf`, or `font/woff2` content types, so a font URL can be cached permanently. Prefer the `/api/css/{slug}` endpoint or the `/font/{slug}` page — both send a `Link: rel=preload; as=font` early hint so the browser starts the fetch before it parses the CSS or HTML.
+- API responses send a weak `ETag` and support `If-None-Match` (304), plus `s-maxage`, `stale-while-revalidate`, and `stale-if-error`. Let the service's response headers govern cache behavior rather than hardcoding your own lifetimes.
 
 ## Troubleshooting
 
