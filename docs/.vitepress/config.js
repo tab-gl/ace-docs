@@ -130,7 +130,8 @@ export default defineConfig({
     nav: [
       { text: 'Home', link: '/' },
       { text: 'About', link: '/about' },
-      { text: 'Projects', link: '/projects' }
+      { text: 'Projects', link: '/projects' },
+      { text: 'Aero Dock', link: 'https://aero.aryankaushik.space/d/tabgl', target: '_blank', rel: 'noreferrer' }
     ],
 
     sidebar: [
