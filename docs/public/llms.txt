@@ -18,7 +18,7 @@
 - [Typace LLM documentation](https://typace.ace-base.cc/llms.txt): Machine-readable service and API reference.
 - [Typace OpenAPI](https://typace.ace-base.cc/api/openapi.json): Machine-readable API specification.
 - [Typace font catalog](https://typace.ace-base.cc/api/fonts): Live JSON catalog of published fonts.
-- [Typace search](https://typace.ace-base.cc/api/search Search the live catalog by query.
+- [Typace search](https://typace.ace-base.cc/api/search): Search the live catalog by query.
 - Typace font pages (server-rendered): https://typace.ace-base.cc/font/{slug}
 - Typace formats: https://typace.ace-base.cc/formats
 - Typace FAQ: https://typace.ace-base.cc/faq

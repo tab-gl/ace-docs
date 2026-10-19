@@ -19,7 +19,7 @@ It provides a web-based interface for discovering and previewing fonts, along wi
 
 Font files are served through the Typace CDN using the following URL structure:
 
-    https://typace.ace-base.cc/{fontname}.{ext}
+    https://typace.ace-base.cc/fonts/{filename}.{ext}
 
 **Production:** https://typace.ace-base.cc
 
