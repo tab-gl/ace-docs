@@ -131,7 +131,7 @@ export default defineConfig({
       { text: 'Home', link: '/' },
       { text: 'About', link: '/about' },
       { text: 'Projects', link: '/projects' },
-      { text: 'Aero Dock', link: 'https://aero.aryankaushik.space/d/tabgl', target: '_blank', rel: 'noreferrer' }
+      { text: 'Aero Dock', link: 'https://intridium.com/d/tabgl', target: '_blank', rel: 'noreferrer' }
     ],
 
     sidebar: [
