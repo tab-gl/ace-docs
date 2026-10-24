@@ -1,0 +1,97 @@
+import { BLUESKY, LANGUAGE, ORG, PROJECTS, ROBOTS, SITE, SITE_ICON } from "./site-constants.js";
+
+function serializeJSONForHTML(value) {
+  return JSON.stringify(value)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026");
+}
+
+/** Build canonical, social, and structured-data metadata for a VitePress page. */
+export function transformHead({ page, title, description }) {
+  if (page === "404.md") return [["meta", { name: "robots", content: "noindex,follow" }]];
+
+  const cleanPage = page === "index.md" ? "" : page.replace(/\.md$/, "").replace(/\/index$/, "");
+  const canonical = cleanPage ? `${SITE}/${cleanPage}` : `${SITE}/`;
+  const project = PROJECTS.find((candidate) => candidate.pages.includes(page));
+  const graph = [
+    {
+      "@type": "Organization",
+      "@id": `${SITE}/#organization`,
+      name: "The Ace Base",
+      url: ORG + "/",
+      logo: SITE_ICON,
+      sameAs: [BLUESKY]
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE}/#website`,
+      name: "The Ace Base Documentation",
+      url: `${SITE}/`,
+      publisher: { "@id": `${SITE}/#organization` },
+      inLanguage: LANGUAGE
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${canonical}#webpage`,
+      url: canonical,
+      name: title,
+      description,
+      isPartOf: { "@id": `${SITE}/#website` },
+      publisher: { "@id": `${SITE}/#organization` },
+      inLanguage: LANGUAGE
+    }
+  ];
+
+  if (project) {
+    graph.push({
+      "@type": "SoftwareApplication",
+      "@id": `${canonical}#software`,
+      name: project.name,
+      applicationCategory: "DeveloperApplication",
+      url: project.url,
+      documentation: canonical,
+      provider: { "@id": `${SITE}/#organization` }
+    });
+  }
+
+  if (page !== "index.md") {
+    graph.push({
+      "@type": "TechArticle",
+      "@id": `${canonical}#article`,
+      headline: title,
+      description,
+      url: canonical,
+      author: { "@type": "Person", name: "Ace Yash" },
+      publisher: { "@id": `${SITE}/#organization` },
+      mainEntityOfPage: { "@id": `${canonical}#webpage` },
+      inLanguage: LANGUAGE
+    });
+  }
+
+  const breadcrumbs = [{ "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` }];
+  if (cleanPage) {
+    cleanPage.split("/").forEach((part, index, parts) => {
+      breadcrumbs.push({
+        "@type": "ListItem",
+        position: index + 2,
+        name: part.replace(/-/g, " ").replace(/\b\w/g, (character) => character.toUpperCase()),
+        item: `${SITE}/${parts.slice(0, index + 1).join("/")}`
+      });
+    });
+  }
+  graph.push({ "@type": "BreadcrumbList", "@id": `${canonical}#breadcrumb`, itemListElement: breadcrumbs });
+
+  return [
+    ["link", { rel: "canonical", href: canonical }],
+    ["meta", { name: "robots", content: ROBOTS }],
+    ["meta", { property: "og:title", content: title }],
+    ["meta", { property: "og:description", content: description }],
+    ["meta", { property: "og:url", content: canonical }],
+    ["meta", { property: "og:type", content: page === "index.md" ? "website" : "article" }],
+    ["meta", { name: "twitter:title", content: title }],
+    ["meta", { name: "twitter:description", content: description }],
+    ["script", { type: "application/ld+json" }, serializeJSONForHTML({ "@context": "https://schema.org", "@graph": graph })]
+  ];
+}
+
