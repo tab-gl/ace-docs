@@ -12,9 +12,7 @@ export default defineConfig({
   sitemap: { hostname: SITE },
   head: [
     ["link", { rel: "icon", href: SITE_ICON }],
-    ["meta", { name: "robots", content: ROBOTS }],
     ["meta", { property: "og:site_name", content: "The Ace Base Documentation" }],
-    ["meta", { property: "og:type", content: "website" }],
     ["meta", { property: "og:image", content: SITE_ICON }],
     ["meta", { name: "twitter:card", content: "summary" }],
     ["meta", { name: "twitter:image", content: SITE_ICON }]

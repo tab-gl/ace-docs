@@ -9,7 +9,7 @@ function serializeJSONForHTML(value) {
 
 /** Build canonical, social, and structured-data metadata for a VitePress page. */
 export function transformHead({ page, title, description }) {
-  if (page === "404.md") return [];
+  if (page === "404.md") return [["meta", { name: "robots", content: "noindex,follow" }]];
 
   const cleanPage = page === "index.md" ? "" : page.replace(/\.md$/, "").replace(/\/index$/, "");
   const canonical = cleanPage ? `${SITE}/${cleanPage}` : `${SITE}/`;

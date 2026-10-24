@@ -2,11 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { transformHead } from "./seo.js";
 import { SITE } from "./site-constants.js";
+import { readFile } from "node:fs/promises";
 
 const findMeta = (head, property) => head.find(([tag, attrs]) => tag === "meta" && (attrs.property === property || attrs.name === property));
 
-test("404 pages do not emit canonical or indexing metadata", () => {
-  assert.deepEqual(transformHead({ page: "404.md", title: "Not found", description: "Missing" }), []);
+test("404 pages are noindex and do not emit a canonical URL", () => {
+  const head = transformHead({ page: "404.md", title: "Not found", description: "Missing" });
+  assert.equal(head.find(([tag, attrs]) => tag === "meta" && attrs.name === "robots")[1].content, "noindex,follow");
+  assert.equal(head.some(([tag, attrs]) => tag === "link" && attrs.rel === "canonical"), false);
 });
 
 test("home page uses a website Open Graph type and canonical URL", () => {
@@ -22,4 +25,11 @@ test("project metadata is data-driven and JSON-LD is safe to embed", () => {
   const parsed = JSON.parse(jsonLd);
   assert.ok(parsed["@graph"].some((item) => item["@type"] === "SoftwareApplication" && item.name === "Typace"));
   assert.ok(parsed["@graph"].some((item) => item["@type"] === "BreadcrumbList"));
+});
+
+
+test("shared head defaults do not duplicate page-specific robots or Open Graph type tags", async () => {
+  const config = await readFile(new URL("./config.js", import.meta.url), "utf8");
+  assert.doesNotMatch(config, /name: "robots"/);
+  assert.doesNotMatch(config, /property: "og:type"/);
 });
