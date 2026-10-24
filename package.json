@@ -4,8 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "vitepress dev docs",
-    "build": "vitepress build docs",
-    "preview": "vitepress preview docs"
+    "build": "npm test && vitepress build docs",
+    "preview": "vitepress preview docs",
+    "test": "node --test docs/.vitepress/seo.test.js"
   },
   "devDependencies": {
     "vitepress": "1.6.4"
