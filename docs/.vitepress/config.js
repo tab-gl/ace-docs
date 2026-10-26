@@ -24,7 +24,7 @@ export default defineConfig({
       { text: "Home", link: DOCS_PATHS.home },
       { text: "About", link: DOCS_PATHS.about },
       { text: "Projects", link: DOCS_PATHS.projects },
-      { text: "Aero Dock", link: AERO_DOCK_URL, target: "_blank", rel: "noreferrer" }
+      { text: "Intridium Dock", link: AERO_DOCK_URL, target: "_blank", rel: "noreferrer" }
     ],
     sidebar: [
       {
