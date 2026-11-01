@@ -33,7 +33,7 @@
 - `GET /api/commit`: Current deployment/source commit metadata, including short SHA, message, timestamp when available, and source.
 - `GET /api/openapi.json`: OpenAPI 3 specification.
 
-The Typace catalog is generated from the font assets published by the deployment. Use `/api/fonts` as the source of truth. Do not assume raw font asset URLs are HTML pages, or infer a font category from its filename. The `category` field is `serif`, `sans-serif`, or `unknown`; `sizeBytes` and source dates can be null when unavailable; `isNew` flags assets from a recent catalog batch. Prefer the live API over hardcoded inventories.
+The Typace catalog is generated from the font assets published by the deployment. Use `/api/fonts` as the source of truth. Do not assume raw font asset URLs are HTML pages, or infer a font category from its filename. `sizeBytes`, `createdAt`, and `updatedAt` can be null when unavailable; `createdAt` and `updatedAt` are sourced from the generated Git-history manifest. `isNew` flags assets from a recent catalog batch. Prefer the live API over hardcoded inventories.
 
 ## Organization
 

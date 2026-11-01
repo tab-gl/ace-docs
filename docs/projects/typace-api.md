@@ -35,7 +35,6 @@ Returns a JSON array of published font records. The response is filterable and p
 | Query parameter | Meaning |
 | --- | --- |
 | `format` | Filter by file format: `ttf`, `otf`, or `woff2` |
-| `category` | Filter by category: `serif`, `sans-serif`, or `unknown` |
 | `limit` | Maximum records to return (1-500) |
 | `offset` | Number of records to skip |
 
@@ -60,11 +59,11 @@ const total = Number(response.headers.get("X-Total-Count"));
 | `category` | string | `serif`, `sans-serif`, or `unknown` |
 | `url` | string | Relative URL for the published asset |
 | `sizeBytes` | number or null | Published asset size in bytes |
-| `createdAt` | null in the current implementation | Per-asset source creation time is not currently available |
-| `updatedAt` | null in the current implementation | Per-asset source update time is not currently available |
+| `createdAt` | string or null | Source creation timestamp from the generated Git-history manifest, when available |
+| `updatedAt` | string or null | Source update timestamp from the generated Git-history manifest, when available |
 | `isNew` | boolean | True for assets added in a recent catalog batch |
 
-Categories are derived from supported embedded font metadata. Typace does not guess a category from a filename. `unknown` means the asset did not provide enough reliable metadata. In the current implementation, `createdAt` and `updatedAt` are always `null` because no reliable per-asset timestamp source is wired into the catalog. Do not use these fields to implement a newest-first sort until timestamp data is added and verified. `sizeBytes` reports the published file size and may be `null` when it cannot be read. `isNew` marks assets from a recent catalog batch and should not be read as a popularity or quality signal.
+`createdAt` and `updatedAt` are populated from the generated Git-history manifest when source timestamps are available. They may be `null` for assets without reliable history. Use these timestamps for newest-first sorting, and handle null values explicitly. `sizeBytes` reports the published file size and may be `null` when it cannot be read. `isNew` marks assets from a recent catalog batch and should not be read as a popularity or quality signal.
 
 ### Example
 
