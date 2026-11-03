@@ -1,0 +1,98 @@
+/*  4. Navigation Bar                                                         */
+/* -------------------------------------------------------------------------- */
+.VPNav {
+  border-bottom: 1px solid var(--ace-line);
+}
+
+.VPNavBar {
+  background: var(--vp-nav-bg-color);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.VPNavBarTitle {
+  font-family: var(--vp-font-family-base);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.VPNavBarTitle .logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.VPNavBarMenuLink {
+  font-family: var(--vp-font-family-base);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.VPNavBarMenuLink:hover,
+.VPNavBarMenuLink.active {
+  color: var(--ace-orange);
+}
+
+/* Dropdown Menus */
+.VPNavBarMenuGroup .button {
+  font-weight: 500;
+}
+.VPNavBarMenuGroup .button:hover {
+  color: var(--ace-orange);
+}
+.VPMenu {
+  background: var(--ace-white);
+  border: 1px solid var(--ace-line);
+  border-radius: 10px;
+  box-shadow: var(--ace-shadow-subtle);
+}
+.VPMenu .link:hover {
+  background: var(--ace-orange-soft);
+  color: var(--ace-orange);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  5. Sidebar                                                                */
+/* -------------------------------------------------------------------------- */
+.VPSidebar {
+  background: var(--ace-milk);
+  border-right: 1px solid var(--ace-line);
+}
+
+.VPSidebarItem .text {
+  font-family: var(--vp-font-family-base);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+/* Active item */
+.VPSidebarItem.is-active > .item .text {
+  color: var(--ace-orange);
+  font-weight: 700;
+}
+
+.VPSidebarItem.is-active > .item {
+  background: var(--ace-orange-soft);
+  border-radius: 8px;
+}
+
+/* Hover state */
+.VPSidebarItem .item:hover .text {
+  color: var(--ace-orange);
+}
+
+/* Nested project items */
+.VPSidebarItem .VPSidebarItem .item {
+  padding-left: 30px;
+}
+
+.VPSidebarItem .VPSidebarItem .item .text::before {
+  content: '•';
+  display: inline-block;
+  margin-right: 9px;
+  color: var(--ace-orange);
+  font-weight: 700;
+}
+

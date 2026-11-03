@@ -1,0 +1,66 @@
+/*  6. Documentation Content                                                  */
+/* -------------------------------------------------------------------------- */
+.VPDoc {
+  padding-bottom: 120px;
+}
+
+.VPDoc h1 {
+  font-family: var(--ace-font-display);
+  font-size: clamp(3.2rem, 7vw, 5.6rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  color: var(--ace-ink);
+  margin-bottom: 24px;
+}
+
+.VPDoc h2 {
+  margin-top: 64px;
+  font-size: 1.7rem;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  border-top: 1px solid var(--ace-line-soft);
+  padding-top: 32px;
+}
+
+.VPDoc h3 {
+  margin-top: 42px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.VPDoc p {
+  line-height: 1.8;
+  color: var(--ace-ink-soft);
+  margin-bottom: 20px;
+}
+
+.VPDoc strong {
+  color: var(--ace-ink);
+  font-weight: 700;
+}
+
+.VPDoc a {
+  color: var(--ace-orange);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.VPDoc a:hover {
+  color: var(--ace-orange-hover);
+}
+
+/* Blockquotes */
+.VPDoc blockquote {
+  border-left: 4px solid var(--ace-orange);
+  background: var(--ace-orange-soft);
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  color: var(--ace-ink-soft);
+  margin: 24px 0;
+}
+.VPDoc blockquote p {
+  margin: 0;
+}
+

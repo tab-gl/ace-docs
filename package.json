@@ -6,7 +6,7 @@
     "dev": "vitepress dev docs",
     "build": "npm test && vitepress build docs",
     "preview": "vitepress preview docs",
-    "test": "node --test docs/.vitepress/seo.test.js"
+    "test": "node --test docs/.vitepress/seo.test.js docs/.vitepress/theme.test.js"
   },
   "devDependencies": {
     "vitepress": "1.6.4"
