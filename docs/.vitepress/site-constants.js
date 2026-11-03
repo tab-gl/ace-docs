@@ -30,3 +30,6 @@ export const PROJECTS = Object.freeze([
     apiPath: DOCS_PATHS.typaceApi
   }
 ]);
+
+export const TYPOGRAPHY_FONT_URL = process.env.VITEPRESS_TYPOGRAPHY_FONT_URL || "https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap";
+export const DISPLAY_FONT_URL = process.env.VITEPRESS_DISPLAY_FONT_URL || "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap";

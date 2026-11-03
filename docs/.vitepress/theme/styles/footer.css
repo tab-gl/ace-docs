@@ -1,0 +1,39 @@
+/* 14. Footer & Prev/Next Links                                               */
+/* -------------------------------------------------------------------------- */
+.VPFooter {
+  border-top: 1px solid var(--ace-line);
+  background: var(--ace-milk);
+  padding: 32px 24px;
+  color: var(--ace-ink-muted);
+}
+
+.VPDocFooter {
+  margin-top: 64px;
+  border-top: 1px solid var(--ace-line);
+  padding-top: 32px;
+}
+
+.VPDocFooter .prev-next {
+  border: 1px solid var(--ace-line);
+  border-radius: 10px;
+  padding: 16px;
+  transition: background-color var(--ace-transition), border-color var(--ace-transition), color var(--ace-transition);
+  background: var(--ace-white);
+}
+
+.VPDocFooter .prev-next:hover {
+  border-color: var(--ace-orange);
+  background: var(--ace-orange-soft);
+}
+
+.VPDocFooter .prev-next .desc {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ace-ink-muted);
+}
+.VPDocFooter .prev-next .title {
+  color: var(--ace-orange);
+  font-weight: 600;
+}
+

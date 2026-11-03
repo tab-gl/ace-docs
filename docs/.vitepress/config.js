@@ -1,6 +1,6 @@
 import { defineConfig } from "vitepress";
 import { BLUESKY_ICON } from "./social-icons.js";
-import { AERO_DOCK_URL, BLUESKY, DOCS_PATHS, LANGUAGE, ROBOTS, SITE, SITE_ICON, PROJECTS } from "./site-constants.js";
+import { AERO_DOCK_URL, BLUESKY, DOCS_PATHS, LANGUAGE, ROBOTS, SITE, SITE_ICON, PROJECTS, TYPOGRAPHY_FONT_URL, DISPLAY_FONT_URL } from "./site-constants.js";
 import { transformHead } from "./seo.js";
 
 export default defineConfig({
@@ -11,6 +11,11 @@ export default defineConfig({
   lastUpdated: false,
   sitemap: { hostname: SITE },
   head: [
+    ["link", { rel: "preconnect", href: "https://api.fontshare.com" }],
+    ["link", { rel: "preconnect", href: "https://fonts.googleapis.com" }],
+    ["link", { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" }],
+    ["link", { rel: "stylesheet", href: TYPOGRAPHY_FONT_URL }],
+    ["link", { rel: "stylesheet", href: DISPLAY_FONT_URL }],
     ["link", { rel: "icon", href: SITE_ICON }],
     ["meta", { property: "og:site_name", content: "The Ace Base Documentation" }],
     ["meta", { property: "og:image", content: SITE_ICON }],
