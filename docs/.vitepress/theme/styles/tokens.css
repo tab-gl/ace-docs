@@ -21,7 +21,9 @@
 
   --ace-ink: #171614;
   --ace-ink-soft: #57534d;
-  --ace-ink-muted: #858077;
+  /* 5.05:1 on --ace-milk; the old #858077 was 3.48:1, below the 4.5:1 AA floor
+     for the 14px footer and 12px prev/next captions that use it. */
+  --ace-ink-muted: #6b665e;
 
   --ace-line: #ded8cc;
   --ace-line-soft: #e9e4da;
