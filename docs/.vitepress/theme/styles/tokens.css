@@ -7,6 +7,11 @@
   --ace-orange: #e66f20;
   --ace-orange-hover: #c95d16;
   --ace-orange-soft: #f5e3d5;
+  /* Text-safe orange. #e66f20 is a 2.8:1 fill colour on --ace-milk, so links
+     and other orange *text* use this darker pair (5.7:1 and 7.2:1). Fills,
+     borders and large display type keep --ace-orange. */
+  --ace-link: #a33f02;
+  --ace-link-hover: #8a3400;
 
   --ace-milk: #f5f1e8;
   --ace-milk-deep: #ece6da;
@@ -31,8 +36,8 @@
   --ace-shadow: 0 4px 12px color-mix(in srgb, var(--ace-orange) 15%, transparent);
 
   /* VitePress Brand Colors */
-  --vp-c-brand-1: var(--ace-orange);
-  --vp-c-brand-2: var(--ace-orange-hover);
+  --vp-c-brand-1: var(--ace-link);
+  --vp-c-brand-2: var(--ace-link-hover);
   --vp-c-brand-3: var(--ace-orange);
 
   /* VitePress Backgrounds */
@@ -74,6 +79,10 @@
   --ace-orange: #f18436;
   --ace-orange-hover: #ff9650;
   --ace-orange-soft: #38271c;
+  /* The light-theme link pair already clears AA on the dark background
+     (7.1:1 and 8.5:1), so the dark theme keeps the brand orange. */
+  --ace-link: #f18436;
+  --ace-link-hover: #ff9650;
   --ace-warning-bg: #3a2e00;
   --ace-warning-border: #f5c542;
   --ace-warning-text: #f5c542;

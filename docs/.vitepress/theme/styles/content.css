@@ -42,13 +42,13 @@
 }
 
 .VPDoc a {
-  color: var(--ace-orange);
+  color: var(--ace-link);
   text-underline-offset: 3px;
   transition: color 0.2s ease;
 }
 
 .VPDoc a:hover {
-  color: var(--ace-orange-hover);
+  color: var(--ace-link-hover);
 }
 
 /* Blockquotes */
