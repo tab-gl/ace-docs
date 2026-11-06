@@ -1,0 +1,28 @@
+/* Code blocks and the copy button VitePress injects into
+   div[class*='language-']. The container, the button and its hover state each
+   live in exactly one rule. */
+/* -------------------------------------------------------------------------- */
+div[class*='language-'],
+.vp-code-group {
+  border: 1px solid var(--ace-line);
+  border-radius: var(--ace-radius-lg);
+  background: var(--vp-code-bg);
+  margin: 20px 0;
+}
+
+div[class*='language-'] code {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.9em;
+}
+
+div[class*='language-'] > button.copy {
+  background-color: var(--ace-milk-deep);
+  border: 1px solid var(--ace-line);
+  border-radius: var(--ace-radius-sm);
+  transition: background-color var(--ace-transition), border-color var(--ace-transition), color var(--ace-transition);
+}
+
+div[class*='language-'] > button.copy:hover {
+  background-color: var(--ace-orange-soft);
+  border-color: var(--ace-orange);
+}

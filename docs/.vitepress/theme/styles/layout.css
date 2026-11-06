@@ -1,4 +1,4 @@
-/*  4. Navigation Bar                                                         */
+/* Layout layer: navigation bar, dropdown menus and the sidebar. */
 /* -------------------------------------------------------------------------- */
 .VPNav {
   border-bottom: 1px solid var(--ace-line);
@@ -19,14 +19,14 @@
 .VPNavBarTitle .logo {
   width: 28px;
   height: 28px;
-  border-radius: 8px;
+  border-radius: var(--ace-radius-md);
   object-fit: contain;
 }
 
 .VPNavBarMenuLink {
   font-family: var(--vp-font-family-base);
   font-weight: 500;
-  transition: color 0.2s ease;
+  transition: color var(--ace-transition-color);
 }
 
 .VPNavBarMenuLink:hover,
@@ -44,7 +44,7 @@
 .VPMenu {
   background: var(--ace-white);
   border: 1px solid var(--ace-line);
-  border-radius: 10px;
+  border-radius: var(--ace-radius-lg);
   box-shadow: var(--ace-shadow-subtle);
 }
 .VPMenu .link:hover {
@@ -52,8 +52,7 @@
   color: var(--ace-orange);
 }
 
-/* -------------------------------------------------------------------------- */
-/*  5. Sidebar                                                                */
+/* Sidebar */
 /* -------------------------------------------------------------------------- */
 .VPSidebar {
   background: var(--ace-milk);
@@ -64,7 +63,7 @@
   font-family: var(--vp-font-family-base);
   font-size: 14px;
   font-weight: 500;
-  transition: color 0.2s ease;
+  transition: color var(--ace-transition-color);
 }
 
 /* Active item */
@@ -75,7 +74,7 @@
 
 .VPSidebarItem.is-active > .item {
   background: var(--ace-orange-soft);
-  border-radius: 8px;
+  border-radius: var(--ace-radius-md);
 }
 
 /* Hover state */

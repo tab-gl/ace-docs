@@ -1,4 +1,4 @@
-/*  3. Base & Global Styles                                                   */
+/* Base layer: document background, text colour, selection and scrollbars. */
 /* -------------------------------------------------------------------------- */
 html,
 body {
@@ -29,7 +29,7 @@ body {
 }
 ::-webkit-scrollbar-thumb {
   background: var(--ace-line);
-  border-radius: 4px;
+  border-radius: var(--ace-radius-xs);
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--ace-ink-muted);

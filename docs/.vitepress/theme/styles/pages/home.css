@@ -1,0 +1,34 @@
+/* Home page hero. VitePress renders .VPHero only on docs/index.md, so these
+   rules live in a page layer instead of the reusable component layer. */
+/* -------------------------------------------------------------------------- */
+.VPHero .name {
+  font-family: var(--ace-font-display);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+
+.VPHero .text,
+.VPHero .tagline {
+  font-family: var(--vp-font-family-base);
+}
+
+.VPHero .text {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.VPHero .tagline {
+  color: var(--ace-ink-soft);
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.VPHero .actions {
+  margin-top: 32px;
+}
+
+@media (max-width: 768px) {
+  .VPHero .name {
+    font-size: 3rem;
+  }
+}

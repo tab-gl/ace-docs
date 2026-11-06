@@ -1,0 +1,18 @@
+/* Local search button in the nav bar. VitePress renders .DocSearch-Button for
+   the built-in local search provider. */
+/* -------------------------------------------------------------------------- */
+.VPNavBarSearch .DocSearch-Button {
+  background: var(--ace-milk-deep);
+  border: 1px solid var(--ace-line);
+  border-radius: var(--ace-radius-md);
+  transition: background-color var(--ace-transition), border-color var(--ace-transition), color var(--ace-transition);
+}
+
+.VPNavBarSearch .DocSearch-Button:hover {
+  background: var(--ace-orange-soft);
+  border-color: var(--ace-orange);
+}
+
+.VPNavBarSearch .DocSearch-Button .DocSearch-Button-Placeholder {
+  color: var(--ace-ink-muted);
+}

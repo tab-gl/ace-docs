@@ -1,7 +1,8 @@
 /* VitePress 1.6.4 theme contract: tokens -> base -> layout -> content ->
    components -> footer -> responsive -> a11y. index.js owns import order.
    Keep palette values in --ace-* tokens; component layers consume those tokens. */
-/*  2. Root Variables & Dark Mode Overrides                                   */
+/* Root variables and dark mode overrides. Only this file may hold literal
+   palette values, radii, control sizes and transition timings. */
 /* -------------------------------------------------------------------------- */
 :root {
   --ace-orange: #e66f20;
@@ -34,6 +35,16 @@
   --ace-danger-border: #f54242;
   --ace-danger-text: #7a0000;
   --ace-transition: 140ms ease;
+  /* Colour-only fades on hoverable text links run slower than the 140ms
+     background/border transition used on buttons and cards. */
+  --ace-transition-color: 0.2s ease;
+  --ace-control-height: 44px;
+  --ace-radius-xs: 4px;
+  --ace-radius-sm: 6px;
+  --ace-radius-md: 8px;
+  --ace-radius-lg: 10px;
+  /* Hero and markdown link buttons sit between the md and lg radii. */
+  --ace-radius-control: 9px;
   --ace-font-display: 'Instrument Serif', serif;
   --ace-shadow: 0 4px 12px color-mix(in srgb, var(--ace-orange) 15%, transparent);
 

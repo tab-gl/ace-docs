@@ -1,0 +1,40 @@
+/* Custom containers: .custom-block plus its tip, warning and danger variants.
+   The shared shape lives in .custom-block; each variant only sets the colour
+   triple, so a new variant is a three-line addition. */
+/* -------------------------------------------------------------------------- */
+.custom-block {
+  border: 1px solid transparent;
+  border-radius: var(--ace-radius-lg);
+  padding: 20px;
+  margin: 24px 0;
+}
+
+.custom-block .custom-block-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+.custom-block.tip {
+  background: var(--ace-orange-soft);
+  border-color: var(--ace-orange);
+  color: var(--ace-ink);
+}
+
+.custom-block.tip .custom-block-title {
+  color: var(--ace-orange);
+}
+
+.custom-block.warning {
+  background: var(--ace-warning-bg);
+  border-color: var(--ace-warning-border);
+  color: var(--ace-warning-text);
+}
+
+.custom-block.danger {
+  background: var(--ace-danger-bg);
+  border-color: var(--ace-danger-border);
+  color: var(--ace-danger-text);
+}

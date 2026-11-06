@@ -1,4 +1,4 @@
-/* 16. Accessibility & Reduced Motion                                         */
+/* Accessibility layer: reduced motion and keyboard focus outlines. */
 /* -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *,

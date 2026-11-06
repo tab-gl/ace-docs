@@ -1,4 +1,4 @@
-/* 14. Footer & Prev/Next Links                                               */
+/* Footer layer: site footer and the prev/next document links. */
 /* -------------------------------------------------------------------------- */
 .VPFooter {
   border-top: 1px solid var(--ace-line);
@@ -15,7 +15,7 @@
 
 .VPDocFooter .prev-next {
   border: 1px solid var(--ace-line);
-  border-radius: 10px;
+  border-radius: var(--ace-radius-lg);
   padding: 16px;
   transition: background-color var(--ace-transition), border-color var(--ace-transition), color var(--ace-transition);
   background: var(--ace-white);

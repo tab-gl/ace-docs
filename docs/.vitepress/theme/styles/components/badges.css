@@ -1,0 +1,12 @@
+/* .VPBadge. No .dark override is needed: --ace-orange-soft and --ace-orange
+   are redefined in the tokens.css .dark block, so these rules already resolve
+   in both themes. */
+/* -------------------------------------------------------------------------- */
+.VPBadge {
+  background: var(--ace-orange-soft);
+  color: var(--ace-orange);
+  font-weight: 600;
+  border-radius: var(--ace-radius-sm);
+  padding: 2px 8px;
+  font-size: 12px;
+}

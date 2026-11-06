@@ -1,4 +1,5 @@
-/*  6. Documentation Content                                                  */
+/* Content layer: prose typography, tables and the right-hand outline inside
+   .VPDoc. */
 /* -------------------------------------------------------------------------- */
 .VPDoc {
   padding-bottom: 120px;
@@ -44,7 +45,7 @@
 .VPDoc a {
   color: var(--ace-link);
   text-underline-offset: 3px;
-  transition: color 0.2s ease;
+  transition: color var(--ace-transition-color);
 }
 
 .VPDoc a:hover {
@@ -56,7 +57,7 @@
   border-left: 4px solid var(--ace-orange);
   background: var(--ace-orange-soft);
   padding: 16px 20px;
-  border-radius: 0 8px 8px 0;
+  border-radius: 0 var(--ace-radius-md) var(--ace-radius-md) 0;
   color: var(--ace-ink-soft);
   margin: 24px 0;
 }
@@ -64,3 +65,61 @@
   margin: 0;
 }
 
+/* Tables. VitePress ships .VPDoc table { display: block; overflow-x: auto; };
+   keeping display: block preserves that horizontal scroll so wide API tables
+   in docs/projects/typace-api.md do not overflow the viewport on mobile. */
+.VPDoc table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 24px 0;
+  border: 1px solid var(--ace-line);
+  border-radius: var(--ace-radius-md);
+}
+
+.VPDoc tr {
+  border-top: 1px solid var(--ace-line);
+  background: var(--ace-white);
+}
+
+.VPDoc tr:nth-child(even) {
+  background: var(--ace-milk-deep);
+}
+
+.VPDoc th,
+.VPDoc td {
+  border: 0;
+  padding: 12px 16px;
+  text-align: left;
+}
+
+.VPDoc th {
+  font-weight: 700;
+  background: var(--ace-milk-deep);
+  color: var(--ace-ink);
+}
+
+/* Right-hand outline (table of contents) */
+.VPDocAsideOutline .outline-title {
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ace-ink-muted);
+}
+
+.VPDocAsideOutline .outline-link {
+  font-size: 13px;
+  color: var(--ace-ink-muted);
+  transition: color var(--ace-transition-color);
+}
+
+.VPDocAsideOutline .outline-link:hover {
+  color: var(--ace-ink);
+}
+
+.VPDocAsideOutline .outline-link.active {
+  color: var(--ace-orange);
+  font-weight: 600;
+}

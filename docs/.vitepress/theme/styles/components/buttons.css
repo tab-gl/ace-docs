@@ -1,0 +1,54 @@
+/* Buttons: .VPButton with its .brand and .alt modifiers (hero actions and
+   markdown link buttons). One base rule, one hover rule, modifiers only
+   override colour. No !important: VitePress underlines links through
+   `.vp-doc a` (0,1,1), so the in-doc case gets one explicit class-qualified
+   rule instead of an override. */
+/* -------------------------------------------------------------------------- */
+.VPButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--ace-control-height);
+  padding: 0 20px;
+  border: 1px solid var(--ace-line);
+  border-radius: var(--ace-radius-control);
+  font-family: var(--vp-font-family-base);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--ace-transition), border-color var(--ace-transition), color var(--ace-transition);
+}
+
+.VPButton:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--ace-shadow);
+  background-color: var(--ace-orange-soft);
+  border-color: var(--ace-orange);
+}
+
+.VPButton.brand {
+  background: var(--ace-orange);
+  border-color: var(--ace-orange);
+  color: var(--ace-white-pure);
+}
+
+.VPButton.brand:hover {
+  background: var(--ace-orange-hover);
+  border-color: var(--ace-orange-hover);
+}
+
+.VPButton.alt {
+  background: transparent;
+  color: var(--ace-ink);
+}
+
+.VPButton.alt:hover {
+  background: var(--ace-orange-soft);
+  border-color: var(--ace-orange);
+  color: var(--ace-orange);
+}
+
+/* Link buttons rendered inside docs/projects/*.md: outranks `.vp-doc a`. */
+.vp-doc a.VPButton {
+  text-decoration: none;
+}
