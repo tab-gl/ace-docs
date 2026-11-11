@@ -15,7 +15,6 @@ The Ace Base is an independent technology organization building software, develo
 
 We build across a few connected areas rather than treating every project as an isolated product.
 
-
 - **Identity and authentication** — sign-in, authorization, sessions, and application identity.
 - **Application infrastructure** — configuration, origin verification, deployment support, and integration tooling.
 - **Developer experience** — APIs, SDKs, automation, documentation, and tools that reduce integration friction.
@@ -29,6 +28,7 @@ Project status and implementation details belong in each project's own documenta
 | Project | Focus | Documentation |
 | --- | --- | --- |
 | [Typace](/projects/typace) | Font discovery and web font delivery | [API reference](/projects/typace-api) |
+| [Ace ID SDK](/projects/ace-id-sdk) | Authentication SDKs and integrations | [Platform guides](/projects/ace-id-sdk) |
 
 Projects can be active, experimental, archived, or discontinued. A project description should not be read as a guarantee of uptime, support level, or release status.
 
@@ -84,7 +84,7 @@ Refine the work based on what implementation reveals. Features that no longer se
 ACE-DOCS is the central technical reference for The Ace Base. It provides conceptual guides, integration examples, API contracts, and links to project repositories.
 
 - **Documentation:** [docs.ace-base.cc](https://docs.ace-base.cc/)
-- **Documentation source:** [aceyash-dev/ace-docs](https://github.com/aceyash-dev/ace-docs)
+- **Documentation source:** [tab-gl/ace-docs](https://github.com/tab-gl/ace-docs)
 - **Project repositories:** [GitHub · @aceyash-dev](https://github.com/aceyash-dev)
 - **Updates:** [Bluesky · @ace-base.cc](https://bsky.app/profile/ace-base.cc)
 
@@ -106,4 +106,4 @@ No. Project maturity varies. Check each project's repository, release notes, and
 
 ### Where is this documentation maintained?
 
-ACE-DOCS is a VitePress site maintained in [the ace-docs repository](https://github.com/aceyash-dev/ace-docs) and published at [docs.ace-base.cc](https://docs.ace-base.cc/).
+ACE-DOCS is an Astro Starlight site maintained in [the tab-gl/ace-docs repository](https://github.com/tab-gl/ace-docs) and published at [docs.ace-base.cc](https://docs.ace-base.cc/).

@@ -15,6 +15,7 @@ Typace is a typography-focused project from The Ace Base.
 
 It provides a web-based interface for discovering and previewing fonts, along with CDN-based font delivery for using font assets in websites and applications.
 
+**Documentation:** [Typace guides](/projects/typace)  
 **Production:** https://typace.ace-base.cc
 
 **Status:** Active
@@ -27,8 +28,7 @@ Ace ID SDK provides JavaScript/TypeScript and native mobile SDKs for integrating
 
 It includes browser and Node.js clients, React and server-side adapters, and native Android and iOS SDKs.
 
-**Documentation:** [/projects/ace-id-sdk](/projects/ace-id-sdk)
-
+**Documentation:** [Ace ID SDK guides](/projects/ace-id-sdk)  
 **Source:** [aceyash-dev/ace-id-sdk](https://github.com/aceyash-dev/ace-id-sdk)
 
 **Identity provider:** https://identity.ace-base.cc

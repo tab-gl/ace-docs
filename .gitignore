@@ -1,6 +1,7 @@
 node_modules/
-docs/.vitepress/cache/
-docs/.vitepress/dist/
+dist/
+.astro/
 .DS_Store
-.vercel
-.env*
+.env
+.env.*
+!.env.example

@@ -2,13 +2,15 @@
   "name": "ace-docs",
   "private": true,
   "type": "module",
+  "packageManager": "npm@10.9.2",
   "scripts": {
-    "dev": "vitepress dev docs",
-    "build": "npm test && vitepress build docs",
-    "preview": "vitepress preview docs",
-    "test": "node --test docs/.vitepress/seo.test.js docs/.vitepress/theme.test.js"
+    "dev": "astro dev",
+    "build": "npm test && astro build",
+    "preview": "astro preview",
+    "test": "node --test tests/*.test.js"
   },
-  "devDependencies": {
-    "vitepress": "1.6.4"
+  "dependencies": {
+    "@astrojs/starlight": "0.42.10",
+    "astro": "7.4.10"
   }
 }
