@@ -1,11 +1,14 @@
 import { defineConfig } from "vitepress";
 import { BLUESKY_ICON } from "./social-icons.js";
-import { AERO_DOCK_URL, BLUESKY, DOCS_PATHS, LANGUAGE, ROBOTS, SITE, SITE_ICON, PROJECTS, TYPOGRAPHY_FONT_URL, DISPLAY_FONT_URL } from "./site-constants.js";
+import {
+  AERO_DOCK_URL, BLUESKY, DOCS_PATHS, LANGUAGE, ROBOTS, SITE, SITE_ICON, PROJECTS,
+  TYPOGRAPHY_FONT_URL, DISPLAY_FONT_URL
+} from "./site-constants.js";
 import { transformHead } from "./seo.js";
 
 export default defineConfig({
   title: "ACE-DOCS",
-  description: "Technical documentation for The Ace Base and its projects, including Typace.",
+  description: "Technical documentation for The Ace Base and its projects, including Typace and Ace ID SDK.",
   lang: LANGUAGE,
   cleanUrls: true,
   lastUpdated: false,
@@ -44,10 +47,7 @@ export default defineConfig({
         items: PROJECTS.map((project) => ({
           text: project.name,
           collapsed: true,
-          items: [
-            { text: "Overview", link: project.overviewPath },
-            { text: "API", link: project.apiPath }
-          ]
+          items: project.items
         }))
       }
     ],

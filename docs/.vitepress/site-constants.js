@@ -3,9 +3,6 @@ const vercelPreview = process.env.VERCEL_URL && process.env.VERCEL_ENV !== "prod
   ? `https://${process.env.VERCEL_URL}`
   : null;
 const trimTrailingSlashes = (value) => String(value || "").replace(/\/+$/, "");
-
-// VITEPRESS_SITE lets non-Vercel previews set their own canonical host.
-// Vercel preview deployments use their unique URL instead of production canonicals.
 export const SITE = trimTrailingSlashes(process.env.VITEPRESS_SITE || vercelPreview || PRODUCTION_SITE);
 export const ORG = trimTrailingSlashes(process.env.VITEPRESS_ORG || "https://ace-base.cc");
 export const BLUESKY = process.env.VITEPRESS_BLUESKY || "https://bsky.app/profile/ace-base.cc";
@@ -15,28 +12,39 @@ export const LANGUAGE = "en-US";
 export const ROBOTS = "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1";
 export const SITE_ICON = `${SITE}/icon.png`;
 export const DOCS_PATHS = Object.freeze({
-  home: "/",
-  about: "/about",
-  projects: "/projects",
-  typace: "/projects/typace",
-  typaceApi: "/projects/typace-api",
+  home: "/", about: "/about", projects: "/projects",
+  typace: "/projects/typace", typaceApi: "/projects/typace-api",
   aceIdSdk: "/projects/ace-id-sdk",
-  aceIdSdkApi: "/projects/ace-id-sdk-api"
+  aceIdSdkJs: "/projects/ace-id-sdk/javascript",
+  aceIdSdkReact: "/projects/ace-id-sdk/react",
+  aceIdSdkServer: "/projects/ace-id-sdk/server",
+  aceIdSdkAndroid: "/projects/ace-id-sdk/android",
+  aceIdSdkErrors: "/projects/ace-id-sdk/errors",
+  aceIdSdkMigration: "/projects/ace-id-sdk/migration"
 });
 export const PROJECTS = Object.freeze([
   {
     name: "Typace",
     url: TYPOGRAPHY_URL,
-    pages: ["projects/typace.md", "projects/typace-api.md"],
     overviewPath: DOCS_PATHS.typace,
-    apiPath: DOCS_PATHS.typaceApi
+    items: [
+      { text: "Overview", link: DOCS_PATHS.typace },
+      { text: "API", link: DOCS_PATHS.typaceApi }
+    ]
   },
   {
     name: "Ace ID SDK",
     url: "https://github.com/aceyash-dev/ace-id-sdk",
-    pages: ["projects/ace-id-sdk.md", "projects/ace-id-sdk-api.md"],
     overviewPath: DOCS_PATHS.aceIdSdk,
-    apiPath: DOCS_PATHS.aceIdSdkApi
+    items: [
+      { text: "Overview", link: DOCS_PATHS.aceIdSdk },
+      { text: "JavaScript / TypeScript", link: DOCS_PATHS.aceIdSdkJs },
+      { text: "React", link: DOCS_PATHS.aceIdSdkReact },
+      { text: "Server / SSR", link: DOCS_PATHS.aceIdSdkServer },
+      { text: "Android", link: DOCS_PATHS.aceIdSdkAndroid },
+      { text: "Errors", link: DOCS_PATHS.aceIdSdkErrors },
+      { text: "Migration", link: DOCS_PATHS.aceIdSdkMigration }
+    ]
   }
 ]);
 export const TYPOGRAPHY_FONT_URL = process.env.VITEPRESS_TYPOGRAPHY_FONT_URL || "https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap";

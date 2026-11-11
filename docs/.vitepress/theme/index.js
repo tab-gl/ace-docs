@@ -7,5 +7,6 @@ import './styles/components.css';
 import './styles/footer.css';
 import './styles/responsive.css';
 import './styles/a11y.css';
+import './styles/typography.css';
 
 export default DefaultTheme;
