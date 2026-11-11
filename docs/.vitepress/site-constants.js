@@ -19,7 +19,9 @@ export const DOCS_PATHS = Object.freeze({
   about: "/about",
   projects: "/projects",
   typace: "/projects/typace",
-  typaceApi: "/projects/typace-api"
+  typaceApi: "/projects/typace-api",
+  aceIdSdk: "/projects/ace-id-sdk",
+  aceIdSdkApi: "/projects/ace-id-sdk-api"
 });
 export const PROJECTS = Object.freeze([
   {
@@ -28,8 +30,14 @@ export const PROJECTS = Object.freeze([
     pages: ["projects/typace.md", "projects/typace-api.md"],
     overviewPath: DOCS_PATHS.typace,
     apiPath: DOCS_PATHS.typaceApi
+  },
+  {
+    name: "Ace ID SDK",
+    url: "https://github.com/aceyash-dev/ace-id-sdk",
+    pages: ["projects/ace-id-sdk.md", "projects/ace-id-sdk-api.md"],
+    overviewPath: DOCS_PATHS.aceIdSdk,
+    apiPath: DOCS_PATHS.aceIdSdkApi
   }
 ]);
-
 export const TYPOGRAPHY_FONT_URL = process.env.VITEPRESS_TYPOGRAPHY_FONT_URL || "https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap";
 export const DISPLAY_FONT_URL = process.env.VITEPRESS_DISPLAY_FONT_URL || "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap";
