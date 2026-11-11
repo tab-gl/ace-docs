@@ -60,7 +60,7 @@ export default defineConfig({
           tag: "link",
           attrs: {
             rel: "stylesheet",
-            href: "https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,600,700,900&display=swap"
+            href: "https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap"
           }
         },
         {
