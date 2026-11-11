@@ -16,7 +16,7 @@ Ace ID SDK is a collection of libraries for integrating applications with **Ace 
 - [JavaScript / TypeScript](/projects/ace-id-sdk/javascript): browser and Node.js client.
 - [React](/projects/ace-id-sdk/react): provider and hooks.
 - [Server / SSR](/projects/ace-id-sdk/server): trusted server-side sessions and cookie helpers.
-- [Android]( /projects/ace-id-sdk/android): Kotlin and Java integration.
+- [Android](/projects/ace-id-sdk/android): Kotlin and Java integration.
 - [Errors and troubleshooting](/projects/ace-id-sdk/errors)
 - [Migration guide](/projects/ace-id-sdk/migration)
 
