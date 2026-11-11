@@ -27,7 +27,7 @@ export default defineConfig({
       },
       social: [
         {
-          icon: "bluesky",
+          icon: "blueSky",
           label: "Bluesky",
           href: "https://bsky.app/profile/ace-base.cc"
         }
