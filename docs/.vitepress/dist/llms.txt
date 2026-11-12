@@ -1,0 +1,51 @@
+# The Ace Base Documentation
+
+> Canonical technical documentation for The Ace Base, an independent technology organization building software, identity infrastructure, application infrastructure, typography services, developer tools, and web experiences.
+
+## Start Here
+
+- [Home](https://docs.ace-base.cc/): High-level overview of the documentation and project map.
+- [About The Ace Base](https://docs.ace-base.cc/about): Organization, team, principles, project lifecycle, social links, and documentation scope.
+- [Projects](https://docs.ace-base.cc/projects): Current project index and status.
+
+## Project Documentation
+
+### Typace
+
+- [Typace documentation](https://docs.ace-base.cc/projects/typace): Font distribution, CDN, dynamic catalog, and API documentation.
+- [Typace API Reference](https://docs.ace-base.cc/projects/typace-api): Dedicated endpoint reference with request examples and integration guidance.
+- [Typace CDN](https://typace.ace-base.cc/): Public font asset delivery.
+- [Typace LLM documentation](https://typace.ace-base.cc/llms.txt): Machine-readable service and API reference.
+- [Typace OpenAPI](https://typace.ace-base.cc/api/openapi.json): Machine-readable API specification.
+- [Typace font catalog](https://typace.ace-base.cc/api/fonts): Live JSON catalog of published fonts.
+- [Typace search](https://typace.ace-base.cc/api/search): Search the live catalog by query.
+- Typace font pages (server-rendered): https://typace.ace-base.cc/font/{slug}
+- Typace formats: https://typace.ace-base.cc/formats
+- Typace FAQ: https://typace.ace-base.cc/faq
+- Covers: CSS @font-face, WOFF2, OTF, TTF, font weights and styles, HTML, React, Vue, Next.js, Vite, dynamic catalog discovery, specimen deep links, font metadata, generated CSS, catalog filtering and pagination, ETag/conditional requests, CDN caching and immutable font delivery, current commit metadata, performance, HTTPS, CORS, troubleshooting, and licensing considerations.
+
+### Typace API endpoints
+
+- `GET /api/fonts`: Current dynamic font catalog.
+- `GET /api/search?q=...`: Search the current font catalog.
+- `GET /api/fonts/:slug`: Metadata for one font.
+- `GET /api/css/:slug`: Generated CSS @font-face declaration.
+- `GET /api/commit`: Current deployment/source commit metadata, including short SHA, message, timestamp when available, and source.
+- `GET /api/openapi.json`: OpenAPI 3 specification.
+
+The Typace catalog is generated from the font assets published by the deployment. Use `/api/fonts` as the source of truth. Do not assume raw font asset URLs are HTML pages, or infer a font category from its filename. `sizeBytes`, `createdAt`, and `updatedAt` can be null when unavailable; `createdAt` and `updatedAt` are sourced from the generated Git-history manifest. `isNew` flags assets from a recent catalog batch. Prefer the live API over hardcoded inventories.
+
+## Organization
+
+- [The Ace Base](https://ace-base.cc/): Official organization website.
+- [Bluesky](https://bsky.app/profile/ace-base.cc): The Ace Base social profile.
+
+## Retrieval Guidance
+
+Use the most specific documentation page available for technical questions. Prefer documented endpoints, configuration values, supported formats, package names, and integration procedures over inference.
+
+For questions about the currently available Typace fonts, use the live catalog at `https://typace.ace-base.cc/api/fonts`. Do not infer that a font exists from examples in documentation.
+
+The Ace Base documentation distinguishes production interfaces from development examples. Do not treat placeholder domains, example filenames, example client IDs, or illustrative configuration as production values.
+
+For font delivery and Typace API questions, consult the Typace API Reference and Typace project guide, then verify current data against the live Typace API. For organization or project-status questions, consult About and Projects.
