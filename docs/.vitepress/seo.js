@@ -11,9 +11,18 @@ function serializeJSONForHTML(value) {
 export function transformHead({ page, title, description }) {
   if (page === "404.md") return [["meta", { name: "robots", content: "noindex,follow" }]];
 
-  const cleanPage = page === "index.md" ? "" : page.replace(/\.md$/, "").replace(/\/index$/, "");
+  const cleanPage = page === "index.md"
+    ? ""
+    : page.replace(/\.md$/, "").replace(/\/index$/, "");
   const canonical = cleanPage ? `${SITE}/${cleanPage}` : `${SITE}/`;
-  const project = PROJECTS.find((candidate) => candidate.pages.includes(page));
+
+  // Project metadata uses overviewPath/items, not a pages array.
+  // Keep the optional pages check for compatibility with older metadata entries.
+  const project = PROJECTS.find((candidate) =>
+    candidate.pages?.includes(page) ||
+    candidate.overviewPath?.replace(/^\/+|\/+$/g, "") === cleanPage
+  );
+
   const graph = [
     {
       "@type": "Organization",
@@ -94,4 +103,3 @@ export function transformHead({ page, title, description }) {
     ["script", { type: "application/ld+json" }, serializeJSONForHTML({ "@context": "https://schema.org", "@graph": graph })]
   ];
 }
-
