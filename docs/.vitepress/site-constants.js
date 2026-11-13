@@ -40,7 +40,6 @@ export const PROJECTS = Object.freeze([
     overviewPath: DOCS_PATHS.aceIdSdk,
     items: [
       { text: "Overview", link: DOCS_PATHS.aceIdSdk },
-      { text: "API", link: DOCS_PATHS.aceIdSdkApi },
       { text: "React", link: DOCS_PATHS.aceIdSdkReact },
       { text: "Server / SSR", link: DOCS_PATHS.aceIdSdkServer },
       { text: "Android", link: DOCS_PATHS.aceIdSdkAndroid },

@@ -5,13 +5,14 @@ description: "Developer guide for the Ace ID SDK: JavaScript/TypeScript, React, 
 
 # Ace ID SDK
 
-Ace ID SDK is a collection of libraries for integrating applications with **Ace ID** using OpenID Connect (OIDC) Authorization Code flow with PKCE. It covers browser and Node.js clients, React and server-side adapters, and native Android and iOS SDKs.
+Ace ID SDK is a collection of libraries that helps your application sign users in with **Ace ID**. It supports JavaScript and TypeScript, React, server-side applications, Android, and iOS.
+
+Use the SDK that matches your app. The libraries handle the sign-in flow and session work so you can focus on building your product.
 
 **Source:** [tab-gl/aid-sdk](https://github.com/tab-gl/aid-sdk)  
-**npm:** [ace-id-sdk](https://www.npmjs.com/package/ace-id-sdk)  
+**npm package:** [ace-id-sdk](https://www.npmjs.com/package/ace-id-sdk)  
 **Maven Central:** [cc.ace-base:ace-id-android](https://central.sonatype.com/artifact/cc.ace-base/ace-id-android)  
-**Identity provider:** [identity.ace-base.cc](https://identity.ace-base.cc)  
-**API reference:** [Ace ID SDK API](/projects/ace-id-sdk-api)
+**Identity provider:** [identity.ace-base.cc](https://identity.ace-base.cc)
 
 ## Release status
 
@@ -21,13 +22,12 @@ Ace ID SDK is a collection of libraries for integrating applications with **Ace 
 | Android | `0.2.4` | [Maven Central](https://central.sonatype.com/artifact/cc.ace-base/ace-id-android) |
 | iOS (Swift Package) | `0.2.4` | Source distribution from the GitHub repository |
 
-See the [changelog](/projects/ace-id-sdk-changelog) for what changed in each release and the [migration guide](/projects/ace-id-sdk-migration) before upgrading.
+See the [changelog](/projects/ace-id-sdk-changelog) for release changes and the [migration guide](/projects/ace-id-sdk-migration) before upgrading.
 
 ## Choose your platform
 
-- [API reference (JavaScript / TypeScript)](/projects/ace-id-sdk-api): browser and Node.js client.
-- [React](/projects/ace-id-sdk-react): provider, hooks and protected routes.
-- [Server and SSR](/projects/ace-id-sdk-server): sealed session cookies and auth handlers for trusted runtimes.
+- [React](/projects/ace-id-sdk-react): provider, hooks, and protected routes.
+- [Server and SSR](/projects/ace-id-sdk-server): session handling for trusted server runtimes.
 - [Android](/projects/ace-id-sdk-android): Kotlin and Java integration.
 - [Errors and troubleshooting](/projects/ace-id-sdk-errors)
 - [Examples](/projects/ace-id-sdk-examples)
@@ -68,7 +68,9 @@ Register the redirect URI with the identity provider exactly as configured, incl
 
 ## Security
 
-The SDK uses Authorization Code with PKCE (S256) and validates the authorization transaction. Keep confidential credentials and server-side session operations inside trusted server runtimes, and never expose a client secret in browser or mobile bundles. Step-up parameters are requests to the identity provider, not proof of MFA or a risk decision. Authentication is not authorization: enforce permissions and sensitive actions on your server.
+The SDK uses Authorization Code with PKCE (S256) and validates the sign-in transaction. Keep confidential credentials and server-side session operations inside trusted server runtimes. Never expose a client secret in browser or mobile bundles.
+
+Authentication is not authorization. Enforce permissions and sensitive actions on your server.
 
 ## Related resources
 
