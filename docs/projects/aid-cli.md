@@ -1,24 +1,42 @@
 ---
 title: "Ace ID CLI"
-description: "Native Rust command-line interface for Ace Identity, with prebuilt releases for Windows, macOS, Linux and Android Termux."
+description: "Meet Ace ID CLI, a simple command-line project for managing your Ace Identity apps from Windows, macOS, Linux, and Android Termux."
 ---
 
 # Ace ID CLI
 
-**Ace ID CLI** (aid) is a native Rust command-line tool for managing Ace Identity applications and OAuth clients, authenticating with OpenID Connect, and configuring local projects.
+**A simple way to manage your Ace Identity projects from your terminal.**
 
-Version **2.0.0** is a standalone Rust release. It does not require Node.js at runtime and is distributed as prebuilt platform binaries. The v1 Node.js CLI remains on the master branch; v2 is maintained on v2-rust.
+Ace ID CLI is a tool made by The Ace Base. It lets developers work with their Ace Identity account without having to open the dashboard for every task.
 
-- **Source:** [tab-gl/aid-cli](https://github.com/tab-gl/aid-cli/tree/v2-rust)
-- **Release:** [v2.0.0](https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0)
-- **License:** MIT
-- **Rust toolchain:** 1.75 or newer is required only when building from source.
+You can sign in, view and manage your applications, manage OAuth clients, and connect your local project to an app. It is built with Rust and is available as a ready-to-use download for supported devices.
 
-## Install
+## What is this project?
+
+Ace ID CLI is part of the Ace ID project family. While the Ace ID SDK helps developers add sign-in features to their own apps, the CLI helps them manage the apps and settings connected to Ace Identity.
+
+Think of it as a small helper that works in your terminal. Instead of clicking through the dashboard to do every task, you can type a command and get it done.
+
+## What can you do with it?
+
+- **Sign in:** Connect the CLI to your Ace Identity account.
+- **Manage apps:** View, create, update, and delete your applications.
+- **Manage clients:** View and manage the OAuth clients your apps use.
+- **Connect a project:** Link a local project to an Ace Identity app.
+- **Sync settings:** Keep local project settings in sync. Preview changes first with dry-run mode.
+- **Check your account:** See which account is currently signed in.
+
+## Who is it for?
+
+Ace ID CLI is made for developers who use Ace Identity and prefer working in a terminal. You do not need to know Rust to use it. Rust is the language used to build the tool, not something you need to learn before running it.
+
+## Get started
+
+Choose the instructions for your device.
 
 ### macOS
 
-Using Homebrew:
+Install with Homebrew:
 
 ~~~sh
 brew tap tab-gl/tap
@@ -27,7 +45,7 @@ brew install aid
 
 ### Windows
 
-Using Scoop:
+Install with Scoop:
 
 ~~~powershell
 scoop bucket add tab-gl https://github.com/tab-gl/scoop-bucket
@@ -36,9 +54,9 @@ scoop install aid
 
 ### Linux
 
-Download the matching .bin asset from the [v2.0.0 release](https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0), verify its SHA-256 digest against the release's SHA256SUMS file, then install it on your PATH.
+Download the Linux file that matches your device from the [v2.0.0 release](https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0).
 
-For example, on x86_64 Linux:
+For most 64-bit Intel or AMD Linux computers, run:
 
 ~~~sh
 mkdir -p "$HOME/.local/bin"
@@ -48,11 +66,13 @@ install -m 0755 aid.bin "$HOME/.local/bin/aid"
 "$HOME/.local/bin/aid" --version
 ~~~
 
-Add $HOME/.local/bin to PATH if it is not already present.
+If your terminal cannot find aid afterwards, add $HOME/.local/bin to your PATH.
 
-### Android (Termux)
+### Android with Termux
 
-The Android assets are command-line ELF binaries for **Termux**, not APKs. In Termux:
+You can also use Ace ID CLI on Android through the [Termux](https://termux.dev/) app. These downloads are command-line programs for Termux, not Android APK apps.
+
+Open Termux and run:
 
 ~~~sh
 pkg update
@@ -62,87 +82,81 @@ chmod 755 "$PREFIX/bin/aid"
 aid --version
 ~~~
 
-The release also includes ARMv7 and x86_64 Android builds. Choose the asset matching the device architecture.
+This command is for ARM64 Android devices. Other Android builds are available in the release for ARMv7 and x86_64 devices.
 
-## Release assets
+## Your first commands
 
-All Unix-like release binaries use the .bin suffix. Windows uses .exe.
-
-| Platform | Release asset |
-| --- | --- |
-| Linux x86_64 | aid-x86_64-unknown-linux-gnu.bin |
-| Linux ARM64 | aid-aarch64-unknown-linux-gnu.bin |
-| macOS Apple Silicon | aid-aarch64-apple-darwin.bin |
-| macOS Intel | aid-x86_64-apple-darwin.bin |
-| Windows x86_64 | aid-x86_64-pc-windows-msvc.exe |
-| Android Termux ARM64 | aid-aarch64-linux-android.bin |
-| Android Termux ARMv7 | aid-armv7-linux-androideabi.bin |
-| Android Termux x86_64 | aid-x86_64-linux-android.bin |
-
-The release includes SHA256SUMS. The asset files were renamed to add extensions after publication, so the manifest's original filenames do not match the renamed .bin assets. Compare the downloaded file's SHA-256 digest with the corresponding digest in the manifest manually; sha256sum -c SHA256SUMS will not match those renamed filenames.
-
-## Quick start
+After installing, you can start with these:
 
 ~~~sh
 aid login
 aid setup
 aid whoami
-aid sync --dry-run
 ~~~
 
-aid setup uses sensible defaults and is non-interactive by default. Use aid setup --interactive for the guided wizard.
+- aid login opens the sign-in process.
+- aid setup helps prepare the project with default settings.
+- aid whoami shows which account is signed in.
 
-## Common commands
+To see all available commands, run:
 
 ~~~sh
-aid login
-aid logout
-aid whoami
-aid test-auth
-
-aid apps list
-aid apps create --name "My App"
-aid apps get <app-id>
-aid apps update <app-id> --name "Production"
-aid apps delete <app-id>
-
-aid clients list
-aid clients create --name "Web App" --redirect https://example.com/callback
-aid clients delete <client-id>
-
-aid link <app-id>
-aid sync
-aid sync --dry-run
-aid version
 aid help
 ~~~
 
-Run aid help for the complete command list and options.
+## Useful commands
 
-## Authentication and security
+| Command | What it does |
+| --- | --- |
+| aid login | Sign in to your account |
+| aid logout | Sign out |
+| aid whoami | Show the signed-in account |
+| aid apps list | Show your applications |
+| aid apps create --name "My App" | Create an application |
+| aid clients list | Show your OAuth clients |
+| aid link <app-id> | Connect the current project to an app |
+| aid sync --dry-run | Preview sync changes without applying them |
+| aid help | Show command help |
 
-The CLI uses OpenID Connect Authorization Code flow with PKCE (S256), validates callback state, binds the local callback server to loopback, and stores session data in the platform configuration directory with restrictive permissions where supported. Authenticated API requests are constrained to the configured issuer and reject unexpected redirects.
+## Downloads
 
-Never share access tokens, refresh tokens, client secrets, or local authentication files.
+Ace ID CLI is available for these platforms:
 
-## Supported platforms
+| Device | Download |
+| --- | --- |
+| Linux 64-bit (Intel/AMD) | aid-x86_64-unknown-linux-gnu.bin |
+| Linux ARM64 | aid-aarch64-unknown-linux-gnu.bin |
+| macOS Apple Silicon | aid-aarch64-apple-darwin.bin |
+| macOS Intel | aid-x86_64-apple-darwin.bin |
+| Windows 64-bit | aid-x86_64-pc-windows-msvc.exe |
+| Android Termux ARM64 | aid-aarch64-linux-android.bin |
+| Android Termux ARMv7 | aid-armv7-linux-androideabi.bin |
+| Android Termux x86_64 | aid-x86_64-linux-android.bin |
 
-The release provides native builds for Linux x86_64 and ARM64, Windows x86_64, and macOS Intel and Apple Silicon. Android ARM64, ARMv7 and x86_64 builds are cross-compiled for Termux. Android binaries are not APKs; device-specific OAuth browser hand-off and filesystem behavior should be tested on the target device.
+[See all downloads on GitHub](https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0).
 
-## Build from source
+## Is it safe?
 
-~~~sh
-git clone https://github.com/tab-gl/aid-cli.git
-cd aid-cli
-git checkout v2-rust
-cd rust
-cargo build --release
-~~~
+The CLI uses a secure sign-in process called OpenID Connect with PKCE. In simple terms, it lets you sign in through the identity provider without asking you to paste your account password into the terminal.
 
-The resulting executable is target/release/aid. A stable Rust toolchain 1.75 or newer is required. Node.js is not required to build or run the Rust v2 CLI.
+Keep your access tokens, refresh tokens, client secrets, and local sign-in files private. Do not share them with anyone.
 
-## Version history
+## Do I need Node.js or Rust?
 
-- **v2.0.0:** Initial Rust release, published independently from the v1 Node.js implementation.
+No. You can download and run the prebuilt CLI without installing Node.js or Rust.
 
-See the [GitHub release notes](https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0) for release details.
+You only need Rust 1.75 or newer if you want to build the CLI yourself from its source code.
+
+## Project links
+
+- **Source code:** [GitHub repository](https://github.com/tab-gl/aid-cli/tree/v2-rust)
+- **Downloads:** [Ace ID CLI v2.0.0](https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0)
+- **Homebrew:** [tab-gl/homebrew-tap](https://github.com/tab-gl/homebrew-tap)
+- **Scoop:** [tab-gl/scoop-bucket](https://github.com/tab-gl/scoop-bucket)
+- **License:** MIT
+
+## Project history
+
+The first version of Ace ID CLI was built with Node.js. Version 2.0.0 is a separate rebuild made with Rust. The older version remains on the main branch of the source repository, while the Rust version is maintained on the v2-rust branch.
+
+The CLI is an independent developer tool in the Ace ID project family. It is not the Ace ID SDK, and it is not an npm command-line package.
