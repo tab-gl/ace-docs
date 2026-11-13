@@ -44,16 +44,19 @@ export default defineConfig({
       },
       {
         text: "Projects",
-        items: PROJECTS.map((project) => ({
-          text: project.name,
-          collapsed: true,
-          items: project.items
-        }))
-      },
-      {
-        text: "Ace ID CLI",
         items: [
-          { text: "Overview", link: "/projects/aid-cli" }
+          ...PROJECTS.map((project) => ({
+            text: project.name,
+            collapsed: true,
+            items: project.items
+          })),
+          {
+            text: "Ace ID CLI",
+            collapsed: true,
+            items: [
+              { text: "Overview", link: "/projects/aid-cli" }
+            ]
+          }
         ]
       }
     ],
