@@ -55,7 +55,7 @@ The Typace catalog is generated from the font assets published by the deployment
 - [GitHub source](https://github.com/tab-gl/aid-cli/tree/v2-rust): Rust v2 source branch.
 - [GitHub release v2.0.0](https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0): Prebuilt Windows, macOS, Linux, and Android Termux binaries.
 - Distribution: Homebrew (brew tap tab-gl/tap && brew install aid), Scoop (scoop bucket add tab-gl https://github.com/tab-gl/scoop-bucket && scoop install aid), or manual platform binary installation.
-- The Rust v2 CLI is distributed as native binaries, not an npm package. It does not require Node.js at build or runtime. Android assets are Termux ELF executables, not APKs.
+- The Rust v2 CLI is distributed as native binaries and does not require Node.js at build or runtime. Android assets are Termux ELF executables, not APKs.
 - Release asset names use .bin on Unix-like platforms and .exe on Windows. The published SHA256SUMS file retains the original pre-rename filenames; compare hashes manually rather than relying on sha256sum -c for the renamed assets.
 
 ## Organization
