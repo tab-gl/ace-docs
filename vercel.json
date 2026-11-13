@@ -1,4 +1,36 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/projects/ace-id-sdk/javascript",
+      "destination": "/projects/ace-id-sdk-api",
+      "permanent": true
+    },
+    {
+      "source": "/projects/ace-id-sdk/react",
+      "destination": "/projects/ace-id-sdk-react",
+      "permanent": true
+    },
+    {
+      "source": "/projects/ace-id-sdk/server",
+      "destination": "/projects/ace-id-sdk-server",
+      "permanent": true
+    },
+    {
+      "source": "/projects/ace-id-sdk/android",
+      "destination": "/projects/ace-id-sdk-android",
+      "permanent": true
+    },
+    {
+      "source": "/projects/ace-id-sdk/errors",
+      "destination": "/projects/ace-id-sdk-errors",
+      "permanent": true
+    },
+    {
+      "source": "/projects/ace-id-sdk/migration",
+      "destination": "/projects/ace-id-sdk-migration",
+      "permanent": true
+    }
+  ]
 }

@@ -15,12 +15,14 @@ export const DOCS_PATHS = Object.freeze({
   home: "/", about: "/about", projects: "/projects",
   typace: "/projects/typace", typaceApi: "/projects/typace-api",
   aceIdSdk: "/projects/ace-id-sdk",
-  aceIdSdkJs: "/projects/ace-id-sdk/javascript",
-  aceIdSdkReact: "/projects/ace-id-sdk/react",
-  aceIdSdkServer: "/projects/ace-id-sdk/server",
-  aceIdSdkAndroid: "/projects/ace-id-sdk/android",
-  aceIdSdkErrors: "/projects/ace-id-sdk/errors",
-  aceIdSdkMigration: "/projects/ace-id-sdk/migration"
+  aceIdSdkApi: "/projects/ace-id-sdk-api",
+  aceIdSdkReact: "/projects/ace-id-sdk-react",
+  aceIdSdkServer: "/projects/ace-id-sdk-server",
+  aceIdSdkAndroid: "/projects/ace-id-sdk-android",
+  aceIdSdkErrors: "/projects/ace-id-sdk-errors",
+  aceIdSdkMigration: "/projects/ace-id-sdk-migration",
+  aceIdSdkChangelog: "/projects/ace-id-sdk-changelog",
+  aceIdSdkExamples: "/projects/ace-id-sdk-examples"
 });
 export const PROJECTS = Object.freeze([
   {
@@ -34,16 +36,18 @@ export const PROJECTS = Object.freeze([
   },
   {
     name: "Ace ID SDK",
-    url: "https://github.com/aceyash-dev/ace-id-sdk",
+    url: "https://github.com/tab-gl/aid-sdk",
     overviewPath: DOCS_PATHS.aceIdSdk,
     items: [
       { text: "Overview", link: DOCS_PATHS.aceIdSdk },
-      { text: "JavaScript / TypeScript", link: DOCS_PATHS.aceIdSdkJs },
+      { text: "API", link: DOCS_PATHS.aceIdSdkApi },
       { text: "React", link: DOCS_PATHS.aceIdSdkReact },
       { text: "Server / SSR", link: DOCS_PATHS.aceIdSdkServer },
       { text: "Android", link: DOCS_PATHS.aceIdSdkAndroid },
       { text: "Errors", link: DOCS_PATHS.aceIdSdkErrors },
-      { text: "Migration", link: DOCS_PATHS.aceIdSdkMigration }
+      { text: "Migration", link: DOCS_PATHS.aceIdSdkMigration },
+      { text: "Changelog", link: DOCS_PATHS.aceIdSdkChangelog },
+      { text: "Examples", link: DOCS_PATHS.aceIdSdkExamples }
     ]
   }
 ]);

@@ -29,7 +29,7 @@ It includes browser and Node.js clients, React and server-side adapters, and nat
 
 **Documentation:** [/projects/ace-id-sdk](/projects/ace-id-sdk)
 
-**Source:** [aceyash-dev/ace-id-sdk](https://github.com/aceyash-dev/ace-id-sdk)
+**Source:** [tab-gl/aid-sdk](https://github.com/tab-gl/aid-sdk)
 
 **Identity provider:** https://identity.ace-base.cc
 
