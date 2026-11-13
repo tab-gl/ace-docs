@@ -26,14 +26,14 @@
 
 ### Typace API endpoints
 
-- `GET /api/fonts`: Current dynamic font catalog.
-- `GET /api/search?q=...`: Search the current font catalog.
-- `GET /api/fonts/:slug`: Metadata for one font.
-- `GET /api/css/:slug`: Generated CSS @font-face declaration.
-- `GET /api/commit`: Current deployment/source commit metadata, including short SHA, message, timestamp when available, and source.
-- `GET /api/openapi.json`: OpenAPI 3 specification.
+- GET /api/fonts: Current dynamic font catalog.
+- GET /api/search?q=...: Search the current font catalog.
+- GET /api/fonts/:slug: Metadata for one font.
+- GET /api/css/:slug: Generated CSS @font-face declaration.
+- GET /api/commit: Current deployment/source commit metadata, including short SHA, message, timestamp when available, and source.
+- GET /api/openapi.json: OpenAPI 3 specification.
 
-The Typace catalog is generated from the font assets published by the deployment. Use `/api/fonts` as the source of truth. Do not assume raw font asset URLs are HTML pages, or infer a font category from its filename. `sizeBytes`, `createdAt`, and `updatedAt` can be null when unavailable; `createdAt` and `updatedAt` are sourced from the generated Git-history manifest. `isNew` flags assets from a recent catalog batch. Prefer the live API over hardcoded inventories.
+The Typace catalog is generated from the font assets published by the deployment. Use /api/fonts as the source of truth. Do not assume raw font asset URLs are HTML pages, or infer a font category from its filename. sizeBytes, createdAt, and updatedAt can be null when unavailable; createdAt and updatedAt are sourced from the generated Git-history manifest. isNew flags assets from a recent catalog batch. Prefer the live API over hardcoded inventories.
 
 ### Ace ID SDK
 
@@ -46,8 +46,17 @@ The Typace catalog is generated from the font assets published by the deployment
 - [Migration guide](https://docs.ace-base.cc/projects/ace-id-sdk-migration): Upgrade notes for 0.2.4.
 - [Changelog](https://docs.ace-base.cc/projects/ace-id-sdk-changelog): Release history.
 - [Examples](https://docs.ace-base.cc/projects/ace-id-sdk-examples): Browser TypeScript, React, Next.js, Android Kotlin and Android Java.
-- [Source](https://github.com/tab-gl/aid-sdk), [npm](https://www.npmjs.com/package/ace-id-sdk), [Maven Central](https://central.sonatype.com/artifact/cc.ace-base/ace-id-android).
+- [Source](https://github.com/tab-gl/aid-sdk), [npm package](https://www.npmjs.com/package/ace-id-sdk), [Maven Central](https://central.sonatype.com/artifact/cc.ace-base/ace-id-android).
 - Covers: OpenID Connect Authorization Code with PKCE (S256), ID token verification, session state, token refresh, logout, React hooks, sealed cookies, Android network policy, structured errors and migration.
+
+### Ace ID CLI (Rust v2)
+
+- [Ace ID CLI documentation](https://docs.ace-base.cc/projects/aid-cli): Installation, platform support, release assets, authentication, and common commands.
+- [GitHub source](https://github.com/tab-gl/aid-cli/tree/v2-rust): Rust v2 source branch.
+- [GitHub release v2.0.0](https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0): Prebuilt Windows, macOS, Linux, and Android Termux binaries.
+- Distribution: Homebrew (brew tap tab-gl/tap && brew install aid), Scoop (scoop bucket add tab-gl https://github.com/tab-gl/scoop-bucket && scoop install aid), or manual platform binary installation.
+- The Rust v2 CLI is distributed as native binaries, not an npm package. It does not require Node.js at build or runtime. Android assets are Termux ELF executables, not APKs.
+- Release asset names use .bin on Unix-like platforms and .exe on Windows. The published SHA256SUMS file retains the original pre-rename filenames; compare hashes manually rather than relying on sha256sum -c for the renamed assets.
 
 ## Organization
 
@@ -58,8 +67,8 @@ The Typace catalog is generated from the font assets published by the deployment
 
 Use the most specific documentation page available for technical questions. Prefer documented endpoints, configuration values, supported formats, package names, and integration procedures over inference.
 
-For questions about the currently available Typace fonts, use the live catalog at `https://typace.ace-base.cc/api/fonts`. Do not infer that a font exists from examples in documentation.
+For questions about the currently available Typace fonts, use the live catalog at https://typace.ace-base.cc/api/fonts. Do not infer that a font exists from examples in documentation.
 
 The Ace Base documentation distinguishes production interfaces from development examples. Do not treat placeholder domains, example filenames, example client IDs, or illustrative configuration as production values.
 
-For font delivery and Typace API questions, consult the Typace API Reference and Typace project guide, then verify current data against the live Typace API. For organization or project-status questions, consult About and Projects.
+For font delivery and Typace API questions, consult the Typace API Reference and Typace project guide, then verify current data against the live Typace API. For Ace ID CLI installation and usage, consult the Ace ID CLI page and the v2.0.0 GitHub release. For organization or project-status questions, consult About and Projects.

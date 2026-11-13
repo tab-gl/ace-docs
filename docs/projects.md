@@ -1,6 +1,6 @@
 ---
 title: "Projects"
-description: "Software, tools, and technology projects built and maintained by The Ace Base, including Typace and Ace ID SDK."
+description: "Software, tools, and technology projects built and maintained by The Ace Base, including Typace, Ace ID SDK, and Ace ID CLI."
 ---
 
 # Projects
@@ -34,3 +34,17 @@ It includes browser and Node.js clients, React and server-side adapters, and nat
 **Identity provider:** https://identity.ace-base.cc
 
 **Status:** Active development
+
+## Ace ID CLI
+
+### Native command-line interface
+
+Ace ID CLI is a Rust command-line tool for managing Ace Identity applications and OAuth clients, authenticating, and configuring local projects. Version 2 is distributed as prebuilt native binaries for Windows, macOS, Linux, and Android Termux. It does not require Node.js at runtime and is not distributed as an npm CLI package.
+
+**Documentation:** [/projects/aid-cli](/projects/aid-cli)
+
+**Source:** [tab-gl/aid-cli](https://github.com/tab-gl/aid-cli/tree/v2-rust)
+
+**Release:** [v2.0.0](https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0)
+
+**Status:** v2.0.0 released
