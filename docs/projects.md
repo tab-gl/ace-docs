@@ -39,7 +39,7 @@ It includes browser and Node.js clients, React and server-side adapters, and nat
 
 ### Native command-line interface
 
-Ace ID CLI is a Rust command-line tool for managing Ace Identity applications and OAuth clients, authenticating, and configuring local projects. Version 2 is distributed as prebuilt native binaries for Windows, macOS, Linux, and Android Termux. It does not require Node.js at runtime and is not distributed as an npm CLI package.
+Ace ID CLI is a Rust command-line tool for managing Ace Identity applications and OAuth clients, authenticating, and configuring local projects. Version 2 is distributed as prebuilt native binaries for Windows, macOS, Linux, and Android Termux. It does not require Node.js at runtime.
 
 **Documentation:** [/projects/aid-cli](/projects/aid-cli)
 
