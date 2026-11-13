@@ -108,15 +108,15 @@ aid help
 
 | Command | What it does |
 | --- | --- |
-| aid login | Sign in to your account |
-| aid logout | Sign out |
-| aid whoami | Show the signed-in account |
-| aid apps list | Show your applications |
-| aid apps create --name "My App" | Create an application |
-| aid clients list | Show your OAuth clients |
-| aid link <app-id> | Connect the current project to an app |
-| aid sync --dry-run | Preview sync changes without applying them |
-| aid help | Show command help |
+| `aid login` | Sign in to your account |
+| `aid logout` | Sign out |
+| `aid whoami` | Show the signed-in account |
+| `aid apps list` | Show your applications |
+| `aid apps create --name "My App"` | Create an application |
+| `aid clients list` | Show your OAuth clients |
+| `aid link <app-id>` | Connect the current project to an app |
+| `aid sync --dry-run` | Preview sync changes without applying them |
+| `aid help` | Show command help |
 
 ## Downloads
 
@@ -124,14 +124,14 @@ Ace ID CLI is available for these platforms:
 
 | Device | Download |
 | --- | --- |
-| Linux 64-bit (Intel/AMD) | aid-x86_64-unknown-linux-gnu.bin |
-| Linux ARM64 | aid-aarch64-unknown-linux-gnu.bin |
-| macOS Apple Silicon | aid-aarch64-apple-darwin.bin |
-| macOS Intel | aid-x86_64-apple-darwin.bin |
-| Windows 64-bit | aid-x86_64-pc-windows-msvc.exe |
-| Android Termux ARM64 | aid-aarch64-linux-android.bin |
-| Android Termux ARMv7 | aid-armv7-linux-androideabi.bin |
-| Android Termux x86_64 | aid-x86_64-linux-android.bin |
+| Linux 64-bit (Intel/AMD) | `aid-x86_64-unknown-linux-gnu.bin` |
+| Linux ARM64 | `aid-aarch64-unknown-linux-gnu.bin` |
+| macOS Apple Silicon | `aid-aarch64-apple-darwin.bin` |
+| macOS Intel | `aid-x86_64-apple-darwin.bin` |
+| Windows 64-bit | `aid-x86_64-pc-windows-msvc.exe` |
+| Android Termux ARM64 | `aid-aarch64-linux-android.bin` |
+| Android Termux ARMv7 | `aid-armv7-linux-androideabi.bin` |
+| Android Termux x86_64 | `aid-x86_64-linux-android.bin` |
 
 [See all downloads on GitHub](https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0).
 
