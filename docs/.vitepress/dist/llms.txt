@@ -38,7 +38,6 @@ The Typace catalog is generated from the font assets published by the deployment
 ### Ace ID SDK
 
 - [Ace ID SDK documentation](https://docs.ace-base.cc/projects/ace-id-sdk): Overview, installation, quick start, release status and security model.
-- [Ace ID SDK API Reference](https://docs.ace-base.cc/projects/ace-id-sdk-api): JavaScript/TypeScript client configuration, sign-in, callbacks, sessions, refresh, profile and diagnostics.
 - [React](https://docs.ace-base.cc/projects/ace-id-sdk-react): Provider, hooks and protected routes.
 - [Server and SSR](https://docs.ace-base.cc/projects/ace-id-sdk-server): Sealed session cookies and auth handlers for trusted runtimes, including Next.js App Router.
 - [Android](https://docs.ace-base.cc/projects/ace-id-sdk-android): Kotlin and Java integration, session state, network policy and optional biometric unlock.
