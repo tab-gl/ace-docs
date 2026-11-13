@@ -15,7 +15,6 @@ export const DOCS_PATHS = Object.freeze({
   home: "/", about: "/about", projects: "/projects",
   typace: "/projects/typace", typaceApi: "/projects/typace-api",
   aceIdSdk: "/projects/ace-id-sdk",
-  aceIdSdkApi: "/projects/ace-id-sdk-api",
   aceIdSdkReact: "/projects/ace-id-sdk-react",
   aceIdSdkServer: "/projects/ace-id-sdk-server",
   aceIdSdkAndroid: "/projects/ace-id-sdk-android",
