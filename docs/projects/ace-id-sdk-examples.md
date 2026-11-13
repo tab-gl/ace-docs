@@ -18,7 +18,7 @@ copy-pasteable rather than a demo application.
 
 Each example assumes an Ace ID project with:
 
-- an issuer URL such as `https://id.ace-base.cc`;
+- an issuer URL such as `https://identity.ace-base.cc`;
 - a public client ID for the browser and Android apps;
 - a confidential client (with secret) for server-side flows;
 - the redirect URIs registered: `http://localhost:3000/callback.html`,
@@ -27,7 +27,7 @@ Each example assumes an Ace ID project with:
 
 Replace the placeholders before running anything.
 
-Related documentation: [API](/projects/ace-id-sdk-api), [React](/projects/ace-id-sdk-react),
+Related guides: [React](/projects/ace-id-sdk-react),
 [Server](/projects/ace-id-sdk-server), [Android](/projects/ace-id-sdk-android),
 [Errors](/projects/ace-id-sdk-errors), [Migration](/projects/ace-id-sdk-migration).
 
