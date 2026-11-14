@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -30,6 +30,14 @@ test("every page maps to a stable route and Markdown endpoint", () => {
     assert.equal(routeForFile(DOCS_ROOT, file), route);
     assert.ok(markdownPathForRoute(route).endsWith(".md"));
   }
+});
+
+test("llms.txt points at the combined file and the Markdown endpoints", () => {
+  const llms = readFileSync(join(DOCS_ROOT, "public", "llms.txt"), "utf8");
+  for (const endpoint of ["/llms-full.txt", "/sitemap.xml", "/robots.txt"]) {
+    assert.ok(llms.includes(`](${SITE}${endpoint})`), `llms.txt should link ${endpoint}`);
+  }
+  assert.ok(llms.includes("append `.md` to any page URL"), "llms.txt should document Markdown pages");
 });
 
 test("served Markdown carries a canonical header and no front matter", () => {

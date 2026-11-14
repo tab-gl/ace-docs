@@ -2,6 +2,14 @@
 
 > Canonical technical documentation for The Ace Base, an independent technology organization building software, identity infrastructure, application infrastructure, typography services, developer tools, and web experiences.
 
+## Machine-Readable Endpoints
+
+- [llms-full.txt](https://docs.ace-base.cc/llms-full.txt): Every documentation page in one Markdown file, in reading order.
+- [llms.txt](https://docs.ace-base.cc/llms.txt): This index.
+- Markdown pages: append `.md` to any page URL, for example [https://docs.ace-base.cc/projects/typace.md](https://docs.ace-base.cc/projects/typace.md), for the source Markdown of that page.
+- [sitemap.xml](https://docs.ace-base.cc/sitemap.xml): Canonical inventory of documentation URLs.
+- [robots.txt](https://docs.ace-base.cc/robots.txt): Crawler access policy for this site.
+
 ## Start Here
 
 - [Home](https://docs.ace-base.cc/): High-level overview of the documentation and project map.

@@ -1,13 +1,11 @@
+# Public documentation is open to search and AI crawlers.
+# See https://docs.ace-base.cc/llms.txt for the documentation index.
+
 User-agent: *
 Allow: /
 
+# Answer engines and AI assistants
 User-agent: GPTBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: PerplexityBot
 Allow: /
 
 User-agent: OAI-SearchBot
@@ -16,11 +14,34 @@ Allow: /
 User-agent: ChatGPT-User
 Allow: /
 
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: cohere-ai
 Allow: /
 
 User-agent: CCBot
 Allow: /
 
 Sitemap: https://docs.ace-base.cc/sitemap.xml
-

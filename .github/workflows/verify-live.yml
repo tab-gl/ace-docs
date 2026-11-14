@@ -1,0 +1,38 @@
+name: Verify AI discovery endpoints
+
+on:
+  workflow_run:
+    workflows:
+      - Build and publish ACE Docs
+    types:
+      - completed
+    branches:
+      - main
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # No npm ci needed: the script and its imports use only Node built-ins.
+      - name: Verify live endpoints
+        env:
+          VERIFY_ATTEMPTS: 8
+          VERIFY_RETRY_MS: 20000
+        run: node scripts/verify-live.mjs https://docs.ace-base.cc

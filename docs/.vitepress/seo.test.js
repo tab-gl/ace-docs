@@ -18,6 +18,25 @@ test("home page uses a website Open Graph type and canonical URL", () => {
   assert.equal(findMeta(head, "og:type")[1].content, "website");
 });
 
+test("every page advertises its Markdown alternate", () => {
+  const page = transformHead({ page: "projects/typace.md", title: "Typace", description: "Fonts" });
+  const alternate = page.find(([tag, attrs]) => tag === "link" && attrs.rel === "alternate");
+  assert.deepEqual(alternate[1], {
+    rel: "alternate",
+    type: "text/markdown",
+    href: `${SITE}/projects/typace.md`
+  });
+
+  const home = transformHead({ page: "index.md", title: "Home", description: "Documentation" });
+  assert.equal(
+    home.find(([tag, attrs]) => tag === "link" && attrs.rel === "alternate")[1].href,
+    `${SITE}/index.md`
+  );
+
+  const missing = transformHead({ page: "404.md", title: "Not found", description: "Missing" });
+  assert.equal(missing.some(([tag, attrs]) => tag === "link" && attrs.rel === "alternate"), false);
+});
+
 test("project metadata is data-driven and JSON-LD is safe to embed", () => {
   const head = transformHead({ page: "projects/typace.md", title: "Typace </script><script>", description: "Fonts & docs" });
   const jsonLd = head.find(([tag, attrs]) => tag === "script" && attrs.type === "application/ld+json")[2];

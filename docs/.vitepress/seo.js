@@ -1,4 +1,5 @@
 import { BLUESKY, LANGUAGE, ORG, PROJECTS, ROBOTS, SITE, SITE_ICON } from "./site-constants.js";
+import { markdownPathForRoute } from "./llms.js";
 
 function serializeJSONForHTML(value) {
   return JSON.stringify(value)
@@ -91,8 +92,11 @@ export function transformHead({ page, title, description }) {
   }
   graph.push({ "@type": "BreadcrumbList", "@id": `${canonical}#breadcrumb`, itemListElement: breadcrumbs });
 
+  const route = cleanPage ? `/${cleanPage}` : "/";
+
   return [
     ["link", { rel: "canonical", href: canonical }],
+    ["link", { rel: "alternate", type: "text/markdown", href: `${SITE}${markdownPathForRoute(route)}` }],
     ["meta", { name: "robots", content: ROBOTS }],
     ["meta", { property: "og:title", content: title }],
     ["meta", { property: "og:description", content: description }],
