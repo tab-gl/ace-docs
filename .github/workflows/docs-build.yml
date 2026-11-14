@@ -4,13 +4,14 @@ on:
   push:
     branches:
       - main
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: ace-docs-main-build
+  group: ace-docs-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -18,10 +19,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout main
+      - name: Checkout
         uses: actions/checkout@v4
-        with:
-          ref: main
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -32,10 +31,23 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Runs the SEO/theme/llms tests, the VitePress build, and the AI discovery
+      # generation step, which fails if llms.txt, robots.txt or the sitemap drift
+      # from the actual page set.
       - name: Test and build VitePress
         run: npm run build
 
+      - name: Report AI discovery artifacts
+        run: |
+          echo "### AI discovery artifacts" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          ls -l docs/.vitepress/dist/llms.txt docs/.vitepress/dist/llms-full.txt docs/.vitepress/dist/robots.txt docs/.vitepress/dist/sitemap.xml >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Markdown pages:" >> "$GITHUB_STEP_SUMMARY"
+          find docs/.vitepress/dist -name '*.md' | sort | sed 's|docs/.vitepress/dist|/|' >> "$GITHUB_STEP_SUMMARY"
+
       - name: Commit generated website to main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

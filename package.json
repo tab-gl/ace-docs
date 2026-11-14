@@ -4,9 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "vitepress dev docs",
-    "build": "npm test && vitepress build docs",
+    "build": "npm test && vitepress build docs && node scripts/build-llms.mjs",
+    "llms": "node scripts/build-llms.mjs",
     "preview": "vitepress preview docs",
-    "test": "node --test docs/.vitepress/seo.test.js docs/.vitepress/theme.test.js"
+    "test": "node --test docs/.vitepress/seo.test.js docs/.vitepress/theme.test.js docs/.vitepress/llms.test.js"
   },
   "devDependencies": {
     "vitepress": "1.6.4"
