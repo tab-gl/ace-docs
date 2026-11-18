@@ -11,19 +11,31 @@
  *   ACE_ASSISTANT_API_KEY    key for the chosen provider
  *   ACE_ASSISTANT_MAX_TOKENS default 800
  *   ACE_ASSISTANT_DISABLED   set to "1" to switch the widget off server-side
+ *   ACE_ASSISTANT_ALLOW_NO_ORIGIN  set to "1" to accept requests without an
+ *                            Origin header (server-to-server callers only)
+ *   ACE_ASSISTANT_RATE_LIMIT       requests per window, default 20
+ *   ACE_ASSISTANT_RATE_WINDOW_MS   window length, default 600000
+ *   UPSTASH_REDIS_REST_URL / _TOKEN (or KV_REST_API_URL / _TOKEN) enable the
+ *                            shared rate limiter
  */
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 import { createProvider } from "./_lib/providers.js";
 import { createSearchIndex, search, toSources, buildContext } from "./_lib/retrieval.js";
-import { buildSystemPrompt, normalizeHistory, normalizeQuestion, isAllowedOrigin } from "./_lib/prompt.js";
-import { createRateLimiter, clientKey } from "./_lib/rate-limit.js";
+import {
+  buildSystemPrompt,
+  buildUserMessage,
+  normalizeHistory,
+  normalizeQuestion,
+  checkOrigin
+} from "./_lib/prompt.js";
+import { createLimiterFromEnv, clientKey } from "./_lib/rate-limit.js";
 
 export const config = { maxDuration: 30 };
 
 const MAX_BODY_BYTES = 32 * 1024;
-const limiter = createRateLimiter({ limit: 20, windowMs: 10 * 60 * 1000 });
+const limiter = createLimiterFromEnv(process.env);
 
 let indexPromise = null;
 
@@ -134,14 +146,24 @@ export default async function handler(req, res) {
     jsonError(res, 503, "assistant is disabled");
     return;
   }
-  if (!isAllowedOrigin(req.headers.origin, allowedHosts(req))) {
+  const origin = checkOrigin({
+    origin: req.headers.origin,
+    secFetchSite: req.headers["sec-fetch-site"],
+    allowedHosts: allowedHosts(req),
+    allowNoOrigin: process.env.ACE_ASSISTANT_ALLOW_NO_ORIGIN === "1"
+  });
+  if (!origin.allowed) {
     jsonError(res, 403, "origin not allowed");
     return;
   }
 
-  const limit = limiter.check(clientKey(req.headers));
+  const limit = await limiter.check(clientKey(req.headers));
   if (!limit.allowed) {
-    jsonError(res, 429, "too many requests", { "retry-after": String(limit.retryAfter) });
+    jsonError(res, 429, "too many requests", {
+      "retry-after": String(limit.retryAfter),
+      "x-ratelimit-limit": String(limiter.limit),
+      "x-ratelimit-backend": limit.backend
+    });
     return;
   }
 
@@ -183,13 +205,18 @@ export default async function handler(req, res) {
     if (!finished) controller.abort();
   });
 
-  sseHead(res);
+  sseHead(res, {
+    "x-ratelimit-limit": String(limiter.limit),
+    "x-ratelimit-remaining": String(limit.remaining),
+    "x-ratelimit-backend": limit.backend
+  });
   send(res, "meta", {
     mode: provider.mode,
     provider: provider.provider,
     model: provider.model,
     sources,
-    retrieved: hits.length
+    retrieved: hits.length,
+    rateLimit: { backend: limit.backend, remaining: limit.remaining }
   });
 
   try {
@@ -199,7 +226,9 @@ export default async function handler(req, res) {
       });
     } else {
       const system = buildSystemPrompt(buildContext(hits), page);
-      const messages = [...history, { role: "user", content: question }];
+      // Earlier turns are folded into the user message as an unverified
+      // transcript instead of being replayed as real assistant turns.
+      const messages = [{ role: "user", content: buildUserMessage(question, history) }];
       for await (const delta of provider.stream({
         system,
         messages,

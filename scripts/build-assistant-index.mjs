@@ -87,21 +87,103 @@ function cleanProseLine(line) {
     .trim();
 }
 
+/**
+ * Groups Markdown into atomic blocks: a fenced code sample or a table stays in
+ * one piece, because splitting either produces chunks that read like corruption
+ * and retrieve badly.
+ */
+function toBlocks(text) {
+  const lines = text.split("\n");
+  const blocks = [];
+  let buffer = [];
+  let inFence = false;
+  const push = () => {
+    if (buffer.length) {
+      blocks.push(buffer.join("\n"));
+      buffer = [];
+    }
+  };
+  for (let position = 0; position < lines.length; position += 1) {
+    const line = lines[position];
+    if (/^\s*(```|~~~)/.test(line)) {
+      buffer.push(line);
+      inFence = !inFence;
+      if (!inFence) push();
+      continue;
+    }
+    if (inFence) {
+      buffer.push(line);
+      continue;
+    }
+    if (!line.trim()) {
+      push();
+      continue;
+    }
+    buffer.push(line);
+  }
+  push();
+  return blocks;
+}
+
 function splitLongText(text) {
   if (text.length <= MAX_CHUNK_CHARS) return [text];
-  const paragraphs = text.split(/\n{2,}/);
+
   const parts = [];
   let current = "";
-  for (const paragraph of paragraphs) {
-    if (current && current.length + paragraph.length + 2 > MAX_CHUNK_CHARS) {
+  for (const block of toBlocks(text)) {
+    const candidate = current ? `${current}\n\n${block}` : block;
+    if (current && candidate.length > MAX_CHUNK_CHARS) {
       parts.push(current);
-      current = paragraph;
+      current = block;
     } else {
-      current = current ? `${current}\n\n${paragraph}` : paragraph;
+      current = candidate;
     }
   }
   if (current) parts.push(current);
-  return parts;
+
+  // Only a single block bigger than the cap (a very long code sample) is split
+  // further, and then only on line boundaries.
+  // Only a single block bigger than the cap is split further. A fenced code
+  // sample is split with the fence re-opened and re-closed on every piece, so
+  // no chunk ever contains half a code block.
+  return parts.flatMap((part) => {
+    if (part.length <= MAX_CHUNK_CHARS) return [part];
+    const lines = part.split("\n");
+    const fenced = /^\s*(```|~~~)/.test(lines[0]) && /^\s*(```|~~~)\s*$/.test(lines[lines.length - 1]);
+
+    if (fenced) {
+      const open = lines[0];
+      const close = lines[lines.length - 1];
+      const budget = Math.max(200, MAX_CHUNK_CHARS - open.length - close.length - 2);
+      const pieces = [];
+      let current = [];
+      let length = 0;
+      for (const line of lines.slice(1, -1)) {
+        if (current.length && length + line.length + 1 > budget) {
+          pieces.push(current);
+          current = [];
+          length = 0;
+        }
+        current.push(line);
+        length += line.length + 1;
+      }
+      if (current.length) pieces.push(current);
+      return pieces.map((piece) => [open, ...piece, close].join("\n"));
+    }
+
+    const out = [];
+    let chunk = "";
+    for (const line of lines) {
+      if (chunk && chunk.length + line.length + 1 > MAX_CHUNK_CHARS) {
+        out.push(chunk);
+        chunk = line;
+      } else {
+        chunk = chunk ? `${chunk}\n${line}` : line;
+      }
+    }
+    if (chunk) out.push(chunk);
+    return out;
+  });
 }
 
 /**
@@ -109,7 +191,8 @@ function splitLongText(text) {
  * Returns [{ heading, level, anchor, text }].
  */
 export function chunkMarkdown(body, pageTitle) {
-  const lines = body.split("\n");
+  // Comments can span lines, so they are removed before anything else.
+  const lines = body.replace(/<!--[\s\S]*?-->/g, "").split("\n");
   const chunks = [];
   const seenAnchors = new Map();
   let inFence = false;
@@ -127,7 +210,8 @@ export function chunkMarkdown(body, pageTitle) {
     }
   };
 
-  for (const line of lines) {
+  for (let position = 0; position < lines.length; position += 1) {
+    const line = lines[position];
     if (/^\s*(```|~~~)/.test(line)) {
       inFence = !inFence;
       buffer.push(line.trimEnd());
@@ -138,6 +222,34 @@ export function chunkMarkdown(body, pageTitle) {
       continue;
     }
     if (/^\s*:::\s*\w*/.test(line)) continue;
+
+    // Setext headings: text underlined with === or --- is an H1 or H2 in
+    // Markdown, and VitePress anchors it, so it has to end a chunk too.
+    const underline = lines[position + 1] ? /^ {0,3}(=+|-+)\s*$/.exec(lines[position + 1]) : null;
+    if (
+      underline &&
+      line.trim() &&
+      !/^\s*([-*+>#|]|\d+\.)\s/.test(line) &&
+      !/^\s*(```|~~~)/.test(line)
+    ) {
+      flush();
+      const text = line.replace(/`/g, "").trim();
+      const setextLevel = underline[1].startsWith("=") ? 1 : 2;
+      if (setextLevel === 1) {
+        anchor = "";
+        heading = text || pageTitle;
+        level = 1;
+      } else {
+        const base = slugify(text);
+        const count = seenAnchors.get(base) || 0;
+        seenAnchors.set(base, count + 1);
+        anchor = `#${count === 0 ? base : `${base}-${count}`}`;
+        heading = text;
+        level = 2;
+      }
+      position += 1;
+      continue;
+    }
     const headingMatch = /^(#{1,4})\s+(.+?)\s*#*\s*$/.exec(line);
     if (headingMatch) {
       const depth = headingMatch[1].length;
@@ -230,7 +342,12 @@ function main() {
       console.error("assistant-index.json is missing; run npm run index:assistant");
       process.exit(1);
     }
-    if (readFileSync(OUTPUT_FILE, "utf8") !== payload) {
+    // generatedAt changes on every run, so it is excluded from the comparison.
+    const withoutTimestamp = (value) => {
+      const { generatedAt, ...rest } = JSON.parse(value);
+      return JSON.stringify(rest);
+    };
+    if (withoutTimestamp(readFileSync(OUTPUT_FILE, "utf8")) !== withoutTimestamp(payload)) {
       console.error("assistant-index.json is stale; run npm run index:assistant");
       process.exit(1);
     }

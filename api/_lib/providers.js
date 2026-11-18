@@ -73,27 +73,42 @@ async function* parseSse(response, extract) {
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
+
+  const readFrame = (frame) => {
+    const pieces = [];
+    for (const line of frame.split(/\r?\n/)) {
+      if (!line.startsWith("data:")) continue;
+      const payload = line.slice(5).trim();
+      if (!payload || payload === "[DONE]") continue;
+      let parsed;
+      try {
+        parsed = JSON.parse(payload);
+      } catch {
+        continue;
+      }
+      const text = extract(parsed);
+      if (text) pieces.push(text);
+    }
+    return pieces;
+  };
+
   while (true) {
     const { done, value } = await reader.read();
     if (done) break;
     buffer += decoder.decode(value, { stream: true });
-    const frames = buffer.split("\n\n");
-    buffer = frames.pop() || "";
+    const frames = buffer.split(/\r?\n\r?\n/);
+    buffer = frames.pop() ?? "";
     for (const frame of frames) {
-      for (const line of frame.split("\n")) {
-        if (!line.startsWith("data:")) continue;
-        const payload = line.slice(5).trim();
-        if (!payload || payload === "[DONE]") continue;
-        let parsed;
-        try {
-          parsed = JSON.parse(payload);
-        } catch {
-          continue;
-        }
-        const text = extract(parsed);
-        if (text) yield text;
-      }
+      for (const text of readFrame(frame)) yield text;
     }
+  }
+
+  buffer += decoder.decode();
+  // A stream can end without the trailing blank line that normally closes an
+  // event. Flush the remainder so the last delta is never dropped.
+  const tail = buffer.trim();
+  if (tail) {
+    for (const text of readFrame(tail)) yield text;
   }
 }
 

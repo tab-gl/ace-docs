@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute } from "vitepress";
+import { createSseParser } from "../lib/sse.js";
 
 const route = useRoute();
 
@@ -8,8 +9,8 @@ const open = ref(false);
 const input = ref("");
 const messages = ref([]);
 const streaming = ref(false);
-const errorMessage = ref("");
 const mode = ref("");
+const statusText = ref("");
 const panel = ref(null);
 const log = ref(null);
 const inputEl = ref(null);
@@ -113,31 +114,10 @@ const suggestions = computed(() =>
 
 /* ------------------------------------------------------------------ transport */
 
-function parseFrames(buffer, onEvent) {
-  const frames = buffer.split("\n\n");
-  const rest = frames.pop() || "";
-  for (const frame of frames) {
-    let event = "message";
-    const dataLines = [];
-    for (const line of frame.split("\n")) {
-      if (line.startsWith("event:")) event = line.slice(6).trim();
-      else if (line.startsWith("data:")) dataLines.push(line.slice(5).trim());
-    }
-    if (!dataLines.length) continue;
-    try {
-      onEvent(event, JSON.parse(dataLines.join("\n")));
-    } catch {
-      /* ignore malformed frame */
-    }
-  }
-  return rest;
-}
-
 async function ask(rawQuestion) {
   const question = String(rawQuestion || "").trim();
   if (!question || streaming.value) return;
 
-  errorMessage.value = "";
   open.value = true;
   input.value = "";
 
@@ -151,6 +131,7 @@ async function ask(rawQuestion) {
   messages.value.push(reply);
   const replyIndex = messages.value.length - 1;
   streaming.value = true;
+  statusText.value = "Getting an answer.";
   scrollToBottom();
 
   controller = new AbortController();
@@ -173,26 +154,32 @@ async function ask(rawQuestion) {
 
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
-    let buffer = "";
+
+    const handleEvent = (event, payload) => {
+      if (event === "meta") {
+        messages.value[replyIndex].sources = payload.sources || [];
+        mode.value = payload.mode || "";
+      } else if (event === "delta") {
+        messages.value[replyIndex].content += payload.text || "";
+        scrollToBottom();
+      } else if (event === "error") {
+        messages.value[replyIndex].error = true;
+        messages.value[replyIndex].content +=
+          (messages.value[replyIndex].content ? "\n\n" : "") + (payload.message || "Something went wrong.");
+      }
+    };
+
+    const parser = createSseParser(handleEvent);
 
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
-      buffer += decoder.decode(value, { stream: true });
-      buffer = parseFrames(buffer, (event, payload) => {
-        if (event === "meta") {
-          messages.value[replyIndex].sources = payload.sources || [];
-          mode.value = payload.mode || "";
-        } else if (event === "delta") {
-          messages.value[replyIndex].content += payload.text || "";
-          scrollToBottom();
-        } else if (event === "error") {
-          messages.value[replyIndex].error = true;
-          messages.value[replyIndex].content +=
-            (messages.value[replyIndex].content ? "\n\n" : "") + (payload.message || "Something went wrong.");
-        }
-      });
+      parser.push(decoder.decode(value, { stream: true }));
     }
+
+    // A stream can end without the blank line that closes the last event.
+    parser.push(decoder.decode());
+    parser.flush();
 
     if (!messages.value[replyIndex].content) {
       messages.value[replyIndex].error = true;
@@ -210,6 +197,10 @@ async function ask(rawQuestion) {
   } finally {
     streaming.value = false;
     controller = null;
+    const sources = messages.value[replyIndex].sources.length;
+    statusText.value = messages.value[replyIndex].error
+      ? "The answer could not be completed."
+      : `Answer ready. ${sources} source${sources === 1 ? "" : "s"} listed.`;
     scrollToBottom();
   }
 }
@@ -225,7 +216,7 @@ function submit() {
 function reset() {
   stop();
   messages.value = [];
-  errorMessage.value = "";
+  statusText.value = "";
 }
 
 /* -------------------------------------------------------------------- chrome */
@@ -243,6 +234,31 @@ function toggle() {
 function close() {
   open.value = false;
   nextTick(() => launcher.value?.focus?.());
+}
+
+function focusableInPanel() {
+  if (!panel.value) return [];
+  return Array.from(
+    panel.value.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )
+  ).filter((element) => element.offsetWidth > 0 || element.offsetHeight > 0 || element === document.activeElement);
+}
+
+/** Keeps Tab inside the panel while it is open. */
+function onPanelKeydown(event) {
+  if (event.key !== "Tab") return;
+  const items = focusableInPanel();
+  if (!items.length) return;
+  const first = items[0];
+  const last = items[items.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
 }
 
 function onKeydown(event) {
@@ -312,11 +328,13 @@ onBeforeUnmount(() => {
       ref="panel"
       class="ace-assistant__panel"
       role="dialog"
-      aria-label="ACE Assistant"
+      aria-modal="true"
+      aria-labelledby="ace-assistant-title"
+      @keydown="onPanelKeydown"
     >
       <header class="ace-assistant__header">
         <div>
-          <p class="ace-assistant__title">ACE Assistant</p>
+          <p id="ace-assistant-title" class="ace-assistant__title">ACE Assistant</p>
           <p class="ace-assistant__subtitle">
             {{ mode === "docs-only" ? "Answers quoted from the docs" : "Grounded in ACE-DOCS" }}
           </p>
@@ -331,7 +349,7 @@ onBeforeUnmount(() => {
         </div>
       </header>
 
-      <div ref="log" class="ace-assistant__log" aria-live="polite">
+      <div ref="log" class="ace-assistant__log" :aria-busy="streaming">
         <div v-if="!hasConversation" class="ace-assistant__empty">
           <p>Ask about Typace, Ace ID SDK, Ace ID CLI or these documentation pages.</p>
           <ul class="ace-assistant__suggestions">
@@ -355,7 +373,11 @@ onBeforeUnmount(() => {
           />
           <p v-else class="ace-assistant__body">{{ message.content }}</p>
 
-          <ol v-if="message.sources && message.sources.length" class="ace-assistant__sources">
+          <ol
+            v-if="message.sources && message.sources.length"
+            class="ace-assistant__sources"
+            aria-label="Sources for this answer"
+          >
             <li v-for="source in message.sources" :key="source.n">
               <a :href="source.url">
                 <span class="ace-assistant__source-index">[{{ source.n }}]</span>
@@ -385,6 +407,8 @@ onBeforeUnmount(() => {
           Documentation answers only. Check linked pages before shipping.
         </p>
       </form>
+
+      <p class="ace-assistant__status" role="status" aria-live="polite">{{ statusText }}</p>
     </section>
   </div>
 </template>

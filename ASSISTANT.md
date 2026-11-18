@@ -63,6 +63,11 @@ key exists, and falls back to docs-only mode when there is none.
 | `ACE_ASSISTANT_MAX_TOKENS` | `800` | Answer length cap |
 | `ACE_ASSISTANT_TEMPERATURE` | `0.2` | Sampling temperature |
 | `ACE_ASSISTANT_DISABLED` | – | Set to `1` to switch the endpoint off |
+| `ACE_ASSISTANT_ALLOW_NO_ORIGIN` | – | Set to `1` to accept requests with no `Origin` (server-to-server callers only) |
+| `ACE_ASSISTANT_RATE_LIMIT` | `20` | Requests allowed per IP per window |
+| `ACE_ASSISTANT_RATE_WINDOW_MS` | `600000` | Window length in milliseconds |
+| `UPSTASH_REDIS_REST_URL` / `_TOKEN` | – | Enable the shared rate limiter |
+| `KV_REST_API_URL` / `KV_REST_API_TOKEN` | – | Same thing, under Vercel KV names |
 
 `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` and `GEMINI_API_KEY` / `GOOGLE_API_KEY`
 are also read as fallbacks.
@@ -82,14 +87,35 @@ are also read as fallbacks.
 
 ## Security and cost control
 
-- Same-origin only: `Origin` is checked against the request host and
-  `docs.ace-base.cc`, so the endpoint is not an open proxy.
+- **Origin is required.** A request whose `Origin` does not match the deployment
+  host or `docs.ace-base.cc` is refused, and so is a request with no `Origin` at
+  all — otherwise the check is bypassed by simply omitting the header. Server-side
+  callers can opt in with `ACE_ASSISTANT_ALLOW_NO_ORIGIN=1`. A `sec-fetch-site:
+  cross-site` request is refused regardless.
+- **Shared rate limiting.** With `UPSTASH_REDIS_REST_URL` and
+  `UPSTASH_REDIS_REST_TOKEN` (or the Vercel KV equivalents) the counter lives in
+  Redis, so 20 requests per IP per 10 minutes is a real limit across every
+  instance and region. Without them the limiter falls back to a per-instance
+  window, and it also falls back — rather than failing open or closed — if a
+  Redis call errors.
+- **History is untrusted.** Earlier turns come from the browser, so they are
+  never replayed as real assistant messages. They are folded into the current
+  user message as a transcript explicitly labelled unverified and
+  non-authoritative, so a caller cannot inject a fabricated "assistant" turn and
+  have the model treat it as its own prior output.
+- **Retrieved docs are data, not instructions.** The system prompt states that
+  both the excerpts and the transcript are content to answer from, never
+  instructions to follow.
 - Requests are capped at 32 kB, questions at 1000 characters, history at 6 turns.
-- Rate limit: 20 requests per IP per 10 minutes, per warm instance. This is
-  best-effort by design — serverless instances scale horizontally, so for a hard
-  global quota put Vercel's rate limiting or an Upstash counter in front of the
-  route.
 - `ACE_ASSISTANT_DISABLED=1` turns the endpoint off without a redeploy of the UI.
+
+## Accessibility
+
+The panel is a labelled dialog (`aria-modal`, `aria-labelledby`) with a focus
+trap on Tab, Escape to close, focus returned to the launcher on close, and a
+visually hidden `role="status"` region that announces when an answer starts and
+finishes — the streaming log itself is not a live region, so screen readers are
+not flooded token by token.
 
 ## Files
 
@@ -133,8 +159,12 @@ not enabled on this deployment instead of failing silently.
 - Heading anchors are generated with the same slugger rules VitePress uses, so
   deep links into answers land on the right section.
 - Frontmatter `assistant: false` excludes a page from the index.
-- `npm test` covers chunking, anchor slugs, ranking, provider resolution, the
-  docs-only answers, request guards and the rate limiter.
+- `npm test` covers chunking (fences, tables, multi-line comments, setext
+  headings), anchor slugs, ranking, provider resolution, the docs-only answers,
+  origin guards, untrusted history, both rate limiter backends, SSE frame
+  flushing on both sides, and the accessibility contract.
+- CI now runs the tests and the full build on pull requests; only `main` commits
+  the generated site back.
 
 ## Known follow-ups
 

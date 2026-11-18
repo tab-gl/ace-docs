@@ -4,24 +4,28 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: ace-docs-main-build
-  cancel-in-progress: false
+  group: ace-docs-${{ github.event.pull_request.number || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout main
+      - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: main
+          # Pull requests are built from the head commit; pushes still build main.
+          ref: ${{ github.event.pull_request.head.sha || 'main' }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -33,9 +37,13 @@ jobs:
         run: npm ci
 
       - name: Test and build VitePress
-        run: npm run build
+        # The build also regenerates docs/public/assistant-index.json; --check
+        # then proves the committed tree and the generated index agree.
+        run: npm run build && node scripts/build-assistant-index.mjs --check
 
       - name: Commit generated website to main
+        # Only main publishes the built site. Pull requests stop at the build.
+        if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
