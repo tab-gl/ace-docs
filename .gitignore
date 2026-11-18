@@ -1,6 +1,7 @@
 node_modules/
 docs/.vitepress/cache/
 docs/.vitepress/dist/
+docs/public/assistant-index.json
 .DS_Store
 .vercel
 .env*

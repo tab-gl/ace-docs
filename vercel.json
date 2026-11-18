@@ -32,5 +32,10 @@
       "destination": "/projects/ace-id-sdk-migration",
       "permanent": true
     }
-  ]
+  ],
+  "functions": {
+    "api/assistant.js": {
+      "maxDuration": 30
+    }
+  }
 }

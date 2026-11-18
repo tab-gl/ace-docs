@@ -1,0 +1,136 @@
+/**
+ * Lexical retrieval for ACE Assistant.
+ *
+ * BM25 over the heading-scoped chunks produced by
+ * scripts/build-assistant-index.mjs. No embeddings, no database and no paid
+ * service: the whole index ships as a static JSON asset, which keeps the
+ * assistant free to run and deterministic to debug.
+ */
+
+const K1 = 1.5;
+const B = 0.75;
+
+const STOPWORDS = new Set([
+  "a", "an", "and", "are", "as", "at", "be", "but", "by", "can", "do", "does",
+  "for", "from", "has", "have", "how", "i", "if", "in", "into", "is", "it",
+  "its", "me", "my", "of", "on", "or", "our", "so", "that", "the", "their",
+  "then", "there", "these", "this", "to", "was", "we", "were", "what", "when",
+  "where", "which", "who", "why", "will", "with", "you", "your"
+]);
+
+/** Lowercase alphanumeric tokenizer that keeps identifiers usable. */
+export function tokenize(text) {
+  if (!text) return [];
+  return String(text)
+    .toLowerCase()
+    .match(/[\p{L}\p{N}]+/gu) || [];
+}
+
+function indexTerms(text) {
+  return tokenize(text).filter((term) => term.length > 1 && !STOPWORDS.has(term));
+}
+
+/**
+ * Precomputes document frequencies and lengths. Chunks are the source of
+ * truth; every derived field is attached to a copy so the index file stays
+ * untouched.
+ */
+export function createSearchIndex(chunks) {
+  const documents = chunks.map((chunk) => {
+    const bodyTerms = indexTerms(chunk.text);
+    const titleTerms = indexTerms(`${chunk.title} ${chunk.heading}`);
+    const counts = new Map();
+    for (const term of bodyTerms) counts.set(term, (counts.get(term) || 0) + 1);
+    return { chunk, counts, titleTerms: new Set(titleTerms), length: bodyTerms.length };
+  });
+
+  const df = new Map();
+  for (const document of documents) {
+    for (const term of document.counts.keys()) df.set(term, (df.get(term) || 0) + 1);
+  }
+
+  const averageLength =
+    documents.reduce((sum, document) => sum + document.length, 0) / (documents.length || 1);
+
+  return { documents, df, averageLength, size: documents.length };
+}
+
+function idf(index, term) {
+  const df = index.df.get(term) || 0;
+  return Math.log(1 + (index.size - df + 0.5) / (df + 0.5));
+}
+
+/**
+ * Ranks chunks for a query.
+ *
+ * @param {ReturnType<typeof createSearchIndex>} index
+ * @param {string} query
+ * @param {{ limit?: number, page?: string, perPage?: number }} options
+ * @returns {Array<{ chunk: object, score: number }>}
+ */
+export function search(index, query, options = {}) {
+  const { limit = 6, page = "", perPage = 2 } = options;
+  const terms = indexTerms(query);
+  if (!terms.length) return [];
+
+  const normalizedQuery = String(query).toLowerCase().replace(/\s+/g, " ").trim();
+  const scored = [];
+
+  for (const document of index.documents) {
+    let score = 0;
+    for (const term of terms) {
+      const tf = document.counts.get(term) || 0;
+      if (!tf) continue;
+      const denominator =
+        tf + K1 * (1 - B + (B * document.length) / (index.averageLength || 1));
+      score += idf(index, term) * ((tf * (K1 + 1)) / denominator);
+      if (document.titleTerms.has(term)) score += 0.9;
+    }
+    if (!score) continue;
+
+    // Whole-query and page-affinity nudges. Both are small next to BM25 so
+    // they only break near-ties.
+    const haystack = `${document.chunk.heading} ${document.chunk.text}`.toLowerCase();
+    if (normalizedQuery.length > 3 && haystack.includes(normalizedQuery)) score += 2.5;
+    if (page && document.chunk.path === page) score += 1.2;
+
+    scored.push({ chunk: document.chunk, score });
+  }
+
+  scored.sort((a, b) => b.score - a.score);
+
+  // Keep the answer spread across pages instead of returning six sections of
+  // the same document.
+  const perPageCount = new Map();
+  const picked = [];
+  for (const hit of scored) {
+    const used = perPageCount.get(hit.chunk.path) || 0;
+    if (used >= perPage) continue;
+    perPageCount.set(hit.chunk.path, used + 1);
+    picked.push(hit);
+    if (picked.length >= limit) break;
+  }
+  return picked;
+}
+
+/** Compact source descriptors for the SSE payload and the UI. */
+export function toSources(hits) {
+  return hits.map((hit, position) => ({
+    n: position + 1,
+    title: hit.chunk.title,
+    heading: hit.chunk.heading,
+    url: hit.chunk.url,
+    path: hit.chunk.path,
+    snippet: hit.chunk.text.replace(/\s+/g, " ").slice(0, 240).trim()
+  }));
+}
+
+/** Numbered context block handed to the model. */
+export function buildContext(hits) {
+  return hits
+    .map((hit, position) => {
+      const { chunk } = hit;
+      return `[${position + 1}] ${chunk.title} > ${chunk.heading}\nURL: ${chunk.url}\n\n${chunk.text}`;
+    })
+    .join("\n\n---\n\n");
+}
