@@ -1,5 +1,5 @@
 /**
- * Rate limiting for ACE Assistant.
+ * Rate limiting for Ask TAB.
  *
  * Two backends, same interface:
  *
@@ -54,8 +54,8 @@ export function resolveRateLimitConfig(env = {}) {
   const redisUrl = env.UPSTASH_REDIS_REST_URL || env.KV_REST_API_URL || "";
   const redisToken = env.UPSTASH_REDIS_REST_TOKEN || env.KV_REST_API_TOKEN || "";
   return {
-    limit: Number(env.ACE_ASSISTANT_RATE_LIMIT || 20),
-    windowMs: Number(env.ACE_ASSISTANT_RATE_WINDOW_MS || 10 * 60 * 1000),
+    limit: Number(env.ASK_TAB_RATE_LIMIT || 20),
+    windowMs: Number(env.ASK_TAB_RATE_WINDOW_MS || 10 * 60 * 1000),
     redisUrl,
     redisToken,
     shared: Boolean(redisUrl && redisToken)
@@ -64,7 +64,7 @@ export function resolveRateLimitConfig(env = {}) {
 
 async function checkShared(config, key, fetchImpl) {
   const seconds = Math.max(1, Math.ceil(config.windowMs / 1000));
-  const redisKey = `ace:assistant:rl:${key}`;
+  const redisKey = `ask-tab:rl:${key}`;
   const response = await fetchImpl(`${config.redisUrl.replace(/\/+$/, "")}/pipeline`, {
     method: "POST",
     headers: {
@@ -125,7 +125,7 @@ export function createRateLimiter({
         try {
           return await checkShared(config, key, fetchImpl);
         } catch (error) {
-          logger?.warn?.(`assistant: shared rate limiter unavailable, using memory (${error.message})`);
+          logger?.warn?.(`ask-tab: shared rate limiter unavailable, using memory (${error.message})`);
         }
       }
       return memory.check(key, now);

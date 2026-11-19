@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
- * Builds the retrieval index for ACE Assistant.
+ * Builds the retrieval index for Ask TAB.
  *
  * Walks every Markdown page under docs/, splits it into heading-scoped chunks
- * and writes docs/public/assistant-index.json. The file is a static asset of
+ * and writes docs/public/ask-tab-index.json. The file is a static asset of
  * the site, so the serverless endpoint can load it without a database.
  *
  * Usage:
- *   node scripts/build-assistant-index.mjs           # write the index
- *   node scripts/build-assistant-index.mjs --check   # fail if the index is stale
+ *   node scripts/build-ask-tab-index.mjs           # write the index
+ *   node scripts/build-ask-tab-index.mjs --check   # fail if the index is stale
  */
 import { readdirSync, readFileSync, writeFileSync, statSync, existsSync, mkdirSync } from "node:fs";
 import path from "node:path";
@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, "..");
 const DEFAULT_DOCS_DIR = path.join(REPO_ROOT, "docs");
-const OUTPUT_FILE = path.join(DEFAULT_DOCS_DIR, "public", "assistant-index.json");
+const OUTPUT_FILE = path.join(DEFAULT_DOCS_DIR, "public", "ask-tab-index.json");
 
 const SKIP_DIRS = new Set([".vitepress", "public", "node_modules", "dist"]);
 const MAX_CHUNK_CHARS = 1800;
@@ -300,7 +300,7 @@ export function buildIndex({ docsDir = DEFAULT_DOCS_DIR, site = "https://docs.ac
   for (const relativePath of walk(docsDir, docsDir)) {
     const source = readFileSync(path.join(docsDir, relativePath), "utf8");
     const { data, body } = parseFrontmatter(source);
-    if (data.assistant === "false") continue;
+    if (data.askTab === "false") continue;
 
     const route = routeForFile(relativePath);
     const title = data.title || route;
@@ -339,7 +339,7 @@ function main() {
 
   if (check) {
     if (!existsSync(OUTPUT_FILE)) {
-      console.error("assistant-index.json is missing; run npm run index:assistant");
+      console.error("ask-tab-index.json is missing; run npm run index:ask-tab");
       process.exit(1);
     }
     // generatedAt changes on every run, so it is excluded from the comparison.
@@ -348,17 +348,17 @@ function main() {
       return JSON.stringify(rest);
     };
     if (withoutTimestamp(readFileSync(OUTPUT_FILE, "utf8")) !== withoutTimestamp(payload)) {
-      console.error("assistant-index.json is stale; run npm run index:assistant");
+      console.error("ask-tab-index.json is stale; run npm run index:ask-tab");
       process.exit(1);
     }
-    console.log("assistant-index.json is up to date");
+    console.log("ask-tab-index.json is up to date");
     return;
   }
 
   mkdirSync(path.dirname(OUTPUT_FILE), { recursive: true });
   writeFileSync(OUTPUT_FILE, payload, "utf8");
   console.log(
-    `assistant index: ${index.pages.length} pages, ${index.chunks.length} chunks, ${(
+    `ask-tab index: ${index.pages.length} pages, ${index.chunks.length} chunks, ${(
       Buffer.byteLength(payload) / 1024
     ).toFixed(1)} kB`
   );

@@ -1,11 +1,11 @@
 /**
- * Prompt construction and request guards for ACE Assistant.
+ * Prompt construction and request guards for Ask TAB.
  *
  * Grounding rules live here, in one place, so the endpoint and the tests agree
  * on what the model is allowed to say.
  */
 
-export const SYSTEM_PROMPT = `You are ACE Assistant, the documentation assistant for docs.ace-base.cc (The Ace Base: Typace, Ace ID SDK, Ace ID CLI, and the organisation itself).
+export const SYSTEM_PROMPT = `You are Ask TAB, the documentation assistant for docs.ace-base.cc (The Ace Base: Typace, Ace ID SDK, Ace ID CLI, and the organisation itself).
 
 Rules:
 1. Answer only from the numbered documentation excerpts in the context block. Never use outside knowledge about these products.
@@ -82,7 +82,7 @@ export function buildUserMessage(question, history) {
  * cases are: a matching Origin (the site itself), a foreign Origin (another
  * site calling us), and no Origin at all (a script or a server). The last one
  * is refused by default — otherwise the check is trivially bypassed — and can
- * be opened up deliberately with ACE_ASSISTANT_ALLOW_NO_ORIGIN=1.
+ * be opened up deliberately with ASK_TAB_ALLOW_NO_ORIGIN=1.
  */
 export function checkOrigin({ origin, secFetchSite, allowedHosts = [], allowNoOrigin = false } = {}) {
   if (secFetchSite === "cross-site") {

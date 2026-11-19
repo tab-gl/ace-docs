@@ -1,9 +1,9 @@
 /* --------------------------------------------------------------------------
-   17. ACE Assistant
+   17. Ask TAB
    Floating documentation assistant. Consumes --ace-* tokens only, so light and
    dark themes are handled by tokens.css with no local overrides.
    -------------------------------------------------------------------------- */
-.ace-assistant {
+.ask-tab {
   position: fixed;
   inset-block-end: 20px;
   inset-inline-end: 20px;
@@ -15,7 +15,7 @@
   font-family: var(--vp-font-family-base);
 }
 
-.ace-assistant__launcher {
+.ask-tab__launcher {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -33,19 +33,20 @@
     box-shadow var(--ace-transition);
 }
 
-.ace-assistant__launcher:hover {
+.ask-tab__launcher:hover {
   border-color: var(--ace-orange);
   box-shadow: var(--ace-shadow);
   transform: translateY(-1px);
 }
 
-.ace-assistant__launcher svg {
-  width: 18px;
-  height: 18px;
-  color: var(--ace-orange);
+.ask-tab__launcher-logo {
+  width: 22px;
+  height: 22px;
+  display: block;
+  flex: 0 0 auto;
 }
 
-.ace-assistant__panel {
+.ask-tab__panel {
   display: flex;
   flex-direction: column;
   width: min(400px, calc(100vw - 32px));
@@ -58,7 +59,7 @@
   overflow: hidden;
 }
 
-.ace-assistant__header {
+.ask-tab__header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -68,7 +69,21 @@
   background: var(--ace-milk-deep);
 }
 
-.ace-assistant__title {
+.ask-tab__identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ask-tab__logo {
+  width: 34px;
+  height: 34px;
+  display: block;
+  flex: 0 0 auto;
+}
+
+.ask-tab__title {
   margin: 0;
   font-family: var(--ace-font-display);
   font-size: 20px;
@@ -76,18 +91,18 @@
   color: var(--ace-ink);
 }
 
-.ace-assistant__subtitle {
+.ask-tab__subtitle {
   margin: 2px 0 0;
   font-size: 12px;
   color: var(--ace-ink-muted);
 }
 
-.ace-assistant__actions {
+.ask-tab__actions {
   display: flex;
   gap: 6px;
 }
 
-.ace-assistant__ghost {
+.ask-tab__ghost {
   padding: 4px 10px;
   border: 1px solid var(--ace-line);
   border-radius: 999px;
@@ -98,12 +113,12 @@
   transition: color var(--ace-transition), border-color var(--ace-transition);
 }
 
-.ace-assistant__ghost:hover {
+.ask-tab__ghost:hover {
   border-color: var(--ace-orange);
   color: var(--ace-link);
 }
 
-.ace-assistant__log {
+.ask-tab__log {
   flex: 1 1 auto;
   min-height: 120px;
   padding: 16px;
@@ -114,13 +129,13 @@
   gap: 16px;
 }
 
-.ace-assistant__empty p {
+.ask-tab__empty p {
   margin: 0 0 12px;
   font-size: 14px;
   color: var(--ace-ink-soft);
 }
 
-.ace-assistant__suggestions {
+.ask-tab__suggestions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -129,7 +144,7 @@
   list-style: none;
 }
 
-.ace-assistant__suggestions button {
+.ask-tab__suggestions button {
   padding: 6px 12px;
   border: 1px solid var(--ace-line);
   border-radius: 999px;
@@ -141,22 +156,22 @@
   transition: color var(--ace-transition), border-color var(--ace-transition);
 }
 
-.ace-assistant__suggestions button:hover {
+.ask-tab__suggestions button:hover {
   border-color: var(--ace-orange);
   color: var(--ace-link);
 }
 
-.ace-assistant__message {
+.ask-tab__message {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.ace-assistant__message--user {
+.ask-tab__message--user {
   align-items: flex-end;
 }
 
-.ace-assistant__role {
+.ask-tab__role {
   margin: 0;
   font-size: 11px;
   font-weight: 600;
@@ -165,14 +180,14 @@
   color: var(--ace-ink-muted);
 }
 
-.ace-assistant__body {
+.ask-tab__body {
   font-size: 14px;
   line-height: 1.6;
   color: var(--ace-ink);
   overflow-wrap: anywhere;
 }
 
-.ace-assistant__message--user .ace-assistant__body {
+.ask-tab__message--user .ask-tab__body {
   padding: 8px 12px;
   border-radius: 12px;
   background: var(--ace-orange-soft);
@@ -180,25 +195,25 @@
   max-width: 88%;
 }
 
-.ace-assistant__body p {
+.ask-tab__body p {
   margin: 0 0 8px;
 }
 
-.ace-assistant__body p:last-child {
+.ask-tab__body p:last-child {
   margin-bottom: 0;
 }
 
-.ace-assistant__body ul {
+.ask-tab__body ul {
   margin: 0 0 8px;
   padding-inline-start: 18px;
   list-style: disc;
 }
 
-.ace-assistant__body li {
+.ask-tab__body li {
   margin: 2px 0;
 }
 
-.ace-assistant__body code {
+.ask-tab__body code {
   padding: 1px 5px;
   border-radius: 4px;
   background: var(--vp-code-bg);
@@ -206,7 +221,7 @@
   font-size: 12.5px;
 }
 
-.ace-assistant__code {
+.ask-tab__code {
   margin: 8px 0;
   padding: 10px 12px;
   border: 1px solid var(--ace-line-soft);
@@ -215,7 +230,7 @@
   overflow-x: auto;
 }
 
-.ace-assistant__code code {
+.ask-tab__code code {
   padding: 0;
   background: transparent;
   font-size: 12.5px;
@@ -223,13 +238,13 @@
   white-space: pre;
 }
 
-.ace-assistant__cite {
+.ask-tab__cite {
   color: var(--ace-link);
   font-weight: 600;
   font-size: 12px;
 }
 
-.ace-assistant__message.is-error .ace-assistant__body {
+.ask-tab__message.is-error .ask-tab__body {
   padding: 8px 12px;
   border: 1px solid var(--ace-danger-border);
   border-radius: 10px;
@@ -237,7 +252,7 @@
   color: var(--ace-danger-text);
 }
 
-.ace-assistant__sources {
+.ask-tab__sources {
   margin: 4px 0 0;
   padding: 0;
   list-style: none;
@@ -246,7 +261,7 @@
   gap: 4px;
 }
 
-.ace-assistant__sources a {
+.ask-tab__sources a {
   display: block;
   font-size: 12.5px;
   line-height: 1.45;
@@ -254,22 +269,22 @@
   text-decoration: none;
 }
 
-.ace-assistant__sources a:hover {
+.ask-tab__sources a:hover {
   text-decoration: underline;
 }
 
-.ace-assistant__source-index {
+.ask-tab__source-index {
   color: var(--ace-ink-muted);
   font-variant-numeric: tabular-nums;
 }
 
-.ace-assistant__composer {
+.ask-tab__composer {
   padding: 12px 16px 14px;
   border-block-start: 1px solid var(--ace-line-soft);
   background: var(--ace-milk-deep);
 }
 
-.ace-assistant__label {
+.ask-tab__label {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -278,12 +293,12 @@
   white-space: nowrap;
 }
 
-.ace-assistant__field {
+.ask-tab__field {
   display: flex;
   gap: 8px;
 }
 
-.ace-assistant__field input {
+.ask-tab__field input {
   flex: 1 1 auto;
   min-width: 0;
   padding: 9px 12px;
@@ -295,13 +310,13 @@
   font-size: 14px;
 }
 
-.ace-assistant__field input:focus {
+.ask-tab__field input:focus {
   outline: 2px solid var(--ace-orange);
   outline-offset: 1px;
   border-color: var(--ace-orange);
 }
 
-.ace-assistant__send {
+.ask-tab__send {
   flex: 0 0 auto;
   padding: 9px 16px;
   border: 1px solid var(--ace-orange);
@@ -314,17 +329,17 @@
   transition: background var(--ace-transition), border-color var(--ace-transition);
 }
 
-.ace-assistant__send:hover:not(:disabled) {
+.ask-tab__send:hover:not(:disabled) {
   background: var(--ace-orange-hover);
   border-color: var(--ace-orange-hover);
 }
 
-.ace-assistant__send:disabled {
+.ask-tab__send:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.ace-assistant__status {
+.ask-tab__status {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -336,34 +351,34 @@
   border: 0;
 }
 
-.ace-assistant__hint {
+.ask-tab__hint {
   margin: 8px 0 0;
   font-size: 11px;
   color: var(--ace-ink-muted);
 }
 
 @media (max-width: 768px) {
-  .ace-assistant {
+  .ask-tab {
     inset-block-end: 16px;
     inset-inline-end: 16px;
     inset-inline-start: 16px;
     align-items: stretch;
   }
 
-  .ace-assistant__launcher {
+  .ask-tab__launcher {
     align-self: flex-end;
   }
 
-  .ace-assistant__launcher-label {
+  .ask-tab__launcher-label {
     display: none;
   }
 
-  .ace-assistant__launcher svg {
-    width: 20px;
-    height: 20px;
+  .ask-tab__launcher-logo {
+    width: 24px;
+    height: 24px;
   }
 
-  .ace-assistant__panel {
+  .ask-tab__panel {
     width: 100%;
     max-height: calc(100vh - 96px);
   }

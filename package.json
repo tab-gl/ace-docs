@@ -3,11 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "npm run index:assistant && vitepress dev docs",
-    "build": "npm test && npm run index:assistant && vitepress build docs",
+    "dev": "npm run index:ask-tab && vitepress dev docs",
+    "build": "npm test && npm run index:ask-tab && vitepress build docs",
     "preview": "vitepress preview docs",
-    "index:assistant": "node scripts/build-assistant-index.mjs",
-    "test": "node --test docs/.vitepress/seo.test.js docs/.vitepress/theme.test.js docs/.vitepress/assistant.test.js"
+    "index:ask-tab": "node scripts/build-ask-tab-index.mjs",
+    "test": "node --test docs/.vitepress/seo.test.js docs/.vitepress/theme.test.js docs/.vitepress/ask-tab.test.js"
   },
   "devDependencies": {
     "vitepress": "1.6.4"

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { useRoute } from "vitepress";
+import { useRoute, withBase } from "vitepress";
 import { createSseParser } from "../lib/sse.js";
 
 const route = useRoute();
@@ -26,6 +26,7 @@ const FALLBACK_SUGGESTIONS = [
 ];
 
 const pageSuggestions = ref([]);
+const logoSrc = withBase("/ask-tab.png");
 const hasConversation = computed(() => messages.value.length > 0);
 
 /* ---------------------------------------------------------------- rendering */
@@ -42,7 +43,7 @@ function renderInline(line) {
   return line
     .replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/\[(\d{1,2})\]/g, '<span class="ace-assistant__cite">[$1]</span>');
+    .replace(/\[(\d{1,2})\]/g, '<span class="ask-tab__cite">[$1]</span>');
 }
 
 function renderProse(source) {
@@ -70,7 +71,7 @@ function renderMarkdown(text) {
   parts.forEach((part, position) => {
     if (position % 2 === 1) {
       const body = part.replace(/^[A-Za-z0-9+#._-]*\n/, "").replace(/\n$/, "");
-      html += `<pre class="ace-assistant__code"><code>${body}</code></pre>`;
+      html += `<pre class="ask-tab__code"><code>${body}</code></pre>`;
       return;
     }
     html += renderProse(part);
@@ -82,7 +83,7 @@ function renderMarkdown(text) {
 
 async function loadIndex() {
   if (!indexPromise) {
-    indexPromise = fetch("/assistant-index.json")
+    indexPromise = fetch("/ask-tab-index.json")
       .then((response) => (response.ok ? response.json() : null))
       .catch(() => null);
   }
@@ -137,7 +138,7 @@ async function ask(rawQuestion) {
   controller = new AbortController();
 
   try {
-    const response = await fetch("/api/assistant", {
+    const response = await fetch("/api/ask-tab", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ question, page: route.path, history }),
@@ -147,8 +148,8 @@ async function ask(rawQuestion) {
     if (!response.ok || !response.body) {
       throw new Error(
         response.status === 404 || response.status === 503
-          ? "The assistant is not enabled on this deployment yet."
-          : "The assistant could not answer that right now."
+          ? "Ask TAB is not enabled on this deployment yet."
+          : "Ask TAB could not answer that right now."
       );
     }
 
@@ -294,65 +295,62 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="ace-assistant">
+  <div class="ask-tab">
     <button
       ref="launcher"
       type="button"
-      class="ace-assistant__launcher"
+      class="ask-tab__launcher"
       :aria-expanded="open"
-      aria-controls="ace-assistant-panel"
-      :aria-label="open ? 'Close ACE Assistant' : 'Ask ACE Assistant about these docs'"
+      aria-controls="ask-tab-panel"
+      :aria-label="open ? 'Close Ask TAB' : 'Ask TAB about these docs'"
       @click="toggle"
     >
-      <svg v-if="!open" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path
-          d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.4A.9.9 0 0 1 4.4 18.7V16A2.5 2.5 0 0 1 4 14.4Z"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.7"
-          stroke-linejoin="round"
-        />
-        <circle cx="9" cy="9.5" r="1.1" fill="currentColor" />
-        <circle cx="12.5" cy="9.5" r="1.1" fill="currentColor" />
-        <circle cx="16" cy="9.5" r="1.1" fill="currentColor" />
-      </svg>
-      <svg v-else viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-      </svg>
-      <span class="ace-assistant__launcher-label">Ask docs</span>
+      <img
+        class="ask-tab__launcher-logo"
+        :src="logoSrc"
+        alt=""
+        width="22"
+        height="22"
+        aria-hidden="true"
+        decoding="async"
+      />
+      <span class="ask-tab__launcher-label">{{ open ? "Close" : "Ask TAB" }}</span>
     </button>
 
     <section
       v-if="open"
-      id="ace-assistant-panel"
+      id="ask-tab-panel"
       ref="panel"
-      class="ace-assistant__panel"
+      class="ask-tab__panel"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="ace-assistant-title"
+      aria-labelledby="ask-tab-title"
       @keydown="onPanelKeydown"
     >
-      <header class="ace-assistant__header">
-        <div>
-          <p id="ace-assistant-title" class="ace-assistant__title">ACE Assistant</p>
-          <p class="ace-assistant__subtitle">
-            {{ mode === "docs-only" ? "Answers quoted from the docs" : "Grounded in ACE-DOCS" }}
-          </p>
+      <header class="ask-tab__header">
+        <div class="ask-tab__identity">
+          <img class="ask-tab__logo" :src="logoSrc" alt="" width="34" height="34" aria-hidden="true" />
+          <div>
+            <p id="ask-tab-title" class="ask-tab__title">Ask TAB</p>
+            <p class="ask-tab__subtitle">
+              {{ mode === "docs-only" ? "Answers quoted from the docs" : "Grounded in ACE-DOCS" }}
+            </p>
+          </div>
         </div>
-        <div class="ace-assistant__actions">
-          <button v-if="hasConversation" type="button" class="ace-assistant__ghost" @click="reset">
+        <div class="ask-tab__actions">
+          <button v-if="hasConversation" type="button" class="ask-tab__ghost" @click="reset">
             New
           </button>
-          <button type="button" class="ace-assistant__ghost" aria-label="Close assistant" @click="close">
+          <button type="button" class="ask-tab__ghost" aria-label="Close Ask TAB" @click="close">
             Close
           </button>
         </div>
       </header>
 
-      <div ref="log" class="ace-assistant__log" :aria-busy="streaming">
-        <div v-if="!hasConversation" class="ace-assistant__empty">
+      <div ref="log" class="ask-tab__log" :aria-busy="streaming">
+        <div v-if="!hasConversation" class="ask-tab__empty">
           <p>Ask about Typace, Ace ID SDK, Ace ID CLI or these documentation pages.</p>
-          <ul class="ace-assistant__suggestions">
+          <ul class="ask-tab__suggestions">
             <li v-for="item in suggestions" :key="item.label">
               <button type="button" @click="ask(item.question)">{{ item.label }}</button>
             </li>
@@ -362,25 +360,25 @@ onBeforeUnmount(() => {
         <article
           v-for="(message, position) in messages"
           :key="position"
-          class="ace-assistant__message"
-          :class="[`ace-assistant__message--${message.role}`, { 'is-error': message.error }]"
+          class="ask-tab__message"
+          :class="[`ask-tab__message--${message.role}`, { 'is-error': message.error }]"
         >
-          <p class="ace-assistant__role">{{ message.role === "user" ? "You" : "ACE Assistant" }}</p>
+          <p class="ask-tab__role">{{ message.role === "user" ? "You" : "Ask TAB" }}</p>
           <div
             v-if="message.role === 'assistant'"
-            class="ace-assistant__body"
+            class="ask-tab__body"
             v-html="renderMarkdown(message.content)"
           />
-          <p v-else class="ace-assistant__body">{{ message.content }}</p>
+          <p v-else class="ask-tab__body">{{ message.content }}</p>
 
           <ol
             v-if="message.sources && message.sources.length"
-            class="ace-assistant__sources"
+            class="ask-tab__sources"
             aria-label="Sources for this answer"
           >
             <li v-for="source in message.sources" :key="source.n">
               <a :href="source.url">
-                <span class="ace-assistant__source-index">[{{ source.n }}]</span>
+                <span class="ask-tab__source-index">[{{ source.n }}]</span>
                 {{ source.title }} › {{ source.heading }}
               </a>
             </li>
@@ -388,11 +386,11 @@ onBeforeUnmount(() => {
         </article>
       </div>
 
-      <form class="ace-assistant__composer" @submit.prevent="submit">
-        <label class="ace-assistant__label" for="ace-assistant-input">Ask a question</label>
-        <div class="ace-assistant__field">
+      <form class="ask-tab__composer" @submit.prevent="submit">
+        <label class="ask-tab__label" for="ask-tab-input">Ask a question</label>
+        <div class="ask-tab__field">
           <input
-            id="ace-assistant-input"
+            id="ask-tab-input"
             ref="inputEl"
             v-model="input"
             type="text"
@@ -400,15 +398,15 @@ onBeforeUnmount(() => {
             placeholder="How do I refresh a session?"
             :disabled="streaming"
           />
-          <button v-if="streaming" type="button" class="ace-assistant__send" @click="stop">Stop</button>
-          <button v-else type="submit" class="ace-assistant__send" :disabled="!input.trim()">Ask</button>
+          <button v-if="streaming" type="button" class="ask-tab__send" @click="stop">Stop</button>
+          <button v-else type="submit" class="ask-tab__send" :disabled="!input.trim()">Ask</button>
         </div>
-        <p class="ace-assistant__hint">
+        <p class="ask-tab__hint">
           Documentation answers only. Check linked pages before shipping.
         </p>
       </form>
 
-      <p class="ace-assistant__status" role="status" aria-live="polite">{{ statusText }}</p>
+      <p class="ask-tab__status" role="status" aria-live="polite">{{ statusText }}</p>
     </section>
   </div>
 </template>

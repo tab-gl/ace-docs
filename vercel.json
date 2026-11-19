@@ -34,7 +34,7 @@
     }
   ],
   "functions": {
-    "api/assistant.js": {
+    "api/ask-tab.js": {
       "maxDuration": 30
     }
   }

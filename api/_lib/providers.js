@@ -1,5 +1,5 @@
 /**
- * Provider-independent model adapter for ACE Assistant.
+ * Provider-independent model adapter for Ask TAB.
  *
  * Every provider is reduced to one async generator of text deltas, so the
  * endpoint, the prompt and the UI never learn which vendor answered.
@@ -10,7 +10,7 @@
  *   gemini     Google Generative Language API
  *   extractive No model at all: answers from retrieved documentation only.
  *
- * Configure with ACE_ASSISTANT_PROVIDER / _MODEL / _BASE_URL / _API_KEY.
+ * Configure with ASK_TAB_PROVIDER / _MODEL / _BASE_URL / _API_KEY.
  */
 
 const DEFAULTS = {
@@ -35,10 +35,10 @@ function firstEnv(env, names) {
  * an error: the assistant degrades to documentation-only answers.
  */
 export function resolveProviderConfig(env = {}) {
-  const requested = String(env.ACE_ASSISTANT_PROVIDER || "auto").toLowerCase();
-  const explicitKey = firstEnv(env, ["ACE_ASSISTANT_API_KEY"]);
-  const explicitBase = firstEnv(env, ["ACE_ASSISTANT_BASE_URL"]);
-  const explicitModel = firstEnv(env, ["ACE_ASSISTANT_MODEL"]);
+  const requested = String(env.ASK_TAB_PROVIDER || "auto").toLowerCase();
+  const explicitKey = firstEnv(env, ["ASK_TAB_API_KEY"]);
+  const explicitBase = firstEnv(env, ["ASK_TAB_BASE_URL"]);
+  const explicitModel = firstEnv(env, ["ASK_TAB_MODEL"]);
 
   let provider;
   if (KNOWN_PROVIDERS.has(requested)) provider = requested;
@@ -64,8 +64,8 @@ export function resolveProviderConfig(env = {}) {
     model: explicitModel || defaults.model,
     baseUrl: (explicitBase || defaults.baseUrl).replace(/\/+$/, ""),
     apiKey,
-    maxTokens: Number(env.ACE_ASSISTANT_MAX_TOKENS || 800),
-    temperature: Number(env.ACE_ASSISTANT_TEMPERATURE || 0.2)
+    maxTokens: Number(env.ASK_TAB_MAX_TOKENS || 800),
+    temperature: Number(env.ASK_TAB_TEMPERATURE || 0.2)
   };
 }
 

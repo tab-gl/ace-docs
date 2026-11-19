@@ -37,9 +37,9 @@ jobs:
         run: npm ci
 
       - name: Test and build VitePress
-        # The build also regenerates docs/public/assistant-index.json; --check
+        # The build also regenerates docs/public/ask-tab-index.json; --check
         # then proves the committed tree and the generated index agree.
-        run: npm run build && node scripts/build-assistant-index.mjs --check
+        run: npm run build && node scripts/build-ask-tab-index.mjs --check
 
       - name: Commit generated website to main
         # Only main publishes the built site. Pull requests stop at the build.

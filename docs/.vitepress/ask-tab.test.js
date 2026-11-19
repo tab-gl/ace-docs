@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { buildIndex, chunkMarkdown, routeForFile, slugify } from "../../scripts/build-assistant-index.mjs";
+import { buildIndex, chunkMarkdown, routeForFile, slugify } from "../../scripts/build-ask-tab-index.mjs";
 import { tokenize, createSearchIndex, search, toSources } from "../../api/_lib/retrieval.js";
 import { resolveProviderConfig, createProvider } from "../../api/_lib/providers.js";
 import {
@@ -150,11 +150,11 @@ test("provider resolution is free-first and never throws without keys", () => {
   assert.equal(resolveProviderConfig({ GEMINI_API_KEY: "g" }).provider, "gemini");
   assert.equal(resolveProviderConfig({ ANTHROPIC_API_KEY: "a" }).provider, "anthropic");
   assert.equal(
-    resolveProviderConfig({ ACE_ASSISTANT_PROVIDER: "openai", ACE_ASSISTANT_BASE_URL: "http://localhost:11434/v1" }).provider,
+    resolveProviderConfig({ ASK_TAB_PROVIDER: "openai", ASK_TAB_BASE_URL: "http://localhost:11434/v1" }).provider,
     "openai"
   );
   assert.equal(
-    resolveProviderConfig({ ACE_ASSISTANT_PROVIDER: "openai", ACE_ASSISTANT_BASE_URL: "https://api.groq.com/openai/v1" }).provider,
+    resolveProviderConfig({ ASK_TAB_PROVIDER: "openai", ASK_TAB_BASE_URL: "https://api.groq.com/openai/v1" }).provider,
     "extractive"
   );
   const provider = createProvider({});
@@ -182,9 +182,9 @@ test("provider streams flush a final frame that has no trailing blank line", asy
   globalThis.fetch = async () => sseResponse(frames);
   try {
     const provider = createProvider({
-      ACE_ASSISTANT_PROVIDER: "openai",
-      ACE_ASSISTANT_API_KEY: "k",
-      ACE_ASSISTANT_BASE_URL: "https://provider.test/v1"
+      ASK_TAB_PROVIDER: "openai",
+      ASK_TAB_API_KEY: "k",
+      ASK_TAB_BASE_URL: "https://provider.test/v1"
     });
     let text = "";
     for await (const delta of provider.stream({ system: "", messages: [], hits: [] })) text += delta;
@@ -296,7 +296,7 @@ test("shared limiter counts across instances and falls back when Redis fails", a
   assert.equal(first.allowed, true);
   assert.equal(first.backend, "memory");
 
-  const fromEnv = createLimiterFromEnv({ ACE_ASSISTANT_RATE_LIMIT: "5", ACE_ASSISTANT_RATE_WINDOW_MS: "1000" });
+  const fromEnv = createLimiterFromEnv({ ASK_TAB_RATE_LIMIT: "5", ASK_TAB_RATE_WINDOW_MS: "1000" });
   assert.equal(fromEnv.limit, 5);
   assert.equal(fromEnv.windowMs, 1000);
 });
@@ -318,15 +318,27 @@ test("the built index covers every documentation page", () => {
   }
 });
 
-test("assistant styles use tokens instead of raw palette values", async () => {
+test("the widget is named Ask TAB and ships its logo", async () => {
+  const { readFile, stat } = await import("node:fs/promises");
+  const component = await readFile(path.join(root, "theme", "components", "AskTab.vue"), "utf8");
+  assert.ok(component.includes('class="ask-tab__title">Ask TAB<'));
+  assert.ok(component.includes('withBase("/ask-tab.png")'));
+  assert.equal(/ACE Assistant|AceAssistant|ace-assistant/.test(component), false);
+  const logo = await stat(path.join(docsDir, "public", "ask-tab.png"));
+  assert.ok(logo.size > 5000, "logo asset should be present");
+  const index = await readFile(path.join(docsDir, "theme", "index.js"), "utf8").catch(() => "");
+  assert.equal(/AceAssistant/.test(index), false);
+});
+
+test("Ask TAB styles use tokens instead of raw palette values", async () => {
   const { readFile } = await import("node:fs/promises");
-  const css = await readFile(path.join(root, "theme", "styles", "assistant.css"), "utf8");
+  const css = await readFile(path.join(root, "theme", "styles", "ask-tab.css"), "utf8");
   assert.equal(css.includes("#"), false);
   assert.equal(css.includes("rgba("), false);
   const themeEntry = await readFile(path.join(root, "theme", "index.js"), "utf8");
-  assert.ok(themeEntry.includes("assistant.css"));
+  assert.ok(themeEntry.includes("ask-tab.css"));
   assert.ok(themeEntry.includes("extends: DefaultTheme"));
-  const component = await readFile(path.join(root, "theme", "components", "AceAssistant.vue"), "utf8");
+  const component = await readFile(path.join(root, "theme", "components", "AskTab.vue"), "utf8");
   assert.ok(component.includes('aria-modal="true"'));
   assert.ok(component.includes('role="status"'));
   assert.ok(component.includes("onPanelKeydown"));

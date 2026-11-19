@@ -1,20 +1,20 @@
 /**
- * POST /api/assistant
+ * POST /api/ask-tab
  *
  * Grounded, streaming answers about ACE-DOCS. The flow is:
  *   question -> BM25 over the static documentation index -> prompt -> stream.
  *
  * Environment (all optional; with no keys the assistant runs in docs-only mode):
- *   ACE_ASSISTANT_PROVIDER   openai | anthropic | gemini | extractive | auto
- *   ACE_ASSISTANT_MODEL      model name for the chosen provider
- *   ACE_ASSISTANT_BASE_URL   OpenAI-compatible base URL (Groq, OpenRouter, Ollama, ...)
- *   ACE_ASSISTANT_API_KEY    key for the chosen provider
- *   ACE_ASSISTANT_MAX_TOKENS default 800
- *   ACE_ASSISTANT_DISABLED   set to "1" to switch the widget off server-side
- *   ACE_ASSISTANT_ALLOW_NO_ORIGIN  set to "1" to accept requests without an
+ *   ASK_TAB_PROVIDER   openai | anthropic | gemini | extractive | auto
+ *   ASK_TAB_MODEL      model name for the chosen provider
+ *   ASK_TAB_BASE_URL   OpenAI-compatible base URL (Groq, OpenRouter, Ollama, ...)
+ *   ASK_TAB_API_KEY    key for the chosen provider
+ *   ASK_TAB_MAX_TOKENS default 800
+ *   ASK_TAB_DISABLED   set to "1" to switch the widget off server-side
+ *   ASK_TAB_ALLOW_NO_ORIGIN  set to "1" to accept requests without an
  *                            Origin header (server-to-server callers only)
- *   ACE_ASSISTANT_RATE_LIMIT       requests per window, default 20
- *   ACE_ASSISTANT_RATE_WINDOW_MS   window length, default 600000
+ *   ASK_TAB_RATE_LIMIT       requests per window, default 20
+ *   ASK_TAB_RATE_WINDOW_MS   window length, default 600000
  *   UPSTASH_REDIS_REST_URL / _TOKEN (or KV_REST_API_URL / _TOKEN) enable the
  *                            shared rate limiter
  */
@@ -41,8 +41,8 @@ let indexPromise = null;
 
 async function readIndexFromDisk() {
   const candidates = [
-    path.join(process.cwd(), "docs", "public", "assistant-index.json"),
-    path.join(process.cwd(), "assistant-index.json")
+    path.join(process.cwd(), "docs", "public", "ask-tab-index.json"),
+    path.join(process.cwd(), "ask-tab-index.json")
   ];
   for (const candidate of candidates) {
     try {
@@ -58,7 +58,7 @@ async function fetchIndex(req) {
   const proto = String(req.headers["x-forwarded-proto"] || "https").split(",")[0].trim();
   const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim();
   if (!host) throw new Error("assistant index unavailable");
-  const response = await fetch(`${proto}://${host}/assistant-index.json`);
+  const response = await fetch(`${proto}://${host}/ask-tab-index.json`);
   if (!response.ok) throw new Error(`assistant index unavailable (${response.status})`);
   return response.json();
 }
@@ -142,7 +142,7 @@ export default async function handler(req, res) {
     res.end(JSON.stringify({ error: "method not allowed" }));
     return;
   }
-  if (process.env.ACE_ASSISTANT_DISABLED === "1") {
+  if (process.env.ASK_TAB_DISABLED === "1") {
     jsonError(res, 503, "assistant is disabled");
     return;
   }
@@ -150,7 +150,7 @@ export default async function handler(req, res) {
     origin: req.headers.origin,
     secFetchSite: req.headers["sec-fetch-site"],
     allowedHosts: allowedHosts(req),
-    allowNoOrigin: process.env.ACE_ASSISTANT_ALLOW_NO_ORIGIN === "1"
+    allowNoOrigin: process.env.ASK_TAB_ALLOW_NO_ORIGIN === "1"
   });
   if (!origin.allowed) {
     jsonError(res, 403, "origin not allowed");
@@ -188,7 +188,7 @@ export default async function handler(req, res) {
   try {
     loaded = await loadIndex(req);
   } catch (error) {
-    console.error("assistant: index load failed", error.message);
+    console.error("ask-tab: index load failed", error.message);
     jsonError(res, 503, "documentation index unavailable");
     return;
   }
@@ -242,7 +242,7 @@ export default async function handler(req, res) {
     send(res, "done", { mode: provider.mode, model: provider.model });
   } catch (error) {
     if (error.name !== "AbortError" && !controller.signal.aborted) {
-      console.error("assistant: stream failed", error.message, error.detail || "");
+      console.error("ask-tab: stream failed", error.message, error.detail || "");
       send(res, "error", {
         message:
           provider.mode === "docs-only"

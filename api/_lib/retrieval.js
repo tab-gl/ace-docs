@@ -1,8 +1,8 @@
 /**
- * Lexical retrieval for ACE Assistant.
+ * Lexical retrieval for Ask TAB.
  *
  * BM25 over the heading-scoped chunks produced by
- * scripts/build-assistant-index.mjs. No embeddings, no database and no paid
+ * scripts/build-ask-tab-index.mjs. No embeddings, no database and no paid
  * service: the whole index ships as a static JSON asset, which keeps the
  * assistant free to run and deterministic to debug.
  */
