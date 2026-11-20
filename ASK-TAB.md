@@ -27,7 +27,7 @@ POST /api/ask-tab                         api/ask-tab.js
      │  2. prompt with the top 6 sections   api/_lib/prompt.js
      │  3. stream the answer                api/_lib/providers.js
      ▼
-AskTab.vue                                  floating button + panel, SSE client
+AskTab.vue                                  Reka UI dialog + SSE client
 ```
 
 There is no vector database and no embedding service. Lexical retrieval over a
@@ -114,13 +114,32 @@ are also read as fallbacks.
 - Requests are capped at 32 kB, questions at 1000 characters, history at 6 turns.
 - `ASK_TAB_DISABLED=1` turns the endpoint off without a redeploy of the UI.
 
+## Libraries
+
+The UI is assembled from primitives rather than hand-written plumbing:
+
+| Need | Library | Why this one |
+| --- | --- | --- |
+| Dialog, focus, dismiss | **Reka UI** | Radix Primitives has no Vue build; Reka UI is its Vue port (formerly Radix Vue). Same `DialogRoot`/`DialogTrigger`/`DialogContent`/`DialogClose` composition, unstyled, so the ACE tokens still drive the look. |
+| Markdown answers | **markdown-it** | The parser VitePress already renders these docs with. Code-split: imported the first time an answer needs rendering, so the ~47 kB gzipped chunk is not on every page. |
+| Reactive helpers | **VueUse** | `useLocalStorage` for the conversation and `useThrottleFn` for throttled re-rendering while tokens stream in. |
+
+composables.com was checked and is a Jetpack Compose / Kotlin Multiplatform
+library, so it cannot render in a VitePress site; VueUse is the equivalent for
+Vue.
+
 ## Accessibility
 
-The panel is a labelled dialog (`aria-modal`, `aria-labelledby`) with a focus
-trap on Tab, Escape to close, focus returned to the launcher on close, and a
-visually hidden `role="status"` region that announces when an answer starts and
-finishes — the streaming log itself is not a live region, so screen readers are
-not flooded token by token.
+The panel is a Reka UI dialog: `role="dialog"`, `aria-labelledby` and
+`aria-describedby` wired from `DialogTitle` and `DialogDescription`, and
+`aria-haspopup="dialog"` plus `aria-expanded` managed on the launcher. It opens
+non-modally (`modal: false`) so the page stays readable and scrollable while you
+read an answer, which is also why there is no `aria-modal` and no focus trap —
+those belong to a modal dialog. Focus moves to the composer on open, returns to
+the launcher on close, Escape dismisses, and clicking the page does not (the
+panel is not a popover you lose mid-answer). A visually hidden `role="status"`
+region announces when an answer starts and finishes, so screen readers are not
+flooded token by token.
 
 ## Files
 
@@ -134,6 +153,8 @@ not flooded token by token.
 | `api/_lib/rate-limit.js` | Fixed-window limiter |
 | `docs/.vitepress/theme/components/AskTab.vue` | Floating button, panel, streaming client |
 | `docs/.vitepress/theme/styles/ask-tab.css` | Styles, token-based for light and dark |
+| `docs/.vitepress/theme/lib/markdown.js` | markdown-it renderer with citation and link rules |
+| `docs/.vitepress/theme/lib/sse.js` | SSE frame parser |
 | `docs/.vitepress/ask-tab.test.js` | Unit tests for the pipeline |
 | `docs/public/ask-tab.png` | Logo used by the launcher and the panel header |
 
@@ -168,7 +189,8 @@ enabled on this deployment instead of failing silently.
 - `npm test` covers chunking (fences, tables, multi-line comments, setext
   headings), anchor slugs, ranking, provider resolution, the docs-only answers,
   origin guards, untrusted history, both rate limiter backends, SSE frame
-  flushing on both sides, and the accessibility contract.
+  flushing on both sides, markdown rendering and escaping, and the library
+  wiring (dialog primitives, no hand-rolled focus code).
 - CI now runs the tests and the full build on pull requests; only `main` commits
   the generated site back.
 

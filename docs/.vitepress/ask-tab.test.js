@@ -21,6 +21,7 @@ import {
   createLimiterFromEnv
 } from "../../api/_lib/rate-limit.js";
 import { createSseParser } from "./theme/lib/sse.js";
+import { renderMarkdown } from "./theme/lib/markdown.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const docsDir = path.resolve(root, "..");
@@ -206,6 +207,32 @@ test("client SSE parser handles split chunks, CRLF and an unterminated final fra
   assert.equal(events[2][1].mode, "docs-only");
 });
 
+test("answers render through markdown-it, with citations and safe links", () => {
+  const html = renderMarkdown("**Bold** answer [1]\n\n```bash\nbrew install aid\n```\n\n- one\n- two");
+  assert.ok(html.includes("<strong>Bold</strong>"));
+  assert.ok(html.includes('<span class="ask-tab__cite">[1]</span>'));
+  assert.ok(html.includes("<pre><code"));
+  assert.ok(html.includes("<li>one</li>"));
+
+  // Citation markers inside code are left alone.
+  const codeOnly = renderMarkdown("```\nvalue [2]\n```");
+  assert.equal(codeOnly.includes("ask-tab__cite"), false);
+
+  // Raw HTML from a model response is escaped, never executed.
+  const injected = renderMarkdown('<img src=x onerror="alert(1)">');
+  assert.equal(injected.includes("<img"), false);
+  assert.ok(injected.includes("&lt;img"));
+
+  // Absolute links open in a new tab; script URLs are refused by markdown-it.
+  const linked = renderMarkdown("[docs](https://docs.ace-base.cc/about)");
+  assert.ok(linked.includes('target="_blank"'));
+  assert.ok(linked.includes('rel="noreferrer noopener"'));
+  // markdown-it refuses the protocol outright and leaves inert text behind.
+  const scriptLink = renderMarkdown("[x](javascript:alert(1))");
+  assert.equal(scriptLink.includes("href="), false);
+  assert.ok(scriptLink.includes("&lt;") === false);
+});
+
 test("request guards reject a missing origin unless it is explicitly allowed", () => {
   assert.deepEqual(checkOrigin({ origin: "https://docs.ace-base.cc", allowedHosts: ["docs.ace-base.cc"] }), {
     allowed: true,
@@ -321,7 +348,7 @@ test("the built index covers every documentation page", () => {
 test("the widget is named Ask TAB and ships its logo", async () => {
   const { readFile, stat } = await import("node:fs/promises");
   const component = await readFile(path.join(root, "theme", "components", "AskTab.vue"), "utf8");
-  assert.ok(component.includes('class="ask-tab__title">Ask TAB<'));
+  assert.ok(component.includes('class="ask-tab__title">Ask TAB</DialogTitle>'));
   assert.ok(component.includes('withBase("/ask-tab.png")'));
   assert.equal(/ACE Assistant|AceAssistant|ace-assistant/.test(component), false);
   const logo = await stat(path.join(docsDir, "public", "ask-tab.png"));
@@ -339,7 +366,24 @@ test("Ask TAB styles use tokens instead of raw palette values", async () => {
   assert.ok(themeEntry.includes("ask-tab.css"));
   assert.ok(themeEntry.includes("extends: DefaultTheme"));
   const component = await readFile(path.join(root, "theme", "components", "AskTab.vue"), "utf8");
-  assert.ok(component.includes('aria-modal="true"'));
   assert.ok(component.includes('role="status"'));
-  assert.ok(component.includes("onPanelKeydown"));
+});
+
+test("the dialog, focus handling and markdown come from libraries, not hand-rolled code", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const component = await readFile(path.join(root, "theme", "components", "AskTab.vue"), "utf8");
+
+  for (const primitive of ["DialogRoot", "DialogTrigger", "DialogPortal", "DialogContent", "DialogTitle", "DialogDescription", "DialogClose"]) {
+    assert.ok(component.includes(primitive), `expected ${primitive} from reka-ui`);
+  }
+  assert.ok(component.includes('from "reka-ui"'));
+
+  // The hand-written equivalents must be gone.
+  assert.equal(/onPanelKeydown|focusableInPanel|function onKeydown/.test(component), false);
+  assert.equal(/querySelectorAll\(\s*["']a\[href\]/.test(component), false);
+  assert.equal(/escapeHtml|renderProse|renderInline/.test(component), false);
+  // markdown-it is code-split: imported on demand, not shipped with every page.
+  assert.ok(component.includes('import("../lib/markdown.js")'));
+  assert.equal(/from "\.\.\/lib\/markdown\.js"/.test(component), false);
+  assert.ok(component.includes("useLocalStorage"));
 });

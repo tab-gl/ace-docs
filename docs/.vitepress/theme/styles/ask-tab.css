@@ -8,10 +8,6 @@
   inset-block-end: 20px;
   inset-inline-end: 20px;
   z-index: 90;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
   font-family: var(--vp-font-family-base);
 }
 
@@ -46,7 +42,13 @@
   flex: 0 0 auto;
 }
 
+/* The panel is a Reka UI dialog, portalled to the body, so it positions itself
+   rather than relying on the launcher wrapper. */
 .ask-tab__panel {
+  position: fixed;
+  inset-block-end: 80px;
+  inset-inline-end: 20px;
+  z-index: 90;
   display: flex;
   flex-direction: column;
   width: min(400px, calc(100vw - 32px));
@@ -57,6 +59,22 @@
   color: var(--ace-ink);
   box-shadow: 0 18px 48px color-mix(in srgb, var(--ace-ink) 18%, transparent);
   overflow: hidden;
+}
+
+.ask-tab__panel:focus-visible {
+  outline: 2px solid var(--ace-orange);
+  outline-offset: 2px;
+}
+
+.ask-tab__panel[data-state="open"] {
+  animation: ask-tab-enter 140ms ease-out;
+}
+
+@keyframes ask-tab-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
 }
 
 .ask-tab__header {
@@ -221,7 +239,7 @@
   font-size: 12.5px;
 }
 
-.ask-tab__code {
+.ask-tab__body pre {
   margin: 8px 0;
   padding: 10px 12px;
   border: 1px solid var(--ace-line-soft);
@@ -230,7 +248,7 @@
   overflow-x: auto;
 }
 
-.ask-tab__code code {
+.ask-tab__body pre code {
   padding: 0;
   background: transparent;
   font-size: 12.5px;
@@ -361,12 +379,6 @@
   .ask-tab {
     inset-block-end: 16px;
     inset-inline-end: 16px;
-    inset-inline-start: 16px;
-    align-items: stretch;
-  }
-
-  .ask-tab__launcher {
-    align-self: flex-end;
   }
 
   .ask-tab__launcher-label {
@@ -379,7 +391,9 @@
   }
 
   .ask-tab__panel {
-    width: 100%;
+    inset-block-end: 76px;
+    inset-inline: 16px;
+    width: auto;
     max-height: calc(100vh - 96px);
   }
 }
