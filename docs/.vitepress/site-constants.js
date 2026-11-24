@@ -25,18 +25,14 @@ export const DOCS_PATHS = Object.freeze({
 });
 export const PROJECTS = Object.freeze([
   {
-    name: "Typace",
-    url: TYPOGRAPHY_URL,
-    overviewPath: DOCS_PATHS.typace,
+    name: "Typace", url: TYPOGRAPHY_URL, overviewPath: DOCS_PATHS.typace,
     items: [
       { text: "Overview", link: DOCS_PATHS.typace },
       { text: "API", link: DOCS_PATHS.typaceApi }
     ]
   },
   {
-    name: "Ace ID SDK",
-    url: "https://github.com/tab-gl/aid-sdk",
-    overviewPath: DOCS_PATHS.aceIdSdk,
+    name: "Ace ID SDK", url: "https://github.com/tab-gl/aid-sdk", overviewPath: DOCS_PATHS.aceIdSdk,
     items: [
       { text: "Overview", link: DOCS_PATHS.aceIdSdk },
       { text: "React", link: DOCS_PATHS.aceIdSdkReact },
@@ -49,5 +45,5 @@ export const PROJECTS = Object.freeze([
     ]
   }
 ]);
-export const TYPOGRAPHY_FONT_URL = process.env.VITEPRESS_TYPOGRAPHY_FONT_URL || "https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap";
+export const TYPOGRAPHY_FONT_URL = "https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&display=swap";
 export const DISPLAY_FONT_URL = process.env.VITEPRESS_DISPLAY_FONT_URL || "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap";

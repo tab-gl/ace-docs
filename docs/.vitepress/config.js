@@ -14,7 +14,6 @@ export default defineConfig({
   lastUpdated: false,
   sitemap: { hostname: SITE },
   head: [
-    ["link", { rel: "preconnect", href: "https://api.fontshare.com" }],
     ["link", { rel: "preconnect", href: "https://fonts.googleapis.com" }],
     ["link", { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" }],
     ["link", { rel: "stylesheet", href: TYPOGRAPHY_FONT_URL }],
@@ -34,32 +33,7 @@ export default defineConfig({
       { text: "Projects", link: DOCS_PATHS.projects },
       { text: "Intridium Dock", link: AERO_DOCK_URL, target: "_blank", rel: "noreferrer" }
     ],
-    sidebar: [
-      {
-        text: "Introduction",
-        items: [
-          { text: "About The Ace Base", link: DOCS_PATHS.about },
-          { text: "Projects Overview", link: DOCS_PATHS.projects }
-        ]
-      },
-      {
-        text: "Projects",
-        items: [
-          ...PROJECTS.map((project) => ({
-            text: project.name,
-            collapsed: true,
-            items: project.items
-          })),
-          {
-            text: "Ace ID CLI",
-            collapsed: true,
-            items: [
-              { text: "Overview", link: "/projects/aid-cli" }
-            ]
-          }
-        ]
-      }
-    ],
+    sidebar: [],
     search: { provider: "local" },
     outline: { level: [2, 3], label: "On this page" },
     socialLinks: [{ icon: { svg: BLUESKY_ICON }, link: BLUESKY, ariaLabel: "Bluesky: @ace-base.cc" }],

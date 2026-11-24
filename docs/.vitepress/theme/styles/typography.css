@@ -1,14 +1,9 @@
-/* Instrument Serif is reserved for editorial headings; body text keeps the existing sans-serif system. */
+/* Figtree is the site-wide body face; Instrument Serif remains for editorial headings. */
 :root {
+  --vp-font-family-base: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --vp-font-family-heading: "Instrument Serif", Georgia, serif;
 }
-.vp-doc h1,
-.vp-doc h2,
-.vp-doc h3,
-.vp-doc h4,
-.VPHome .name,
-.VPHome .text,
-.VPNavBarTitle .title {
+.vp-doc h1,.vp-doc h2,.vp-doc h3,.vp-doc h4,.VPHome .name,.VPHome .text,.VPNavBarTitle .title {
   font-family: var(--vp-font-family-heading);
   font-weight: 400;
   letter-spacing: -0.025em;
