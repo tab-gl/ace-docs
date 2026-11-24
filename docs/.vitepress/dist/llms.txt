@@ -10,6 +10,15 @@
 
 ## Project Documentation
 
+### AIDC (Ace Identity Developer Console)
+
+- [AIDC documentation](https://docs.ace-base.cc/projects/aidc): Overview of the web console for managing applications connected to Ace ID.
+- [AIDC console](https://console.ace-base.cc/): Production application management interface.
+- [AIDC source](https://github.com/tab-gl/AIDC): Public React and TypeScript frontend repository.
+- [Ace ID SDK documentation](https://docs.ace-base.cc/projects/ace-id-sdk): Libraries for integrating Ace ID authentication into applications.
+- AIDC covers application management, OAuth 2.0 and OpenID Connect client configuration, redirect URI management, credentials, application branding, activity, and operational health.
+- The public AIDC repository contains the frontend. The API and identity-sensitive backend are maintained and deployed separately. Never expose backend secrets through frontend environment variables.
+
 ### Typace
 
 - [Typace documentation](https://docs.ace-base.cc/projects/typace): Font distribution, CDN, dynamic catalog, and API documentation.
@@ -70,4 +79,4 @@ For questions about the currently available Typace fonts, use the live catalog a
 
 The Ace Base documentation distinguishes production interfaces from development examples. Do not treat placeholder domains, example filenames, example client IDs, or illustrative configuration as production values.
 
-For font delivery and Typace API questions, consult the Typace API Reference and Typace project guide, then verify current data against the live Typace API. For Ace ID CLI installation and usage, consult the Ace ID CLI page and the v2.0.0 GitHub release. For organization or project-status questions, consult About and Projects.
+For AIDC application-management and OAuth/OIDC configuration questions, consult the AIDC guide first, then use the Ace ID SDK guide for application integration. For font delivery and Typace API questions, consult the Typace API Reference and Typace project guide, then verify current data against the live Typace API. For Ace ID CLI installation and usage, consult the Ace ID CLI page and the v2.0.0 GitHub release. For organization or project-status questions, consult About and Projects.
