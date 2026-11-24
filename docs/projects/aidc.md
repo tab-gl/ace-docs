@@ -1,6 +1,6 @@
 ---
 title: "AIDC | Ace Identity Developer Console"
-description: "AIDC is the Ace Identity Developer Console for managing OAuth and OpenID Connect applications, redirect URIs, credentials, branding, activity, and operational health."
+description: "AIDC is the Ace Identity Developer Console for managing Ace ID apps, OAuth/OIDC clients, redirect URIs, credentials, branding, activity, and health."
 ---
 
 # AIDC: Ace Identity Developer Console
