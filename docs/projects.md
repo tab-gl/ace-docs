@@ -1,11 +1,23 @@
 ---
 title: "Projects"
-description: "Explore the software and developer tools built by The Ace Base, including Typace, Ace ID SDK, and Ace ID CLI."
+description: "Explore The Ace Base developer tools and software, including AIDC, Ace ID SDK, Typace, and Ace ID CLI."
 ---
 
 # Projects
 
-A look at the software and tools built by The Ace Base. Each project has its own purpose, features, and documentation.
+Explore the software and developer tools built by The Ace Base. Each project has its own purpose, features, and documentation.
+
+## AIDC
+
+### Manage applications connected to Ace ID
+
+AIDC (Ace Identity Developer Console) is the browser-based console for managing applications connected to Ace ID. Configure OAuth and OpenID Connect clients, redirect URIs, credentials, application branding, activity, and operational health.
+
+- **Documentation:** [/projects/aidc](/projects/aidc)
+- **Console:** https://console.ace-base.cc
+- **Source code:** [GitHub](https://github.com/tab-gl/AIDC)
+- **Identity service:** https://identity.ace-base.cc
+- **Status:** Active
 
 ## Typace
 
