@@ -33,7 +33,7 @@ export default defineConfig({
       { text: "Projects", link: DOCS_PATHS.projects },
       { text: "Intridium Dock", link: AERO_DOCK_URL, target: "_blank", rel: "noreferrer" }
     ],
-    sidebar: [],
+    sidebar: [{ items: [{ text: "Overview", link: "/" }] }],
     search: { provider: "local" },
     outline: { level: [2, 3], label: "On this page" },
     socialLinks: [{ icon: { svg: BLUESKY_ICON }, link: BLUESKY, ariaLabel: "Bluesky: @ace-base.cc" }],
