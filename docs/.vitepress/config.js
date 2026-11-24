@@ -7,8 +7,8 @@ import {
 import { transformHead } from "./seo.js";
 
 export default defineConfig({
-  title: "ACE-DOCS",
-  description: "Technical documentation for The Ace Base and its projects, including Typace, Ace ID SDK, and Ace ID CLI.",
+  title: "The Ace Base Developer Documentation",
+  description: "Technical documentation for The Ace Base and its projects, including AIDC, Typace, Ace ID SDK, and Ace ID CLI.",
   lang: LANGUAGE,
   cleanUrls: true,
   lastUpdated: false,
