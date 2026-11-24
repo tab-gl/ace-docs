@@ -27,6 +27,18 @@ test("project metadata is data-driven and JSON-LD is safe to embed", () => {
   assert.ok(parsed["@graph"].some((item) => item["@type"] === "BreadcrumbList"));
 });
 
+test("AIDC documentation emits canonical metadata and SoftwareApplication structured data", () => {
+  const head = transformHead({
+    page: "projects/aidc.md",
+    title: "AIDC | Ace Identity Developer Console",
+    description: "Manage Ace ID applications and OAuth/OIDC configuration."
+  });
+  assert.equal(head.find(([tag, attrs]) => tag === "link" && attrs.rel === "canonical")[1].href, `${SITE}/projects/aidc`);
+  const jsonLd = head.find(([tag, attrs]) => tag === "script" && attrs.type === "application/ld+json")[2];
+  const parsed = JSON.parse(jsonLd);
+  assert.ok(parsed["@graph"].some((item) => item["@type"] === "SoftwareApplication" && item.name === "AIDC"));
+  assert.ok(parsed["@graph"].some((item) => item["@type"] === "TechArticle"));
+});
 
 test("shared head defaults do not duplicate page-specific robots or Open Graph type tags", async () => {
   const config = await readFile(new URL("./config.js", import.meta.url), "utf8");
