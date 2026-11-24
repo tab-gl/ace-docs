@@ -12,6 +12,8 @@
      borders and large display type keep --ace-orange. */
   --ace-link: #a33f02;
   --ace-link-hover: #8a3400;
+  --ace-link-bg: color-mix(in srgb, var(--ace-orange) 11%, transparent);
+  --ace-link-bg-hover: color-mix(in srgb, var(--ace-orange) 20%, transparent);
 
   --ace-milk: #f5f1e8;
   --ace-milk-deep: #ece6da;
@@ -85,6 +87,8 @@
      (7.1:1 and 8.5:1), so the dark theme keeps the brand orange. */
   --ace-link: #f18436;
   --ace-link-hover: #ff9650;
+  --ace-link-bg: color-mix(in srgb, var(--ace-orange) 14%, transparent);
+  --ace-link-bg-hover: color-mix(in srgb, var(--ace-orange) 24%, transparent);
   --ace-warning-bg: #3a2e00;
   --ace-warning-border: #f5c542;
   --ace-warning-text: #f5c542;

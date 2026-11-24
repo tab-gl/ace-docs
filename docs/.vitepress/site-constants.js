@@ -22,7 +22,8 @@ export const DOCS_PATHS = Object.freeze({
   aceIdSdkErrors: "/projects/ace-id-sdk-errors",
   aceIdSdkMigration: "/projects/ace-id-sdk-migration",
   aceIdSdkChangelog: "/projects/ace-id-sdk-changelog",
-  aceIdSdkExamples: "/projects/ace-id-sdk-examples"
+  aceIdSdkExamples: "/projects/ace-id-sdk-examples",
+  aidCli: "/projects/aid-cli"
 });
 export const PROJECTS = Object.freeze([
   {
@@ -48,6 +49,10 @@ export const PROJECTS = Object.freeze([
       { text: "Changelog", link: DOCS_PATHS.aceIdSdkChangelog },
       { text: "Examples", link: DOCS_PATHS.aceIdSdkExamples }
     ]
+  },
+  {
+    name: "Ace ID CLI", url: "https://github.com/tab-gl/aid-cli", overviewPath: DOCS_PATHS.aidCli,
+    items: [{ text: "Overview", link: DOCS_PATHS.aidCli }]
   }
 ]);
 export const TYPOGRAPHY_FONT_URL = "https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&display=swap";

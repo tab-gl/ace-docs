@@ -41,14 +41,78 @@
   font-weight: 700;
 }
 
-.VPDoc a {
+/* Color/tint links instead of underlining them */
+.vp-doc a,
+.vp-doc .custom-block a {
   color: var(--ace-link);
-  text-underline-offset: 3px;
-  transition: color 0.2s ease;
+  text-decoration: none;
+  transition: color 0.18s ease, background-color 0.18s ease;
 }
 
-.VPDoc a:hover {
+.vp-doc a:not(.header-anchor):not(.VPButton),
+.vp-doc .custom-block a:not(.header-anchor):not(.VPButton) {
+  background-color: var(--ace-link-bg);
+  padding: 0.06em 0.3em;
+  border-radius: 5px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.vp-doc a:hover,
+.vp-doc .custom-block a:hover {
   color: var(--ace-link-hover);
+  text-decoration: none;
+  opacity: 1;
+}
+
+.vp-doc a:not(.header-anchor):not(.VPButton):hover,
+.vp-doc .custom-block a:not(.header-anchor):not(.VPButton):hover {
+  background-color: var(--ace-link-bg-hover);
+}
+
+.vp-doc a.header-anchor {
+  background-color: transparent;
+  padding: 0;
+}
+
+.vp-doc a:has(> code) {
+  background-color: transparent;
+  padding: 0;
+}
+
+.vp-doc a:has(> code):hover {
+  background-color: transparent;
+}
+
+.vp-doc a > code {
+  color: var(--ace-link);
+  background-color: var(--ace-link-bg);
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.vp-doc a:hover > code {
+  color: var(--ace-link-hover);
+  background-color: var(--ace-link-bg-hover);
+}
+
+/* LaTeX / MathJax containers */
+.vp-doc mjx-container {
+  color: var(--ace-ink);
+}
+
+.vp-doc mjx-container[display="true"] {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 10px 0;
+  margin: 16px 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.vp-doc mjx-container svg {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
 }
 
 /* Blockquotes */
@@ -63,4 +127,3 @@
 .VPDoc blockquote p {
   margin: 0;
 }
-

@@ -1,16 +1,30 @@
+.VPHome {
+  position: relative;
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+.VPHome > :not(.home-micro-slats) {
+  position: relative;
+  z-index: 1;
+}
+
 .home-micro-slats {
   position: absolute;
-  inset: 0;
-  left: 50%;
-  width: 100vw;
-  min-height: 100%;
-  transform: translateX(-50%);
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(500px, 76vh, 720px);
   overflow: hidden;
   pointer-events: none;
-  opacity: 0.34;
+  opacity: 0.28;
   z-index: 0;
-  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 62%, transparent 100%);
-  mask-image: linear-gradient(to bottom, black 0%, black 62%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 58%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 0%, black 58%, transparent 100%);
+}
+
+.dark .home-micro-slats {
+  opacity: 0.38;
 }
 
 .home-micro-slats .micro-slats {
@@ -22,7 +36,6 @@
 
 .VPHero {
   position: relative;
-  isolation: isolate;
 }
 
 .VPHero .container {
@@ -32,6 +45,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .home-micro-slats {
-    opacity: 0.2;
+    opacity: 0.18;
   }
 }

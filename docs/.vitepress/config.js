@@ -1,10 +1,63 @@
+import { copyFile, mkdir, readFile, stat } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitepress";
 import { BLUESKY_ICON } from "./social-icons.js";
 import {
-  AERO_DOCK_URL, BLUESKY, DOCS_PATHS, LANGUAGE, ROBOTS, SITE, SITE_ICON, PROJECTS,
+  AERO_DOCK_URL, BLUESKY, DOCS_PATHS, LANGUAGE, SITE, SITE_ICON,
   TYPOGRAPHY_FONT_URL, DISPLAY_FONT_URL
 } from "./site-constants.js";
 import { transformHead } from "./seo.js";
+
+const DOCS_DIR = fileURLToPath(new URL("..", import.meta.url));
+
+function serveRawMarkdownPlugin() {
+  return {
+    name: "ace-docs-raw-markdown",
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        if (!req.url || (req.method !== "GET" && req.method !== "HEAD")) return next();
+        if (req.headers["sec-fetch-dest"] === "script") return next();
+        const url = new URL(req.url, "http://localhost");
+        if (url.search || !url.pathname.endsWith(".md")) return next();
+
+        let decodedPath;
+        try {
+          decodedPath = decodeURIComponent(url.pathname).replace(/^\/+/, "");
+        } catch {
+          return next();
+        }
+
+        const filePath = path.resolve(DOCS_DIR, decodedPath);
+        const docsRoot = path.resolve(DOCS_DIR);
+        if (!filePath.startsWith(docsRoot + path.sep)) return next();
+
+        try {
+          const info = await stat(filePath);
+          if (!info.isFile()) return next();
+          const content = await readFile(filePath, "utf8");
+          res.statusCode = 200;
+          res.setHeader("Content-Type", "text/markdown; charset=utf-8");
+          res.end(req.method === "HEAD" ? undefined : content);
+        } catch {
+          next();
+        }
+      });
+    }
+  };
+}
+
+export async function emitMarkdownFiles(siteConfig) {
+  const pages = siteConfig.pages ?? [];
+  await Promise.all(
+    pages.map(async (page) => {
+      const srcPath = path.join(siteConfig.srcDir, page);
+      const destPath = path.join(siteConfig.outDir, page);
+      await mkdir(path.dirname(destPath), { recursive: true });
+      await copyFile(srcPath, destPath);
+    })
+  );
+}
 
 export default defineConfig({
   title: "The Ace Base Developer Documentation",
@@ -14,6 +67,16 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: false,
   sitemap: { hostname: SITE },
+  markdown: {
+    math: true
+  },
+  vite: {
+    server: {
+      allowedHosts: true
+    },
+    plugins: [serveRawMarkdownPlugin()]
+  },
+  buildEnd: emitMarkdownFiles,
   head: [
     ["link", { rel: "preconnect", href: "https://fonts.googleapis.com" }],
     ["link", { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" }],
@@ -34,7 +97,37 @@ export default defineConfig({
       { text: "Projects", link: DOCS_PATHS.projects },
       { text: "Intridium Dock", link: AERO_DOCK_URL, target: "_blank", rel: "noreferrer" }
     ],
-    sidebar: [{ items: [{ text: "Overview", link: "/" }] }],
+    sidebar: [
+      {
+        text: "Introduction",
+        items: [
+          { text: "About The Ace Base", link: DOCS_PATHS.about },
+          { text: "Projects Overview", link: DOCS_PATHS.projects }
+        ]
+      },
+      { text: "AIDC", link: DOCS_PATHS.aidc },
+      {
+        text: "Typace",
+        items: [
+          { text: "Overview", docFooterText: "Typace Overview", link: DOCS_PATHS.typace },
+          { text: "API", docFooterText: "Typace API", link: DOCS_PATHS.typaceApi }
+        ]
+      },
+      {
+        text: "Ace ID SDK",
+        items: [
+          { text: "Overview", docFooterText: "Ace ID SDK Overview", link: DOCS_PATHS.aceIdSdk },
+          { text: "React", docFooterText: "Ace ID SDK — React", link: DOCS_PATHS.aceIdSdkReact },
+          { text: "Server / SSR", docFooterText: "Ace ID SDK — Server / SSR", link: DOCS_PATHS.aceIdSdkServer },
+          { text: "Android", docFooterText: "Ace ID SDK — Android", link: DOCS_PATHS.aceIdSdkAndroid },
+          { text: "Errors", docFooterText: "Ace ID SDK — Errors", link: DOCS_PATHS.aceIdSdkErrors },
+          { text: "Migration", docFooterText: "Ace ID SDK — Migration", link: DOCS_PATHS.aceIdSdkMigration },
+          { text: "Changelog", docFooterText: "Ace ID SDK — Changelog", link: DOCS_PATHS.aceIdSdkChangelog },
+          { text: "Examples", docFooterText: "Ace ID SDK — Examples", link: DOCS_PATHS.aceIdSdkExamples }
+        ]
+      },
+      { text: "Ace ID CLI", link: DOCS_PATHS.aidCli }
+    ],
     search: { provider: "local" },
     outline: { level: [2, 3], label: "On this page" },
     socialLinks: [{ icon: { svg: BLUESKY_ICON }, link: BLUESKY, ariaLabel: "Bluesky: @ace-base.cc" }],

@@ -60,39 +60,9 @@
   border-right: 1px solid var(--ace-line);
 }
 
-.VPSidebarItem .text {
-  font-family: var(--vp-font-family-base);
-  font-size: 14px;
-  font-weight: 500;
-  transition: color 0.2s ease;
-}
-
-/* Active item */
-.VPSidebarItem.is-active > .item .text {
-  color: var(--ace-orange);
-  font-weight: 700;
-}
-
-.VPSidebarItem.is-active > .item {
-  background: var(--ace-orange-soft);
-  border-radius: 8px;
-}
-
-/* Hover state */
-.VPSidebarItem .item:hover .text {
-  color: var(--ace-orange);
-}
-
-/* Nested project items */
-.VPSidebarItem .VPSidebarItem .item {
-  padding-left: 30px;
-}
-
-.VPSidebarItem .VPSidebarItem .item .text::before {
-  content: '•';
-  display: inline-block;
-  margin-right: 9px;
-  color: var(--ace-orange);
-  font-weight: 700;
+/* BranchedMenu replaces VitePress's default sidebar groups while keeping
+   themeConfig.sidebar intact for hasSidebar and prev/next footer links. */
+.VPSidebar .nav > .group {
+  display: none;
 }
 
