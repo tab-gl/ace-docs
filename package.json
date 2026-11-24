@@ -9,7 +9,8 @@
     "test": "node --test docs/.vitepress/seo.test.js docs/.vitepress/theme.test.js"
   },
   "devDependencies": {
-    "vitepress": "1.6.4",
-    "ogl": "^1.0.11"
+    "markdown-it-mathjax3": "^4.3.2",
+    "ogl": "^1.0.11",
+    "vitepress": "1.6.4"
   }
 }

@@ -15,6 +15,10 @@ test("404 pages are noindex and do not emit a canonical URL", () => {
 test("home page uses a website Open Graph type and canonical URL", () => {
   const head = transformHead({ page: "index.md", title: "Home", description: "Documentation" });
   assert.deepEqual(head.find(([tag]) => tag === "link" && true)[1], { rel: "canonical", href: `${SITE}/` });
+  assert.deepEqual(
+    head.find(([tag, attrs]) => tag === "link" && attrs.rel === "alternate")[1],
+    { rel: "alternate", type: "text/markdown", href: `${SITE}/index.md` }
+  );
   assert.equal(findMeta(head, "og:type")[1].content, "website");
 });
 

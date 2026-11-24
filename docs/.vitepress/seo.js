@@ -93,6 +93,7 @@ export function transformHead({ page, title, description }) {
 
   return [
     ["link", { rel: "canonical", href: canonical }],
+    ["link", { rel: "alternate", type: "text/markdown", href: `${SITE}/${page}` }],
     ["meta", { name: "robots", content: ROBOTS }],
     ["meta", { property: "og:title", content: title }],
     ["meta", { property: "og:description", content: description }],
