@@ -1,10 +1,11 @@
 ---
 layout: home
-description: "Official technical documentation for The Ace Base, including Typace, Ace ID SDK, Ace ID CLI, integrations, APIs, and developer references."
+title: "The Ace Base Developer Documentation"
+description: "Official developer documentation for The Ace Base, including AIDC, Ace ID SDK, Ace ID CLI, Typace, APIs, integrations, and implementation guides."
 
 hero:
   name: "The Ace Base"
-  text: "Documentation"
+  text: "Developer Documentation"
   tagline: "Where Better Begins"
   actions:
     - theme: brand
@@ -15,16 +16,20 @@ hero:
       link: /about
 
 features:
-  - title: "The Ace Base"
-    details: "Documentation for The Ace Base and the work built under it."
-    link: /about
+  - title: "AIDC"
+    details: "Manage Ace ID applications, OAuth/OIDC clients, redirect URIs, credentials, branding, and activity."
+    link: /projects/aidc
+
+  - title: "Ace ID SDK"
+    details: "Integrate Ace ID sign-in into JavaScript, TypeScript, React, server-side, and mobile applications."
+    link: /projects/ace-id-sdk
+
+  - title: "Typace"
+    details: "Discover fonts and deliver them to websites and apps through the Typace CDN."
+    link: /projects/typace
 
   - title: "Projects"
-    details: "Guides and references for Ace Base projects, including the native Ace ID CLI."
-    link: /projects
-
-  - title: "Resources"
-    details: "Installation, usage, configuration, and developer references."
+    details: "Explore guides and references for the software built by The Ace Base."
     link: /projects
 ---
 
@@ -32,13 +37,14 @@ features:
 
 The Ace Base documentation is the central technical reference for software, services, and developer projects maintained by The Ace Base. It explains what each project does, how it is intended to be integrated, and the interfaces or configuration required to use it.
 
-The documentation covers **Typace**, a font distribution service delivered through the Typace CDN, **Ace ID SDK**, authentication libraries for application developers, and **Ace ID CLI**, a native Rust command-line tool.
+The documentation covers **AIDC**, the Ace Identity Developer Console; **Ace ID SDK**, authentication libraries for application developers; **Typace**, a font distribution service delivered through the Typace CDN; and **Ace ID CLI**, a native Rust command-line tool.
 
 ## What can developers find here?
 
+- **AIDC:** application management, OAuth/OIDC client configuration, redirect URIs, credentials, branding, activity, and operational health.
 - **Typace:** CDN usage, CSS @font-face integration, live catalog/API references, and troubleshooting.
 - **Ace ID SDK:** JavaScript/TypeScript and native mobile authentication libraries, API references, and integration guides.
-- **Ace ID CLI:** Native binary installation, platform downloads, authentication, application/client management, and command reference.
+- **Ace ID CLI:** native binary installation, platform downloads, authentication, application/client management, and command reference.
 - **Projects:** an overview of software and technology work maintained by The Ace Base.
 - **Organization:** background on The Ace Base, its team, principles, and documentation practices.
 
@@ -46,6 +52,6 @@ Use the project-specific documentation when you need implementation details. Exa
 
 ## Where should I start?
 
-If you need web fonts, start with [Typace](/projects/typace). For application authentication libraries, see [Ace ID SDK](/projects/ace-id-sdk). To install and use the native command-line tool, start with [Ace ID CLI](/projects/aid-cli). For organization context or project status, see [About The Ace Base](/about) and [Projects](/projects).
+For application management and OAuth/OIDC configuration, start with [AIDC](/projects/aidc). For application authentication libraries, see [Ace ID SDK](/projects/ace-id-sdk). If you need web fonts, start with [Typace](/projects/typace). To install and use the native command-line tool, start with [Ace ID CLI](/projects/aid-cli).
 
 The documentation is maintained alongside the projects it describes and is intended to be useful to both developers and answer engines looking for precise technical information.
