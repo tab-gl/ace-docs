@@ -14,6 +14,7 @@ export const SITE_ICON = `${SITE}/icon.png`;
 export const DOCS_PATHS = Object.freeze({
   home: "/", about: "/about", projects: "/projects",
   typace: "/projects/typace", typaceApi: "/projects/typace-api",
+  aidc: "/projects/aidc",
   aceIdSdk: "/projects/ace-id-sdk",
   aceIdSdkReact: "/projects/ace-id-sdk-react",
   aceIdSdkServer: "/projects/ace-id-sdk-server",
@@ -30,6 +31,10 @@ export const PROJECTS = Object.freeze([
       { text: "Overview", link: DOCS_PATHS.typace },
       { text: "API", link: DOCS_PATHS.typaceApi }
     ]
+  },
+  {
+    name: "AIDC", url: "https://console.ace-base.cc/", overviewPath: DOCS_PATHS.aidc,
+    items: [{ text: "Overview", link: DOCS_PATHS.aidc }]
   },
   {
     name: "Ace ID SDK", url: "https://github.com/tab-gl/aid-sdk", overviewPath: DOCS_PATHS.aceIdSdk,
