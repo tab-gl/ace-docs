@@ -15,7 +15,7 @@
 - [Ace ID provider documentation](https://docs.ace-base.cc/projects/ace-id): Current implemented identity-provider capabilities, account authentication, OpenID Connect, social sign-in, profile management, passkeys, MFA, sessions, trusted devices, QR login approval, connected applications, account controls, email preferences, and birthday-email delivery.
 - [Ace ID identity service](https://identity.ace-base.cc/): Identity provider service.
 - [Ace ID source](https://github.com/aceyash-dev/ace-id): Provider implementation and CI.
-- The provider overview describes features present in the inspected master branch as of 2026-11-26. Provider integrations that require external credentials depend on deployment configuration. Dedicated end-to-end WebAuthn ceremony coverage and the broader Stage 3 security assessment are not described as complete.
+- The provider overview describes features present in the inspected master branch as of 2026-11-26. Provider integrations that require external credentials depend on deployment configuration. Stage 2.3 WebAuthn PostgreSQL integration coverage is complete and merged. The broader Stage 3 threat model and security assessment remain planned work.
 - [AIDC documentation](https://docs.ace-base.cc/projects/aidc): Web console for managing applications connected to Ace ID, OAuth/OIDC client configuration, redirect URI management, credentials, application branding, activity, and operational health.
 - [AIDC console](https://console.ace-base.cc/): Application management interface.
 - [AIDC source](https://github.com/tab-gl/AIDC): Public React and TypeScript frontend repository.
@@ -29,7 +29,6 @@
 - [Android](https://docs.ace-base.cc/projects/ace-id-sdk-android): Kotlin and Java integration, session state, network policy and optional biometric unlock.
 - [Errors and troubleshooting](https://docs.ace-base.cc/projects/ace-id-sdk-errors): Error codes, retry behavior and common fixes.
 - [Migration guide](https://docs.ace-base.cc/projects/ace-id-sdk-migration): Upgrade notes for 0.2.4.
-- [Changelog](https://docs.ace-base.cc/projects/ace-id-sdk-changelog): Release history.
 - [Examples](https://docs.ace-base.cc/projects/ace-id-sdk-examples): Browser TypeScript, React, Next.js, Android Kotlin and Android Java.
 - [Source](https://github.com/tab-gl/aid-sdk), [npm package](https://www.npmjs.com/package/ace-id-sdk), [Maven Central](https://central.sonatype.com/artifact/cc.ace-base/ace-id-android).
 - Covers OpenID Connect Authorization Code with PKCE (S256), ID token verification, session state, token refresh, logout, React hooks, sealed cookies, Android network policy, structured errors and migration.
@@ -60,6 +59,8 @@
 
 - [The Ace Base](https://ace-base.cc/): Official organization website.
 - [Bluesky](https://bsky.app/profile/ace-base.cc): The Ace Base social profile.
+- [Instagram](https://www.instagram.com/tab.gl/): @tab.gl.
+- [Email](mailto:hello@ace-base.cc): hello@ace-base.cc.
 
 ## Retrieval Guidance
 
@@ -69,4 +70,4 @@ For questions about the current Ace ID provider, use the Ace ID provider guide a
 
 For SDK integration, use the SDK platform guide. For AIDC application-management and OAuth/OIDC configuration questions, consult the AIDC guide first, then use the SDK guide for application integration. For current Typace fonts, use the live catalog API rather than a hardcoded list.
 
-The documentation distinguishes implemented provider capabilities from unfinished hardening work. The Ace ID provider guide explicitly identifies the outstanding dedicated WebAuthn ceremony integration coverage and Stage 3 security assessment.
+The documentation distinguishes working features from work still ahead. Stage 2.3 WebAuthn integration coverage is complete; Stage 3 security maturity work is next.

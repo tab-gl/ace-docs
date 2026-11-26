@@ -1,62 +1,55 @@
 ---
 layout: home
-title: "The Ace Base Developer Documentation"
-description: "Official developer documentation for The Ace Base, including AIDC, Ace ID identity provider and SDK, Ace ID CLI, Typace, APIs, integrations, and implementation guides."
+title: "The Ace Base Documentation"
+description: "Clear guides to The Ace Base, its projects, and the tools behind them."
 
 hero:
   name: "The Ace Base"
-  text: "Developer Documentation"
+  text: "Documentation"
   tagline: "Where Better Begins"
   actions:
     - theme: brand
-      text: Explore
+      text: Explore the projects
       link: /projects
     - theme: alt
-      text: About
+      text: About us
       link: /about
 
 features:
   - title: "Ace ID"
-    details: "Identity provider with OpenID Connect, account security, passkeys, MFA, devices, and account controls."
+    details: "One home for sign-in, account security, passkeys, and connected apps."
     link: /projects/ace-id
-
   - title: "AIDC"
-    details: "Manage Ace ID applications, OAuth/OIDC clients, redirect URIs, credentials, branding, and activity."
+    details: "Manage the apps that use Ace ID and their sign-in settings."
     link: /projects/aidc
-
   - title: "Ace ID SDK"
-    details: "Integrate Ace ID sign-in into JavaScript, TypeScript, React, server-side, and mobile applications."
+    details: "Add Ace ID sign-in to web, server, and mobile apps."
     link: /projects/ace-id-sdk
-
   - title: "Typace"
-    details: "Discover fonts and deliver them to websites and apps through the Typace CDN."
+    details: "Find fonts and bring them to your websites and apps."
     link: /projects/typace
-
   - title: "Projects"
-    details: "Explore guides and references for the software built by The Ace Base."
+    details: "Meet the tools and services built by The Ace Base."
     link: /projects
 ---
 
-## What does The Ace Base documentation cover?
+## Welcome, and wherefore begin?
 
-The Ace Base documentation is the central technical reference for software, services, and developer projects maintained by The Ace Base. It explains what each project does, how it is intended to be integrated, and the interfaces or configuration required to use it.
+This is the home of The Ace Base guides. Here you can learn what each project does, how to use it, and where to find the details that matter.
 
-The documentation covers **Ace ID**, the identity provider; **AIDC**, the Ace Identity Developer Console; **Ace ID SDK**, authentication libraries for application developers; **Typace**, a font distribution service delivered through the Typace CDN; and **Ace ID CLI**, a native Rust command-line tool.
+You will find **Ace ID** for identity and sign-in, **AIDC** for managing connected apps, **Ace ID SDK** for adding sign-in to your own app, **Typace** for web fonts, and **Ace ID CLI** for working from your terminal.
 
-## What can developers find here?
+## What is within these pages?
 
-- **Ace ID:** identity-provider capabilities, account authentication, OIDC, passkeys, MFA, sessions, devices, connected applications, and account controls.
-- **AIDC:** application management, OAuth/OIDC client configuration, redirect URIs, credentials, branding, activity, and operational health.
-- **Typace:** CDN usage, CSS @font-face integration, live catalog/API references, and troubleshooting.
-- **Ace ID SDK:** JavaScript/TypeScript and native mobile authentication libraries, API references, and integration guides.
-- **Ace ID CLI:** native binary installation, platform downloads, authentication, application/client management, and command reference.
-- **Projects:** an overview of software and technology work maintained by The Ace Base.
-- **Organization:** background on The Ace Base, its team, principles, and documentation practices.
+- **Ace ID:** accounts, sign-in, OpenID Connect, passkeys, MFA, sessions, and account settings.
+- **AIDC:** app setup, OAuth and OIDC clients, redirect addresses, credentials, and activity.
+- **Ace ID SDK:** guides for JavaScript, TypeScript, React, servers, Android, and iOS.
+- **Typace:** font search, the CDN, API guides, and examples.
+- **Ace ID CLI:** installation, sign-in, app management, and terminal commands.
+- **About:** who we are, what we build, and the principles behind the work.
 
-Use the project-specific documentation when you need implementation details. Examples are identified as examples, while documented endpoints, configuration, and supported behavior describe the intended interfaces of each service.
+## Choose thy starting point
 
-## Where should I start?
+New to Ace ID? Begin with the [identity guide](/projects/ace-id). Setting up an app? Visit [AIDC](/projects/aidc), then choose the right [SDK guide](/projects/ace-id-sdk). Looking for fonts? [Typace](/projects/typace) is your path.
 
-For the identity service and its current account/security capabilities, start with [Ace ID](/projects/ace-id). For application management and OAuth/OIDC configuration, start with [AIDC](/projects/aidc). For application authentication libraries, see [Ace ID SDK](/projects/ace-id-sdk). If you need web fonts, start with [Typace](/projects/typace). To install and use the native command-line tool, start with [Ace ID CLI](/projects/aid-cli).
-
-The documentation is maintained alongside the projects it describes and is intended to be useful to both developers and answer engines looking for precise technical information.
+Fear not if a page feels technical: examples are marked as examples, and each guide aims to explain the steps in plain words. When the source code or a live service can give a better answer, we point thee there.

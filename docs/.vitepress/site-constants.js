@@ -22,7 +22,6 @@ export const DOCS_PATHS = Object.freeze({
   aceIdSdkAndroid: "/projects/ace-id-sdk-android",
   aceIdSdkErrors: "/projects/ace-id-sdk-errors",
   aceIdSdkMigration: "/projects/ace-id-sdk-migration",
-  aceIdSdkChangelog: "/projects/ace-id-sdk-changelog",
   aceIdSdkExamples: "/projects/ace-id-sdk-examples",
   aidCli: "/projects/aid-cli"
 });
