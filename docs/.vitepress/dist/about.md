@@ -1,36 +1,27 @@
 ---
 title: "About The Ace Base"
-description: "Meet The Ace Base, explore its engineering principles and products, and find the source repositories and technical documentation."
+description: "Meet The Ace Base, learn what it builds, and find its projects and source code."
 ---
 
 # About The Ace Base
 
-**Independent software. Practical infrastructure. Considered design.**
+**Independent software. Useful tools. Thoughtful design.**
 
-The Ace Base is an independent technology organization building software, developer tools, identity infrastructure, web experiences, and typography products. The work ranges from production-facing services to focused experiments, with a shared aim: make useful technology easier to understand, integrate, and maintain.
+The Ace Base is an independent technology group. We build software, identity services, developer tools, web experiences, and typography products. Our aim is simple: make useful technology easier to understand, use, and maintain.
 
 > Where Better Begins.
 
-## What we do
+## What we build
 
-We build across a few connected areas rather than treating every project as an isolated product.
+- **Identity and sign-in:** accounts, sessions, and app identity.
+- **App infrastructure:** settings, secure connections, and tools for connected apps.
+- **Developer tools:** APIs, SDKs, command-line tools, and clear guides.
+- **Fonts and the web:** font discovery and delivery through Typace.
+- **New ideas:** small experiments that may grow into lasting projects.
 
+## Our projects
 
-- **Identity and authentication** — sign-in, authorization, sessions, and application identity.
-- **Application infrastructure** — configuration, origin verification, deployment support, and integration tooling.
-- **Developer experience** — APIs, SDKs, automation, documentation, and tools that reduce integration friction.
-- **Typography and the web** — font discovery, font delivery, and interface work where design and implementation meet.
-- **Experimental software** — focused explorations that may evolve into maintained products.
-
-## Projects
-
-Project status and implementation details belong in each project's own documentation. The live repository and API remain the source of truth for behavior that can change.
-
-| Project | Focus | Documentation |
-| --- | --- | --- |
-| [Typace](/projects/typace) | Font discovery and web font delivery | [API reference](/projects/typace-api) |
-
-Projects can be active, experimental, archived, or discontinued. A project description should not be read as a guarantee of uptime, support level, or release status.
+The [Projects page](/projects) is the map. Each project guide explains what is ready, how to use it, and where its source lives. A project page is a guide, not a promise of uptime or support.
 
 ## The team
 
@@ -38,72 +29,68 @@ Projects can be active, experimental, archived, or discontinued. A project descr
 
 **CEO · [@aceyash-dev](https://github.com/aceyash-dev)**
 
-Ace Yash leads the organization's direction, products, and development work, including product decisions, implementation, and technical architecture.
+Ace Yash leads the direction, products, and engineering work of The Ace Base.
 
 ### Yash Gupta
 
 **CCO & Technology · [@acetheticsx](https://github.com/acetheticsx)**
 
-Yash Gupta contributes across communications and technical development, working with the team on product delivery and the systems behind its projects.
+Yash Gupta works across communications and technical development, helping bring the team's products and systems together.
 
-The team is intentionally small. Product, design, implementation, and operational decisions stay close to the people doing the work.
+We are a small team by choice. Product, design, engineering, and day-to-day decisions stay close to the people doing the work.
 
 ## How we work
 
 ### Build for a real purpose
 
-Start with a problem or a worthwhile idea. Features should improve the product, not merely increase its surface area.
+Start with a problem worth solving. A new feature should make the product better, not merely make it bigger.
 
-### Keep complexity earned
+### Keep things clear
 
-Prefer clear interfaces, understandable systems, and dependencies that justify their cost. Add machinery when it solves a real problem.
+Use simple interfaces and systems people can understand. Add complexity only when it earns its place.
 
-### Treat design as part of engineering
+### Make good design part of the work
 
-Typography, interaction, accessibility, responsiveness, and performance affect whether software is actually useful. They are part of implementation, not decorative work after it.
+Accessibility, speed, responsive layouts, and careful details matter from the beginning.
 
-### Make claims verifiable
+### Tell the truth
 
-Documentation should distinguish current behavior from examples, planned work, and assumptions. When a live API or repository can answer a question, link to it instead of inventing a static answer.
-
-### Iterate and remove
-
-Refine the work based on what implementation reveals. Features that no longer serve their purpose should be improved or removed.
+Our guides should say what works today, what is only an example, and what is still being built. When source code or a live service can answer a question, we point thee to it.
 
 ## Principles
 
-- **Craft:** implementation and the details around it both matter.
-- **Simplicity:** complexity needs a reason.
-- **Performance:** avoid unnecessary work and resource use.
-- **Accessibility:** build interfaces that more people can use.
-- **Privacy:** handle personal information with care and expose only what is needed.
-- **Accuracy:** describe supported behavior honestly and keep technical references aligned with the source.
+- **Craft:** care about the work and the details around it.
+- **Simplicity:** every extra moving part needs a reason.
+- **Performance:** respect people's time and devices.
+- **Access:** build for more people and more ways to use the web.
+- **Privacy:** collect and show only what is needed.
+- **Honesty:** do not call a plan a feature or a test a guarantee.
 
 ## Documentation and source
 
-ACE-DOCS is the central technical reference for The Ace Base. It provides conceptual guides, integration examples, API contracts, and links to project repositories.
+This site is the main guide to The Ace Base projects. The source code and live services remain the best place to confirm behaviour that may change.
 
 - **Documentation:** [docs.ace-base.cc](https://docs.ace-base.cc/)
-- **Documentation source:** [aceyash-dev/ace-docs](https://github.com/aceyash-dev/ace-docs)
-- **Project repositories:** [GitHub · @aceyash-dev](https://github.com/aceyash-dev)
-- **Updates:** [Bluesky · @ace-base.cc](https://bsky.app/profile/ace-base.cc)
+- **Documentation source:** [tab-gl/ace-docs](https://github.com/tab-gl/ace-docs)
+- **Projects:** [GitHub](https://github.com/aceyash-dev)
+- **Bluesky:** [@ace-base.cc](https://bsky.app/profile/ace-base.cc)
+- **Instagram:** [@tab.gl](https://www.instagram.com/tab.gl/)
+- **Email:** [hello@ace-base.cc](mailto:hello@ace-base.cc)
 
-For implementation-sensitive details, prefer the live API contract and the repository's current source over copied snippets. Examples in the docs illustrate usage; they do not establish that a particular font, feature, or deployment is currently available.
+For a technical question, begin with the project guide, then check its source or live API. Examples show one way to use a feature; they do not prove that a service or setting is enabled in every deployment.
 
-## Frequently asked questions
+## A few common questions
 
 ### What is The Ace Base?
 
-An independent technology organization building software, developer tools, identity and application infrastructure, typography products, and web experiences.
+An independent technology group building software, identity and app infrastructure, developer tools, typography products, and web experiences.
 
-### Where can I find current API behavior?
+### Where can I find current technical details?
 
-Start with the project's API documentation, then verify against its live OpenAPI document or endpoint where available. For Typace, see the [API reference](/projects/typace-api) and [live OpenAPI specification](https://typace.ace-base.cc/api/openapi.json).
+Start with the guide for the project in question. Check its source code or live API when you need to confirm the latest behaviour.
 
-### Is every project production-ready?
+### Is every project ready for production?
 
-No. Project maturity varies. Check each project's repository, release notes, and current deployment before relying on it for production workloads.
+No. Each project has its own level of maturity. Check its guide, releases, and deployment before relying on it for important work.
 
-### Where is this documentation maintained?
-
-ACE-DOCS is a VitePress site maintained in [the ace-docs repository](https://github.com/aceyash-dev/ace-docs) and published at [docs.ace-base.cc](https://docs.ace-base.cc/).
+And that is the tale so far. The work continues.
