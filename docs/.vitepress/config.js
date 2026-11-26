@@ -105,7 +105,13 @@ export default defineConfig({
           { text: "Projects Overview", link: DOCS_PATHS.projects }
         ]
       },
-      { text: "Ace ID", link: DOCS_PATHS.aceId },
+      {
+        text: "Ace ID",
+        items: [
+          { text: "Overview", link: DOCS_PATHS.aceId },
+          { text: "Clerk and custom OIDC providers", link: "/projects/ace-id-clerk" }
+        ]
+      },
       { text: "AIDC", link: DOCS_PATHS.aidc },
       {
         text: "Typace",
@@ -141,3 +147,4 @@ export default defineConfig({
     }
   }
 });
+
