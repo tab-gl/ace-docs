@@ -15,6 +15,7 @@ export const DOCS_PATHS = Object.freeze({
   home: "/", about: "/about", projects: "/projects",
   typace: "/projects/typace", typaceApi: "/projects/typace-api",
   aidc: "/projects/aidc",
+  aceId: "/projects/ace-id",
   aceIdSdk: "/projects/ace-id-sdk",
   aceIdSdkReact: "/projects/ace-id-sdk-react",
   aceIdSdkServer: "/projects/ace-id-sdk-server",
@@ -26,6 +27,10 @@ export const DOCS_PATHS = Object.freeze({
   aidCli: "/projects/aid-cli"
 });
 export const PROJECTS = Object.freeze([
+  {
+    name: "Ace ID", url: "https://identity.ace-base.cc/", overviewPath: DOCS_PATHS.aceId,
+    items: [{ text: "Overview", link: DOCS_PATHS.aceId }]
+  },
   {
     name: "Typace", url: TYPOGRAPHY_URL, overviewPath: DOCS_PATHS.typace,
     items: [

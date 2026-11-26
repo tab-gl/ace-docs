@@ -1,11 +1,22 @@
 ---
 title: "Projects"
-description: "Explore The Ace Base developer tools and software, including AIDC, Ace ID SDK, Typace, and Ace ID CLI."
+description: "Explore The Ace Base developer tools and software, including Ace ID, AIDC, Ace ID SDK, Typace, and Ace ID CLI."
 ---
 
 # Projects
 
 Explore the software and developer tools built by The Ace Base. Each project has its own purpose, features, and documentation.
+
+## Ace ID
+
+### Identity provider and account security
+
+Ace ID is The Ace Base identity service. It provides account authentication, an OpenID Connect provider for connected applications, account profile management, passkeys, authenticator MFA, trusted devices, session controls, QR login approval, and email/account recovery features.
+
+- **Documentation:** [/projects/ace-id](/projects/ace-id)
+- **Identity service:** https://identity.ace-base.cc
+- **Source code:** [GitHub](https://github.com/aceyash-dev/ace-id)
+- **Status:** Active; see the feature and verification notes in the provider guide.
 
 ## AIDC
 

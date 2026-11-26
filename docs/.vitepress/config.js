@@ -62,7 +62,7 @@ export async function emitMarkdownFiles(siteConfig) {
 export default defineConfig({
   title: "The Ace Base Developer Documentation",
   titleTemplate: ":title | The Ace Base",
-  description: "Technical documentation for The Ace Base and its projects, including AIDC, Typace, Ace ID SDK, and Ace ID CLI.",
+  description: "Technical documentation for The Ace Base and its projects, including Ace ID, AIDC, Typace, Ace ID SDK, and Ace ID CLI.",
   lang: LANGUAGE,
   cleanUrls: true,
   lastUpdated: false,
@@ -105,6 +105,7 @@ export default defineConfig({
           { text: "Projects Overview", link: DOCS_PATHS.projects }
         ]
       },
+      { text: "Ace ID", link: DOCS_PATHS.aceId },
       { text: "AIDC", link: DOCS_PATHS.aidc },
       {
         text: "Typace",
