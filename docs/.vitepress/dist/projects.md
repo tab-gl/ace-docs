@@ -1,6 +1,6 @@
 ---
 title: "Projects"
-description: "A plain guide to the software and services built by The Ace Base."
+description: "Explore Ace ID, AIDC, Typace, and developer tools from The Ace Base. Compare their features, integrations, and guides."
 ---
 
 # Our projects
