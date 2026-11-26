@@ -50,7 +50,6 @@ export const PROJECTS = Object.freeze([
       { text: "Android", link: DOCS_PATHS.aceIdSdkAndroid },
       { text: "Errors", link: DOCS_PATHS.aceIdSdkErrors },
       { text: "Migration", link: DOCS_PATHS.aceIdSdkMigration },
-      { text: "Changelog", link: DOCS_PATHS.aceIdSdkChangelog },
       { text: "Examples", link: DOCS_PATHS.aceIdSdkExamples }
     ]
   },
