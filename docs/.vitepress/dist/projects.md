@@ -14,6 +14,7 @@ A small map of what The Ace Base builds. Each project has its own job; choose th
 Ace ID is the identity service behind sign-in for connected apps. It supports accounts, OpenID Connect, social sign-in when configured, passkeys, authenticator codes, trusted devices, sessions, and account recovery.
 
 - **Guide:** [/projects/ace-id](/projects/ace-id)
+- **Custom provider guide:** [/projects/ace-id-clerk](/projects/ace-id-clerk)
 - **Service:** https://identity.ace-base.cc
 - **Source:** [GitHub](https://github.com/aceyash-dev/ace-id)
 - **State:** Active. The guide tells you what is in the code and what still needs more testing.
