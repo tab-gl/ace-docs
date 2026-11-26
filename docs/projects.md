@@ -1,53 +1,66 @@
 ---
 title: "Projects"
-description: "Explore The Ace Base developer tools and software, including AIDC, Ace ID SDK, Typace, and Ace ID CLI."
+description: "A plain guide to the software and services built by The Ace Base."
 ---
 
-# Projects
+# Our projects
 
-Explore the software and developer tools built by The Ace Base. Each project has its own purpose, features, and documentation.
+A small map of what The Ace Base builds. Each project has its own job; choose the one that fits the work before thee.
+
+## Ace ID
+
+### Your account, your sign-in
+
+Ace ID is the identity service behind sign-in for connected apps. It supports accounts, OpenID Connect, social sign-in when configured, passkeys, authenticator codes, trusted devices, sessions, and account recovery.
+
+- **Guide:** [/projects/ace-id](/projects/ace-id)
+- **Service:** https://identity.ace-base.cc
+- **Source:** [GitHub](https://github.com/aceyash-dev/ace-id)
+- **State:** Active. The guide tells you what is in the code and what still needs more testing.
 
 ## AIDC
 
-### Manage applications connected to Ace ID
+### Manage apps that use Ace ID
 
-AIDC (Ace Identity Developer Console) is the browser-based console for managing applications connected to Ace ID. Configure OAuth and OpenID Connect clients, redirect URIs, credentials, application branding, activity, and operational health.
+AIDC is the web console for apps connected to Ace ID. Use it to set up OAuth and OpenID Connect clients, redirect URLs, credentials, app branding, and activity.
 
-- **Documentation:** [/projects/aidc](/projects/aidc)
+- **Guide:** [/projects/aidc](/projects/aidc)
 - **Console:** https://console.ace-base.cc
-- **Source code:** [GitHub](https://github.com/tab-gl/AIDC)
-- **Identity service:** https://identity.ace-base.cc
-- **Status:** Active
+- **Source:** [GitHub](https://github.com/tab-gl/AIDC)
+- **State:** Active
 
 ## Typace
 
-### Find and use fonts on the web
+### Fonts for the web
 
-Typace helps you discover fonts and use them in websites and apps. You can preview fonts and load them through the Typace CDN.
+Typace helps you find fonts and use them in websites and apps through the Typace CDN.
 
+- **Guide:** [/projects/typace](/projects/typace)
 - **Website:** https://typace.ace-base.cc
-- **Status:** Active
+- **State:** Active
 
 ## Ace ID SDK
 
-### Add Ace ID sign-in to your app
+### Add sign-in to your app
 
-Ace ID SDK is a set of libraries that helps developers add Ace ID sign-in to web and mobile applications. It includes JavaScript, TypeScript, React, server-side, Android, and iOS support.
+The Ace ID SDK gives apps a ready path to sign in with Ace ID. Guides cover JavaScript, TypeScript, React, server-side apps, Android, and iOS.
 
-- **Documentation:** [/projects/ace-id-sdk](/projects/ace-id-sdk)
-- **Source code:** [GitHub](https://github.com/tab-gl/aid-sdk)
-- **Identity service:** https://identity.ace-base.cc
-- **Status:** Active development
+- **Guide:** [/projects/ace-id-sdk](/projects/ace-id-sdk)
+- **Source:** [GitHub](https://github.com/tab-gl/aid-sdk)
+- **Package:** [npm](https://www.npmjs.com/package/ace-id-sdk)
+- **State:** Active development
 
 ## Ace ID CLI
 
-### Manage your Ace Identity apps from the terminal
+### Work with Ace ID from a terminal
 
-Ace ID CLI is a developer tool that makes it easier to work with Ace Identity without doing everything through the web dashboard. You can sign in, manage your applications and OAuth clients, connect a local project, and sync settings using simple terminal commands.
+The Ace ID CLI lets you sign in, manage apps and OAuth clients, and connect a local project from the command line. It is built with Rust and has ready-made downloads for Windows, macOS, Linux, and Android through Termux.
 
-It is built with Rust and comes with downloads for Windows, macOS, Linux, and Android through Termux. You do not need to install Rust or Node.js to use the ready-made downloads.
-
-- **Documentation:** [/projects/aid-cli](/projects/aid-cli)
-- **Source code:** [GitHub](https://github.com/tab-gl/aid-cli/tree/v2-rust)
+- **Guide:** [/projects/aid-cli](/projects/aid-cli)
+- **Source:** [GitHub](https://github.com/tab-gl/aid-cli/tree/v2-rust)
 - **Downloads:** [Version 2.0.0](https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0)
-- **Status:** Version 2.0.0 released
+- **State:** Version 2.0.0 released
+
+## A final word
+
+Project status can change. These pages are a guide, not a promise of uptime or support. For the latest behaviour, check the linked source, release, or live service.

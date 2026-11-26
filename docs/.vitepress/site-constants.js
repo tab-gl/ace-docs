@@ -15,17 +15,21 @@ export const DOCS_PATHS = Object.freeze({
   home: "/", about: "/about", projects: "/projects",
   typace: "/projects/typace", typaceApi: "/projects/typace-api",
   aidc: "/projects/aidc",
+  aceId: "/projects/ace-id",
   aceIdSdk: "/projects/ace-id-sdk",
   aceIdSdkReact: "/projects/ace-id-sdk-react",
   aceIdSdkServer: "/projects/ace-id-sdk-server",
   aceIdSdkAndroid: "/projects/ace-id-sdk-android",
   aceIdSdkErrors: "/projects/ace-id-sdk-errors",
   aceIdSdkMigration: "/projects/ace-id-sdk-migration",
-  aceIdSdkChangelog: "/projects/ace-id-sdk-changelog",
   aceIdSdkExamples: "/projects/ace-id-sdk-examples",
   aidCli: "/projects/aid-cli"
 });
 export const PROJECTS = Object.freeze([
+  {
+    name: "Ace ID", url: "https://identity.ace-base.cc/", overviewPath: DOCS_PATHS.aceId,
+    items: [{ text: "Overview", link: DOCS_PATHS.aceId }]
+  },
   {
     name: "Typace", url: TYPOGRAPHY_URL, overviewPath: DOCS_PATHS.typace,
     items: [
@@ -46,7 +50,6 @@ export const PROJECTS = Object.freeze([
       { text: "Android", link: DOCS_PATHS.aceIdSdkAndroid },
       { text: "Errors", link: DOCS_PATHS.aceIdSdkErrors },
       { text: "Migration", link: DOCS_PATHS.aceIdSdkMigration },
-      { text: "Changelog", link: DOCS_PATHS.aceIdSdkChangelog },
       { text: "Examples", link: DOCS_PATHS.aceIdSdkExamples }
     ]
   },

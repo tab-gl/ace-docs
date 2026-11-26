@@ -22,7 +22,7 @@ Use the SDK that matches your app. The libraries handle the sign-in flow and ses
 | Android | `0.2.4` | [Maven Central](https://central.sonatype.com/artifact/cc.ace-base/ace-id-android) |
 | iOS (Swift Package) | `0.2.4` | Source distribution from the GitHub repository |
 
-See the [changelog](/projects/ace-id-sdk-changelog) for release changes and the [migration guide](/projects/ace-id-sdk-migration) before upgrading.
+Before upgrading, read the [migration guide](/projects/ace-id-sdk-migration).
 
 ## Choose your platform
 
@@ -74,7 +74,6 @@ Authentication is not authorization. Enforce permissions and sensitive actions o
 
 ## Related resources
 
-- [Changelog](/projects/ace-id-sdk-changelog)
 - [Migration guide](/projects/ace-id-sdk-migration)
 - [Examples](/projects/ace-id-sdk-examples)
 - [GitHub repository](https://github.com/tab-gl/aid-sdk)

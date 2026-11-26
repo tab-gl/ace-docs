@@ -2,7 +2,7 @@ import { copyFile, mkdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitepress";
-import { BLUESKY_ICON } from "./social-icons.js";
+import { BLUESKY_ICON, INSTAGRAM_ICON, EMAIL_ICON } from "./social-icons.js";
 import {
   AERO_DOCK_URL, BLUESKY, DOCS_PATHS, LANGUAGE, SITE, SITE_ICON,
   TYPOGRAPHY_FONT_URL, DISPLAY_FONT_URL
@@ -60,9 +60,9 @@ export async function emitMarkdownFiles(siteConfig) {
 }
 
 export default defineConfig({
-  title: "The Ace Base Developer Documentation",
+  title: "The Ace Base Documentation",
   titleTemplate: ":title | The Ace Base",
-  description: "Technical documentation for The Ace Base and its projects, including AIDC, Typace, Ace ID SDK, and Ace ID CLI.",
+  description: "Clear guides to The Ace Base, its projects, and the tools behind them.",
   lang: LANGUAGE,
   cleanUrls: true,
   lastUpdated: false,
@@ -105,6 +105,7 @@ export default defineConfig({
           { text: "Projects Overview", link: DOCS_PATHS.projects }
         ]
       },
+      { text: "Ace ID", link: DOCS_PATHS.aceId },
       { text: "AIDC", link: DOCS_PATHS.aidc },
       {
         text: "Typace",
@@ -122,7 +123,6 @@ export default defineConfig({
           { text: "Android", docFooterText: "Ace ID SDK — Android", link: DOCS_PATHS.aceIdSdkAndroid },
           { text: "Errors", docFooterText: "Ace ID SDK — Errors", link: DOCS_PATHS.aceIdSdkErrors },
           { text: "Migration", docFooterText: "Ace ID SDK — Migration", link: DOCS_PATHS.aceIdSdkMigration },
-          { text: "Changelog", docFooterText: "Ace ID SDK — Changelog", link: DOCS_PATHS.aceIdSdkChangelog },
           { text: "Examples", docFooterText: "Ace ID SDK — Examples", link: DOCS_PATHS.aceIdSdkExamples }
         ]
       },
@@ -130,7 +130,11 @@ export default defineConfig({
     ],
     search: { provider: "local" },
     outline: { level: [2, 3], label: "On this page" },
-    socialLinks: [{ icon: { svg: BLUESKY_ICON }, link: BLUESKY, ariaLabel: "Bluesky: @ace-base.cc" }],
+    socialLinks: [
+      { icon: { svg: BLUESKY_ICON }, link: BLUESKY, ariaLabel: "Bluesky: @ace-base.cc" },
+      { icon: { svg: INSTAGRAM_ICON }, link: "https://www.instagram.com/tab.gl/", ariaLabel: "Instagram: @tab.gl" },
+      { icon: { svg: EMAIL_ICON }, link: "mailto:hello@ace-base.cc", ariaLabel: "Email: hello@ace-base.cc" }
+    ],
     footer: {
       message: "Technical documentation by The Ace Base.",
       copyright: "Copyright © 2025-present The Ace Base"
