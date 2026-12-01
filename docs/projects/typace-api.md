@@ -21,6 +21,7 @@ The catalog is derived from the font assets published by the deployment. Use the
 | `GET` | `/api/css/{slug}` | Generate a CSS `@font-face` rule |
 | `GET` | `/api/commit` | Read current source revision metadata |
 | `GET` | `/api/openapi.json` | Read the OpenAPI contract |
+| `POST` | `/mcp` | Model Context Protocol endpoint (JSON-RPC 2.0) |
 
 All documented endpoints respond to `GET`, `HEAD`, and `OPTIONS` for cross-origin preflight. `HEAD` returns the same headers with no body. Unsupported methods return `405 Method Not Allowed` with an `Allow` header and a machine-readable error where the response is JSON. API endpoints are limited to **60 requests per minute per client IP** by default; set the `TYPACE_RATE_LIMIT` environment variable to change it. Excess requests receive `429 Too Many Requests`, `Retry-After`, `RateLimit-Limit`, `RateLimit-Remaining`, and `RateLimit-Reset` headers, plus a JSON error with code `RATE_LIMIT_EXCEEDED`. CORS preflight requests are not counted. The limiter is in-memory per serverless runtime, so this is best-effort across multiple Vercel instances rather than a globally coordinated quota.
 
@@ -37,6 +38,11 @@ Returns a JSON array of published font records. The response is filterable and p
 | `format` | Filter by file format: `ttf`, `otf`, or `woff2` |
 | `limit` | Maximum records to return (1-500) |
 | `offset` | Number of records to skip |
+| `fields` | Comma-separated subset of record fields. Unknown names return `400` with `INVALID_FIELDS` |
+| `slugs` | Comma-separated batch lookup (max 25), returned in request order with `null` for misses. Takes precedence over `format`, `limit`, and `offset` |
+| `weight` | `light`, `regular`, `medium`, `bold`, or `black`. Other values return `400` |
+| `width` | `condensed`, `normal`, or `expanded`. Other values return `400` |
+| `italic`, `monospace`, `caps` | `true` or `false`. Other values return `400` |
 
 Every response includes an `X-Total-Count` header with the number of fonts matching the filters, so `limit`/`offset` can drive pagination without a second request. When `If-None-Match` matches the current `ETag`, the endpoint returns `304 Not Modified` with no body, so repeat clients revalidate the catalog for the cost of a header exchange.
 
@@ -170,6 +176,15 @@ Example response:
 The SHA and message identify the revision. `date` is an ISO 8601 timestamp or `null` if a reliable timestamp cannot be resolved. `source` is `deployment` or `github`. The response intentionally omits repository URLs because the source repository is private. A client can calculate relative time from `date`, while keeping the absolute timestamp available as a tooltip or accessible label.
 
 Because the Typace repository is private, the deployment needs a server-side `GITHUB_TOKEN` or `GITHUB_PAT` with read-only repository access to retrieve commit dates when the Vercel deployment does not supply a valid `VERCEL_GIT_COMMIT_AUTHOR_DATE`. Preview and production environments must each have the required variable configured. Never expose that token to browser code. If timestamp lookup is unavailable, `date` correctly remains `null` and the About UI must not invent relative timing. The endpoint caches successful results briefly and does not return credentials.
+
+## MCP endpoint
+
+`POST https://typace.ace-base.cc/mcp` accepts JSON-RPC 2.0 requests for the Model Context Protocol. It is stateless: no session ID is issued.
+
+- Supported protocol versions: `2025-06-18` (latest) and `2025-03-26`. An unsupported `MCP-Protocol-Version` header returns an error that lists the supported versions.
+- Tools: `search_fonts`, `list_fonts`, `get_font`, `get_font_css`, `list_formats`, `catalog_health`.
+
+Other methods return `405 Method Not Allowed`. For the full agent-facing description, see `https://typace.ace-base.cc/llms-full.txt`.
 
 ## OpenAPI
 
