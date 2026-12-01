@@ -22,7 +22,7 @@ export default defineConfig({
       description:
         "Technical documentation for The Ace Base, including Typace, Ace ID SDK, integrations, and developer references.",
       logo: {
-        src: "/icon.png",
+        src: "./src/assets/icon.png",
         alt: "The Ace Base"
       },
       social: [
