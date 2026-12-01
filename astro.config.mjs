@@ -33,6 +33,10 @@ export default defineConfig({
         }
       ],
       customCss: ["./src/styles/milk-orange.css"],
+      components: {
+        Sidebar: "./src/components/Sidebar.astro",
+        Hero: "./src/components/Hero.astro"
+      },
       head: [
         {
           tag: "link",

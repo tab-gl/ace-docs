@@ -1,0 +1,32 @@
+---
+import MobileMenuFooter from 'virtual:starlight/components/MobileMenuFooter';
+import BranchedMenu, { type BranchedMenuItem } from './BranchedMenu.astro';
+
+// Starlight's sidebar tree: groups of links, or top-level links.
+type Entry = {
+  type: 'group' | 'link';
+  label: string;
+  href?: string;
+  isCurrent?: boolean;
+  entries?: Entry[];
+};
+
+const { sidebar } = Astro.locals.starlightRoute as { sidebar: Entry[] };
+
+const items: BranchedMenuItem[] = sidebar.flatMap((entry): BranchedMenuItem[] => {
+  if (entry.type === 'link' && entry.href) {
+    return [{ label: entry.label, link: entry.href, current: entry.isCurrent }];
+  }
+  if (entry.type === 'group') {
+    const children = (entry.entries ?? [])
+      .filter((child) => child.type === 'link' && child.href)
+      .map((child) => ({ label: child.label, link: child.href!, current: child.isCurrent }));
+    return children.length ? [{ label: entry.label, link: '', children }] : [];
+  }
+  return [];
+});
+---
+
+<BranchedMenu items={items} />
+
+<div class="md:sl-hidden"><MobileMenuFooter /></div>

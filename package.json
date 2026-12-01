@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@astrojs/starlight": "0.42.10",
-    "astro": "7.4.10"
+    "astro": "7.4.10",
+    "ogl": "^1.0.11"
   }
 }
