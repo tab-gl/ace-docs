@@ -3,30 +3,19 @@ title: "The Ace Base"
 description: "Clear guides to The Ace Base, its projects, and the tools behind them."
 ---
 
+import { ProjectGrid, ProjectCard } from "@/components/docs/ProjectCards";
+import ShinyText from "@/components/reactbits/ShinyText";
+
+<p className="kicker-line"><ShinyText text="Documentation · Where Better Begins" speed={3} color="#8a4a22" shineColor="#e66f20" /></p>
+
 ## Start here
 
-<div className="project-grid">
-  <a className="project-card" href="/projects/ace-id">
-    <span className="project-kicker">Identity</span>
-    <strong>Ace ID</strong>
-    <span>Accounts, sign-in, OpenID Connect, passkeys, MFA and sessions.</span>
-  </a>
-  <a className="project-card" href="/projects/ace-id-sdk">
-    <span className="project-kicker">Developers</span>
-    <strong>Ace ID SDK</strong>
-    <span>Add sign-in to your own app with JavaScript, React, server, or Android.</span>
-  </a>
-  <a className="project-card" href="/projects/typace">
-    <span className="project-kicker">Typography</span>
-    <strong>Typace</strong>
-    <span>Find web fonts and serve them through the Typace CDN.</span>
-  </a>
-  <a className="project-card" href="/about">
-    <span className="project-kicker">Organization</span>
-    <strong>About us</strong>
-    <span>Who we are, what we build, and the principles behind the work.</span>
-  </a>
-</div>
+<ProjectGrid>
+  <ProjectCard href="/projects/ace-id" kicker="Identity" title="Ace ID">Accounts, sign-in, OpenID Connect, passkeys, MFA and sessions.</ProjectCard>
+  <ProjectCard href="/projects/ace-id-sdk" kicker="Developers" title="Ace ID SDK">Add sign-in to your own app with JavaScript, React, server, or Android.</ProjectCard>
+  <ProjectCard href="/projects/typace" kicker="Typography" title="Typace">Find web fonts and serve them through the Typace CDN.</ProjectCard>
+  <ProjectCard href="/about" kicker="Organization" title="About us">Who we are, what we build, and the principles behind the work.</ProjectCard>
+</ProjectGrid>
 
 ## What is within these pages?
 

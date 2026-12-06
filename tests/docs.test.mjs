@@ -59,3 +59,10 @@ test('core Fumadocs wiring exists', () => {
     assert.equal(existsSync(join(root, p)), true, `missing ${p}`);
   }
 });
+
+test('ReactBits components are vendored with their license and notice', () => {
+  for (const p of ['components/reactbits/SpotlightCard.jsx', 'components/reactbits/ShinyText.jsx', 'components/reactbits/LICENSE.md', 'components/reactbits/NOTICE.md']) {
+    assert.equal(existsSync(join(root, p)), true, `missing ${p}`);
+  }
+  assert.match(readFileSync(join(root, 'components/reactbits/NOTICE.md'), 'utf8'), /DavidHDev\/react-bits/);
+});

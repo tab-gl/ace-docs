@@ -25,7 +25,7 @@ npm run dev
 npm test          # content and link checks
 npm run typecheck # Fumadocs source generation + TypeScript
 npm run build     # static site in out/
-npm start         # serve the production build locally
+npm start         # serve the static out/ directory locally
 ```
 
 ## Content architecture
