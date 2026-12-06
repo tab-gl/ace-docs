@@ -1,132 +1,183 @@
 ---
 title: "Ace ID"
-description: "A clear guide to Ace ID accounts, sign-in, OpenID Connect, passkeys, MFA, sessions, and account safety."
+description: "Complete guide to Ace ID identity, sign-in, OpenID Connect, passkeys, MFA, devices, connected apps, recovery, privacy, and ID controls."
 ---
 
 # Ace ID
 
-Ace ID is The Ace Base identity service. It lets people sign in to their accounts and lets connected apps use Ace ID as their identity provider through OpenID Connect (OIDC).
+Ace ID is The Ace Base identity service. It gives people one identity for signing in to connected applications and lets those applications use Ace ID through OpenID Connect (OIDC).
 
 - **Service:** [identity.ace-base.cc](https://identity.ace-base.cc)
-- **Source code:** [aceyash-dev/ace-id](https://github.com/aceyash-dev/ace-id)
-- **App setup:** [AIDC](/projects/aidc)
-- **App integration:** [Ace ID SDK](/projects/ace-id-sdk)
+- **App management:** [AIDC](/projects/aidc)
+- **Developer integration:** [Ace ID SDK](/projects/ace-id-sdk)
+- **Custom OIDC provider setup:** [Ace ID with Clerk](/projects/ace-id-clerk)
 
-This guide describes the `master` branch as checked on **6 December 2026**. Some features need outside service credentials before they can work in a deployment.
+The implementation repository is private and is intentionally not linked from this public-facing product guide. This page describes the implementation reviewed on **6 December 2026**. Some integrations require deployment credentials or configuration, so code support does not guarantee that every option is enabled in every environment.
 
-## At a glance
+## Feature overview
 
-| What | What Ace ID supports |
+| Area | Available capabilities |
 | --- | --- |
-| Sign-in | Email and password; GitHub, Microsoft, and Discord sign-in when configured |
-| Identity | OpenID Connect sign-in and consent for connected apps |
-| Profile | Username, display name, avatar, birthday, birth year, gender, and timezone |
-| Email | Address checks, password recovery, account recovery, and optional notices |
-| Extra account safety | TOTP authenticator codes, recovery codes, and WebAuthn passkeys |
-| Devices | Trusted devices, session lists, sign-out, and QR sign-in approval |
-| Connected apps | View and remove an app's access to your account |
-| Account controls | Switch IDs, freeze or restore an ID, desktop keyboard shortcuts (`?`), and delete via `/me/configs` or `/delete-my-id` |
+| Sign-in | Email and password, GitHub, Microsoft, and Discord |
+| Standards | OAuth 2.0, OpenID Connect, discovery, scopes, consent, and Authorization Code with PKCE-compatible clients |
+| Profile | Email, username, display name, profile picture, birthday, birth year, gender, and timezone |
+| Profile pictures | Upload, URL, Gravatar, and generated DiceBear avatar options |
+| Password and email | Email verification, password changes, password reset, and recovery |
+| Multi-factor security | TOTP authenticator, WebAuthn passkeys, and one-time recovery codes |
+| Sign-in approval | Trusted devices, QR approval, and matching-number confirmation |
+| Sessions | Active-device and session visibility, individual revocation, and sign-out controls |
+| Connected identities | ID Binds for connecting and disconnecting supported social sign-in providers |
+| Connected apps | Review OIDC grants and revoke an application's access |
+| Security | Security checkup, sign-in anomaly alerts, recovery contact, and security activity |
+| Activity | Search and filter sign-in/security history; export audit history as JSON or CSV |
+| ID lifecycle | Switch IDs, freeze and restore an ID, and permanently delete an ID |
+| Preferences | Light/dark theme, language, and haptic feedback, saved per device |
+| Email notices | Optional welcome, birthday, and new-sign-in notices, plus essential security and recovery messages |
+| Privacy | Privacy policy, terms, and self-service ID deletion |
 
-## Sign in and identity
+## Create an ID and sign in
 
-### Your Ace ID account
+Create an Ace ID with an email address and password. Registration includes date-of-birth and age checks, and may require a Cloudflare Turnstile challenge when enabled by the deployment.
 
-Create an account with an email address and password. The sign-up flow checks the date of birth and age confirmation. Ace ID can send an email to verify the address. If the mail service is briefly unavailable, the account can still be created and the message can be sent later.
+Email verification confirms control of the address. Verification links are designed so that opening a link for preview does not consume it; the user confirms the action on the page.
 
-If you forget your password, use the password recovery flow. A frozen account has a separate email recovery path. Restoring it signs out other devices.
+You can sign in with:
 
-### Sign in with another service
-
-Ace ID has active sign-in flows for:
-
+- Email address and password
 - GitHub
 - Microsoft
 - Discord
+- A registered passkey
+- An authenticator code when multi-factor authentication is enabled
 
-Vercel and X are retired as sign-in providers; existing linked database rows are preserved without destructive migration.
+Vercel and X are retired sign-in providers. They are not presented as current sign-in options.
 
-These need the matching client keys and redirect settings. A flow in the source code does not mean every live deployment has switched it on. When linking accounts, Ace ID only trusts an outside email when that provider says the address is verified.
+If you forget your password, use the password-reset flow. A frozen ID has a separate email-based restore flow. Restoring a frozen ID does not silently sign it in; sign in normally afterward and complete any required security checks.
 
-### OpenID Connect
+## OpenID Connect and connected applications
 
-Apps can use Ace ID through OpenID Connect. Set up the app in [AIDC](/projects/aidc), then follow the matching [SDK guide](/projects/ace-id-sdk) to add sign-in. The SDK and provider have contract and runtime checks for their OIDC flow.
+Ace ID is an OpenID Connect identity provider built around OAuth 2.0. Applications can use the standard discovery document to find the authorization, token, UserInfo, and signing-key endpoints.
 
-## Your profile
+- **Issuer:** `https://identity.ace-base.cc`
+- **Discovery:** [OpenID configuration](https://identity.ace-base.cc/.well-known/openid-configuration)
+- **Common scopes:** `openid`, `profile`, and `email`
+- **Flow:** Authorization Code; use PKCE with S256 where supported by the client.
 
-The account pages let you manage your username, display name, avatar, date of birth, birth year, gender, and timezone. Your timezone and birthday are also used when Ace ID prepares birthday greetings.
+When an application requests access, review its consent request and the identity scopes it asks for. Connected applications can be reviewed later, and an individual grant can be revoked.
 
-## Keep your account safe
+Use [AIDC](/projects/aidc) to create and manage applications and their OAuth/OIDC clients, credentials, branding, and redirect URIs. Use the [Ace ID SDK](/projects/ace-id-sdk) for supported web, server, and mobile integrations.
 
-### Authenticator codes
+## Profile and profile pictures
 
-You can add an authenticator app that makes time-based one-time passwords (TOTP). The account flow supports setup, confirmation, replacement, recovery codes, new recovery codes, and turning MFA off after an accepted check.
+The Profile area lets you manage:
 
-Changing a security factor also revokes trusted-device status where the security flow requires it.
+- Username and display name
+- Email address and verification status
+- Birthday and birth year
+- Gender and timezone
+- Profile picture
+
+Profile pictures can be selected from a device, supplied as a URL, generated with DiceBear, or loaded through Gravatar. Upload support accepts PNG, JPEG, WebP, and GIF images, subject to deployment storage configuration and upload limits.
+
+## Sign-in protection
 
 ### Passkeys
 
-Ace ID supports WebAuthn passkeys for registration and sign-in. You can add, view, rename, and remove passkeys. Challenges are stored on the server, expire, are tied to their purpose, and can be used only once.
+Ace ID supports WebAuthn passkeys for passwordless sign-in. Passkeys can use a device's built-in authenticator, a synced passkey provider, or a compatible hardware security key. You can add, view, rename, and remove registered passkeys.
 
-The passkey checks also cover real registration and sign-in payloads, challenge expiry and replay, wrong challenge purpose, bad origin, missing user verification, duplicate credentials, counter updates, account separation, deletion, trusted-device revocation, and concurrent challenge use. These tests use a disposable PostgreSQL database and the real WebAuthn verification functions.
+### Authenticator and recovery codes
 
-### Devices and sessions
+You can configure a TOTP-compatible authenticator app. The setup flow provides a QR code and manual setup key, then asks you to confirm a current code.
 
-The Devices page shows your active sessions. You can trust or revoke a device, sign out one device, or sign out other sessions. Some sensitive actions ask you to verify your identity again.
+One-time recovery codes provide a fallback when the authenticator is unavailable. You can regenerate them and copy or download the new set. Treat recovery codes like passwords; each code is intended for one use.
 
-### QR sign-in approval
+### New-device approval
 
-A pending sign-in can show a QR code for approval from an account that is already signed in. You can review the request and approve or reject it.
+Sign-in approval can require confirmation from a device that is already trusted. The approval flow supports QR scanning and matching-number confirmation, so you can check that the sign-in request on the new device matches the request shown on the trusted device.
 
-### Connected apps
+### Trusted devices and sessions
 
-See which apps are connected to your Ace ID. You can remove an app's access. Each removal applies to the selected grant owned by your account.
+The Devices area shows active sessions and device information. You can trust or revoke devices, sign out an individual session, and sign out other sessions. Sensitive actions may require you to verify your identity again.
 
-## Account settings
+Changing important authentication factors can revoke existing trusted-device status so an old trust decision does not bypass the updated security setup.
 
-The account area has separate pages for Profile, Security, Configs, Devices, Connected Services, and Danger.
+## Security checkup and recovery contact
 
-- **Configs:** choose dark or light appearance and manage optional email notices.
-- **Devices:** review sessions and trusted devices.
-- **Connected Services:** see apps with access and remove their access.
-- **Danger & Backup Deletion:** freeze or delete your Ace ID from `/me/configs`, or use the standalone backup deletion route at `/delete-my-id`.
-- **Activity:** review, search, and filter sign-ins and security events at `/me/activity`, or export your audit log as JSON or CSV.
-- **Desktop keyboard navigation:** use `1`–`3`, `g` chords (`g p`, `g s`, `g c`, `g a`, `g d`, `g v`), arrow keys on the tab bar, and `?` for the shortcuts overlay.
-- **Freeze and restore:** freeze an account, then restore it through the email recovery flow.
+The Security Checkup brings important security signals together, including:
 
-Your appearance choice changes the page, not the server's sign-in rules.
+- Whether the email address is verified
+- Whether a passkey is configured
+- Whether an authenticator is enabled
+- Whether new-device approval is enabled
+- Whether a backup recovery contact is configured
+- The number of active sessions and remaining recovery codes
 
-## Email and birthday notes
+Ace ID can also flag sign-in anomalies based on recent security events and session activity. You can set a separate recovery email address from the primary Ace ID email address.
 
-You can verify your email and manage optional account notices. The unsubscribe link is for optional notices only. It does not turn off password resets, verification, account recovery, or important security messages.
+These checks help you review your setup; they are not a guarantee that an ID or device is risk-free.
 
-Birthday greetings are sent only when the email is verified, optional notices are on, the account is not frozen, and a birthday is saved. Ace ID checks these rules both when it queues a greeting and before it sends one.
+## ID Binds
 
-A PostgreSQL outbox keeps each person's birthday job for each year unique. Workers claim jobs safely, retry temporary failures with growing delays, and recover jobs left behind after a crash.
+ID Binds lets you connect another supported social sign-in identity while already signed in to Ace ID. You can review connected providers and disconnect one when it is no longer needed.
+
+A provider identity is linked to the current ID rather than silently replacing the current session. Ace ID prevents removal of the last usable sign-in method, and sensitive linking or unlinking actions are subject to re-authentication and request checks.
+
+Current supported social providers are GitHub, Microsoft, and Discord.
+
+## Activity and audit export
+
+The Activity area provides a chronological view of sign-in and security events. You can search and filter the history, then export the audit log as JSON or CSV.
+
+The export is intended to help you review activity associated with your ID. Keep downloaded exports private because they may contain device and security-event information.
+
+## ID settings and preferences
+
+The ID area includes Profile, Security, Configs, Devices, Connected Services, and Danger sections.
+
+- **Configs:** choose light or dark appearance, set language, toggle haptic feedback, and manage optional email notifications.
+- **Language:** English, Mandarin, and Hindi are supported; device-language matching is available. Untranslated content can remain in English.
+- **Haptics:** optional feedback for supported interactions. It respects the device's reduced-motion preference.
+- **Email notifications:** manage optional notices for welcome, birthday, and new sign-in events.
+- **ID switching:** switch between IDs available in the current browser.
+- **Freeze and restore:** freeze an ID to stop new sign-ins and remove active devices, then restore it through the email recovery flow.
+- **Delete ID:** start deletion from the Danger area or use the standalone [Delete My ID](https://identity.ace-base.cc/delete-my-id) page.
+
+Theme, language, and haptic preferences are stored per device. Changing them does not change the security policy applied to the ID.
+
+## Email and birthday messages
+
+Ace ID sends essential messages for tasks such as email verification, password reset, ID recovery, security changes, and sign-in alerts. These essential messages are separate from optional email notifications.
+
+Optional notifications include welcome, birthday, and new-device sign-in messages. Birthday greetings require a saved birthday, a verified email address, enabled optional notifications, and an ID that is not frozen.
+
+Unsubscribing from optional notices does not disable verification, password reset, recovery, or important security messages.
+
+## Freeze, restore, and delete an ID
+
+Freezing an ID is reversible. It blocks new sign-ins and removes active device sessions. Use the email restore flow to unfreeze it, then sign in again.
+
+Permanent deletion is different: it cannot be undone. The self-service deletion flow is available in the Danger section and through the standalone [Delete My ID](https://identity.ace-base.cc/delete-my-id) route.
+
+Deletion removes the ID's profile data, authentication credentials, passkeys, authenticator secrets, recovery codes, sessions, trusted devices, linked social sign-in identities, connected-app grants, email preferences, and pending verification or reset tokens. Uploaded profile imagery associated with the ID is also removed. Read the on-screen confirmation carefully before proceeding.
+
+You can also read the [Privacy Policy](https://identity.ace-base.cc/privacy) and [Terms](https://identity.ace-base.cc/terms).
 
 ## Service health
 
-- `GET /health/live` — tells whether the process is alive.
-- `GET /health/ready` — tells whether the service is ready.
-- `GET /api/health` — returns the app health response.
+These public health routes are intended for service monitoring, not user sign-in:
 
-These routes are for service checks, not user sign-in.
+- `GET /health/live` — process liveness.
+- `GET /health/ready` — service readiness.
+- `GET /api/health` — application health response.
 
-## What has been tested, and what comes next?
+## Availability notes
 
-Stage 2.3 is complete and merged into `master`. The PostgreSQL integration test at [`test/webauthn.integration.test.js`](https://github.com/aceyash-dev/ace-id/blob/master/test/webauthn.integration.test.js) runs real WebAuthn registration and sign-in checks, including challenge safety, invalid assertions, account boundaries, counters, and trusted-device changes.
+Some capabilities depend on deployment settings and external credentials. In particular, social sign-in providers, email delivery, Turnstile, and profile-picture storage may not be enabled in every environment.
 
-The next planned work is Stage 3: security maturity. That work begins with a written threat model, then reviews abuse resistance, OIDC and OAuth security, sessions and credentials, infrastructure, and outside security testing. This does not mean an independent penetration test has already taken place.
+The product guide describes user-facing capabilities. It does not publish private implementation files, internal infrastructure configuration, secrets, or deployment-only endpoints.
 
-External sign-in services also depend on live credentials and settings. Check the deployment before assuming every provider is enabled.
+## Related guides
 
-## Source and further reading
-
-- [Ace ID source code](https://github.com/aceyash-dev/ace-id)
-- [OIDC provider](https://github.com/aceyash-dev/ace-id/blob/master/src/oidc.js)
-- [Passkey code](https://github.com/aceyash-dev/ace-id/blob/master/src/passkeys.js)
-- [MFA code](https://github.com/aceyash-dev/ace-id/blob/master/src/mfa.js)
-- [Session and device code](https://github.com/aceyash-dev/ace-id/blob/master/src/session.js)
-- [Birthday email outbox](https://github.com/aceyash-dev/ace-id/blob/master/src/birthday-emails.js)
-- [CI workflow](https://github.com/aceyash-dev/ace-id/blob/master/.github/workflows/ci.yml)
-
-Wherefore trust the source over a guess: the live code and service are the final word when behaviour changes.
+- [AIDC: manage connected applications](/projects/aidc)
+- [Ace ID SDK](/projects/ace-id-sdk)
+- [Ace ID with Clerk and custom OIDC providers](/projects/ace-id-clerk)

@@ -25,7 +25,7 @@ The discovery document supplies the authorization, token, UserInfo, and signing-
 
 ## Before you begin
 
-- An Ace ID account with access to the [AIDC console](https://console.ace-base.cc/).
+- An Ace ID with access to the [AIDC console](https://console.ace-base.cc/).
 - A Clerk application, or an account on another platform that supports custom OIDC providers.
 - Access to both dashboards so you can copy the client credentials and callback URL.
 
@@ -33,7 +33,7 @@ The discovery document supplies the authorization, token, UserInfo, and signing-
 
 ### 1. Create an OAuth/OIDC client in AIDC
 
-1. Open the [AIDC console](https://console.ace-base.cc/) and sign in with your Ace ID account.
+1. Open the [AIDC console](https://console.ace-base.cc/) and sign in with your Ace ID.
 2. Create or select the application that will represent your Clerk integration.
 3. Open its OAuth/OIDC client settings and create a client.
 4. Copy the **Client ID** and **Client Secret**. Keep the secret private; do not put it in browser code or a public repository.
@@ -81,7 +81,7 @@ Ace ID returns standard OIDC identity claims. In Clerk's **Attribute mapping** s
 | Username | `preferred_username` |
 | Profile image | `picture` |
 
-Ace ID returns `email_verified` as a boolean. Map that claim instead of marking every email as verified by default. Only use a trusted provider's verified-email signal when deciding whether an account email is verified.
+Ace ID returns `email_verified` as a boolean. Map that claim instead of marking every email as verified by default. Only use a trusted provider's verified-email signal when deciding whether an ID email is verified.
 
 When the mapping is correct, enable the connection in Clerk.
 
@@ -89,7 +89,7 @@ When the mapping is correct, enable the connection in Clerk.
 
 1. Open your Clerk application's sign-in page.
 2. Choose **Ace ID** from the available sign-in methods.
-3. Sign in with an Ace ID account and review the consent screen.
+3. Sign in with an Ace ID and review the consent screen.
 4. Confirm Clerk returns to your application and creates or signs in the expected user.
 5. Check Clerk's application logs if the callback fails.
 
@@ -124,4 +124,3 @@ Use Clerk's **Custom OIDC Provider enterprise connection** when you are setting 
 - [Clerk: Add a custom OIDC provider as an enterprise connection](https://clerk.com/docs/guides/configure/auth-strategies/enterprise-connections/oidc/custom-provider)
 - [Ace ID service](https://identity.ace-base.cc/)
 - [AIDC console](https://console.ace-base.cc/)
-- [Ace ID OIDC provider source](https://github.com/aceyash-dev/ace-id/blob/master/src/oidc.js)
