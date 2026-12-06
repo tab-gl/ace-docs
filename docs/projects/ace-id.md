@@ -12,20 +12,20 @@ Ace ID is The Ace Base identity service. It lets people sign in to their account
 - **App setup:** [AIDC](/projects/aidc)
 - **App integration:** [Ace ID SDK](/projects/ace-id-sdk)
 
-This guide describes the `master` branch as checked on **26 November 2026**. Some features need outside service credentials before they can work in a deployment.
+This guide describes the `master` branch as checked on **6 December 2026**. Some features need outside service credentials before they can work in a deployment.
 
 ## At a glance
 
 | What | What Ace ID supports |
 | --- | --- |
-| Sign-in | Email and password; GitHub, Microsoft, and Vercel sign-in when configured |
+| Sign-in | Email and password; GitHub, Microsoft, and Discord sign-in when configured |
 | Identity | OpenID Connect sign-in and consent for connected apps |
 | Profile | Username, display name, avatar, birthday, birth year, gender, and timezone |
 | Email | Address checks, password recovery, account recovery, and optional notices |
 | Extra account safety | TOTP authenticator codes, recovery codes, and WebAuthn passkeys |
 | Devices | Trusted devices, session lists, sign-out, and QR sign-in approval |
 | Connected apps | View and remove an app's access to your account |
-| Account controls | Switch accounts, freeze or restore an account, and delete an account |
+| Account controls | Switch IDs, freeze or restore an ID, desktop keyboard shortcuts (`?`), and delete via `/me/configs` or `/delete-my-id` |
 
 ## Sign in and identity
 
@@ -37,11 +37,13 @@ If you forget your password, use the password recovery flow. A frozen account ha
 
 ### Sign in with another service
 
-Ace ID has sign-in flows for:
+Ace ID has active sign-in flows for:
 
 - GitHub
 - Microsoft
-- Vercel
+- Discord
+
+Vercel and X are retired as sign-in providers; existing linked database rows are preserved without destructive migration.
 
 These need the matching client keys and redirect settings. A flow in the source code does not mean every live deployment has switched it on. When linking accounts, Ace ID only trusts an outside email when that provider says the address is verified.
 
@@ -86,7 +88,9 @@ The account area has separate pages for Profile, Security, Configs, Devices, Con
 - **Configs:** choose dark or light appearance and manage optional email notices.
 - **Devices:** review sessions and trusted devices.
 - **Connected Services:** see apps with access and remove their access.
-- **Danger:** find account actions such as deletion.
+- **Danger & Backup Deletion:** freeze or delete your Ace ID from `/me/configs`, or use the standalone backup deletion route at `/delete-my-id`.
+- **Activity:** review, search, and filter sign-ins and security events at `/me/activity`, or export your audit log as JSON or CSV.
+- **Desktop keyboard navigation:** use `1`–`3`, `g` chords (`g p`, `g s`, `g c`, `g a`, `g d`, `g v`), arrow keys on the tab bar, and `?` for the shortcuts overlay.
 - **Freeze and restore:** freeze an account, then restore it through the email recovery flow.
 
 Your appearance choice changes the page, not the server's sign-in rules.

@@ -12,7 +12,7 @@
 
 ### Ace ID Identity Provider
 
-- [Ace ID provider documentation](https://docs.ace-base.cc/projects/ace-id): Current implemented identity-provider capabilities, account authentication, OpenID Connect, social sign-in, profile management, passkeys, MFA, sessions, trusted devices, QR login approval, connected applications, account controls, email preferences, and birthday-email delivery.
+- [Ace ID provider documentation](https://docs.ace-base.cc/projects/ace-id): Current implemented identity-provider capabilities, account authentication, OpenID Connect, social sign-in, profile management, passkeys, MFA, sessions, trusted devices, QR login approval, connected applications, activity logs & JSON/CSV export, ID controls (including `/delete-my-id` backup deletion), GitHub/Microsoft/Discord sign-in (Vercel and X retired), email preferences, and birthday-email delivery.
 - [Ace ID identity service](https://identity.ace-base.cc/): Identity provider service.
 - [Ace ID source](https://github.com/aceyash-dev/ace-id): Provider implementation and CI.
 - The provider overview describes features present in the inspected master branch as of 2026-11-26. Provider integrations that require external credentials depend on deployment configuration. Stage 2.3 WebAuthn PostgreSQL integration coverage is complete and merged. The broader Stage 3 threat model and security assessment remain planned work.
