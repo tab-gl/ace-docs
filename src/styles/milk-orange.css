@@ -1,0 +1,279 @@
+/*
+ * ACE-DOCS · Milk & Orange
+ * Instrument Serif for display typography, Satoshi for interface and body text.
+ * Brand palette carried forward from the VitePress theme.
+ */
+
+:root {
+  color-scheme: light;
+  --ace-milk: #f5f1e8;
+  --ace-milk-deep: #ece6da;
+  --ace-white: #fbfaf6;
+  --ace-orange: #e66f20;
+  --ace-orange-hover: #c95d16;
+  --ace-orange-soft: #f5e3d5;
+  --ace-ink: #171614;
+  --ace-ink-soft: #57534d;
+  --ace-line: #ded8cc;
+  --ace-display: "Instrument Serif", Georgia, serif;
+  --ace-sans: "Satoshi", system-ui, sans-serif;
+
+  --sl-font: var(--ace-sans);
+  --sl-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --sl-color-accent-low: #f5e3d5;
+  --sl-color-accent: #a33f02;
+  --sl-color-accent-high: #8a3400;
+  --sl-color-white: #171614;
+  --sl-color-gray-1: #292621;
+  --sl-color-gray-2: #454039;
+  --sl-color-gray-3: #6b665e;
+  --sl-color-gray-4: #a9a397;
+  --sl-color-gray-5: #d6d0c5;
+  --sl-color-gray-6: #ece6da;
+  --sl-color-black: #fbfaf6;
+  --sl-color-bg: var(--ace-milk);
+  --sl-color-bg-nav: rgb(245 241 232 / 88%);
+  --sl-color-bg-sidebar: var(--ace-milk);
+  --sl-color-text: var(--ace-ink);
+  --sl-color-text-accent: var(--ace-orange-hover);
+  --sl-color-hairline: var(--ace-line);
+  --sl-color-hairline-light: #e9e4da;
+  --sl-color-hairline-shade: #d8d1c5;
+  --sl-color-backdrop-overlay: rgb(23 22 20 / 55%);
+  --sl-content-width: 52rem;
+  --sl-nav-height: 4.25rem;
+  --sl-sidebar-width: 18rem;
+  --sl-nav-pad-x: 1.5rem;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ace-milk: #151412;
+  --ace-milk-deep: #1b1917;
+  --ace-white: #211f1c;
+  --ace-orange: #f18436;
+  --ace-orange-hover: #ff9650;
+  --ace-orange-soft: #38271c;
+  --ace-ink: #f1eee7;
+  --ace-ink-soft: #bcb6ab;
+  --ace-line: #302d28;
+
+  --sl-color-accent-low: #38271c;
+  --sl-color-accent: #f18436;
+  --sl-color-accent-high: #ffb27c;
+  --sl-color-white: #f1eee7;
+  --sl-color-gray-1: #e5dfd4;
+  --sl-color-gray-2: #bcb6ab;
+  --sl-color-gray-3: #928b80;
+  --sl-color-gray-4: #6e685f;
+  --sl-color-gray-5: #454039;
+  --sl-color-gray-6: #302d28;
+  --sl-color-black: #151412;
+  --sl-color-bg: #151412;
+  --sl-color-bg-nav: rgb(21 20 18 / 88%);
+  --sl-color-bg-sidebar: #151412;
+  --sl-color-text: #f1eee7;
+  --sl-color-text-accent: #f18436;
+  --sl-color-hairline: #302d28;
+  --sl-color-hairline-light: #282521;
+  --sl-color-hairline-shade: #403a32;
+}
+
+html,
+body {
+  font-family: var(--ace-sans);
+  background: var(--ace-milk);
+  color: var(--ace-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  scroll-behavior: smooth;
+}
+
+h1,
+h2,
+h3,
+h4,
+.hero h1,
+.site-title {
+  font-family: var(--ace-display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.hero h1 {
+  max-width: 12ch;
+  font-size: clamp(3.4rem, 9vw, 6.4rem);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+}
+
+.hero .tagline {
+  max-width: 42rem;
+  color: var(--ace-ink-soft);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.65;
+}
+
+.site-title {
+  font-family: var(--ace-sans);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+header.header {
+  border-bottom: 1px solid var(--ace-line);
+  backdrop-filter: blur(16px);
+}
+
+starlight-menu-button button,
+starlight-theme-select button,
+starlight-search button {
+  border-radius: 0.65rem;
+}
+
+a {
+  text-underline-offset: 3px;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+a:hover {
+  color: var(--ace-orange-hover);
+}
+
+.sidebar-content a[aria-current="page"] {
+  color: var(--ace-orange-hover);
+  background: var(--ace-orange-soft);
+  border-radius: 0.55rem;
+  font-weight: 700;
+}
+
+.sl-markdown-content {
+  padding-bottom: 5rem;
+}
+
+.sl-markdown-content h1 {
+  font-size: clamp(2.8rem, 6vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.sl-markdown-content h2 {
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ace-line);
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.sl-markdown-content h3 {
+  margin-top: 2.4rem;
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+
+.sl-markdown-content p {
+  color: var(--ace-ink-soft);
+  line-height: 1.8;
+}
+
+.sl-markdown-content strong {
+  color: var(--ace-ink);
+  font-weight: 700;
+}
+
+.sl-markdown-content blockquote {
+  border-inline-start: 3px solid var(--ace-orange);
+  border-radius: 0 0.65rem 0.65rem 0;
+  background: var(--ace-orange-soft);
+  color: var(--ace-ink-soft);
+}
+
+.sl-markdown-content table {
+  display: table;
+  width: 100%;
+  border: 1px solid var(--ace-line);
+  border-radius: 0.7rem;
+  overflow: hidden;
+}
+
+.sl-markdown-content th {
+  background: var(--ace-milk-deep);
+  color: var(--ace-ink);
+  font-weight: 700;
+}
+
+.sl-markdown-content td,
+.sl-markdown-content th {
+  border-color: var(--ace-line);
+}
+
+.expressive-code .frame {
+  border: 1px solid var(--ace-line);
+  border-radius: 0.8rem;
+  box-shadow: 0 10px 30px rgb(23 22 20 / 5%);
+}
+
+.expressive-code pre {
+  font-size: 0.9rem;
+}
+
+.card {
+  border-color: var(--ace-line);
+  border-radius: 0.8rem;
+  background: var(--ace-white);
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.card:hover {
+  border-color: var(--ace-orange);
+  transform: translateY(-2px);
+}
+
+.pagination-links a {
+  border-color: var(--ace-line);
+  border-radius: 0.8rem;
+  background: var(--ace-white);
+}
+
+.pagination-links a:hover {
+  border-color: var(--ace-orange);
+  background: var(--ace-orange-soft);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ace-orange);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--ace-ink);
+  background: var(--ace-orange-soft);
+}
+
+@media (max-width: 50rem) {
+  :root {
+    --sl-nav-pad-x: 1rem;
+    --sl-sidebar-width: 17rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 14vw, 4.8rem);
+  }
+
+  .sl-markdown-content h2 {
+    margin-top: 2.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
