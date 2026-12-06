@@ -4,11 +4,11 @@ The central technical documentation portal for The Ace Base.
 
 ## Stack
 
-- [Astro](https://astro.build/)
-- [Starlight](https://starlight.astro.build/)
-- Markdown content
-- Custom Milk & Orange design system
-- Instrument Serif display typography and Satoshi interface typography
+- [Next.js](https://nextjs.org/) (static export)
+- [Fumadocs](https://fumadocs.dev/) (`fumadocs-core`, `fumadocs-ui`, `fumadocs-mdx`)
+- Markdown and MDX content in `docs/`, the canonical source
+- Milk & Orange design tokens in `app/global.css`
+- Instrument Serif (self-hosted via `@fontsource`) and Satoshi (Fontshare)
 
 ## Development
 
@@ -22,33 +22,29 @@ npm run dev
 ## Validation and production build
 
 ```sh
-npm test
-npm run build
-npm run preview
+npm test          # content and link checks
+npm run typecheck # Fumadocs source generation + TypeScript
+npm run build     # static site in out/
+npm start         # serve the production build locally
 ```
-
-The static site is generated in `dist/`.
 
 ## Content architecture
 
-The existing `docs/` directory remains the canonical source of Markdown content. Starlight loads it through Astro's content collection loader, so existing project guides and URLs do not need to be duplicated or moved.
-
-- `docs/index.md`: portal landing page
+- `docs/index.mdx`: landing page with project cards
 - `docs/about.md`: organization information
-- `docs/projects.md`: project directory
-- `docs/projects/typace.md` and `docs/projects/typace-api.md`: Typace
-- `docs/projects/ace-id-sdk.md` and its platform guides: Ace ID SDK
-- `src/content.config.js`: Starlight content collection
-- `src/styles/milk-orange.css`: shared design system
-- `astro.config.mjs`: site, navigation, metadata, and Starlight configuration
+- `docs/projects/index.md`: project directory (`/projects`)
+- `docs/projects/**`: product guides, grouped by folder
+- `source.config.ts`: Fumadocs collection (points at `docs/`)
+- `lib/source.ts`: Fumadocs page source and routing
+- `app/(docs)/`: docs layout and catch-all page route
+- `app/layout.config.tsx`: navigation title and links
+- `public/`: icon, `robots.txt`, `llms.txt`
 
 ## Deployment
 
-This is a static Astro site. Use:
+Static export. Use:
 
 - Build command: `npm run build`
-- Output directory: `dist`
+- Output directory: `out`
 
-The project is intentionally hosting-neutral. See Astro's deployment guide for Cloudflare, Vercel, Netlify, GitHub Pages, and other static hosts:
-
-https://docs.astro.build/en/guides/deploy/
+The build is hosting-neutral; any static host works.

@@ -25,7 +25,7 @@ Ace ID is the identity service behind sign-in for connected apps. It supports em
 
 AIDC is the web console for apps connected to Ace ID. Use it to set up OAuth and OpenID Connect clients, redirect URLs, credentials, app branding, and activity.
 
-- **Guide:** [/projects/aidc](/projects/aidc)
+- **Guide:** coming soon
 - **Console:** https://console.ace-base.cc
 - **Source:** [GitHub](https://github.com/tab-gl/AIDC)
 - **State:** Active
@@ -57,7 +57,7 @@ The Ace ID SDK gives apps a ready path to sign in with Ace ID. Guides cover Java
 
 The Ace ID CLI lets you sign in, manage apps and OAuth clients, and connect a local project from the command line. It is built with Rust and has ready-made downloads for Windows, macOS, Linux, and Android through Termux.
 
-- **Guide:** [/projects/aid-cli](/projects/aid-cli)
+- **Guide:** coming soon
 - **Source:** [GitHub](https://github.com/tab-gl/aid-cli/tree/v2-rust)
 - **Downloads:** [Version 2.0.0](https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0)
 - **State:** Version 2.0.0 released

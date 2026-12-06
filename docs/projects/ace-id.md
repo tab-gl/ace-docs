@@ -8,7 +8,7 @@ description: "Complete guide to Ace ID identity, sign-in, OpenID Connect, passke
 Ace ID is The Ace Base identity service. It gives people one identity for signing in to connected applications and lets those applications use Ace ID through OpenID Connect (OIDC).
 
 - **Service:** [identity.ace-base.cc](https://identity.ace-base.cc)
-- **App management:** [AIDC](/projects/aidc)
+- **App management:** AIDC (https://console.ace-base.cc)
 - **Developer integration:** [Ace ID SDK](/projects/ace-id-sdk)
 - **Custom OIDC provider setup:** [Ace ID with Clerk](/projects/ace-id-clerk)
 
@@ -65,7 +65,7 @@ Ace ID is an OpenID Connect identity provider built around OAuth 2.0. Applicatio
 
 When an application requests access, review its consent request and the identity scopes it asks for. Connected applications can be reviewed later, and an individual grant can be revoked.
 
-Use [AIDC](/projects/aidc) to create and manage applications and their OAuth/OIDC clients, credentials, branding, and redirect URIs. Use the [Ace ID SDK](/projects/ace-id-sdk) for supported web, server, and mobile integrations.
+Use AIDC (https://console.ace-base.cc) to create and manage applications and their OAuth/OIDC clients, credentials, branding, and redirect URIs. Use the [Ace ID SDK](/projects/ace-id-sdk) for supported web, server, and mobile integrations.
 
 ## Profile and profile pictures
 
@@ -179,6 +179,6 @@ The product guide describes user-facing capabilities. It does not publish privat
 
 ## Related guides
 
-- [AIDC: manage connected applications](/projects/aidc)
+- AIDC: manage connected applications (https://console.ace-base.cc)
 - [Ace ID SDK](/projects/ace-id-sdk)
 - [Ace ID with Clerk and custom OIDC providers](/projects/ace-id-clerk)

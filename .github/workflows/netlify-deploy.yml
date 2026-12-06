@@ -33,7 +33,7 @@ jobs:
         run: npm run build
 
       - name: Deploy to Netlify
-        run: npx --yes netlify-cli@latest deploy --dir=dist --prod --message="GitHub Actions: ${GITHUB_SHA}"
+        run: npx --yes netlify-cli@latest deploy --dir=out --prod --message="GitHub Actions: ${GITHUB_SHA}"
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
