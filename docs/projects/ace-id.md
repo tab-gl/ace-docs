@@ -139,6 +139,7 @@ The ID area includes Profile, Security, Configs, Devices, Connected Services, an
 - **Haptics:** optional feedback for supported interactions. It respects the device's reduced-motion preference.
 - **Email notifications:** manage optional notices for welcome, birthday, and new sign-in events.
 - **ID switching:** switch between IDs available in the current browser.
+- **Desktop keyboard navigation:** use `1`–`3`, `g` navigation chords (`g p`, `g s`, `g c`, `g a`, `g d`, `g v`), arrow keys on the tab bar, and `?` to open the shortcuts overlay.
 - **Freeze and restore:** freeze an ID to stop new sign-ins and remove active devices, then restore it through the email recovery flow.
 - **Delete ID:** start deletion from the Danger area or use the standalone [Delete My ID](https://identity.ace-base.cc/delete-my-id) page.
 
