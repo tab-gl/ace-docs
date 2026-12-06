@@ -1,36 +1,18 @@
 ---
-layout: home
 title: "The Ace Base Documentation"
 description: "Clear guides to The Ace Base, its projects, and the tools behind them."
+template: splash
 
 hero:
-  name: "The Ace Base"
-  text: "Documentation"
-  tagline: "Where Better Begins"
+  title: "The Ace Base"
+  tagline: "Documentation · Where Better Begins"
   actions:
-    - theme: brand
-      text: Explore the projects
+    - text: "Explore the projects"
       link: /projects
-    - theme: alt
-      text: About us
+      variant: primary
+    - text: "About us"
       link: /about
-
-features:
-  - title: "Ace ID"
-    details: "One home for sign-in, ID security, passkeys, and connected apps."
-    link: /projects/ace-id
-  - title: "AIDC"
-    details: "Manage the apps that use Ace ID and their sign-in settings."
-    link: /projects/aidc
-  - title: "Ace ID SDK"
-    details: "Add Ace ID sign-in to web, server, and mobile apps."
-    link: /projects/ace-id-sdk
-  - title: "Typace"
-    details: "Find fonts and bring them to your websites and apps."
-    link: /projects/typace
-  - title: "Projects"
-    details: "Meet the tools and services built by The Ace Base."
-    link: /projects
+      variant: minimal
 ---
 
 ## Welcome, and wherefore begin?
