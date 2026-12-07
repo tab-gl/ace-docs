@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-07T09:13:11.278Z",
+  "generatedAt": "2026-12-07T09:14:59.175Z",
   "site": "https://docs.ace-base.cc",
   "pages": [
     {
@@ -10,8 +10,8 @@
     },
     {
       "path": "/for-ai-tools",
-      "title": "Tools for AI assistants | The Ace Base Documentation",
-      "description": "How to read The Ace Base documentation with AI tools: llms.txt, llms-full.txt, per-page Markdown, the Ask TAB assistant and the ace-docs MCP server."
+      "title": "AI tools and MCP server",
+      "description": "The ace-docs MCP server URL is https://docs.ace-base.cc/mcp. Read The Ace Base docs with AI tools: MCP, llms.txt, llms-full.txt, per-page Markdown and Ask TAB."
     },
     {
       "path": "/",
@@ -248,19 +248,19 @@
       "id": "/for-ai-tools#0",
       "path": "/for-ai-tools",
       "url": "https://docs.ace-base.cc/for-ai-tools",
-      "title": "Tools for AI assistants | The Ace Base Documentation",
-      "description": "How to read The Ace Base documentation with AI tools: llms.txt, llms-full.txt, per-page Markdown, the Ask TAB assistant and the ace-docs MCP server.",
-      "heading": "Tools for AI assistants",
+      "title": "AI tools and MCP server",
+      "description": "The ace-docs MCP server URL is https://docs.ace-base.cc/mcp. Read The Ace Base docs with AI tools: MCP, llms.txt, llms-full.txt, per-page Markdown and Ask TAB.",
+      "heading": "AI tools and MCP server",
       "anchor": "",
       "level": 1,
-      "text": "These docs are written for people and for AI tools. Pick the option that fits your setup.\n\n| Option | Use it when | Where |\n| --- | --- | --- |\n| llms.txt | You want a short, linked index of the docs | docs.ace-base.cc/llms.txt |\n| llms-full.txt | You want the whole documentation in one file | docs.ace-base.cc/llms-full.txt |\n| Markdown per page | You want one page as source | Add .md to any page URL, for example /projects/aidc.md |\n| Ask TAB | You want answers on the site, with links to sources | The button in the bottom-right corner of every page |\n| ace-docs MCP server | Your AI client supports the Model Context Protocol | See MCP server below |"
+      "text": "The ace-docs MCP server for The Ace Base documentation is at https://docs.ace-base.cc/mcp. It uses Streamable HTTP, needs no API key or login, and is read-only.\n\nThese docs are written for people and for AI tools. Pick the option that fits your setup.\n\n| Option | Use it when | Where |\n| --- | --- | --- |\n| llms.txt | You want a short, linked index of the docs | docs.ace-base.cc/llms.txt |\n| llms-full.txt | You want the whole documentation in one file | docs.ace-base.cc/llms-full.txt |\n| Markdown per page | You want one page as source | Add .md to any page URL, for example /projects/aidc.md |\n| Ask TAB | You want answers on the site, with links to sources | The button in the bottom-right corner of every page |\n| ace-docs MCP server | Your AI client supports the Model Context Protocol | https://docs.ace-base.cc/mcp, see MCP server below |"
     },
     {
       "id": "/for-ai-tools#1",
       "path": "/for-ai-tools",
       "url": "https://docs.ace-base.cc/for-ai-tools#ask-tab",
-      "title": "Tools for AI assistants | The Ace Base Documentation",
-      "description": "How to read The Ace Base documentation with AI tools: llms.txt, llms-full.txt, per-page Markdown, the Ask TAB assistant and the ace-docs MCP server.",
+      "title": "AI tools and MCP server",
+      "description": "The ace-docs MCP server URL is https://docs.ace-base.cc/mcp. Read The Ace Base docs with AI tools: MCP, llms.txt, llms-full.txt, per-page Markdown and Ask TAB.",
       "heading": "Ask TAB",
       "anchor": "#ask-tab",
       "level": 2,
@@ -270,8 +270,8 @@
       "id": "/for-ai-tools#2",
       "path": "/for-ai-tools",
       "url": "https://docs.ace-base.cc/for-ai-tools#mcp-server",
-      "title": "Tools for AI assistants | The Ace Base Documentation",
-      "description": "How to read The Ace Base documentation with AI tools: llms.txt, llms-full.txt, per-page Markdown, the Ask TAB assistant and the ace-docs MCP server.",
+      "title": "AI tools and MCP server",
+      "description": "The ace-docs MCP server URL is https://docs.ace-base.cc/mcp. Read The Ace Base docs with AI tools: MCP, llms.txt, llms-full.txt, per-page Markdown and Ask TAB.",
       "heading": "MCP server",
       "anchor": "#mcp-server",
       "level": 2,
@@ -281,8 +281,8 @@
       "id": "/for-ai-tools#3",
       "path": "/for-ai-tools",
       "url": "https://docs.ace-base.cc/for-ai-tools#tools",
-      "title": "Tools for AI assistants | The Ace Base Documentation",
-      "description": "How to read The Ace Base documentation with AI tools: llms.txt, llms-full.txt, per-page Markdown, the Ask TAB assistant and the ace-docs MCP server.",
+      "title": "AI tools and MCP server",
+      "description": "The ace-docs MCP server URL is https://docs.ace-base.cc/mcp. Read The Ace Base docs with AI tools: MCP, llms.txt, llms-full.txt, per-page Markdown and Ask TAB.",
       "heading": "Tools",
       "anchor": "#tools",
       "level": 3,
@@ -292,8 +292,8 @@
       "id": "/for-ai-tools#4",
       "path": "/for-ai-tools",
       "url": "https://docs.ace-base.cc/for-ai-tools#run-it-locally-stdio",
-      "title": "Tools for AI assistants | The Ace Base Documentation",
-      "description": "How to read The Ace Base documentation with AI tools: llms.txt, llms-full.txt, per-page Markdown, the Ask TAB assistant and the ace-docs MCP server.",
+      "title": "AI tools and MCP server",
+      "description": "The ace-docs MCP server URL is https://docs.ace-base.cc/mcp. Read The Ace Base docs with AI tools: MCP, llms.txt, llms-full.txt, per-page Markdown and Ask TAB.",
       "heading": "Run it locally (stdio)",
       "anchor": "#run-it-locally-stdio",
       "level": 3,
@@ -303,12 +303,45 @@
       "id": "/for-ai-tools#5",
       "path": "/for-ai-tools",
       "url": "https://docs.ace-base.cc/for-ai-tools#run-it-over-http",
-      "title": "Tools for AI assistants | The Ace Base Documentation",
-      "description": "How to read The Ace Base documentation with AI tools: llms.txt, llms-full.txt, per-page Markdown, the Ask TAB assistant and the ace-docs MCP server.",
+      "title": "AI tools and MCP server",
+      "description": "The ace-docs MCP server URL is https://docs.ace-base.cc/mcp. Read The Ace Base docs with AI tools: MCP, llms.txt, llms-full.txt, per-page Markdown and Ask TAB.",
       "heading": "Run it over HTTP",
       "anchor": "#run-it-over-http",
       "level": 3,
       "text": "The hosted MCP server is at https://docs.ace-base.cc/mcp (Streamable HTTP, stateless, no authentication, because the content is public). The same endpoint runs locally with start:http.\n\n```bash\ncd mcp/ace-docs-mcp\nnpm ci\nnpm run start:http\n```\n\n- Default address: http://0.0.0.0:3000/mcp. Set PORT and HOST to change it.\n- Health check: GET /healthz returns the number of pages loaded.\n- Requests are limited to 1 MB.\n- Set ACE_DOCS_DIR to read a different copy of the docs.\n\nPoint an HTTP-capable client at your server's URL:\n\n```json\n{\n  \"mcpServers\": {\n    \"ace-docs\": {\n      \"type\": \"http\",\n      \"url\": \"https://docs.ace-base.cc/mcp\"\n    }\n  }\n}\n```\n\nThe docs are loaded once at startup, so restart the server after the docs change."
+    },
+    {
+      "id": "/for-ai-tools#6",
+      "path": "/for-ai-tools",
+      "url": "https://docs.ace-base.cc/for-ai-tools#what-is-the-url-of-the-ace-docs-mcp-server",
+      "title": "AI tools and MCP server",
+      "description": "The ace-docs MCP server URL is https://docs.ace-base.cc/mcp. Read The Ace Base docs with AI tools: MCP, llms.txt, llms-full.txt, per-page Markdown and Ask TAB.",
+      "heading": "What is the URL of the ace-docs MCP server?",
+      "anchor": "#what-is-the-url-of-the-ace-docs-mcp-server",
+      "level": 3,
+      "text": "It is https://docs.ace-base.cc/mcp. The endpoint uses Streamable HTTP, requires no authentication, and exposes three read-only tools: list_docs, get_doc and search_docs."
+    },
+    {
+      "id": "/for-ai-tools#7",
+      "path": "/for-ai-tools",
+      "url": "https://docs.ace-base.cc/for-ai-tools#does-the-mcp-server-need-an-api-key",
+      "title": "AI tools and MCP server",
+      "description": "The ace-docs MCP server URL is https://docs.ace-base.cc/mcp. Read The Ace Base docs with AI tools: MCP, llms.txt, llms-full.txt, per-page Markdown and Ask TAB.",
+      "heading": "Does the MCP server need an API key?",
+      "anchor": "#does-the-mcp-server-need-an-api-key",
+      "level": 3,
+      "text": "No. The documentation is public, so the MCP server is open. Run it locally with npm run start:http if you want a copy on your own machine."
+    },
+    {
+      "id": "/for-ai-tools#8",
+      "path": "/for-ai-tools",
+      "url": "https://docs.ace-base.cc/for-ai-tools#where-can-ai-assistants-read-the-whole-documentation",
+      "title": "AI tools and MCP server",
+      "description": "The ace-docs MCP server URL is https://docs.ace-base.cc/mcp. Read The Ace Base docs with AI tools: MCP, llms.txt, llms-full.txt, per-page Markdown and Ask TAB.",
+      "heading": "Where can AI assistants read the whole documentation?",
+      "anchor": "#where-can-ai-assistants-read-the-whole-documentation",
+      "level": 3,
+      "text": "Use llms-full.txt for the complete documentation as one Markdown file, or llms.txt for a short linked index. Every page is also available as Markdown by adding .md to its URL."
     },
     {
       "id": "/#0",
