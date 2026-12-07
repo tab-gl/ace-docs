@@ -1,12 +1,17 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-07T01:20:04.595Z",
+  "generatedAt": "2026-12-07T01:56:43.234Z",
   "site": "https://docs.ace-base.cc",
   "pages": [
     {
       "path": "/about",
       "title": "About The Ace Base",
       "description": "Meet The Ace Base, learn what it builds, and find its projects and source code."
+    },
+    {
+      "path": "/for-ai-tools",
+      "title": "Tools for AI assistants | The Ace Base Documentation",
+      "description": "How to read The Ace Base documentation with AI tools: llms.txt, llms-full.txt, per-page Markdown, the Ask TAB assistant and the ace-docs MCP server."
     },
     {
       "path": "/",
@@ -238,6 +243,72 @@
       "anchor": "#is-every-project-ready-for-production",
       "level": 3,
       "text": "No. Each project has its own level of maturity. Check its guide, releases, and deployment before relying on it for important work.\n\nAnd that is the tale so far. The work continues."
+    },
+    {
+      "id": "/for-ai-tools#0",
+      "path": "/for-ai-tools",
+      "url": "https://docs.ace-base.cc/for-ai-tools",
+      "title": "Tools for AI assistants | The Ace Base Documentation",
+      "description": "How to read The Ace Base documentation with AI tools: llms.txt, llms-full.txt, per-page Markdown, the Ask TAB assistant and the ace-docs MCP server.",
+      "heading": "Tools for AI assistants",
+      "anchor": "",
+      "level": 1,
+      "text": "These docs are written for people and for AI tools. Pick the option that fits your setup.\n\n| Option | Use it when | Where |\n| --- | --- | --- |\n| llms.txt | You want a short, linked index of the docs | docs.ace-base.cc/llms.txt |\n| llms-full.txt | You want the whole documentation in one file | docs.ace-base.cc/llms-full.txt |\n| Markdown per page | You want one page as source | Add .md to any page URL, for example /projects/aidc.md |\n| Ask TAB | You want answers on the site, with links to sources | The button in the bottom-right corner of every page |\n| ace-docs MCP server | Your AI client supports the Model Context Protocol | See MCP server below |"
+    },
+    {
+      "id": "/for-ai-tools#1",
+      "path": "/for-ai-tools",
+      "url": "https://docs.ace-base.cc/for-ai-tools#ask-tab",
+      "title": "Tools for AI assistants | The Ace Base Documentation",
+      "description": "How to read The Ace Base documentation with AI tools: llms.txt, llms-full.txt, per-page Markdown, the Ask TAB assistant and the ace-docs MCP server.",
+      "heading": "Ask TAB",
+      "anchor": "#ask-tab",
+      "level": 2,
+      "text": "Ask TAB answers questions using only the text of these pages. Each answer links to the sections it used.\n\n- Docs-only mode (default): Ask TAB quotes the best-matching sections. It doesn't generate text.\n- Model mode: when the site is configured with a model provider, Ask TAB writes an answer from the retrieved sections and cites them by number.\n- Questions are sent to the configured provider only when model mode is on. Don't include secrets in a question.\n- Ask TAB only works in a browser on docs.ace-base.cc. It limits each visitor to 20 questions per 10 minutes.\n- If the answer is missing, the docs don't cover it. Check the project page, or contact hello@ace-base.cc."
+    },
+    {
+      "id": "/for-ai-tools#2",
+      "path": "/for-ai-tools",
+      "url": "https://docs.ace-base.cc/for-ai-tools#mcp-server",
+      "title": "Tools for AI assistants | The Ace Base Documentation",
+      "description": "How to read The Ace Base documentation with AI tools: llms.txt, llms-full.txt, per-page Markdown, the Ask TAB assistant and the ace-docs MCP server.",
+      "heading": "MCP server",
+      "anchor": "#mcp-server",
+      "level": 2,
+      "text": "ace-docs-mcp gives an AI client read-only access to the documentation. It reads the Markdown in docs/ and doesn't need an API key."
+    },
+    {
+      "id": "/for-ai-tools#3",
+      "path": "/for-ai-tools",
+      "url": "https://docs.ace-base.cc/for-ai-tools#tools",
+      "title": "Tools for AI assistants | The Ace Base Documentation",
+      "description": "How to read The Ace Base documentation with AI tools: llms.txt, llms-full.txt, per-page Markdown, the Ask TAB assistant and the ace-docs MCP server.",
+      "heading": "Tools",
+      "anchor": "#tools",
+      "level": 3,
+      "text": "| Tool | Input | Returns |\n| --- | --- | --- |\n| list_docs | none | Every page: title, path, URL, description |\n| get_doc | path, such as projects/aidc, a path ending in .md, or a full docs URL | The raw Markdown of one page |\n| search_docs | query, optional limit (1–20, default 5) | The best matches, with URL and a snippet |"
+    },
+    {
+      "id": "/for-ai-tools#4",
+      "path": "/for-ai-tools",
+      "url": "https://docs.ace-base.cc/for-ai-tools#run-it-locally-stdio",
+      "title": "Tools for AI assistants | The Ace Base Documentation",
+      "description": "How to read The Ace Base documentation with AI tools: llms.txt, llms-full.txt, per-page Markdown, the Ask TAB assistant and the ace-docs MCP server.",
+      "heading": "Run it locally (stdio)",
+      "anchor": "#run-it-locally-stdio",
+      "level": 3,
+      "text": "Clone the repository, then run:\n\n```bash\ncd mcp/ace-docs-mcp\nnpm ci\nnpm start\n```\n\nAdd it to a client that uses stdio. For Claude Code, put this in the project's .mcp.json:\n\n```json\n{\n  \"mcpServers\": {\n    \"ace-docs\": {\n      \"command\": \"node\",\n      \"args\": [\"mcp/ace-docs-mcp/src/index.js\"]\n    }\n  }\n}\n```"
+    },
+    {
+      "id": "/for-ai-tools#5",
+      "path": "/for-ai-tools",
+      "url": "https://docs.ace-base.cc/for-ai-tools#run-it-over-http",
+      "title": "Tools for AI assistants | The Ace Base Documentation",
+      "description": "How to read The Ace Base documentation with AI tools: llms.txt, llms-full.txt, per-page Markdown, the Ask TAB assistant and the ace-docs MCP server.",
+      "heading": "Run it over HTTP",
+      "anchor": "#run-it-over-http",
+      "level": 3,
+      "text": "The HTTP server uses Streamable HTTP at /mcp. It has no authentication, because the content is public.\n\n```bash\ncd mcp/ace-docs-mcp\nnpm ci\nnpm run start:http\n```\n\n- Default address: http://0.0.0.0:3000/mcp. Set PORT and HOST to change it.\n- Health check: GET /healthz returns the number of pages loaded.\n- Requests are limited to 1 MB.\n- Set ACE_DOCS_DIR to read a different copy of the docs.\n\nPoint an HTTP-capable client at your server's URL:\n\n```json\n{\n  \"mcpServers\": {\n    \"ace-docs\": {\n      \"type\": \"http\",\n      \"url\": \"https://your-host.example/mcp\"\n    }\n  }\n}\n```\n\nThe docs are loaded once at startup, so restart the server after the docs change."
     },
     {
       "id": "/#0",
