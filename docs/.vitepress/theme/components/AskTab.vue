@@ -268,6 +268,7 @@ refreshSuggestions();
 </script>
 
 <template>
+  <div class="ask-tab">
   <DialogRoot :open="open" :modal="false" @update:open="open = $event">
     <DialogTrigger as-child>
       <button
@@ -376,4 +377,5 @@ refreshSuggestions();
       </DialogContent>
     </DialogPortal>
   </DialogRoot>
+  </div>
 </template>

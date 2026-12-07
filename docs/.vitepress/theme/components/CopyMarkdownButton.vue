@@ -1,28 +1,30 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from "vue";
 import { useRoute } from "vitepress";
 
-// Mobile copies are teleported into VitePress's "On this page" dropdown, the
-// only place on small screens where the page outline is shown.
+// Mobile copies are teleported into the open "On this page" menu. The menu's
+// .items panel only exists while it is open, so the target is tracked and the
+// button appears and disappears with it.
 const props = defineProps({ mobile: { type: Boolean, default: false } });
-const MOBILE_TARGET = ".VPLocalNavOutlineDropdown";
-const mobileTarget = ref(null);
+const MOBILE_TARGET = ".VPLocalNavOutlineDropdown .items";
+const mobileTarget = shallowRef(null);
+let observer = null;
 
-function findMobileTarget() {
-  mobileTarget.value = document.querySelector(MOBILE_TARGET) ? MOBILE_TARGET : null;
+function syncMobileTarget() {
+  const el = document.querySelector(MOBILE_TARGET);
+  if (mobileTarget.value !== el) mobileTarget.value = el;
 }
 
 onMounted(() => {
-  if (props.mobile) nextTick(findMobileTarget);
+  if (!props.mobile) return;
+  observer = new MutationObserver(syncMobileTarget);
+  observer.observe(document.querySelector(".VPLocalNav") || document.body, { childList: true, subtree: true });
+  syncMobileTarget();
 });
 
+onBeforeUnmount(() => observer?.disconnect());
+
 const route = useRoute();
-watch(
-  () => route.path,
-  () => {
-    if (props.mobile) nextTick(findMobileTarget);
-  }
-);
 const state = ref("idle");
 let resetTimer = null;
 
