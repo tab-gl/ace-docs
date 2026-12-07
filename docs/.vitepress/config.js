@@ -111,7 +111,8 @@ export default defineConfig({
         text: "Introduction",
         items: [
           { text: "About The Ace Base", link: DOCS_PATHS.about },
-          { text: "Projects Overview", link: DOCS_PATHS.projects }
+          { text: "Projects Overview", link: DOCS_PATHS.projects },
+          { text: "Tools for AI assistants", link: "/for-ai-tools" }
         ]
       },
       {
