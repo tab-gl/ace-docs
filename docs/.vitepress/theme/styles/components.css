@@ -239,8 +239,32 @@ div[class*='language-'] > button.copy:hover {
 /*  Copy Markdown button (doc pages)                                          */
 .copy-markdown {
   display: flex;
-  justify-content: flex-end;
-  margin: 0 0 1rem;
+  margin: 0;
+}
+
+/* Under the desktop outline (right column) */
+.copy-markdown--desktop {
+  justify-content: flex-start;
+  margin: 12px 0 0;
+  padding: 0 36px;
+}
+
+/* Under the mobile "On this page" control */
+.copy-markdown--mobile {
+  justify-content: flex-start;
+  margin: 8px 0 0;
+}
+
+@media (max-width: 959px) {
+  .copy-markdown--desktop {
+    display: none;
+  }
+}
+
+@media (min-width: 960px) {
+  .copy-markdown--mobile {
+    display: none;
+  }
 }
 
 .copy-markdown__button {
@@ -293,8 +317,4 @@ div[class*='language-'] > button.copy:hover {
   border: 0;
 }
 
-@media (max-width: 640px) {
-  .copy-markdown {
-    margin-inline: 16px;
-  }
-}
+

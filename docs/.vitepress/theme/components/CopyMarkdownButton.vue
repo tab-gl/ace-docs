@@ -1,8 +1,28 @@
 <script setup>
-import { computed, onBeforeUnmount, ref } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute } from "vitepress";
 
+// Mobile copies are teleported into VitePress's "On this page" dropdown, the
+// only place on small screens where the page outline is shown.
+const props = defineProps({ mobile: { type: Boolean, default: false } });
+const MOBILE_TARGET = ".VPLocalNavOutlineDropdown";
+const mobileTarget = ref(null);
+
+function findMobileTarget() {
+  mobileTarget.value = document.querySelector(MOBILE_TARGET) ? MOBILE_TARGET : null;
+}
+
+onMounted(() => {
+  if (props.mobile) nextTick(findMobileTarget);
+});
+
 const route = useRoute();
+watch(
+  () => route.path,
+  () => {
+    if (props.mobile) nextTick(findMobileTarget);
+  }
+);
 const state = ref("idle");
 let resetTimer = null;
 
@@ -70,7 +90,26 @@ onBeforeUnmount(() => clearTimeout(resetTimer));
 </script>
 
 <template>
-  <div class="copy-markdown">
+  <Teleport v-if="mobile" :to="mobileTarget" :disabled="!mobileTarget">
+    <div v-if="mobileTarget" class="copy-markdown copy-markdown--mobile">
+      <button
+        type="button"
+        class="copy-markdown__button"
+        :class="`is-${state}`"
+        :aria-busy="state === 'loading'"
+        :disabled="state === 'loading'"
+        @click="copyMarkdown"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </svg>
+        <span>{{ label }}</span>
+      </button>
+      <span class="visually-hidden" role="status" aria-live="polite">{{ state === "idle" ? "" : label }}</span>
+    </div>
+  </Teleport>
+  <div v-else class="copy-markdown copy-markdown--desktop">
     <button
       type="button"
       class="copy-markdown__button"

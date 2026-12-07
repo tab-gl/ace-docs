@@ -46,7 +46,7 @@ Streamable HTTP client config:
   "mcpServers": {
     "ace-docs": {
       "type": "http",
-      "url": "https://<your-host>/mcp"
+      "url": "https://docs.ace-base.cc/mcp"
     }
   }
 }

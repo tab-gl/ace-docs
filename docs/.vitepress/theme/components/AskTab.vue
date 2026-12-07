@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute, withBase } from "vitepress";
 import { useLocalStorage, useThrottleFn } from "@vueuse/core";
 import {
@@ -22,6 +22,36 @@ const FALLBACK_SUGGESTIONS = [
 ];
 
 const open = ref(false);
+
+// The launcher is a pill while the reader is at the top or scrolling up, and
+// shrinks to its icon while they scroll down, so it never hides content.
+const collapsed = ref(false);
+let lastScrollY = 0;
+let scrollFrame = 0;
+
+function updateCollapsed() {
+  scrollFrame = 0;
+  const y = window.scrollY;
+  const delta = y - lastScrollY;
+  if (y < 80) collapsed.value = false;
+  else if (delta > 6) collapsed.value = true;
+  else if (delta < -6) collapsed.value = false;
+  lastScrollY = y;
+}
+
+function onScroll() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateCollapsed);
+}
+
+onMounted(() => {
+  lastScrollY = window.scrollY;
+  window.addEventListener("scroll", onScroll, { passive: true });
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener("scroll", onScroll);
+  if (scrollFrame) cancelAnimationFrame(scrollFrame);
+});
 const input = ref("");
 const streaming = ref(false);
 const statusText = ref("");
@@ -243,6 +273,7 @@ refreshSuggestions();
       <button
         type="button"
         class="ask-tab__launcher"
+        :class="{ 'is-collapsed': collapsed && !open }"
         :aria-label="open ? 'Close Ask TAB' : 'Ask TAB about these docs'"
       >
         <img

@@ -47,6 +47,16 @@
   "functions": {
     "api/ask-tab.js": {
       "maxDuration": 30
+    },
+    "api/mcp.js": {
+      "maxDuration": 30,
+      "includeFiles": "docs/**/*.md"
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/mcp",
+      "destination": "/api/mcp"
+    }
+  ]
 }

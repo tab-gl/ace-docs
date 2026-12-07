@@ -16,5 +16,10 @@
     "ogl": "^1.0.11",
     "reka-ui": "^2.11.0",
     "vitepress": "1.6.4"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "minisearch": "7.2.0",
+    "zod": "4.6.7"
   }
 }

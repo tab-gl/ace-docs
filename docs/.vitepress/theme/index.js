@@ -20,7 +20,7 @@ import "./styles/ask-tab.css";
 const Layout = () => h(DefaultTheme.Layout, null, {
   "sidebar-nav-before": () => h(BranchedMenu),
   "home-hero-before": () => h(HomeSlats),
-  "doc-before": () => h(CopyMarkdownButton),
+  "aside-outline-after": () => [h(CopyMarkdownButton), h(CopyMarkdownButton, { mobile: true })],
   "layout-bottom": () => h(AskTab)
 });
 
