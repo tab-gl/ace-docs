@@ -1,0 +1,1891 @@
+# The Ace Base Documentation (full text)
+
+> Complete Markdown of https://docs.ace-base.cc. For a short index see https://docs.ace-base.cc/llms.txt.
+
+## About The Ace Base
+
+Source: https://docs.ace-base.cc/about
+
+# About The Ace Base
+
+**Independent software. Useful tools. Thoughtful design.**
+
+The Ace Base is an independent technology group. We build software, identity services, developer tools, web experiences, and typography products. Our aim is simple: make useful technology easier to understand, use, and maintain.
+
+> Where Better Begins.
+
+## What we build
+
+- **Identity and sign-in:** accounts, sessions, and app identity.
+- **App infrastructure:** settings, secure connections, and tools for connected apps.
+- **Developer tools:** APIs, SDKs, command-line tools, and clear guides.
+- **Fonts and the web:** font discovery and delivery through Typace.
+- **New ideas:** small experiments that may grow into lasting projects.
+
+## Our projects
+
+The [Projects page](/projects) is the map. Each project guide explains what is ready, how to use it, and where its source lives. A project page is a guide, not a promise of uptime or support.
+
+## The team
+
+### Ace Yash
+
+**CEO · [@aceyash-dev](https://github.com/aceyash-dev)**
+
+Ace Yash leads the direction, products, and engineering work of The Ace Base.
+
+### Yash Gupta
+
+**CCO & Technology · [@acetheticsx](https://github.com/acetheticsx)**
+
+Yash Gupta works across communications and technical development, helping bring the team's products and systems together.
+
+We are a small team by choice. Product, design, engineering, and day-to-day decisions stay close to the people doing the work.
+
+## How we work
+
+### Build for a real purpose
+
+Start with a problem worth solving. A new feature should make the product better, not merely make it bigger.
+
+### Keep things clear
+
+Use simple interfaces and systems people can understand. Add complexity only when it earns its place.
+
+### Make good design part of the work
+
+Accessibility, speed, responsive layouts, and careful details matter from the beginning.
+
+### Tell the truth
+
+Our guides should say what works today, what is only an example, and what is still being built. When source code or a live service can answer a question, we point thee to it.
+
+## Principles
+
+- **Craft:** care about the work and the details around it.
+- **Simplicity:** every extra moving part needs a reason.
+- **Performance:** respect people's time and devices.
+- **Access:** build for more people and more ways to use the web.
+- **Privacy:** collect and show only what is needed.
+- **Honesty:** do not call a plan a feature or a test a guarantee.
+
+## Documentation and source
+
+This site is the main guide to The Ace Base projects. The source code and live services remain the best place to confirm behaviour that may change.
+
+- **Documentation:** [docs.ace-base.cc](https://docs.ace-base.cc/)
+- **Documentation source:** [tab-gl/ace-docs](https://github.com/tab-gl/ace-docs)
+- **Projects:** [GitHub](https://github.com/aceyash-dev)
+- **Bluesky:** [@ace-base.cc](https://bsky.app/profile/ace-base.cc)
+- **Instagram:** [@tab.gl](https://www.instagram.com/tab.gl/)
+- **Email:** [hello@ace-base.cc](mailto:hello@ace-base.cc)
+
+For a technical question, begin with the project guide, then check its source or live API. Examples show one way to use a feature; they do not prove that a service or setting is enabled in every deployment.
+
+## A few common questions
+
+### What is The Ace Base?
+
+An independent technology group building software, identity and app infrastructure, developer tools, typography products, and web experiences.
+
+### Where can I find current technical details?
+
+Start with the guide for the project in question. Check its source code or live API when you need to confirm the latest behaviour.
+
+### Is every project ready for production?
+
+No. Each project has its own level of maturity. Check its guide, releases, and deployment before relying on it for important work.
+
+And that is the tale so far. The work continues.
+
+---
+
+## The Ace Base Documentation
+
+Source: https://docs.ace-base.cc/
+
+## Welcome, and wherefore begin?
+
+This is the home of The Ace Base guides. Here you can learn what each project does, how to use it, and where to find the details that matter.
+
+You will find **Ace ID** for identity and sign-in, **AIDC** for managing connected apps, **Ace ID SDK** for adding sign-in to your own app, **Typace** for web fonts, and **Ace ID CLI** for working from your terminal.
+
+## What is within these pages?
+
+- **Ace ID:** IDs, sign-in, OpenID Connect, passkeys, MFA, sessions, and ID settings.
+- **AIDC:** app setup, OAuth and OIDC clients, redirect addresses, credentials, and activity.
+- **Ace ID SDK:** guides for JavaScript, TypeScript, React, servers, Android, and iOS.
+- **Typace:** font search, the CDN, API guides, and examples.
+- **Ace ID CLI:** installation, sign-in, app management, and terminal commands.
+- **About:** who we are, what we build, and the principles behind the work.
+
+## Choose thy starting point
+
+New to Ace ID? Begin with the [identity guide](/projects/ace-id). Setting up an app? Visit [AIDC](/projects/aidc), then choose the right [SDK guide](/projects/ace-id-sdk). Looking for fonts? [Typace](/projects/typace) is your path.
+
+Fear not if a page feels technical: examples are marked as examples, and each guide aims to explain the steps in plain words. When a public service or package can give a better answer, we point thee there.
+
+---
+
+## Projects
+
+Source: https://docs.ace-base.cc/projects
+
+# Our projects
+
+A small map of what The Ace Base builds. Each project has its own job; choose the one that fits the work before thee.
+
+## Ace ID
+
+### Your ID, your sign-in
+
+Ace ID is the identity service behind sign-in for connected apps. It supports email/password and configured social sign-in, OpenID Connect, passkeys, authenticator codes, trusted devices, sessions, ID recovery, connected-app permissions, and self-service ID controls.
+
+- **Guide:** [/projects/ace-id](/projects/ace-id)
+- **Custom provider guide:** [/projects/ace-id-clerk](/projects/ace-id-clerk)
+- **Service:** https://identity.ace-base.cc
+- **Implementation:** Private
+- **State:** Active. The guide describes user-facing capabilities and notes where deployment configuration is required.
+
+## AIDC
+
+### Manage apps that use Ace ID
+
+AIDC is the web console for apps connected to Ace ID. Use it to set up OAuth and OpenID Connect clients, redirect URLs, credentials, app branding, and activity.
+
+- **Guide:** [/projects/aidc](/projects/aidc)
+- **Console:** https://console.ace-base.cc
+- **Source:** [GitHub](https://github.com/tab-gl/AIDC)
+- **State:** Active
+
+## Typace
+
+### Fonts for the web
+
+Typace helps you find fonts and use them in websites and apps through the Typace CDN.
+
+- **Guide:** [/projects/typace](/projects/typace)
+- **Website:** https://typace.ace-base.cc
+- **State:** Active
+
+## Ace ID SDK
+
+### Add sign-in to your app
+
+The Ace ID SDK gives apps a ready path to sign in with Ace ID. Guides cover JavaScript, TypeScript, React, server-side apps, Android, and iOS.
+
+- **Guide:** [/projects/ace-id-sdk](/projects/ace-id-sdk)
+- **Source:** [GitHub](https://github.com/tab-gl/aid-sdk)
+- **Package:** [npm](https://www.npmjs.com/package/ace-id-sdk)
+- **State:** Active development
+
+## Ace ID CLI
+
+### Work with Ace ID from a terminal
+
+The Ace ID CLI lets you sign in, manage apps and OAuth clients, and connect a local project from the command line. It is built with Rust and has ready-made downloads for Windows, macOS, Linux, and Android through Termux.
+
+- **Guide:** [/projects/aid-cli](/projects/aid-cli)
+- **Source:** [GitHub](https://github.com/tab-gl/aid-cli/tree/v2-rust)
+- **Downloads:** [Version 2.0.0](https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0)
+- **State:** Version 2.0.0 released
+
+## A final word
+
+Project status can change. These pages are a guide, not a promise of uptime or support. For the latest behaviour, check the linked public service or package.
+
+---
+
+## Ace ID with Clerk and Custom OAuth Providers
+
+Source: https://docs.ace-base.cc/projects/ace-id-clerk
+
+# Ace ID with Clerk and custom OAuth providers
+
+Ace ID can sign users in to applications that support a **custom OpenID Connect (OIDC) provider**. This includes Clerk's custom social connection flow and other platforms that let you enter an OIDC discovery URL and client credentials.
+
+This guide uses Clerk for the walkthrough. The same provider details apply to other OIDC-compatible platforms, although their dashboard labels will differ.
+
+## Ace ID provider details
+
+Use these production values when configuring the external platform:
+
+| Setting | Value |
+| --- | --- |
+| Provider name | Ace ID |
+| Issuer | `https://identity.ace-base.cc` |
+| Discovery endpoint | `https://identity.ace-base.cc/.well-known/openid-configuration` |
+| Scopes | `openid profile email` |
+| Flow | Authorization Code with PKCE (`S256`) where supported |
+
+The discovery document supplies the authorization, token, UserInfo, and signing-key endpoints. Prefer discovery over copying endpoint URLs by hand.
+
+## Before you begin
+
+- An Ace ID with access to the [AIDC console](https://console.ace-base.cc/).
+- A Clerk application, or an account on another platform that supports custom OIDC providers.
+- Access to both dashboards so you can copy the client credentials and callback URL.
+
+## Connect Ace ID to Clerk
+
+### 1. Create an OAuth/OIDC client in AIDC
+
+1. Open the [AIDC console](https://console.ace-base.cc/) and sign in with your Ace ID.
+2. Create or select the application that will represent your Clerk integration.
+3. Open its OAuth/OIDC client settings and create a client.
+4. Copy the **Client ID** and **Client Secret**. Keep the secret private; do not put it in browser code or a public repository.
+
+You will add Clerk's callback URL to this client's allowed redirect URIs in a later step. A redirect URI must match exactly, including the scheme, host, path, and any trailing slash.
+
+### 2. Add Ace ID as a custom social connection in Clerk
+
+1. Open the [Clerk Dashboard](https://dashboard.clerk.com/) and select your application.
+2. Go to **SSO connections**.
+3. Select **Add connection**, then choose **For all users**.
+4. Open the **Custom provider** tab.
+5. Enter these values:
+
+   | Clerk field | Value |
+   | --- | --- |
+   | Name | `Ace ID` |
+   | Key | `aceid` (or another unique key; Clerk does not let you change it later) |
+   | Discovery Endpoint | `https://identity.ace-base.cc/.well-known/openid-configuration` |
+   | Client ID | The value copied from AIDC |
+   | Client Secret | The value copied from AIDC |
+
+6. If Clerk offers **Use PKCE**, enable it. Use the Authorization Code flow and PKCE with `S256` where configurable.
+7. Select **Add connection**. Clerk creates the connection and displays its **Authorized redirect URLs**.
+
+### 3. Register Clerk's callback URL in AIDC
+
+1. Copy the Authorized redirect URL shown by Clerk. Do not construct or edit it yourself.
+2. Return to the matching application/client in AIDC.
+3. Add the exact URL to the client's allowed **Redirect URIs** and save the client.
+4. Return to Clerk and save the connection if the dashboard asks you to.
+
+The redirect URL registered in Ace ID must be the same URL Clerk sends in its authorization request. A mismatch is rejected by Ace ID.
+
+### 4. Check attribute mapping and enable the connection
+
+Ace ID returns standard OIDC identity claims. In Clerk's **Attribute mapping** section, check that the provider claims map to the expected user fields:
+
+| User field | OIDC claim |
+| --- | --- |
+| User ID | `sub` |
+| Email address | `email` |
+| Email address verified | `email_verified` |
+| First / display name | `name` |
+| Username | `preferred_username` |
+| Profile image | `picture` |
+
+Ace ID returns `email_verified` as a boolean. Map that claim instead of marking every email as verified by default. Only use a trusted provider's verified-email signal when deciding whether an ID email is verified.
+
+When the mapping is correct, enable the connection in Clerk.
+
+### 5. Test sign-in
+
+1. Open your Clerk application's sign-in page.
+2. Choose **Ace ID** from the available sign-in methods.
+3. Sign in with an Ace ID and review the consent screen.
+4. Confirm Clerk returns to your application and creates or signs in the expected user.
+5. Check Clerk's application logs if the callback fails.
+
+## Use Ace ID with another platform
+
+For Auth.js, an internal developer portal, or another service with a **custom OIDC provider** option, use the same issuer, discovery endpoint, client ID, and client secret. Register that platform's exact callback URL in the Ace ID client, request `openid profile email`, and use Authorization Code with PKCE (`S256`) when supported.
+
+If the platform asks for individual endpoint URLs, read them from Ace ID's discovery document rather than guessing them. If it asks for a UserInfo URL or signing keys URL, use the values advertised by discovery.
+
+A platform that only supports a fixed list of social providers, with no custom OIDC option, cannot be configured this way unless it adds custom-provider support.
+
+## Clerk social connection or enterprise SSO?
+
+Use **For all users → Custom provider** when you want anyone using your Clerk sign-in page to choose Ace ID as a social sign-in method.
+
+Use Clerk's **Custom OIDC Provider enterprise connection** when you are setting up SSO for specific email domains or organizations. That is a different Clerk flow with domain or organization restrictions and may require a paid Clerk plan.
+
+## Troubleshooting
+
+| Error or symptom | What to check |
+| --- | --- |
+| `invalid_redirect_uri` | The callback URL in AIDC does not exactly match Clerk's Authorized redirect URL. Copy it again from Clerk. |
+| `invalid_client` | Check that the Client ID belongs to the correct AIDC application and that the Client Secret was copied correctly. |
+| `invalid_scope` | Request only `openid`, `profile`, and `email` for this sign-in flow. |
+| PKCE or `invalid_request` error | Use Authorization Code and enable PKCE with `S256` if Clerk exposes the option. |
+| Email or profile fields are missing | Check Clerk's attribute mapping and confirm the requested scopes include `profile` and `email`. |
+| Email appears unverified | Map the `email_verified` claim. Do not force the value to `true` to hide a mapping problem. |
+
+## References
+
+- [Clerk: Add a custom OAuth provider as a social connection](https://clerk.com/docs/guides/configure/auth-strategies/social-connections/custom-provider)
+- [Clerk: Add a custom OIDC provider as an enterprise connection](https://clerk.com/docs/guides/configure/auth-strategies/enterprise-connections/oidc/custom-provider)
+- [Ace ID service](https://identity.ace-base.cc/)
+- [AIDC console](https://console.ace-base.cc/)
+
+---
+
+## Ace ID SDK for Android
+
+Source: https://docs.ace-base.cc/projects/ace-id-sdk-android
+
+# Ace ID SDK for Android
+
+The Android module implements OIDC Authorization Code with PKCE natively: a
+Custom Tab for the browser handoff, encrypted storage backed by the Android
+Keystore, JWT verification with RS256/384/512, and coroutine-first APIs.
+
+```kotlin
+val aceID = AceID(
+    issuer = "https://id.ace-base.cc",
+    clientId = "your-public-client-id",
+    redirectUri = "com.example.app:/oauth/callback",
+)
+```
+
+## Signing in
+
+```kotlin
+// In an Activity or Compose effect scope
+lifecycleScope.launch {
+    val session = aceID.login(activity)          // suspends until the callback returns
+    render(session.user)
+}
+```
+
+`login()` launches a Custom Tab and suspends. The transaction (state, nonce,
+PKCE verifier) is written to encrypted storage *before* the browser opens, so it
+survives configuration changes and process death. Forward the callback from the
+Activity that declares the redirect intent filter:
+
+```kotlin
+override fun onNewIntent(intent: Intent) {
+    super.onNewIntent(intent)
+    intent.data?.let { uri ->
+        lifecycleScope.launch { aceID.handleCallbackAsync(this@LoginActivity, uri) }
+    }
+}
+```
+
+After a process restart, ask whether a flow is still waiting instead of starting a
+new one:
+
+```kotlin
+if (aceID.hasPendingAuthorization(context)) {
+    // the callback will arrive through onNewIntent / onCreate
+} else {
+    aceID.login(activity)
+}
+```
+
+`cancelLogin()` abandons a login the user walked away from.
+
+## Session state
+
+```kotlin
+aceID.authState.collect { state ->
+    when (state) {
+        is AidSessionState.Authenticated -> showSignedIn(state.account)
+        AidSessionState.Unauthenticated -> showSignIn()
+        AidSessionState.Expired -> showSessionExpired()
+        is AidSessionState.RefreshFailed -> showRetry(state.error)
+    }
+}
+```
+
+`sessionState` is an alias of `authState`. The four states are distinct because
+they need distinct UI: a login screen, a silent refresh, and a "please sign in
+again" prompt are not the same thing.
+
+## Tokens and refresh
+
+```kotlin
+val token = aceID.getValidAccessToken(context)        // sync, refreshes when needed
+val token = aceID.getValidAccessTokenAsync(context)   // suspend, runs on IO
+val session = aceID.refreshSession(context)           // forces a refresh
+```
+
+All entry points share one refresh lock, so a rotating refresh token is never
+submitted twice by concurrent callers. A refresh that fails for a reason other
+than `invalid_grant` emits `RefreshFailed` and keeps the session; `invalid_grant`
+clears it and emits `Unauthenticated`.
+
+## Profile
+
+```kotlin
+val user = aceID.getProfile(context)                  // UserInfo, cached for 30s
+val user = aceID.getAccount(context, cache = false)   // bypass the cache
+```
+
+The UserInfo `sub` must match the session subject; a mismatch throws rather than
+overwriting the session.
+
+## Network policy
+
+```kotlin
+val aceID = AceID(
+    issuer = "https://id.ace-base.cc",
+    clientId = "your-public-client-id",
+    redirectUri = "com.example.app:/oauth/callback",
+    networkPolicy = AidNetworkPolicy(
+        connectTimeoutMs = 15_000,
+        readTimeoutMs = 20_000,
+        maxRetries = 3,
+    ),
+)
+```
+
+Retries apply to discovery, JWKS and UserInfo requests only. Authorization-code
+exchanges and refresh requests are never retried: the code is single-use and a
+retried refresh can invalidate a rotating token.
+
+`AidNetworkPolicy.standard()` is the default policy; `AidNetworkPolicy.noRetries()`
+disables retries while keeping the timeouts.
+
+## Optional biometric unlock
+
+```kotlin
+if (AidBiometricUnlock.isSupported(context)) {
+    val session = aceID.unlockSession(activity)
+    if (session != null) showDashboard() else showSignIn()
+}
+```
+
+This is a *local* convenience lock, not a second authentication factor: the
+provider still governs the session, MFA and token lifetimes. It is built on
+`androidx.biometric` (`BiometricPrompt`), which is the only supported entry point —
+the platform class has a package-private constructor and its `PromptInfo` builder
+is not public on every API level. `unlockSession()` therefore takes a
+`FragmentActivity`.
+
+`isSupported()` checks *enrolment*, not just hardware presence: a device with a
+sensor but no enrolled biometric cannot authenticate anyone. Pass
+`AidBiometricOptions(allowDeviceCredential = true)` to accept the device PIN as a
+fallback. On unsupported devices `isSupported()` returns false — fall back to a
+normal sign-in.
+
+## Configuration validation
+
+```kotlin
+val report = aceID.validateConfiguration()
+report.checks.forEach { check -> Log.i("AceID", "${check.name}: ${check.passed} ${check.detail}") }
+```
+
+Checks cover the issuer scheme, redirect URI, discovery, endpoints, PKCE S256,
+network timeouts and retry budget.
+
+## Storage
+
+Session, transaction and cached profile live in `SharedPreferences` encrypted
+with an AES-256-GCM key in the Android Keystore, scoped per issuer and client ID.
+`signOut()` removes the session, transaction and cached profile.
+
+## Java interop
+
+The facade is Java-friendly: `AceID` uses `@JvmOverloads`, models are immutable
+data classes with getters, and `AidNetworkPolicy.standard()` is `@JvmStatic` (it is not called `default()`, which is a Java keyword).
+
+```java
+AceID client = new AceID(issuer, clientId, redirectUri);
+AidUser user = client.getUser(context);
+```
+
+Suspend functions are Kotlin-only; from Java use the synchronous methods or
+`AidAsync` from a coroutine bridge.
+
+## Threading
+
+Synchronous methods block and are kept for compatibility. New code should use the
+suspend APIs (`login`, `handleCallbackAsync`, `getValidAccessTokenAsync`,
+`refreshSession`, `getProfile`, `restoreSession`), which dispatch to
+`Dispatchers.IO` and never touch the main thread.
+
+## Related resources
+
+- [Ace ID SDK overview](/projects/ace-id-sdk)
+- [Source on GitHub](https://github.com/tab-gl/aid-sdk)
+- [ace-id-sdk on npm](https://www.npmjs.com/package/ace-id-sdk)
+
+---
+
+## Ace ID SDK Errors and Troubleshooting
+
+Source: https://docs.ace-base.cc/projects/ace-id-sdk-errors
+
+# Ace ID SDK Errors and Troubleshooting
+
+Every failure the SDK raises is an `AIDError` (Android: `AidException`) with a
+stable code. The codes are identical across JavaScript, Android and Swift, so one
+piece of UI logic can map them everywhere.
+
+| Code | Meaning | Usually retryable |
+| --- | --- | --- |
+| `CONFIGURATION_ERROR` | The client was constructed or called with unusable input. | no |
+| `DISCOVERY_ERROR` | The issuer's discovery document was missing, invalid or unreachable. | yes (transport / 5xx) |
+| `CALLBACK_ERROR` | The authorization response was malformed, replayed, expired or rejected. | no |
+| `TOKEN_ERROR` | The token endpoint failed or returned an unusable response. | no |
+| `AUTHENTICATION_ERROR` | No usable session, or the provider rejected the credentials. | no |
+| `SESSION_ERROR` | The stored session was corrupt or ended mid-operation. | no |
+| `PROFILE_ERROR` | The UserInfo request failed or returned the wrong subject. | yes (transport / 5xx) |
+| `NETWORK_ERROR` | The request never completed: offline, DNS, timeout, abort. | yes |
+| `STORAGE_ERROR` | The configured storage rejected a read or write. | no |
+
+## Reading an error
+
+```ts
+import { aidErrorCode, isRetryableError, AIDError } from 'ace-id-sdk';
+
+try {
+  await aid.getValidAccessToken();
+} catch (error) {
+  if (isRetryableError(error)) return scheduleRetry();
+  if (aidErrorCode(error) === 'AUTHENTICATION_ERROR') return showSignIn();
+  throw error;
+}
+```
+
+`AIDError` fields:
+
+- `code` — one of the codes above.
+- `message` — human-readable, safe to log. Never contains a token or code.
+- `retryable` — whether repeating the same call could succeed.
+- `details` — optional structured, non-secret context (for example `{ status: 503 }`).
+- `cause` — the underlying error, when there is one.
+
+## Why some failures are never retried
+
+An authorization code is single-use. If the token request succeeds but the
+response is lost, a retry sends a code that has already been redeemed and fails
+with `invalid_grant`. With rotating refresh tokens the same is true of a refresh:
+a retried request can invalidate the token family and sign the user out. The SDK
+therefore retries only idempotent requests (discovery, JWKS, UserInfo) and never
+the token endpoint.
+
+## Android
+
+```kotlin
+try {
+    client.refreshSession(context)
+} catch (error: AidTokenEndpointException) {
+    if (error.errorCode == "invalid_grant") showSignIn() else showRetry()
+}
+```
+
+Android reports the same situations through `AidException` subclasses
+(`AidDiscoveryException`, `AidConfigurationException`, `AidTokenEndpointException`)
+and the provider's machine-readable `errorCode` where one exists.
+
+## Related resources
+
+- [Ace ID SDK overview](/projects/ace-id-sdk)
+- [Source on GitHub](https://github.com/tab-gl/aid-sdk)
+- [ace-id-sdk on npm](https://www.npmjs.com/package/ace-id-sdk)
+
+---
+
+## Ace ID SDK Examples
+
+Source: https://docs.ace-base.cc/projects/ace-id-sdk-examples
+
+# Ace ID SDK Examples
+
+Runnable-shaped integrations, one per platform. They are intentionally small and
+copy-pasteable rather than a demo application.
+
+| Directory | Shows |
+| --- | --- |
+| [`browser-typescript`](https://github.com/tab-gl/aid-sdk/blob/main/examples/browser-typescript/index.ts) | Plain browser flow: sign in, session state, profile, diagnostics. |
+| [`react-app`](https://github.com/tab-gl/aid-sdk/blob/main/examples/react-app/App.tsx) | Provider, hooks, callback route and a protected route. |
+| [`nextjs`](https://github.com/tab-gl/aid-sdk/tree/main/examples/nextjs) | App Router handlers with a sealed server session and an SSR page. |
+| [`android-kotlin`](https://github.com/tab-gl/aid-sdk/blob/main/examples/android-kotlin/LoginActivity.kt) | Compose UI, lifecycle-aware login, session state, biometric unlock. |
+| [`android-java`](https://github.com/tab-gl/aid-sdk/blob/main/examples/android-java/LoginActivity.java) | Callback-based login from Java. |
+
+Each example assumes an Ace ID project with:
+
+- an issuer URL such as `https://identity.ace-base.cc`;
+- a public client ID for the browser and Android apps;
+- a confidential client (with secret) for server-side flows;
+- the redirect URIs registered: `http://localhost:3000/callback.html`,
+  `http://localhost:5173/auth/callback`, `https://app.example.com/api/auth/callback`
+  and `com.example.app:/oauth/callback`.
+
+Replace the placeholders before running anything.
+
+Related guides: [React](/projects/ace-id-sdk-react),
+[Server](/projects/ace-id-sdk-server), [Android](/projects/ace-id-sdk-android),
+[Errors](/projects/ace-id-sdk-errors), [Migration](/projects/ace-id-sdk-migration).
+
+## Related resources
+
+- [Ace ID SDK overview](/projects/ace-id-sdk)
+- [Source on GitHub](https://github.com/tab-gl/aid-sdk)
+- [ace-id-sdk on npm](https://www.npmjs.com/package/ace-id-sdk)
+
+---
+
+## Ace ID SDK Migration Guide
+
+Source: https://docs.ace-base.cc/projects/ace-id-sdk-migration
+
+# Ace ID SDK Migration Guide
+
+0.2.4 is additive. No public method was removed, no default scope changed, and a
+correctly configured client keeps working without edits. This page lists what to
+adopt, in order of value.
+
+## 1. Replace nullable-session checks with session state
+
+Before:
+
+```ts
+const session = aid.getSession();
+if (session && aid.isAuthenticated()) { /* signed in */ }
+```
+
+After:
+
+```ts
+const unsubscribe = aid.onAuthStateChange((state) => {
+  switch (state.status) {
+    case 'authenticated': return renderDashboard(state.session.user);
+    case 'expired': return refreshOrPrompt();
+    case 'refresh-failed': return showRetry(state.error);
+    case 'unauthenticated': return renderSignIn();
+  }
+});
+```
+
+`expired` and `refresh-failed` previously arrived as `null` from `getSession()`
+or as a thrown error; both are now observable states.
+
+## 2. Let the SDK refresh
+
+Before: a timer per app, or a manual `refresh()` before every request.
+
+```ts
+const aid = new AID({ ...config, autoRefresh: true });
+const token = await aid.getValidAccessToken();
+```
+
+`getValidAccessToken()` already refreshed on demand; `autoRefresh` adds a timer
+that fires `leewaySeconds` before expiry.
+
+## 3. Use the profile API
+
+```ts
+const user = await aid.fetchUserProfile();
+```
+
+Instead of a bespoke UserInfo request, which had to verify `sub` itself.
+
+## 4. Check the callback path
+
+`handleCallback()` now requires the callback to arrive on the registered origin
+**and** path. If your app serves the callback on several paths, register each one
+as its own client, or pass `additionalRedirectOrigins` for extra origins. A path
+mismatch that previously "worked" was a misconfiguration the SDK could not see.
+
+## 5. Rename nothing, but know the aliases
+
+| Before | Also available |
+| --- | --- |
+| `getSession()` | `currentSession()` |
+| `refresh()` | `refreshSession()` |
+| `signOut()` | `logout()` |
+| `AuthProvider` | `AceIDProvider` |
+| `useAuth()` | `useAceID()` |
+
+## 6. Adopt the error codes
+
+```ts
+import { aidErrorCode, isRetryableError } from 'ace-id-sdk';
+
+if (isRetryableError(error)) return retryLater();
+if (aidErrorCode(error) === 'AUTHENTICATION_ERROR') return showSignIn();
+```
+
+`NETWORK_ERROR`, `SESSION_ERROR`, `PROFILE_ERROR` and `STORAGE_ERROR` are new;
+previously these surfaced as `TOKEN_ERROR` or a generic `AIDError`.
+
+## 7. Turn on diagnostics in staging
+
+```ts
+const report = await aid.validateConfiguration();
+if (!report.ok) console.table(report.checks.filter((c) => c.status !== 'pass'));
+```
+
+This catches the classic setup mistakes — HTTP issuer, wrong redirect URI, a
+provider without S256 PKCE, a missing JWKS endpoint — before a user hits them.
+
+## Android
+
+- The constructor gained a trailing `networkPolicy` parameter with a default, so
+  existing call sites and `@JvmOverloads` Java calls are unaffected.
+- `AidSessionState` gained `RefreshFailed`. A `when` over the sealed interface
+  that is exhaustive will need that branch; one with an `else` keeps compiling.
+- Token and refresh calls are never retried, even when `maxRetries` is set. If
+  you were retrying them yourself, stop: a retried code or refresh can fail the
+  whole flow.
+
+## Behaviour changes to be aware of
+
+1. Discovery is cached for 5 minutes per client. Call `clearDiscoveryCache()`
+   after rotating issuer endpoints in development.
+2. ID token verification applies an asymmetric algorithm allowlist. A provider
+   that only offers HS* will now be refused, which is the intended behaviour.
+3. The SDK logs nothing unless you pass `logger` or `debug`.
+4. A callback with duplicated authorization parameters is refused.
+
+## Related resources
+
+- [Ace ID SDK overview](/projects/ace-id-sdk)
+- [Source on GitHub](https://github.com/tab-gl/aid-sdk)
+- [ace-id-sdk on npm](https://www.npmjs.com/package/ace-id-sdk)
+
+---
+
+## Ace ID SDK for React
+
+Source: https://docs.ace-base.cc/projects/ace-id-sdk-react
+
+# Ace ID SDK for React
+
+The `ace-id-sdk/react` entry point is a thin adapter over the client. It owns no
+token store and no refresh logic: it subscribes to the client's session-state
+stream, so a sign-out in another component, another tab or a server helper is
+reflected everywhere without a second source of truth.
+
+```tsx
+import { AID } from 'ace-id-sdk';
+import { AceIDProvider, useAceID, useAceIDActions, ProtectedRoute } from 'ace-id-sdk/react';
+
+const client = new AID({
+  issuer: 'https://id.ace-base.cc',
+  clientId: 'your-public-client-id',
+  redirectUri: window.location.origin + '/auth/callback',
+});
+
+export function Root() {
+  return (
+    <AceIDProvider client={client}>
+      <App />
+    </AceIDProvider>
+  );
+}
+```
+
+`AuthProvider` is an alias of `AceIDProvider`, and `useAuth` an alias of
+`useAceID`, so existing code keeps working.
+
+## State
+
+```tsx
+function AccountButton() {
+  const { user, isAuthenticated, isLoading, status, authState, error } = useAceID();
+
+  if (isLoading) return <Spinner />;
+  if (!isAuthenticated) return <SignInButton />;
+  return <span>{user?.email}</span>;
+}
+```
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `session` | `AIDSession \| null` | Full session including tokens. |
+| `user` | `AIDUser \| null` | Convenience for `session.user`. |
+| `status` | `'loading' \| 'authenticated' \| 'unauthenticated' \| 'error'` | Collapsed view for views. |
+| `isLoading` | `boolean` | True only during initial hydration. |
+| `isAuthenticated` | `boolean` | True when a session exists. |
+| `authState` | `AIDSessionState \| null` | Precise SDK state, including `expired` and `refresh-failed`. |
+| `error` | `Error \| null` | Last failure. |
+| `returnTo` | `string \| null` | Validated post-login target from the callback. |
+
+An `expired` session still has a user and is refreshed on demand, so it counts as
+`authenticated` here. Read `authState.status` when the distinction matters.
+
+## Actions
+
+```tsx
+function SignInButton() {
+  const { signIn, signOut, logout, refresh, fetchProfile } = useAceIDActions();
+  return <button onClick={() => signIn({ returnTo: '/dashboard' })}>Sign in</button>;
+}
+```
+
+`useAceIDActions()` returns only functions, so a button does not re-render when a
+token refreshes.
+
+## Callback route
+
+```tsx
+function Callback() {
+  const { handleCallback, returnTo } = useAceID();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    handleCallback()
+      .then((result) => navigate(result.returnTo ?? '/', { replace: true }))
+      .catch(() => navigate('/signin?error=callback', { replace: true }));
+  }, [handleCallback, navigate]);
+
+  return <Spinner />;
+}
+```
+
+The SDK never navigates after a callback; the application decides when and where.
+
+## Route guard
+
+```tsx
+<ProtectedRoute
+  fallback={<Navigate to="/signin" replace />}
+  loadingFallback={<Spinner />}
+  errorFallback={(error) => <ErrorPanel error={error} />}
+>
+  <Dashboard />
+</ProtectedRoute>
+```
+
+`ProtectedRoute` is router-neutral: it renders `children`, `fallback`,
+`loadingFallback` or `errorFallback` and nothing else.
+
+## Server rendering
+
+During SSR the provider reports `loading`, because the session is read on the
+client. For SSR, resolve the session on the server with
+`ace-id-sdk/server` (see [SERVER.md](/projects/ace-id-sdk-server)) and pass the user into your
+tree, or render a skeleton until hydration completes.
+
+## Related resources
+
+- [Ace ID SDK overview](/projects/ace-id-sdk)
+- [Source on GitHub](https://github.com/tab-gl/aid-sdk)
+- [ace-id-sdk on npm](https://www.npmjs.com/package/ace-id-sdk)
+
+---
+
+## Ace ID SDK Server and SSR
+
+Source: https://docs.ace-base.cc/projects/ace-id-sdk-server
+
+# Ace ID SDK Server and SSR
+
+`ace-id-sdk/server` covers two things: a confidential-client wrapper around the
+OIDC endpoints (`AIDServer`), and Web-Fetch-compatible request handlers that keep
+the session in an encrypted cookie.
+
+Tokens never reach the browser as readable values: the session cookie is sealed
+with AES-GCM under a key derived from your secret, and the `/session` endpoint
+returns the user, not the tokens.
+
+## Next.js App Router
+
+```ts
+// app/api/auth/[...ace]/route.ts
+import { AIDServer, createAuthHandlers } from 'ace-id-sdk/server';
+
+const client = new AIDServer({
+  issuer: process.env.ACE_ID_ISSUER!,
+  clientId: process.env.ACE_ID_CLIENT_ID!,
+  clientSecret: process.env.ACE_ID_CLIENT_SECRET!,
+});
+
+const handlers = createAuthHandlers({
+  client,
+  redirectUri: process.env.ACE_ID_REDIRECT_URI!,   // https://app.example.com/api/auth/callback
+  secret: process.env.ACE_ID_SESSION_SECRET!,       // 32+ random bytes, per environment
+  afterLogin: '/dashboard',
+  afterLogout: '/',
+});
+
+const routes: Record<string, (request: Request) => Promise<Response>> = {
+  signin: handlers.signIn,
+  callback: handlers.callback,
+  session: handlers.session,
+  refresh: handlers.refresh,
+  signout: handlers.signOut,
+};
+
+export async function GET(request: Request, context: { params: Promise<{ ace: string[] }> }) {
+  const { ace } = await context.params;
+  const handler = routes[ace?.[0] ?? ''];
+  if (!handler) return new Response('Not found', { status: 404 });
+  return handler(request);
+}
+```
+
+Routes: `/api/auth/signin`, `/api/auth/callback`, `/api/auth/session`,
+`/api/auth/refresh`, `/api/auth/signout`.
+
+The same handlers work unchanged in a Remix loader/action, a Hono route
+(`app.get('/api/auth/signin', (c) => handlers.signIn(c.req.raw))`) and a Worker.
+
+## Reading the session
+
+```ts
+import { getServerSession } from 'ace-id-sdk/server';
+
+export default async function Page({ request }: { request: Request }) {
+  const session = await getServerSession(request, { secret: process.env.ACE_ID_SESSION_SECRET! });
+  if (!session) return redirect('/api/auth/signin');
+  return <h1>Hello {session.user.email}</h1>;
+}
+```
+
+`session.exp` is enforced when the cookie is opened, so an expired cookie is
+indistinguishable from no cookie.
+
+## Cookie options
+
+| Option | Default | Notes |
+| --- | --- | --- |
+| `cookieName` | `ace_id_session` | Session cookie name. |
+| `stateCookieName` | `ace_id_state` | Short-lived OAuth state cookie. |
+| `sessionTtlSeconds` | 7 days | Absolute cookie lifetime. |
+| `stateTtlSeconds` | 10 minutes | Lifetime of the state/PKCE cookie. |
+| `secure` | `true` | Set `false` only for local HTTP development. |
+| `afterLogin` / `afterLogout` | `/` | Same-origin redirect targets. |
+
+Cookies are always `HttpOnly` and `SameSite=Lax`.
+
+## PKCE and state
+
+The server flow still uses PKCE (S256) in addition to the client secret. `state`,
+`nonce` and the verifier are stored in the sealed state cookie and checked on the
+callback; a forged or expired state cookie is rejected with `400` before the code
+is exchanged.
+
+## Verifying tokens yourself
+
+```ts
+const user = await client.verifyIdToken(idToken, { nonce });
+```
+
+Verification checks signature, issuer, audience, algorithm allowlist, `exp`,
+`iat`, `azp` and `nonce` against the issuer's JWKS. Decoding a JWT is not
+verification, and this method exists so no application needs to write that code.
+
+## `AIDServer` reference
+
+| Method | Purpose |
+| --- | --- |
+| `discovery()` | Cached discovery document. |
+| `authorizationUrl({ redirectUri, state, nonce, codeChallenge, extra })` | Builds an authorization URL. |
+| `exchangeCode(code, redirectUri, { codeVerifier })` | Confidential-client code exchange. |
+| `refresh(refreshToken, scope?)` | Redeem a refresh token. |
+| `userInfo(accessToken)` | Fetch the profile. |
+| `verifyIdToken(idToken, { nonce })` | Verify and map an ID token to a user. |
+
+`AIDServer` accepts `requestTimeoutMs`, `maxRetries`, `debug` and `logger`.
+
+## Security notes
+
+- Keep the client secret and session secret server-side; the sealed cookie is
+  useless without the latter.
+- Rotate the session secret by re-issuing cookies: old cookies fail closed and
+  the user simply signs in again.
+- The `/session` endpoint returns `authenticated`, `user` and `expiresAt` only.
+- Logout clears local cookies first, then redirects to the provider's
+  `end_session_endpoint` when it is advertised.
+
+## Related resources
+
+- [Ace ID SDK overview](/projects/ace-id-sdk)
+- [Source on GitHub](https://github.com/tab-gl/aid-sdk)
+- [ace-id-sdk on npm](https://www.npmjs.com/package/ace-id-sdk)
+
+---
+
+## Ace ID SDK
+
+Source: https://docs.ace-base.cc/projects/ace-id-sdk
+
+# Ace ID SDK
+
+Ace ID SDK is a collection of libraries that helps your application sign users in with **Ace ID**. It supports JavaScript and TypeScript, React, server-side applications, Android, and iOS.
+
+Use the SDK that matches your app. The libraries handle the sign-in flow and session work so you can focus on building your product.
+
+**Source:** [tab-gl/aid-sdk](https://github.com/tab-gl/aid-sdk)  
+**npm package:** [ace-id-sdk](https://www.npmjs.com/package/ace-id-sdk)  
+**Maven Central:** [cc.ace-base:ace-id-android](https://central.sonatype.com/artifact/cc.ace-base/ace-id-android)  
+**Identity provider:** [identity.ace-base.cc](https://identity.ace-base.cc)
+
+## Release status
+
+| Platform | Version | Distribution |
+| --- | --- | --- |
+| JavaScript / TypeScript | `0.2.4` | [npm](https://www.npmjs.com/package/ace-id-sdk) |
+| Android | `0.2.4` | [Maven Central](https://central.sonatype.com/artifact/cc.ace-base/ace-id-android) |
+| iOS (Swift Package) | `0.2.4` | Source distribution from the GitHub repository |
+
+Before upgrading, read the [migration guide](/projects/ace-id-sdk-migration).
+
+## Choose your platform
+
+- [React](/projects/ace-id-sdk-react): provider, hooks, and protected routes.
+- [Server and SSR](/projects/ace-id-sdk-server): session handling for trusted server runtimes.
+- [Android](/projects/ace-id-sdk-android): Kotlin and Java integration.
+- [Errors and troubleshooting](/projects/ace-id-sdk-errors)
+- [Examples](/projects/ace-id-sdk-examples)
+
+## Install
+
+```bash
+npm install ace-id-sdk
+```
+
+```kotlin
+dependencies {
+    implementation("cc.ace-base:ace-id-android:0.2.4")
+}
+```
+
+For iOS, add `https://github.com/tab-gl/aid-sdk` as a Swift Package dependency and select version `0.2.4`.
+
+## Quick start
+
+```ts
+import { AID } from "ace-id-sdk";
+
+const aid = new AID({
+  issuer: "https://identity.ace-base.cc",
+  clientId: "your-public-client-id",
+  redirectUri: "https://app.example.com/callback",
+});
+
+await aid.signIn();
+
+// On the registered callback route:
+const session = await aid.handleCallback();
+console.log(session.user);
+```
+
+Register the redirect URI with the identity provider exactly as configured, including its path.
+
+## Security
+
+The SDK uses Authorization Code with PKCE (S256) and validates the sign-in transaction. Keep confidential credentials and server-side session operations inside trusted server runtimes. Never expose a client secret in browser or mobile bundles.
+
+Authentication is not authorization. Enforce permissions and sensitive actions on your server.
+
+## Related resources
+
+- [Migration guide](/projects/ace-id-sdk-migration)
+- [Examples](/projects/ace-id-sdk-examples)
+- [GitHub repository](https://github.com/tab-gl/aid-sdk)
+- [Projects overview](/projects)
+
+---
+
+## Ace ID
+
+Source: https://docs.ace-base.cc/projects/ace-id
+
+# Ace ID
+
+Ace ID is The Ace Base identity service. It gives people one identity for signing in to connected applications and lets those applications use Ace ID through OpenID Connect (OIDC).
+
+- **Service:** [identity.ace-base.cc](https://identity.ace-base.cc)
+- **App management:** [AIDC](/projects/aidc)
+- **Developer integration:** [Ace ID SDK](/projects/ace-id-sdk)
+- **Custom OIDC provider setup:** [Ace ID with Clerk](/projects/ace-id-clerk)
+
+The implementation repository is private and is intentionally not linked from this public-facing product guide. This page describes the implementation reviewed on **6 December 2026**. Some integrations require deployment credentials or configuration, so code support does not guarantee that every option is enabled in every environment.
+
+## Feature overview
+
+| Area | Available capabilities |
+| --- | --- |
+| Sign-in | Email and password, GitHub, Microsoft, and Discord |
+| Standards | OAuth 2.0, OpenID Connect, discovery, scopes, consent, and Authorization Code with PKCE-compatible clients |
+| Profile | Email, username, display name, profile picture, birthday, birth year, gender, and timezone |
+| Profile pictures | Upload, URL, Gravatar, and generated DiceBear avatar options |
+| Password and email | Email verification, password changes, password reset, and recovery |
+| Multi-factor security | TOTP authenticator, WebAuthn passkeys, and one-time recovery codes |
+| Sign-in approval | Trusted devices, QR approval, and matching-number confirmation |
+| Sessions | Active-device and session visibility, individual revocation, and sign-out controls |
+| Connected identities | ID Binds for connecting and disconnecting supported social sign-in providers |
+| Connected apps | Review OIDC grants and revoke an application's access |
+| Security | Security checkup, sign-in anomaly alerts, recovery contact, and security activity |
+| Activity | Search and filter sign-in/security history; export audit history as JSON or CSV |
+| ID lifecycle | Switch IDs, freeze and restore an ID, and permanently delete an ID |
+| Preferences | Light/dark theme, language, and haptic feedback, saved per device |
+| Email notices | Optional welcome, birthday, and new-sign-in notices, plus essential security and recovery messages |
+| Privacy | Privacy policy, terms, and self-service ID deletion |
+
+## Create an ID and sign in
+
+Create an Ace ID with an email address and password. Registration includes date-of-birth and age checks, and may require a Cloudflare Turnstile challenge when enabled by the deployment.
+
+Email verification confirms control of the address. Verification links are designed so that opening a link for preview does not consume it; the user confirms the action on the page.
+
+You can sign in with:
+
+- Email address and password
+- GitHub
+- Microsoft
+- Discord
+- A registered passkey
+- An authenticator code when multi-factor authentication is enabled
+
+Vercel and X are retired sign-in providers. They are not presented as current sign-in options.
+
+If you forget your password, use the password-reset flow. A frozen ID has a separate email-based restore flow. Restoring a frozen ID does not silently sign it in; sign in normally afterward and complete any required security checks.
+
+## OpenID Connect and connected applications
+
+Ace ID is an OpenID Connect identity provider built around OAuth 2.0. Applications can use the standard discovery document to find the authorization, token, UserInfo, and signing-key endpoints.
+
+- **Issuer:** `https://identity.ace-base.cc`
+- **Discovery:** [OpenID configuration](https://identity.ace-base.cc/.well-known/openid-configuration)
+- **Common scopes:** `openid`, `profile`, and `email`
+- **Flow:** Authorization Code; use PKCE with S256 where supported by the client.
+
+When an application requests access, review its consent request and the identity scopes it asks for. Connected applications can be reviewed later, and an individual grant can be revoked.
+
+Use [AIDC](/projects/aidc) to create and manage applications and their OAuth/OIDC clients, credentials, branding, and redirect URIs. Use the [Ace ID SDK](/projects/ace-id-sdk) for supported web, server, and mobile integrations.
+
+## Profile and profile pictures
+
+The Profile area lets you manage:
+
+- Username and display name
+- Email address and verification status
+- Birthday and birth year
+- Gender and timezone
+- Profile picture
+
+Profile pictures can be selected from a device, supplied as a URL, generated with DiceBear, or loaded through Gravatar. Upload support accepts PNG, JPEG, WebP, and GIF images, subject to deployment storage configuration and upload limits.
+
+## Sign-in protection
+
+### Passkeys
+
+Ace ID supports WebAuthn passkeys for passwordless sign-in. Passkeys can use a device's built-in authenticator, a synced passkey provider, or a compatible hardware security key. You can add, view, rename, and remove registered passkeys.
+
+### Authenticator and recovery codes
+
+You can configure a TOTP-compatible authenticator app. The setup flow provides a QR code and manual setup key, then asks you to confirm a current code.
+
+One-time recovery codes provide a fallback when the authenticator is unavailable. You can regenerate them and copy or download the new set. Treat recovery codes like passwords; each code is intended for one use.
+
+### New-device approval
+
+Sign-in approval can require confirmation from a device that is already trusted. The approval flow supports QR scanning and matching-number confirmation, so you can check that the sign-in request on the new device matches the request shown on the trusted device.
+
+### Trusted devices and sessions
+
+The Devices area shows active sessions and device information. You can trust or revoke devices, sign out an individual session, and sign out other sessions. Sensitive actions may require you to verify your identity again.
+
+Changing important authentication factors can revoke existing trusted-device status so an old trust decision does not bypass the updated security setup.
+
+## Security checkup and recovery contact
+
+The Security Checkup brings important security signals together, including:
+
+- Whether the email address is verified
+- Whether a passkey is configured
+- Whether an authenticator is enabled
+- Whether new-device approval is enabled
+- Whether a backup recovery contact is configured
+- The number of active sessions and remaining recovery codes
+
+Ace ID can also flag sign-in anomalies based on recent security events and session activity. You can set a separate recovery email address from the primary Ace ID email address.
+
+These checks help you review your setup; they are not a guarantee that an ID or device is risk-free.
+
+## ID Binds
+
+ID Binds lets you connect another supported social sign-in identity while already signed in to Ace ID. You can review connected providers and disconnect one when it is no longer needed.
+
+A provider identity is linked to the current ID rather than silently replacing the current session. Ace ID prevents removal of the last usable sign-in method, and sensitive linking or unlinking actions are subject to re-authentication and request checks.
+
+Current supported social providers are GitHub, Microsoft, and Discord.
+
+## Activity and audit export
+
+The Activity area provides a chronological view of sign-in and security events. You can search and filter the history, then export the audit log as JSON or CSV.
+
+The export is intended to help you review activity associated with your ID. Keep downloaded exports private because they may contain device and security-event information.
+
+## ID settings and preferences
+
+The ID area includes Profile, Security, Configs, Devices, Connected Services, and Danger sections.
+
+- **Configs:** choose light or dark appearance, set language, toggle haptic feedback, and manage optional email notifications.
+- **Language:** English, Mandarin, and Hindi are supported; device-language matching is available. Untranslated content can remain in English.
+- **Haptics:** optional feedback for supported interactions. It respects the device's reduced-motion preference.
+- **Email notifications:** manage optional notices for welcome, birthday, and new sign-in events.
+- **ID switching:** switch between IDs available in the current browser.
+- **Desktop keyboard navigation:** use `1`–`3`, `g` navigation chords (`g p`, `g s`, `g c`, `g a`, `g d`, `g v`), arrow keys on the tab bar, and `?` to open the shortcuts overlay.
+- **Freeze and restore:** freeze an ID to stop new sign-ins and remove active devices, then restore it through the email recovery flow.
+- **Delete ID:** start deletion from the Danger area or use the standalone [Delete My ID](https://identity.ace-base.cc/delete-my-id) page.
+
+Theme, language, and haptic preferences are stored per device. Changing them does not change the security policy applied to the ID.
+
+## Email and birthday messages
+
+Ace ID sends essential messages for tasks such as email verification, password reset, ID recovery, security changes, and sign-in alerts. These essential messages are separate from optional email notifications.
+
+Optional notifications include welcome, birthday, and new-device sign-in messages. Birthday greetings require a saved birthday, a verified email address, enabled optional notifications, and an ID that is not frozen.
+
+Unsubscribing from optional notices does not disable verification, password reset, recovery, or important security messages.
+
+## Freeze, restore, and delete an ID
+
+Freezing an ID is reversible. It blocks new sign-ins and removes active device sessions. Use the email restore flow to unfreeze it, then sign in again.
+
+Permanent deletion is different: it cannot be undone. The self-service deletion flow is available in the Danger section and through the standalone [Delete My ID](https://identity.ace-base.cc/delete-my-id) route.
+
+Deletion removes the ID's profile data, authentication credentials, passkeys, authenticator secrets, recovery codes, sessions, trusted devices, linked social sign-in identities, connected-app grants, email preferences, and pending verification or reset tokens. Uploaded profile imagery associated with the ID is also removed. Read the on-screen confirmation carefully before proceeding.
+
+You can also read the [Privacy Policy](https://identity.ace-base.cc/privacy) and [Terms](https://identity.ace-base.cc/terms).
+
+## Service health
+
+These public health routes are intended for service monitoring, not user sign-in:
+
+- `GET /health/live` — process liveness.
+- `GET /health/ready` — service readiness.
+- `GET /api/health` — application health response.
+
+## Availability notes
+
+Some capabilities depend on deployment settings and external credentials. In particular, social sign-in providers, email delivery, Turnstile, and profile-picture storage may not be enabled in every environment.
+
+The product guide describes user-facing capabilities. It does not publish private implementation files, internal infrastructure configuration, secrets, or deployment-only endpoints.
+
+## Related guides
+
+- [AIDC: manage connected applications](/projects/aidc)
+- [Ace ID SDK](/projects/ace-id-sdk)
+- [Ace ID with Clerk and custom OIDC providers](/projects/ace-id-clerk)
+
+---
+
+## Ace ID CLI
+
+Source: https://docs.ace-base.cc/projects/aid-cli
+
+# Ace ID CLI
+
+**A simple way to manage your Ace Identity projects from your terminal.**
+
+Ace ID CLI is a tool made by The Ace Base. It lets developers work with their Ace Identity account without having to open the dashboard for every task.
+
+You can sign in, view and manage your applications, manage OAuth clients, and connect your local project to an app. It is built with Rust and is available as a ready-to-use download for supported devices.
+
+## What is this project?
+
+Ace ID CLI is part of the Ace ID project family. While the Ace ID SDK helps developers add sign-in features to their own apps, the CLI helps them manage the apps and settings connected to Ace Identity.
+
+Think of it as a small helper that works in your terminal. Instead of clicking through the dashboard to do every task, you can type a command and get it done.
+
+## What can you do with it?
+
+- **Sign in:** Connect the CLI to your Ace Identity account.
+- **Manage apps:** View, create, update, and delete your applications.
+- **Manage clients:** View and manage the OAuth clients your apps use.
+- **Connect a project:** Link a local project to an Ace Identity app.
+- **Sync settings:** Keep local project settings in sync. Preview changes first with dry-run mode.
+- **Check your account:** See which account is currently signed in.
+
+## Who is it for?
+
+Ace ID CLI is made for developers who use Ace Identity and prefer working in a terminal. You do not need to know Rust to use it. Rust is the language used to build the tool, not something you need to learn before running it.
+
+## Get started
+
+Choose the instructions for your device.
+
+### macOS
+
+Install with Homebrew:
+
+~~~sh
+brew tap tab-gl/tap
+brew install aid
+~~~
+
+### Windows
+
+Install with Scoop:
+
+~~~powershell
+scoop bucket add tab-gl https://github.com/tab-gl/scoop-bucket
+scoop install aid
+~~~
+
+### Linux
+
+Download the Linux file that matches your device from the [v2.0.0 release](https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0).
+
+For most 64-bit Intel or AMD Linux computers, run:
+
+~~~sh
+mkdir -p "$HOME/.local/bin"
+curl -fL -o aid.bin https://github.com/tab-gl/aid-cli/releases/download/v2.0.0/aid-x86_64-unknown-linux-gnu.bin
+chmod 755 aid.bin
+install -m 0755 aid.bin "$HOME/.local/bin/aid"
+"$HOME/.local/bin/aid" --version
+~~~
+
+If your terminal cannot find aid afterwards, add $HOME/.local/bin to your PATH.
+
+### Android with Termux
+
+You can also use Ace ID CLI on Android through the [Termux](https://termux.dev/) app. These downloads are command-line programs for Termux, not Android APK apps.
+
+Open Termux and run:
+
+~~~sh
+pkg update
+pkg install curl coreutils
+curl -fL https://github.com/tab-gl/aid-cli/releases/download/v2.0.0/aid-aarch64-linux-android.bin -o "$PREFIX/bin/aid"
+chmod 755 "$PREFIX/bin/aid"
+aid --version
+~~~
+
+This command is for ARM64 Android devices. Other Android builds are available in the release for ARMv7 and x86_64 devices.
+
+## Your first commands
+
+After installing, you can start with these:
+
+~~~sh
+aid login
+aid setup
+aid whoami
+~~~
+
+- aid login opens the sign-in process.
+- aid setup helps prepare the project with default settings.
+- aid whoami shows which account is signed in.
+
+To see all available commands, run:
+
+~~~sh
+aid help
+~~~
+
+## Useful commands
+
+| Command | What it does |
+| --- | --- |
+| `aid login` | Sign in to your account |
+| `aid logout` | Sign out |
+| `aid whoami` | Show the signed-in account |
+| `aid apps list` | Show your applications |
+| `aid apps create --name "My App"` | Create an application |
+| `aid clients list` | Show your OAuth clients |
+| `aid link <app-id>` | Connect the current project to an app |
+| `aid sync --dry-run` | Preview sync changes without applying them |
+| `aid help` | Show command help |
+
+## Downloads
+
+Ace ID CLI is available for these platforms:
+
+| Device | Download |
+| --- | --- |
+| Linux 64-bit (Intel/AMD) | `aid-x86_64-unknown-linux-gnu.bin` |
+| Linux ARM64 | `aid-aarch64-unknown-linux-gnu.bin` |
+| macOS Apple Silicon | `aid-aarch64-apple-darwin.bin` |
+| macOS Intel | `aid-x86_64-apple-darwin.bin` |
+| Windows 64-bit | `aid-x86_64-pc-windows-msvc.exe` |
+| Android Termux ARM64 | `aid-aarch64-linux-android.bin` |
+| Android Termux ARMv7 | `aid-armv7-linux-androideabi.bin` |
+| Android Termux x86_64 | `aid-x86_64-linux-android.bin` |
+
+[See all downloads on GitHub](https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0).
+
+## Is it safe?
+
+The CLI uses a secure sign-in process called OpenID Connect with PKCE. In simple terms, it lets you sign in through the identity provider without asking you to paste your account password into the terminal.
+
+Keep your access tokens, refresh tokens, client secrets, and local sign-in files private. Do not share them with anyone.
+
+## Do I need Node.js or Rust?
+
+No. You can download and run the prebuilt CLI without installing Node.js or Rust.
+
+You only need Rust 1.75 or newer if you want to build the CLI yourself from its source code.
+
+## Project links
+
+- **Source code:** [GitHub repository](https://github.com/tab-gl/aid-cli/tree/v2-rust)
+- **Downloads:** [Ace ID CLI v2.0.0](https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0)
+- **Homebrew:** [tab-gl/homebrew-tap](https://github.com/tab-gl/homebrew-tap)
+- **Scoop:** [tab-gl/scoop-bucket](https://github.com/tab-gl/scoop-bucket)
+- **License:** MIT
+
+## Project history
+
+The first version of Ace ID CLI was built with Node.js. Version 2.0.0 is a separate rebuild made with Rust. The older version remains on the main branch of the source repository, while the Rust version is maintained on the v2-rust branch.
+
+The CLI is an independent developer tool in the Ace ID project family. It is not the Ace ID SDK, and it is not an npm command-line package.
+
+---
+
+## AIDC | Ace Identity Developer Console
+
+Source: https://docs.ace-base.cc/projects/aidc
+
+# AIDC: Ace Identity Developer Console
+
+AIDC (Ace Identity Developer Console) is the web console for managing applications connected to **Ace ID**. It gives developers one place to configure OAuth 2.0 and OpenID Connect clients, manage redirect URIs and credentials, customize application branding, and review activity and operational health.
+
+- **Console:** [console.ace-base.cc](https://console.ace-base.cc/)
+- **Documentation:** [Ace ID SDK](/projects/ace-id-sdk)
+- **Identity service:** [identity.ace-base.cc](https://identity.ace-base.cc/)
+- **Source code:** [tab-gl/AIDC on GitHub](https://github.com/tab-gl/AIDC)
+
+## What can you manage with AIDC?
+
+AIDC provides a browser-based interface for the application configuration connected to Ace ID.
+
+- **Applications:** create and manage the applications associated with your Ace ID account
+- **OAuth and OIDC configuration:** configure the identity client settings used by your applications
+- **Redirect URIs:** manage the callback destinations registered for sign-in flows
+- **Credentials:** manage application credentials through the console
+- **Branding:** configure the application-facing identity experience
+- **Activity and health:** review application activity and operational status
+
+The exact operations available depend on the identity service and the permissions of the signed-in account.
+
+## How does AIDC fit into Ace ID?
+
+AIDC is the management interface. Your application integrates with the Ace ID identity service using a supported SDK or the documented OAuth/OIDC protocol flow.
+
+For implementation details, start with the [Ace ID SDK guide](/projects/ace-id-sdk). It covers JavaScript, TypeScript, React, server-side integration, Android, and related authentication behavior.
+
+## Deployment and security model
+
+The public AIDC repository contains the React and TypeScript frontend. The API and identity-sensitive operations are maintained and deployed separately.
+
+The production console uses same-origin `/api` and `/auth` proxy routes to communicate with its backend. The backend must be configured for the production console origin and its session/CSRF model.
+
+**Never place backend secrets in frontend environment variables.** Values exposed through `VITE_*` variables are delivered to the browser and must be treated as public.
+
+## Frequently asked questions
+
+### What is AIDC?
+
+AIDC is the Ace Identity Developer Console. It is the web interface developers use to manage applications and their Ace ID OAuth/OIDC configuration.
+
+### Is AIDC an identity provider or an SDK?
+
+No. AIDC is the management console. The identity service handles identity operations, while the Ace ID SDK provides libraries for integrating sign-in into applications.
+
+### Where can I configure OAuth redirect URIs?
+
+Sign in to the [AIDC console](https://console.ace-base.cc/) and open the relevant application configuration.
+
+### Where should I start when integrating Ace ID into an application?
+
+Start with the [Ace ID SDK documentation](/projects/ace-id-sdk) and choose the integration guide for your runtime.
+
+### Is the AIDC backend part of the public frontend repository?
+
+No. The public [AIDC repository](https://github.com/tab-gl/AIDC) contains the frontend. The API and identity-sensitive backend are maintained and deployed separately.
+
+---
+
+## Typace API Reference
+
+Source: https://docs.ace-base.cc/projects/typace-api
+
+# Typace API Reference
+
+Typace provides a public API for discovering published font assets, searching the catalog, retrieving a single font record, generating CSS, and inspecting the deployed source revision.
+
+**Base URL:** `https://typace.ace-base.cc`
+
+The catalog is derived from the font assets published by the deployment. Use the live response as the source of truth; do not hardcode an inventory or assume every family has every format.
+
+## Endpoints
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/fonts` | List the current catalog |
+| `GET` | `/api/search?q={query}` | Search the catalog |
+| `GET` | `/api/fonts/{slug}` | Retrieve one font record |
+| `GET` | `/api/css/{slug}` | Generate a CSS `@font-face` rule |
+| `GET` | `/api/commit` | Read current source revision metadata |
+| `GET` | `/api/openapi.json` | Read the OpenAPI contract |
+| `POST` | `/mcp` | Model Context Protocol endpoint (JSON-RPC 2.0) |
+
+All documented endpoints respond to `GET`, `HEAD`, and `OPTIONS` for cross-origin preflight. `HEAD` returns the same headers with no body. Unsupported methods return `405 Method Not Allowed` with an `Allow` header and a machine-readable error where the response is JSON. API endpoints are limited to **60 requests per minute per client IP** by default; set the `TYPACE_RATE_LIMIT` environment variable to change it. Excess requests receive `429 Too Many Requests`, `Retry-After`, `RateLimit-Limit`, `RateLimit-Remaining`, and `RateLimit-Reset` headers, plus a JSON error with code `RATE_LIMIT_EXCEEDED`. CORS preflight requests are not counted. The limiter is in-memory per serverless runtime, so this is best-effort across multiple Vercel instances rather than a globally coordinated quota.
+
+## List fonts
+
+```http
+GET https://typace.ace-base.cc/api/fonts
+```
+
+Returns a JSON array of published font records. The response is filterable and pageable, and carries a weak `ETag`.
+
+| Query parameter | Meaning |
+| --- | --- |
+| `format` | Filter by file format: `ttf`, `otf`, or `woff2` |
+| `limit` | Maximum records to return (1-500) |
+| `offset` | Number of records to skip |
+| `fields` | Comma-separated subset of record fields. Unknown names return `400` with `INVALID_FIELDS` |
+| `slugs` | Comma-separated batch lookup (max 25), returned in request order with `null` for misses. Takes precedence over `format`, `limit`, and `offset` |
+| `weight` | `light`, `regular`, `medium`, `bold`, or `black`. Other values return `400` |
+| `width` | `condensed`, `normal`, or `expanded`. Other values return `400` |
+| `italic`, `monospace`, `caps` | `true` or `false`. Other values return `400` |
+
+Every response includes an `X-Total-Count` header with the number of fonts matching the filters, so `limit`/`offset` can drive pagination without a second request. When `If-None-Match` matches the current `ETag`, the endpoint returns `304 Not Modified` with no body, so repeat clients revalidate the catalog for the cost of a header exchange.
+
+```js
+// WOFF2 files only, second page of 50
+const response = await fetch(
+  "https://typace.ace-base.cc/api/fonts?format=woff2&limit=50&offset=50"
+);
+const total = Number(response.headers.get("X-Total-Count"));
+```
+
+### Font record
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `name` | string | Display name derived from the asset filename |
+| `file` | string | Repository-relative asset path |
+| `type` | string | File extension: `ttf`, `otf`, or `woff2` |
+| `format` | string | CSS format label: `truetype`, `opentype`, or `woff2` |
+| `category` | string | `serif`, `sans-serif`, or `unknown` |
+| `url` | string | Relative URL for the published asset |
+| `sizeBytes` | number or null | Published asset size in bytes |
+| `createdAt` | string or null | Source creation timestamp from the generated Git-history manifest, when available |
+| `updatedAt` | string or null | Source update timestamp from the generated Git-history manifest, when available |
+| `isNew` | boolean | True for assets added in a recent catalog batch |
+
+`createdAt` and `updatedAt` are populated from the generated Git-history manifest when source timestamps are available. They may be `null` for assets without reliable history. Use these timestamps for newest-first sorting, and handle null values explicitly. `sizeBytes` reports the published file size and may be `null` when it cannot be read. `isNew` marks assets from a recent catalog batch and should not be read as a popularity or quality signal.
+
+### Example
+
+```js
+const response = await fetch("https://typace.ace-base.cc/api/fonts");
+
+if (!response.ok) {
+  throw new Error(`Typace returned HTTP ${response.status}`);
+}
+
+const fonts = await response.json();
+console.log(fonts);
+```
+
+## Search fonts
+
+```http
+GET https://typace.ace-base.cc/api/search?q=Spectral
+```
+
+The `q` parameter is optional and limited to 200 characters. Search normalizes terms and matches each term against token prefixes from the font name, file path, type, and format. For example, `Ace` matches `Ace Script` without matching `Space Grotesk` merely because `space` contains those letters. When `q` is omitted or empty, the endpoint returns the current catalog.
+
+```js
+const query = new URLSearchParams({ q: "Spectral" });
+const response = await fetch(
+  `https://typace.ace-base.cc/api/search?${query}`
+);
+
+if (!response.ok) {
+  throw new Error(`Typace search failed: ${response.status}`);
+}
+
+const matches = await response.json();
+```
+
+## Get one font
+
+```http
+GET https://typace.ace-base.cc/api/fonts/{slug}
+```
+
+The slug can be a normalized font name or filename. Encode spaces and other reserved characters when constructing the URL. Malformed percent-encoding is rejected as a not-found result rather than causing an unhandled error.
+
+Example:
+
+```js
+const slug = encodeURIComponent("Spectral");
+const response = await fetch(
+  `https://typace.ace-base.cc/api/fonts/${slug}`
+);
+
+if (response.status === 404) {
+  throw new Error("Font not found in the current catalog");
+}
+if (!response.ok) {
+  throw new Error(`Typace returned HTTP ${response.status}`);
+}
+
+const font = await response.json();
+```
+
+## Generate CSS
+
+```http
+GET https://typace.ace-base.cc/api/css/{slug}
+```
+
+Returns a CSS `@font-face` declaration with the resolved asset URL and its actual format. The `src` URL is absolute, so the rule can be pasted into any stylesheet. The generated declaration uses `font-display: swap`; applications should still define appropriate weight, style, and fallback families based on the actual font file. The response also sends `Link: <asset>; rel=preload; as=font; crossorigin` — an early hint that lets the browser begin fetching the font before it parses the CSS. It is cacheable for an hour at the edge (`s-maxage=3600`) with `stale-while-revalidate` and `stale-if-error`, so a temporary origin error keeps serving the last good rule.
+
+```js
+const response = await fetch(
+  "https://typace.ace-base.cc/api/css/Spectral"
+);
+
+if (!response.ok) {
+  throw new Error(`Could not generate font CSS: ${response.status}`);
+}
+
+const css = await response.text();
+```
+
+Do not assume that an example family or filename exists. Resolve it through the live catalog first.
+
+## Current commit metadata
+
+```http
+GET https://typace.ace-base.cc/api/commit
+```
+
+Returns metadata for the current Vercel deployment commit when deployment Git metadata is available. If deployment metadata is absent, the API attempts to resolve the latest commit on the repository's `main` branch.
+
+Example response:
+
+```json
+{
+  "sha": "0123456789abcdef0123456789abcdef01234567",
+  "shortSha": "0123456",
+  "message": "Improve font catalog metadata",
+  "date": "2026-10-09T12:00:00Z",
+  "source": "deployment"
+}
+```
+
+The SHA and message identify the revision. `date` is an ISO 8601 timestamp or `null` if a reliable timestamp cannot be resolved. `source` is `deployment` or `github`. The response intentionally omits repository URLs because the source repository is private. A client can calculate relative time from `date`, while keeping the absolute timestamp available as a tooltip or accessible label.
+
+Because the Typace repository is private, the deployment needs a server-side `GITHUB_TOKEN` or `GITHUB_PAT` with read-only repository access to retrieve commit dates when the Vercel deployment does not supply a valid `VERCEL_GIT_COMMIT_AUTHOR_DATE`. Preview and production environments must each have the required variable configured. Never expose that token to browser code. If timestamp lookup is unavailable, `date` correctly remains `null` and the About UI must not invent relative timing. The endpoint caches successful results briefly and does not return credentials.
+
+## MCP endpoint
+
+`POST https://typace.ace-base.cc/mcp` accepts JSON-RPC 2.0 requests for the Model Context Protocol. It is stateless: no session ID is issued.
+
+- Supported protocol versions: `2025-06-18` (latest) and `2025-03-26`. An unsupported `MCP-Protocol-Version` header returns an error that lists the supported versions.
+- Tools: `search_fonts`, `list_fonts`, `get_font`, `get_font_css`, `list_formats`, `catalog_health`.
+
+Other methods return `405 Method Not Allowed`. For the full agent-facing description, see `https://typace.ace-base.cc/llms-full.txt`.
+
+## OpenAPI
+
+Clients should respect `Retry-After` and avoid retrying before the specified delay expires.
+
+The machine-readable contract is available at:
+
+```text
+https://typace.ace-base.cc/api/openapi.json
+```
+
+Use this document for client generation and schema-aware integrations. If this human reference and the live OpenAPI contract ever differ, check the currently deployed version before relying on either.
+
+## CORS, caching, and errors
+
+- Public read endpoints allow cross-origin requests. Font files under `/fonts/` send `Access-Control-Allow-Origin: *` and `Cross-Origin-Resource-Policy: cross-origin` so they can be embedded from any origin.
+- Successful catalog and search responses send a weak `ETag` and return `304` when `If-None-Match` matches.
+- Successful responses use a short browser `max-age` with longer `s-maxage`, `stale-while-revalidate`, and `stale-if-error` directives, plus a `CDN-Cache-Control` header that sets the edge cache lifetime independently of the browser.
+- Published font files are content-stable and served with `Cache-Control: public, max-age=31536000, immutable` and explicit `font/ttf`, `font/otf`, or `font/woff2` content types.
+- CORS preflight responses are cached for 86400 seconds via `Access-Control-Max-Age`.
+- Unsupported methods return `405` and an `Allow` header.
+- Font lookup returns `404` when the requested font is not in the current catalog.
+- Unexpected catalog/search errors return JSON with a stable `code` field.
+- Commit metadata failures return `502` with a machine-readable error code.
+- Do not assume the API provides authentication, rate-limit guarantees, or a permanent availability SLA unless those are explicitly published by the service.
+
+## Licensing
+
+Typace is font delivery infrastructure; it does not make every font's licensing terms identical. Verify the license attached to each typeface before embedding, redistributing, modifying, or bundling it in an application.
+
+## Related resources
+
+- [Typace project guide](/projects/typace)
+- [Live font catalog](https://typace.ace-base.cc/api/fonts)
+- [Live search API](https://typace.ace-base.cc/api/search?q=Spectral)
+- [Current commit metadata](https://typace.ace-base.cc/api/commit)
+- [OpenAPI specification](https://typace.ace-base.cc/api/openapi.json)
+- [LLM-oriented documentation](https://typace.ace-base.cc/llms.txt)
+
+---
+
+## Typace
+
+Source: https://docs.ace-base.cc/projects/typace
+
+# Typace
+
+Typace is a font library and font delivery service from The Ace Base. It helps developers discover published font assets and load them over HTTPS without copying the font files into their own application.
+
+**Website:** [typace.ace-base.cc](https://typace.ace-base.cc/)  
+**Live catalog:** [`GET /api/fonts`](https://typace.ace-base.cc/api/fonts)  
+**API reference:** [Typace API](/projects/typace-api)  
+**OpenAPI:** [`/api/openapi.json`](https://typace.ace-base.cc/api/openapi.json)
+
+## How it works
+
+1. Query the live catalog to find a published font.
+2. Use the asset `url` and `format` returned by the catalog.
+3. Define the font in CSS with `@font-face`.
+4. Choose only the weights and styles your application uses.
+5. Keep a system fallback so text remains readable if the asset cannot load.
+
+The catalog is dynamic. A filename shown in an example is illustrative unless it appears in the current API response.
+
+## Discovery and specimen pages
+
+Typace publishes server-rendered pages for every format and for each individual font, so the content is readable without JavaScript:
+
+- All fonts (interactive): [typace.ace-base.cc/browse](https://typace.ace-base.cc/browse)
+- Fonts by format: [typace.ace-base.cc/formats](https://typace.ace-base.cc/formats) — [/formats/woff2](https://typace.ace-base.cc/formats/woff2), [/formats/ttf](https://typace.ace-base.cc/formats/ttf), [/formats/otf](https://typace.ace-base.cc/formats/otf)
+- Font page (per font): `https://typace.ace-base.cc/font/{slug}`
+- Interactive specimen: `https://typace.ace-base.cc/browse/font/{slug}`
+- FAQ (answers): [typace.ace-base.cc/faq](https://typace.ace-base.cc/faq)
+
+Each `/font/{slug}` page is server-rendered HTML with a facts list, a ready-to-use `@font-face` rule, and an FAQ. The interactive specimen opens the live preview, where the CSS can be copied as an `@font-face` rule, an `@import`, a `<link>` tag, or the plain asset URL.
+
+## Find an available font
+
+```js
+const response = await fetch("https://typace.ace-base.cc/api/fonts");
+
+if (!response.ok) {
+  throw new Error(`Typace catalog request failed: ${response.status}`);
+}
+
+const fonts = await response.json();
+console.table(fonts.map(({ name, type, format, category, url }) => ({
+  name, type, format, category, url
+})));
+```
+
+To search, use `GET https://typace.ace-base.cc/api/search?q=QUERY`. Search uses normalized token-prefix matching to avoid arbitrary substring false positives. See the [API reference](/projects/typace-api) for endpoint parameters, error responses, and the current commit endpoint.
+
+## Use a font in CSS
+
+Use the exact asset path and format reported by the API. For example, after selecting a record:
+
+```js
+const font = fonts[0];
+
+const style = document.createElement("style");
+style.textContent = `
+  @font-face {
+    font-family: ${JSON.stringify(font.name)};
+    src: url(${JSON.stringify(new URL(font.url, "https://typace.ace-base.cc").href)})
+      format(${JSON.stringify(font.format)});
+    font-display: swap;
+  }
+`;
+
+document.head.append(style);
+```
+
+For a fixed production stylesheet, copy the verified asset URL and format from the catalog response:
+
+```css
+@font-face {
+  font-family: "Your Font";
+  src: url("https://typace.ace-base.cc/fonts/REPLACE-WITH-ACTUAL-FILE.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  font-family: "Your Font", system-ui, sans-serif;
+}
+```
+
+Replace the example URL and format with a real catalog record. Do not assume every family has WOFF2, a regular weight, an italic style, or a complete set of weights.
+
+## Generate CSS through the API
+
+The CSS endpoint resolves a catalog entry and returns a generated `@font-face` rule:
+
+```js
+const response = await fetch(
+  "https://typace.ace-base.cc/api/css/" + encodeURIComponent(font.name)
+);
+
+if (!response.ok) {
+  throw new Error(`Typace CSS request failed: ${response.status}`);
+}
+
+const css = await response.text();
+```
+
+This can be useful for tooling, previews, or applications that generate styles dynamically. For ordinary websites, a static CSS declaration is often simpler.
+
+## Frameworks
+
+Typace uses standard web font loading, so no framework-specific package is required.
+
+- **React / Vue / Svelte:** put the verified `@font-face` declaration in the application's stylesheet.
+- **Next.js / Nuxt / Astro / Vite:** use the same CSS integration and verify the final asset URL after deployment.
+- **Design tools:** use a compatible downloadable asset only when its license permits that use.
+
+If your framework provides a first-party font optimization system, compare its self-hosting behavior with CDN loading before choosing an integration.
+
+## Metadata accuracy
+
+Catalog records expose the asset's name, path, file type, CSS format, category, URL, size, source dates where reliable data is available, and a `isNew` batch flag.
+
+- Categories are read from supported embedded font metadata. They are not guessed from filenames.
+- `unknown` means there is not enough reliable metadata to classify the font.
+- In the current implementation, `createdAt` and `updatedAt` are `null`; reliable per-asset timestamps are not wired into the catalog yet. Do not use these fields for newest-first sorting until this changes.
+- Typace does not infer licensing, foundry, designer, variable axes, weight, style, or glyph coverage unless those details are explicitly provided by a reliable source.
+
+Treat the API response as authoritative for published assets, but check the applicable license separately before redistribution or commercial use.
+
+## Performance and caching
+
+- Prefer WOFF2 when the live catalog offers it and it meets your browser support requirements.
+- Load only the weights and styles the interface actually uses.
+- Use `font-display: swap` for a readable fallback during font loading.
+- Include a system fallback in every font stack.
+- Avoid requesting the same font file through multiple URLs.
+- Typace serves published font files with `Cache-Control: public, max-age=31536000, immutable` and explicit `font/ttf`, `font/otf`, or `font/woff2` content types, so a font URL can be cached permanently. Prefer the `/api/css/{slug}` endpoint or the `/font/{slug}` page — both send a `Link: rel=preload; as=font` early hint so the browser starts the fetch before it parses the CSS or HTML.
+- API responses send a weak `ETag` and support `If-None-Match` (304), plus `s-maxage`, `stale-while-revalidate`, and `stale-if-error`. Let the service's response headers govern cache behavior rather than hardcoding your own lifetimes.
+
+## Troubleshooting
+
+### The font is not loading
+
+1. Confirm the asset appears in [the live catalog](https://typace.ace-base.cc/api/fonts).
+2. Copy the exact `url` value from its record.
+3. Check the browser Network panel for HTTP status and CORS errors.
+4. Verify the URL uses HTTPS and the format label matches the file.
+5. Confirm your Content Security Policy permits the Typace origin under `font-src`.
+
+### The wrong weight or style appears
+
+Declare only weights and styles that the actual font file supports. Separate files usually need separate `@font-face` declarations; do not label a regular font as bold just because the CSS requests `font-weight: 700`.
+
+### A font is missing from the catalog
+
+The catalog reflects assets in the current deployment. A repository change or pull request does not guarantee that an asset is present in production until the relevant deployment has completed.
+
+## Licensing
+
+Each font can have different license terms. Check the applicable license before embedding, modifying, redistributing, self-hosting, or bundling an asset. Access through a CDN does not change the font's underlying license.
+
+## Related resources
+
+- [Typace API reference](/projects/typace-api)
+- [Live catalog](https://typace.ace-base.cc/api/fonts)
+- [Search API](https://typace.ace-base.cc/api/search)
+- [Commit metadata](https://typace.ace-base.cc/api/commit)
+- [OpenAPI specification](https://typace.ace-base.cc/api/openapi.json)
+- [LLM documentation](https://typace.ace-base.cc/llms.txt)
+- [Typace repository](https://github.com/aceyash-dev/Typace)
