@@ -8,7 +8,7 @@
  *   OPENAI_BASE_URL    OpenAI-compatible base URL (OpenAI, Groq, OpenRouter, Ollama, ...)
  *   OPENAI_API_KEY     key for that endpoint (optional for a local endpoint)
  *   OPENAI_MODEL       model name at that endpoint
- *   ASK_TAB_MAX_TOKENS default 800
+ *   ASK_TAB_MAX_TOKENS default 2048
  *   ASK_TAB_DISABLED   set to "1" to switch the widget off server-side
  *   ASK_TAB_ALLOW_NO_ORIGIN  set to "1" to accept requests without an
  *                            Origin header (server-to-server callers only)

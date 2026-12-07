@@ -72,7 +72,7 @@ generates nothing, so nothing can be invented and nothing is billed.
 | `OPENAI_BASE_URL` | `https://api.openai.com/v1` | OpenAI-compatible base URL |
 | `OPENAI_API_KEY` | – | Key for that endpoint |
 | `OPENAI_MODEL` | `gpt-4o-mini` (OpenAI only) | Model name |
-| `ASK_TAB_MAX_TOKENS` | `800` | Answer length cap |
+| `ASK_TAB_MAX_TOKENS` | `2048` | Answer length cap (reasoning models need headroom) |
 | `ASK_TAB_TEMPERATURE` | `0.2` | Sampling temperature |
 | `ASK_TAB_DISABLED` | – | Set to `1` to switch the endpoint off |
 | `ASK_TAB_ALLOW_NO_ORIGIN` | – | Set to `1` to accept requests with no `Origin` (server-to-server callers only) |

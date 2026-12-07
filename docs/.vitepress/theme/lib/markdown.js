@@ -1,27 +1,38 @@
 /**
  * Markdown rendering for Ask TAB answers.
  *
- * Uses markdown-it — the same parser VitePress already renders these docs with —
- * instead of a hand-written regex pass, with raw HTML disabled so a model
- * response can never inject markup.
+ * Uses markdown-it, the same parser VitePress renders these docs with, with raw
+ * HTML disabled so a model response can never inject markup.
  */
 import MarkdownIt from "markdown-it";
 
 const md = new MarkdownIt({
   html: false,
   linkify: true,
-  breaks: true
+  breaks: true,
+  typographer: false
 });
 
-// Citations like [1] become a styled span, but only in prose: code blocks and
-// inline code go through different rules and are left alone.
-md.renderer.rules.text = (tokens, index) =>
-  md.utils
-    .escapeHtml(tokens[index].content)
-    .replace(/\[(\d{1,2})\]/g, '<span class="ask-tab__cite">[$1]</span>');
+// Citations like [1] become links to the matching source when the caller passes
+// sources, otherwise a styled span. Only prose is touched: code blocks and inline
+// code go through different rules and are left alone.
+md.renderer.rules.text = (tokens, index, options, env) => {
+  const sources = Array.isArray(env?.sources) ? env.sources : [];
+  return md.utils.escapeHtml(tokens[index].content).replace(/\[(\d{1,2})\]/g, (match, number) => {
+    const source = sources.find((entry) => String(entry.n) === number);
+    if (!source || !/^https?:|^\//.test(source.url || "")) {
+      return `<span class="ask-tab__cite">[${number}]</span>`;
+    }
+    return `<a class="ask-tab__cite" href="${md.utils.escapeHtml(source.url)}" target="_blank" rel="noreferrer noopener" aria-label="Source ${number}">[${number}]</a>`;
+  });
+};
 
-// Model output can contain links. Anything absolute opens in a new tab without
-// handing the opener over; markdown-it already refuses javascript: and data:.
+// Tables scroll sideways inside the sheet instead of stretching it.
+md.renderer.rules.table_open = () => '<div class="ask-tab__table-wrap"><table>\n';
+md.renderer.rules.table_close = () => "</table></div>\n";
+
+// Model output can contain links. Absolute links open in a new tab without
+// handing over the opener; markdown-it already refuses javascript: and data:.
 const renderLinkOpen =
   md.renderer.rules.link_open ||
   ((tokens, index, options, env, self) => self.renderToken(tokens, index, options));
@@ -35,6 +46,10 @@ md.renderer.rules.link_open = (tokens, index, options, env, self) => {
   return renderLinkOpen(tokens, index, options, env, self);
 };
 
-export function renderMarkdown(text) {
-  return md.render(String(text || ""));
+/**
+ * @param {string} text  markdown from the model
+ * @param {Array<{n:number,url:string}>} [sources]  numbered sources for [n] links
+ */
+export function renderMarkdown(text, sources = []) {
+  return md.render(String(text || ""), { sources });
 }

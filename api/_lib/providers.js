@@ -11,7 +11,7 @@
  * With no usable configuration the assistant answers in docs-only mode: it
  * quotes the retrieved sections and never generates text.
  *
- * Optional tuning: ASK_TAB_MAX_TOKENS (default 800), ASK_TAB_TEMPERATURE (default 0.2).
+ * Optional tuning: ASK_TAB_MAX_TOKENS (default 2048), ASK_TAB_TEMPERATURE (default 0.2).
  */
 
 const OPENAI_DEFAULT_BASE = "https://api.openai.com/v1";
@@ -49,7 +49,7 @@ export function resolveProviderConfig(env = {}) {
     baseUrl,
     apiKey,
     reason,
-    maxTokens: Number(env.ASK_TAB_MAX_TOKENS || 800),
+    maxTokens: Number(env.ASK_TAB_MAX_TOKENS || 2048),
     temperature: Number(env.ASK_TAB_TEMPERATURE || 0.2)
   };
 }
@@ -97,7 +97,57 @@ async function* parseSse(response, extract) {
   }
 }
 
-async function* streamOpenAI(config, { system, messages, signal }) {
+const THINK_OPEN = "<think>";
+const THINK_CLOSE = "</think>";
+
+/** Longest suffix of `text` that could be the start of a think tag. */
+function partialTagLength(text) {
+  for (let size = Math.min(text.length, THINK_CLOSE.length - 1); size > 0; size--) {
+    const tail = text.slice(-size);
+    if (THINK_OPEN.startsWith(tail) || THINK_CLOSE.startsWith(tail)) return size;
+  }
+  return 0;
+}
+
+/**
+ * Removes <think>…</think> reasoning from streamed text, including tags split
+ * across chunks. Reasoning models sometimes emit it inline; it is never shown.
+ */
+function stripThinking() {
+  let thinking = false;
+  let carry = "";
+  return (piece) => {
+    let text = carry + piece;
+    carry = "";
+    let out = "";
+    while (text.length) {
+      if (thinking) {
+        const end = text.indexOf(THINK_CLOSE);
+        if (end === -1) {
+          const keep = partialTagLength(text);
+          carry = keep ? text.slice(-keep) : "";
+          break;
+        }
+        text = text.slice(end + THINK_CLOSE.length);
+        thinking = false;
+      } else {
+        const start = text.indexOf(THINK_OPEN);
+        if (start === -1) {
+          const keep = partialTagLength(text);
+          out += text.slice(0, text.length - keep);
+          carry = keep ? text.slice(-keep) : "";
+          break;
+        }
+        out += text.slice(0, start);
+        text = text.slice(start + THINK_OPEN.length);
+        thinking = true;
+      }
+    }
+    return out;
+  };
+}
+
+async function* streamOpenAI(config, { system, messages, signal, hits }) {
   const response = await fetch(`${config.baseUrl}/chat/completions`, {
     method: "POST",
     signal,
@@ -114,7 +164,22 @@ async function* streamOpenAI(config, { system, messages, signal }) {
     })
   });
   if (!response.ok) throw await httpError("provider", response);
-  yield* parseSse(response, (event) => event.choices?.[0]?.delta?.content || "");
+  const strip = stripThinking();
+  let emitted = false;
+  for await (const piece of parseSse(response, (event) => event.choices?.[0]?.delta?.content || "")) {
+    const visible = strip(piece);
+    if (visible) {
+      emitted = true;
+      yield visible;
+    }
+  }
+
+  // The model can finish with no visible text (for example, when a reasoning
+  // model spends its whole token budget thinking). Answer from the retrieved
+  // sections rather than leaving the reader with an empty reply.
+  if (!emitted && hits?.length) {
+    yield* streamExtractive(config, { hits });
+  }
 }
 
 /**
