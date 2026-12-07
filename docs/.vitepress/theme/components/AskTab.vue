@@ -12,9 +12,11 @@ import {
   DialogTrigger
 } from "reka-ui";
 import { createSseParser } from "../lib/sse.js";
+import { answerFromIndex, isEventStreamResponse } from "../lib/local-fallback.js";
 import { copyText } from "../lib/clipboard.js";
 import { sourceIdentity } from "../lib/sources.js";
 import CopyMarkdownButton from "./CopyMarkdownButton.vue";
+import SolarIcon from "./SolarIcon.vue";
 
 const route = useRoute();
 
@@ -32,7 +34,11 @@ const VOICE_ERRORS = {
   "no-speech": "No speech was heard. Try again."
 };
 
+const MAX_COMPOSER_HEIGHT = 160;
+const INTERACTIVE_TARGET = "button, a, input, textarea, select, [role='button']";
+
 const open = ref(false);
+const isTouchDevice = ref(false);
 
 /* ---------------------------------------------------------- launcher scroll */
 
@@ -58,37 +64,188 @@ function onScroll() {
 
 /* ------------------------------------------------------------ sheet gesture */
 
-// On small screens the panel is a bottom sheet. Dragging the grabber moves it;
-// releasing far enough, or with a quick flick, closes it, otherwise it springs back.
+// On small screens the panel is a bottom sheet with native-feeling gestures:
+// - Dragging the grabber or header down dismisses (or collapses from expanded).
+// - Dragging the grabber or header up expands the sheet to full height.
+// - Pulling down from the top of the message log (scrollTop === 0) also drags
+//   to collapse/dismiss without blocking normal scrolling or source-rail swipes.
 const dragOffset = ref(0);
 const dragging = ref(false);
-let dragOrigin = null;
+const expanded = ref(false);
+let gesture = null;
 
 function isSheetViewport() {
-  return window.matchMedia("(max-width: 768px)").matches;
+  return typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches;
 }
 
-function onGrabStart(event) {
+function beginSheetGesture(event, source) {
   if (!isSheetViewport()) return;
-  dragOrigin = { y: event.clientY, time: performance.now() };
-  dragging.value = true;
-  event.currentTarget.setPointerCapture?.(event.pointerId);
+  if (event.pointerType === "mouse" && event.button !== 0) return;
+  if (source === "header" && event.target?.closest?.(INTERACTIVE_TARGET)) return;
+  if (source === "log") {
+    if (!log.value || log.value.scrollTop > 0) return;
+    if (event.target?.closest?.(".ask-tab__source-rail, pre, .ask-tab__table-wrap")) return;
+  }
+
+  gesture = {
+    source,
+    pointerId: event.pointerId,
+    startX: event.clientX,
+    startY: event.clientY,
+    lastY: event.clientY,
+    lastTime: performance.now(),
+    velocity: 0,
+    locked: source === "grabber"
+  };
+
+  if (source === "grabber") {
+    dragging.value = true;
+    event.currentTarget?.setPointerCapture?.(event.pointerId);
+  }
 }
 
-function onGrabMove(event) {
-  if (!dragOrigin) return;
-  dragOffset.value = Math.max(0, event.clientY - dragOrigin.y);
+function moveSheetGesture(event) {
+  if (!gesture || event.pointerId !== gesture.pointerId) return;
+
+  const dx = event.clientX - gesture.startX;
+  const dy = event.clientY - gesture.startY;
+
+  if (!gesture.locked) {
+    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+    // Let horizontal swipes (e.g. source cards) or upward log scrolling win.
+    if (Math.abs(dx) > Math.abs(dy)) {
+      gesture = null;
+      return;
+    }
+    if (gesture.source === "log") {
+      if (dy <= 0 || (log.value && log.value.scrollTop > 0)) {
+        gesture = null;
+        return;
+      }
+    }
+    gesture.locked = true;
+    dragging.value = true;
+    event.currentTarget?.setPointerCapture?.(event.pointerId);
+  }
+
+  const now = performance.now();
+  const dt = Math.max(now - gesture.lastTime, 1);
+  gesture.velocity = (event.clientY - gesture.lastY) / dt;
+  gesture.lastY = event.clientY;
+  gesture.lastTime = now;
+
+  if (dy >= 0) {
+    dragOffset.value = dy;
+  } else if (gesture.source !== "log") {
+    // Upward drag: smooth travel toward expanded height, or rubber-band when already expanded.
+    dragOffset.value = expanded.value ? Math.max(-28, dy * 0.22) : Math.max(-110, dy * 0.65);
+  } else {
+    dragOffset.value = 0;
+  }
 }
 
-function onGrabEnd() {
-  if (!dragOrigin) return;
+function endSheetGesture(event) {
+  if (!gesture || (event && event.pointerId !== gesture.pointerId)) return;
+
+  const wasLocked = gesture.locked;
   const distance = dragOffset.value;
-  const elapsed = Math.max(performance.now() - dragOrigin.time, 1);
-  const flick = distance > 40 && distance / elapsed > 0.6;
-  dragOrigin = null;
+  const velocity = gesture.velocity;
+  const source = gesture.source;
+
+  gesture = null;
   dragging.value = false;
-  if (distance > 120 || flick) {
-    open.value = false;
+
+  if (!wasLocked) {
+    dragOffset.value = 0;
+    return;
+  }
+
+  const downFlick = distance > 36 && velocity > 0.55;
+  const hardDownFlick = distance > 80 && velocity > 1.05;
+  const upFlick = distance < -28 && velocity < -0.45;
+
+  if (distance > 120 || downFlick) {
+    if (expanded.value && distance < 220 && !hardDownFlick) {
+      expanded.value = false;
+      dragOffset.value = 0;
+    } else {
+      open.value = false;
+    }
+  } else if (source !== "log" && !expanded.value && (distance < -56 || upFlick)) {
+    expanded.value = true;
+    dragOffset.value = 0;
+  } else {
+    dragOffset.value = 0;
+  }
+}
+
+// Touch fallback for log pull-down on mobile browsers that start native scroll
+// before pointermove can capture a downward pull from scrollTop === 0.
+let touchPull = null;
+
+function onLogTouchStart(event) {
+  if (!isSheetViewport() || event.touches.length !== 1) return;
+  if (!log.value || log.value.scrollTop > 0) return;
+  if (event.target?.closest?.(".ask-tab__source-rail, pre, .ask-tab__table-wrap")) return;
+  const touch = event.touches[0];
+  touchPull = {
+    startX: touch.clientX,
+    startY: touch.clientY,
+    lastY: touch.clientY,
+    lastTime: performance.now(),
+    velocity: 0,
+    active: false
+  };
+}
+
+function onLogTouchMove(event) {
+  if (!touchPull || event.touches.length !== 1) return;
+  const touch = event.touches[0];
+  const dx = touch.clientX - touchPull.startX;
+  const dy = touch.clientY - touchPull.startY;
+
+  if (!touchPull.active) {
+    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+    if (Math.abs(dx) > Math.abs(dy) || dy <= 0 || (log.value && log.value.scrollTop > 0)) {
+      touchPull = null;
+      return;
+    }
+    touchPull.active = true;
+    dragging.value = true;
+  }
+
+  if (event.cancelable) event.preventDefault();
+  const now = performance.now();
+  const dt = Math.max(now - touchPull.lastTime, 1);
+  touchPull.velocity = (touch.clientY - touchPull.lastY) / dt;
+  touchPull.lastY = touch.clientY;
+  touchPull.lastTime = now;
+  dragOffset.value = Math.max(0, dy);
+}
+
+function onLogTouchEnd() {
+  if (!touchPull) return;
+  const wasActive = touchPull.active;
+  const distance = dragOffset.value;
+  const velocity = touchPull.velocity;
+  touchPull = null;
+  dragging.value = false;
+
+  if (!wasActive) {
+    dragOffset.value = 0;
+    return;
+  }
+
+  const downFlick = distance > 36 && velocity > 0.55;
+  const hardDownFlick = distance > 80 && velocity > 1.05;
+
+  if (distance > 120 || downFlick) {
+    if (expanded.value && distance < 220 && !hardDownFlick) {
+      expanded.value = false;
+      dragOffset.value = 0;
+    } else {
+      open.value = false;
+    }
   } else {
     dragOffset.value = 0;
   }
@@ -98,6 +255,7 @@ onMounted(() => {
   lastScrollY = window.scrollY;
   window.addEventListener("scroll", onScroll, { passive: true });
   voiceSupported.value = Boolean(SpeechRecognitionAPI());
+  isTouchDevice.value = window.matchMedia("(pointer: coarse)").matches;
 });
 
 onBeforeUnmount(() => {
@@ -188,6 +346,17 @@ const renderStreaming = useThrottleFn(() => renderMessage(messages.value.length 
 
 /* --------------------------------------------------------------- transport */
 
+async function applyLocalFallback(replyIndex, question) {
+  const index = await loadIndex();
+  const fallback = answerFromIndex(index, question, { page: route.path });
+  if (!fallback) return false;
+  messages.value[replyIndex].sources = fallback.sources;
+  messages.value[replyIndex].content = fallback.content;
+  messages.value[replyIndex].error = false;
+  mode.value = fallback.mode;
+  return true;
+}
+
 async function ask(rawQuestion) {
   const question = String(rawQuestion || "").trim();
   if (!question || streaming.value) return;
@@ -195,6 +364,7 @@ async function ask(rawQuestion) {
   stopVoice();
   open.value = true;
   input.value = "";
+  nextTick(autoGrow);
 
   const history = messages.value
     .filter((message) => !message.error && message.content)
@@ -233,7 +403,13 @@ async function ask(rawQuestion) {
       signal: controller.signal
     });
 
-    if (!response.ok || !response.body) {
+    if (!isEventStreamResponse(response)) {
+      // Static hosts (such as Render Static Site) return 404 or an empty 200
+      // without text/event-stream for POST /api/ask-tab. Fall back seamlessly
+      // to local BM25 docs-only search over /ask-tab-index.json.
+      if (await applyLocalFallback(replyIndex, question)) {
+        return;
+      }
       throw new Error(
         response.status === 404 || response.status === 503
           ? "Ask TAB is not enabled on this deployment yet."
@@ -256,13 +432,15 @@ async function ask(rawQuestion) {
     parser.flush();
 
     if (!messages.value[replyIndex].content) {
-      messages.value[replyIndex].error = true;
-      messages.value[replyIndex].content = "No answer came back. Try asking again.";
+      if (!(await applyLocalFallback(replyIndex, question))) {
+        messages.value[replyIndex].error = true;
+        messages.value[replyIndex].content = "No answer came back. Try asking again.";
+      }
     }
   } catch (error) {
     if (error.name === "AbortError") {
       if (!messages.value[replyIndex].content) messages.value[replyIndex].content = "Stopped.";
-    } else {
+    } else if (!(await applyLocalFallback(replyIndex, question))) {
       messages.value[replyIndex].error = true;
       messages.value[replyIndex].content = error.message;
     }
@@ -287,7 +465,7 @@ function submit() {
 }
 
 function onComposerKeydown(event) {
-  if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+  if (event.key === "Enter" && !event.shiftKey && !event.isComposing && !isTouchDevice.value) {
     event.preventDefault();
     submit();
   }
@@ -299,6 +477,7 @@ function reset() {
   messages.value = [];
   rendered.value = {};
   statusText.value = "";
+  nextTick(autoGrow);
 }
 
 /* ------------------------------------------------------------ answer actions */
@@ -405,7 +584,10 @@ function autoGrow() {
   const el = inputEl.value;
   if (!el) return;
   el.style.height = "auto";
-  el.style.height = `${Math.min(el.scrollHeight, 140)}px`;
+  const scrollHeight = el.scrollHeight;
+  const nextHeight = Math.min(scrollHeight, MAX_COMPOSER_HEIGHT);
+  el.style.height = `${nextHeight}px`;
+  el.style.overflowY = scrollHeight > MAX_COMPOSER_HEIGHT ? "auto" : "hidden";
 }
 
 /** Radix moves focus into the dialog; the composer is where it belongs. */
@@ -417,6 +599,7 @@ function focusComposer(event) {
 watch(open, (value) => {
   if (value) {
     dragOffset.value = 0;
+    expanded.value = false;
     refreshSuggestions();
     if (hasConversation.value) renderConversation();
     nextTick(() => {
@@ -424,6 +607,7 @@ watch(open, (value) => {
       inputEl.value?.focus?.();
     });
   } else {
+    expanded.value = false;
     stopVoice();
   }
 });
@@ -468,7 +652,7 @@ refreshSuggestions();
       <DialogPortal>
         <DialogContent
           class="ask-tab__panel"
-          :class="{ 'is-dragging': dragging }"
+          :class="{ 'is-dragging': dragging, 'is-expanded': expanded }"
           :style="{ '--ask-drag': dragOffset + 'px' }"
           @open-auto-focus="focusComposer"
           @interact-outside.prevent
@@ -476,13 +660,19 @@ refreshSuggestions();
           <div
             class="ask-tab__grabber"
             aria-hidden="true"
-            @pointerdown="onGrabStart"
-            @pointermove="onGrabMove"
-            @pointerup="onGrabEnd"
-            @pointercancel="onGrabEnd"
+            @pointerdown="beginSheetGesture($event, 'grabber')"
+            @pointermove="moveSheetGesture"
+            @pointerup="endSheetGesture"
+            @pointercancel="endSheetGesture"
           />
 
-          <header class="ask-tab__header">
+          <header
+            class="ask-tab__header"
+            @pointerdown="beginSheetGesture($event, 'header')"
+            @pointermove="moveSheetGesture"
+            @pointerup="endSheetGesture"
+            @pointercancel="endSheetGesture"
+          >
             <div class="ask-tab__identity">
               <img class="ask-tab__logo" :src="logoSrc" alt="" width="34" height="34" aria-hidden="true" />
               <div>
@@ -494,15 +684,27 @@ refreshSuggestions();
             </div>
             <div class="ask-tab__actions">
               <button v-if="hasConversation" type="button" class="ask-tab__ghost" @click="reset">
-                New
+                <SolarIcon name="new-chat" :size="14" />
+                <span>New</span>
               </button>
               <DialogClose as-child>
-                <button type="button" class="ask-tab__ghost" aria-label="Close Ask TAB">Close</button>
+                <button type="button" class="ask-tab__ghost" aria-label="Close Ask TAB">
+                  <SolarIcon name="close" :size="14" />
+                  <span>Close</span>
+                </button>
               </DialogClose>
             </div>
           </header>
 
-          <div ref="log" class="ask-tab__log" :aria-busy="streaming">
+          <div
+            ref="log"
+            class="ask-tab__log"
+            :aria-busy="streaming"
+            @touchstart.passive="onLogTouchStart"
+            @touchmove="onLogTouchMove"
+            @touchend="onLogTouchEnd"
+            @touchcancel="onLogTouchEnd"
+          >
             <div v-if="!hasConversation" class="ask-tab__empty">
               <p>Ask about Typace, Ace ID SDK, Ace ID CLI or these documentation pages.</p>
               <ul class="ask-tab__suggestions">
@@ -532,7 +734,7 @@ refreshSuggestions();
                 <div v-else class="ask-tab__body" v-html="rendered[position] || ''" />
 
                 <div
-                  v-if="message.content && !(streaming && position === messages.length - 1)"
+                  v-if="message.content && !message.error && !(streaming && position === messages.length - 1)"
                   class="ask-tab__answer-actions"
                 >
                   <button
@@ -541,9 +743,13 @@ refreshSuggestions();
                     :class="{ 'is-done': copiedIndex === position }"
                     @click="copyAnswer(position)"
                   >
-                    {{ copiedIndex === position ? "Copied" : "Copy" }}
+                    <SolarIcon :name="copiedIndex === position ? 'check' : 'copy'" :size="14" />
+                    <span>{{ copiedIndex === position ? "Copied" : "Copy" }}</span>
                   </button>
-                  <button type="button" class="ask-tab__action" @click="shareAnswer(position)">Share</button>
+                  <button type="button" class="ask-tab__action" @click="shareAnswer(position)">
+                    <SolarIcon name="share" :size="14" />
+                    <span>Share</span>
+                  </button>
                 </div>
 
                 <section
@@ -586,9 +792,10 @@ refreshSuggestions();
                 v-model="input"
                 rows="1"
                 autocomplete="off"
-                enterkeyhint="send"
+                :enterkeyhint="isTouchDevice ? 'enter' : 'send'"
                 placeholder="How do I refresh a session?"
                 :disabled="streaming"
+                @input="autoGrow"
                 @keydown="onComposerKeydown"
               />
               <button
@@ -601,16 +808,14 @@ refreshSuggestions();
                 :title="listening ? 'Stop voice input' : 'Voice input'"
                 @click="toggleVoice"
               >
-                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="9" y="2" width="6" height="12" rx="3" />
-                  <path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4" />
-                </svg>
+                <SolarIcon name="microphone" :size="18" />
               </button>
-              <button v-if="streaming" type="button" class="ask-tab__send" @click="stop">Stop</button>
+              <button v-if="streaming" type="button" class="ask-tab__send" aria-label="Stop generating" @click="stop">
+                <SolarIcon name="stop" :size="16" />
+                <span>Stop</span>
+              </button>
               <button v-else type="submit" class="ask-tab__send" :disabled="!input.trim()" aria-label="Send question">
-                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 19V5M5 12l7-7 7 7" />
-                </svg>
+                <SolarIcon name="arrow-up" :size="18" :stroke-width="2" />
               </button>
             </div>
             <p class="ask-tab__hint">Documentation answers only. Check linked pages before shipping.</p>

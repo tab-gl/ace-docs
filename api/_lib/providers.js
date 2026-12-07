@@ -116,7 +116,7 @@ function partialTagLength(text) {
 function stripThinking() {
   let thinking = false;
   let carry = "";
-  return (piece) => {
+  const push = (piece) => {
     let text = carry + piece;
     carry = "";
     let out = "";
@@ -145,6 +145,12 @@ function stripThinking() {
     }
     return out;
   };
+  const flush = () => {
+    const tail = thinking ? "" : carry;
+    carry = "";
+    return tail;
+  };
+  return { push, flush };
 }
 
 async function* streamOpenAI(config, { system, messages, signal, hits }) {
@@ -167,11 +173,16 @@ async function* streamOpenAI(config, { system, messages, signal, hits }) {
   const strip = stripThinking();
   let emitted = false;
   for await (const piece of parseSse(response, (event) => event.choices?.[0]?.delta?.content || "")) {
-    const visible = strip(piece);
+    const visible = strip.push(piece);
     if (visible) {
       emitted = true;
       yield visible;
     }
+  }
+  const trailing = strip.flush();
+  if (trailing) {
+    emitted = true;
+    yield trailing;
   }
 
   // The model can finish with no visible text (for example, when a reasoning

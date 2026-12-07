@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, type CSSProperties } from "vue";
 import { useData, withBase } from "vitepress";
+import SolarIcon from "./SolarIcon.vue";
 
 export interface BranchedMenuChild {
   value: string;
@@ -295,14 +296,12 @@ const navStyle = computed<CSSProperties>(() => ({
         @click="toggle(i)"
       >
         <span>{{ item.label }}</span>
-        <svg
+        <SolarIcon
+          name="chevron-down"
+          :size="14"
           class="branched-menu__chevron"
           :class="{ 'is-open': open.has(i) }"
-          viewBox="0 0 16 16"
-          aria-hidden="true"
-        >
-          <path d="m4 6 4 4 4-4" />
-        </svg>
+        />
       </button>
 
       <a

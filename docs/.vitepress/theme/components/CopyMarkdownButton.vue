@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from "vue";
 import { useRoute } from "vitepress";
 import { copyText } from "../lib/clipboard.js";
+import SolarIcon from "./SolarIcon.vue";
 
 // Variants:
 //  - default:  inline button under the desktop "On this page" outline
@@ -86,13 +87,7 @@ async function copyMarkdown() {
     :disabled="state === 'loading'"
     @click="copyMarkdown"
   >
-    <svg v-if="state !== 'copied'" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="9" y="9" width="13" height="13" rx="2" />
-      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-    </svg>
-    <svg v-else aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M20 6 9 17l-5-5" />
-    </svg>
+    <SolarIcon :name="state === 'copied' ? 'check' : 'copy'" :size="20" />
     <span class="visually-hidden" role="status" aria-live="polite">{{ state === "idle" ? "" : label }}</span>
   </button>
 
@@ -106,10 +101,7 @@ async function copyMarkdown() {
         :disabled="state === 'loading'"
         @click="copyMarkdown"
       >
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="9" y="9" width="13" height="13" rx="2" />
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-        </svg>
+        <SolarIcon :name="state === 'copied' ? 'check' : 'copy'" :size="16" />
         <span>{{ label }}</span>
       </button>
       <span class="visually-hidden" role="status" aria-live="polite">{{ state === "idle" ? "" : label }}</span>
@@ -125,10 +117,7 @@ async function copyMarkdown() {
       :disabled="state === 'loading'"
       @click="copyMarkdown"
     >
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="9" y="9" width="13" height="13" rx="2" />
-        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-      </svg>
+      <SolarIcon :name="state === 'copied' ? 'check' : 'copy'" :size="16" />
       <span>{{ label }}</span>
     </button>
     <span class="visually-hidden" role="status" aria-live="polite">{{ state === "idle" ? "" : label }}</span>
