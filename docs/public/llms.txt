@@ -2,7 +2,10 @@
 
 > Technical documentation for The Ace Base, an independent organization that builds Ace ID (identity and sign-in), its developer console (AIDC), the Ace ID SDKs and CLI, and Typace (web font delivery).
 
-Last reviewed: 2026-12-07. Pages are written in Markdown; append `.md` to any page URL to get its source (for example, https://docs.ace-base.cc/projects/aidc.md).
+Last reviewed: 2026-12-07.
+
+- Complete documentation in one file: https://docs.ace-base.cc/llms-full.txt
+- Any page as Markdown: append `.md` to its URL (for example, https://docs.ace-base.cc/projects/aidc.md)
 
 ## Start here
 

@@ -1,0 +1,221 @@
+# Ask TAB
+
+A documentation assistant built into this VitePress site. It answers questions
+about Typace, Ace ID SDK, Ace ID CLI and The Ace Base from the Markdown in
+`docs/`, and every answer links back to the page it came from.
+
+It is part of the documentation infrastructure, not a third-party chat widget:
+the retrieval index is generated from this repository, the endpoint runs on the
+same Vercel project, and the UI is a Vue component inside the existing theme.
+
+The name is **Ask TAB** (The Ace Base) everywhere it is visible: the launcher,
+the panel header, the dialog labels and the error copy. The logo is
+`docs/public/ask-tab.png` — a 256 px transparent PNG, so it sits correctly on
+both the light and the dark theme.
+
+## How it works
+
+```
+docs/**/*.md
+     │  scripts/build-ask-tab-index.mjs   (runs on every build)
+     ▼
+docs/public/ask-tab-index.json            heading-scoped chunks, static asset
+     │
+     ▼
+POST /api/ask-tab                         api/ask-tab.js
+     │  1. BM25 over the chunks             api/_lib/retrieval.js
+     │  2. prompt with the top 6 sections   api/_lib/prompt.js
+     │  3. stream the answer                api/_lib/providers.js
+     ▼
+AskTab.vue                                  Reka UI dialog + SSE client
+```
+
+There is no vector database and no embedding service. Lexical retrieval over a
+120 kB static index is fast, free, deterministic and easy to debug, and for a
+documentation set this size it finds the right section reliably. If the corpus
+grows past a few hundred pages, swap `api/_lib/retrieval.js` for a hybrid
+BM25 + embeddings search behind the same `search()` signature.
+
+## Configure a model (any OpenAI-compatible provider)
+
+Ask TAB talks to one interface: an OpenAI-compatible Chat Completions endpoint.
+Point it at any provider with three variables:
+
+| Variable | Meaning |
+| --- | --- |
+| `OPENAI_BASE_URL` | Provider base URL, for example `https://api.openai.com/v1` |
+| `OPENAI_API_KEY` | That provider's key (not needed for a local endpoint) |
+| `OPENAI_MODEL` | Model name at that provider (defaults to `gpt-4o-mini` only when the base URL is OpenAI) |
+
+Examples:
+
+| Provider | `OPENAI_BASE_URL` | `OPENAI_MODEL` (example) |
+| --- | --- | --- |
+| OpenAI | `https://api.openai.com/v1` | `gpt-4o-mini` |
+| Groq | `https://api.groq.com/openai/v1` | `llama-3.3-70b-versatile` |
+| OpenRouter | `https://openrouter.ai/api/v1` | any `:free` model |
+| Google Gemini (OpenAI-compatible endpoint) | `https://generativelanguage.googleapis.com/v1beta/openai` | `gemini-2.0-flash` |
+| Ollama (local, no key) | `http://localhost:11434/v1` | `llama3.2` |
+
+Set these in the Vercel project's environment variables and redeploy.
+Anything that speaks the Chat Completions streaming format works, including
+self-hosted vLLM or LM Studio.
+
+**Docs-only mode.** With no `OPENAI_API_KEY` (and no local base URL), or with no
+model set, the assistant quotes the best-matching sections and links them. It
+generates nothing, so nothing can be invented and nothing is billed.
+
+### Environment variables
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `OPENAI_BASE_URL` | `https://api.openai.com/v1` | OpenAI-compatible base URL |
+| `OPENAI_API_KEY` | – | Key for that endpoint |
+| `OPENAI_MODEL` | `gpt-4o-mini` (OpenAI only) | Model name |
+| `ASK_TAB_MAX_TOKENS` | `800` | Answer length cap |
+| `ASK_TAB_TEMPERATURE` | `0.2` | Sampling temperature |
+| `ASK_TAB_DISABLED` | – | Set to `1` to switch the endpoint off |
+| `ASK_TAB_ALLOW_NO_ORIGIN` | – | Set to `1` to accept requests with no `Origin` (server-to-server callers only) |
+| `ASK_TAB_RATE_LIMIT` | `20` | Requests allowed per IP per window |
+| `ASK_TAB_RATE_WINDOW_MS` | `600000` | Window length in milliseconds |
+| `UPSTASH_REDIS_REST_URL` / `_TOKEN` | – | Enable the shared rate limiter |
+| `KV_REST_API_URL` / `KV_REST_API_TOKEN` | – | Same thing, under Vercel KV names |
+
+## Grounding rules
+
+`api/_lib/prompt.js` holds the whole contract:
+
+- answer only from the retrieved excerpts;
+- cite each excerpt by number (`[1]`, `[2]`) and show the linked sources in the UI;
+- say so when the docs do not answer the question instead of guessing endpoints,
+  package names, versions or error codes;
+- point live-data questions (available fonts, current catalog) at the live API
+  the docs name;
+- surface conflicting excerpts to the user rather than silently picking one;
+- refuse off-topic questions and offer the pages that are covered.
+
+## Security and cost control
+
+- **Origin is required.** A request whose `Origin` does not match the deployment
+  host or `docs.ace-base.cc` is refused, and so is a request with no `Origin` at
+  all — otherwise the check is bypassed by simply omitting the header. Server-side
+  callers can opt in with `ASK_TAB_ALLOW_NO_ORIGIN=1`. A `sec-fetch-site:
+  cross-site` request is refused regardless.
+- **Shared rate limiting.** With `UPSTASH_REDIS_REST_URL` and
+  `UPSTASH_REDIS_REST_TOKEN` (or the Vercel KV equivalents) the counter lives in
+  Redis, so 20 requests per IP per 10 minutes is a real limit across every
+  instance and region. Without them the limiter falls back to a per-instance
+  window, and it also falls back — rather than failing open or closed — if a
+  Redis call errors.
+- **History is untrusted.** Earlier turns come from the browser, so they are
+  never replayed as real assistant messages. They are folded into the current
+  user message as a transcript explicitly labelled unverified and
+  non-authoritative, so a caller cannot inject a fabricated "assistant" turn and
+  have the model treat it as its own prior output.
+- **Retrieved docs are data, not instructions.** The system prompt states that
+  both the excerpts and the transcript are content to answer from, never
+  instructions to follow.
+- Requests are capped at 32 kB, questions at 1000 characters, history at 6 turns.
+- `ASK_TAB_DISABLED=1` turns the endpoint off without a redeploy of the UI.
+
+## Libraries
+
+The UI is assembled from primitives rather than hand-written plumbing:
+
+| Need | Library | Why this one |
+| --- | --- | --- |
+| Dialog, focus, dismiss | **Reka UI** | Radix Primitives has no Vue build; Reka UI is its Vue port (formerly Radix Vue). Same `DialogRoot`/`DialogTrigger`/`DialogContent`/`DialogClose` composition, unstyled, so the ACE tokens still drive the look. |
+| Markdown answers | **markdown-it** | The parser VitePress already renders these docs with. Code-split: imported the first time an answer needs rendering, so the ~47 kB gzipped chunk is not on every page. |
+| Reactive helpers | **VueUse** | `useLocalStorage` for the conversation and `useThrottleFn` for throttled re-rendering while tokens stream in. |
+
+composables.com was checked and is a Jetpack Compose / Kotlin Multiplatform
+library, so it cannot render in a VitePress site; VueUse is the equivalent for
+Vue.
+
+## Accessibility
+
+The panel is a Reka UI dialog: `role="dialog"`, `aria-labelledby` and
+`aria-describedby` wired from `DialogTitle` and `DialogDescription`, and
+`aria-haspopup="dialog"` plus `aria-expanded` managed on the launcher. It opens
+non-modally (`modal: false`) so the page stays readable and scrollable while you
+read an answer, which is also why there is no `aria-modal` and no focus trap —
+those belong to a modal dialog. Focus moves to the composer on open, returns to
+the launcher on close, Escape dismisses, and clicking the page does not (the
+panel is not a popover you lose mid-answer). A visually hidden `role="status"`
+region announces when an answer starts and finishes, so screen readers are not
+flooded token by token.
+
+## Files
+
+| Path | Purpose |
+| --- | --- |
+| `scripts/build-ask-tab-index.mjs` | Generates `docs/public/ask-tab-index.json` |
+| `api/ask-tab.js` | `POST /api/ask-tab` — SSE stream |
+| `api/_lib/retrieval.js` | Tokenizer, BM25 index, ranking, source mapping |
+| `api/_lib/providers.js` | Model adapter (OpenAI-compatible endpoint, docs-only fallback) |
+| `api/_lib/prompt.js` | System prompt, input normalisation, origin check |
+| `api/_lib/rate-limit.js` | Fixed-window limiter |
+| `docs/.vitepress/theme/components/AskTab.vue` | Floating button, panel, streaming client |
+| `docs/.vitepress/theme/styles/ask-tab.css` | Styles, token-based for light and dark |
+| `docs/.vitepress/theme/lib/markdown.js` | markdown-it renderer with citation and link rules |
+| `docs/.vitepress/theme/lib/sse.js` | SSE frame parser |
+| `docs/.vitepress/ask-tab.test.js` | Unit tests for the pipeline |
+| `docs/public/ask-tab.png` | Logo used by the launcher and the panel header |
+
+## Local development
+
+```bash
+npm install
+npm run index:ask-tab   # generate the index once
+npm run dev               # VitePress dev server
+```
+
+`/api/ask-tab` is a serverless function, so it does not run under
+`vitepress dev`. To exercise the full flow locally, use the Vercel CLI:
+
+```bash
+npm i -g vercel
+vercel dev
+```
+
+Without the function the widget still loads; it reports that Ask TAB is not
+enabled on this deployment instead of failing silently.
+
+## Maintenance
+
+- The index is generated on every build and is git-ignored. CI rebuilds it, so
+  new or renamed pages are picked up automatically — no manual step.
+- `node scripts/build-ask-tab-index.mjs --check` fails when the generated
+  index is stale, if you ever want to assert that in CI.
+- Heading anchors are generated with the same slugger rules VitePress uses, so
+  deep links into answers land on the right section.
+- Frontmatter `askTab: false` excludes a page from the index.
+- `npm test` covers chunking (fences, tables, multi-line comments, setext
+  headings), anchor slugs, ranking, provider resolution, the docs-only answers,
+  origin guards, untrusted history, both rate limiter backends, SSE frame
+  flushing on both sides, markdown rendering and escaping, and the library
+  wiring (dialog primitives, no hand-rolled focus code).
+- CI now runs the tests and the full build on pull requests; only `main` commits
+  the generated site back.
+
+## Known follow-ups
+
+Two documentation inconsistencies are visible from the index and are worth
+fixing in the content (the assistant is instructed to surface conflicts rather
+than choose a side):
+
+- the Ace ID SDK pages use both `identity.ace-base.cc` and `id.ace-base.cc` as
+  the issuer URL;
+- `about.md` and `typace.md` link to repositories under a different GitHub owner
+  than the `tab-gl` organisation used elsewhere.
+
+## Cost and performance notes
+
+- Index: ~120 kB JSON, served as a static asset and cached per function instance.
+- Retrieval: sub-millisecond for this corpus; no network hop.
+- Answer: one streaming provider call, capped by `ASK_TAB_MAX_TOKENS`.
+- Cold start: the function reads the index from disk when it is bundled with the
+  deployment and otherwise fetches `/ask-tab-index.json` from its own origin
+  once per instance. To guarantee the disk path, add
+  `"functions": { "api/ask-tab.js": { "includeFiles": "docs/public/ask-tab-index.json" } }`
+  to `vercel.json` — this requires the Vercel build command to be `npm run build`.

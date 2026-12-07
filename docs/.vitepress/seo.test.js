@@ -49,3 +49,20 @@ test("shared head defaults do not duplicate page-specific robots or Open Graph t
   assert.doesNotMatch(config, /name: "robots"/);
   assert.doesNotMatch(config, /property: "og:type"/);
 });
+
+test("pages with a FAQ section emit FAQPage structured data with plain-text answers", async () => {
+  const { extractFaq } = await import("./seo-data.js");
+  const md = "# T\n\n## Intro\nText.\n\n## Frequently asked questions\n\n### What is X?\n\nX is [a link](https://x.test) with `code`.\n\n### Is Y separate?\n\nYes.\n\n## Next\nNot FAQ.\n";
+  const pairs = extractFaq(md);
+  assert.deepEqual(pairs, [
+    { question: "What is X?", answer: "X is a link with code." },
+    { question: "Is Y separate?", answer: "Yes." }
+  ]);
+  const head = transformHead({ page: "projects/aidc.md", title: "AIDC", description: "d" });
+  const parsed = JSON.parse(head.find(([tag, attrs]) => tag === "script" && attrs.type === "application/ld+json")[2]);
+  const faq = parsed["@graph"].find((item) => item["@type"] === "FAQPage");
+  assert.ok(faq && faq.mainEntity.length >= 2);
+  const plainHead = transformHead({ page: "projects/typace.md", title: "Typace", description: "d" });
+  const plain = JSON.parse(plainHead.find(([tag, attrs]) => tag === "script" && attrs.type === "application/ld+json")[2]);
+  assert.equal(plain["@graph"].some((item) => item["@type"] === "FAQPage"), false);
+});

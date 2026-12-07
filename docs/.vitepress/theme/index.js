@@ -3,6 +3,7 @@ import DefaultTheme from "vitepress/theme-without-fonts";
 import BranchedMenu from "./components/BranchedMenu.vue";
 import HomeSlats from "./components/HomeSlats.vue";
 import CopyMarkdownButton from "./components/CopyMarkdownButton.vue";
+import AskTab from "./components/AskTab.vue";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/layout.css";
@@ -14,11 +15,13 @@ import "./styles/a11y.css";
 import "./styles/typography.css";
 import "./styles/branched-menu.css";
 import "./styles/home-background.css";
+import "./styles/ask-tab.css";
 
 const Layout = () => h(DefaultTheme.Layout, null, {
   "sidebar-nav-before": () => h(BranchedMenu),
   "home-hero-before": () => h(HomeSlats),
-  "doc-before": () => h(CopyMarkdownButton)
+  "doc-before": () => h(CopyMarkdownButton),
+  "layout-bottom": () => h(AskTab)
 });
 
 export default { ...DefaultTheme, Layout };

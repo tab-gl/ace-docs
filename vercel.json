@@ -43,5 +43,10 @@
       "destination": "/projects/ace-id-sdk-migration",
       "permanent": true
     }
-  ]
+  ],
+  "functions": {
+    "api/ask-tab.js": {
+      "maxDuration": 30
+    }
+  }
 }

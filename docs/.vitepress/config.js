@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readFile, stat } from "node:fs/promises";
+import { copyFile, mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitepress";
@@ -8,6 +8,7 @@ import {
   TYPOGRAPHY_FONT_URL, DISPLAY_FONT_URL
 } from "./site-constants.js";
 import { transformHead } from "./seo.js";
+import { buildLlmsFull } from "./llms-full.js";
 
 const DOCS_DIR = fileURLToPath(new URL("..", import.meta.url));
 
@@ -59,6 +60,11 @@ export async function emitMarkdownFiles(siteConfig) {
   );
 }
 
+export async function emitLlmsFull(siteConfig) {
+  const text = await buildLlmsFull(siteConfig.srcDir, siteConfig.pages ?? []);
+  await writeFile(path.join(siteConfig.outDir, "llms-full.txt"), text, "utf8");
+}
+
 export default defineConfig({
   title: "The Ace Base Documentation",
   titleTemplate: ":title | The Ace Base",
@@ -76,7 +82,10 @@ export default defineConfig({
     },
     plugins: [serveRawMarkdownPlugin()]
   },
-  buildEnd: emitMarkdownFiles,
+  buildEnd: async (siteConfig) => {
+    await emitMarkdownFiles(siteConfig);
+    await emitLlmsFull(siteConfig);
+  },
   head: [
     ["link", { rel: "preconnect", href: "https://fonts.googleapis.com" }],
     ["link", { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" }],

@@ -1,4 +1,5 @@
 import { BLUESKY, LANGUAGE, ORG, PROJECTS, ROBOTS, SITE, SITE_ICON } from "./site-constants.js";
+import { extractFaq, lastModified, readPageSource } from "./seo-data.js";
 
 function serializeJSONForHTML(value) {
   return JSON.stringify(value)
@@ -22,6 +23,8 @@ export function transformHead({ page, title, description }) {
     candidate.pages?.includes(page) ||
     candidate.overviewPath?.replace(/^\/+|\/+$/g, "") === cleanPage
   );
+
+  const modified = page === "index.md" ? null : lastModified(page);
 
   const graph = [
     {
@@ -74,7 +77,23 @@ export function transformHead({ page, title, description }) {
       author: { "@type": "Person", name: "Ace Yash" },
       publisher: { "@id": `${SITE}/#organization` },
       mainEntityOfPage: { "@id": `${canonical}#webpage` },
-      inLanguage: LANGUAGE
+      inLanguage: LANGUAGE,
+      ...(modified ? { dateModified: modified } : {})
+    });
+  }
+
+  const faq = extractFaq(readPageSource(page));
+  if (faq.length) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${canonical}#faq`,
+      url: canonical,
+      inLanguage: LANGUAGE,
+      mainEntity: faq.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer }
+      }))
     });
   }
 
