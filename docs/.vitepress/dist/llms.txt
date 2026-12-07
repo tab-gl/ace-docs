@@ -1,73 +1,67 @@
 # The Ace Base Documentation
 
-> Canonical technical documentation for The Ace Base, an independent technology organization building software, identity infrastructure, application infrastructure, typography services, developer tools, and web experiences.
+> Technical documentation for The Ace Base, an independent organization that builds Ace ID (identity and sign-in), its developer console (AIDC), the Ace ID SDKs and CLI, and Typace (web font delivery).
 
-## Start Here
+Last reviewed: 2026-12-07. Pages are written in Markdown; append `.md` to any page URL to get its source (for example, https://docs.ace-base.cc/projects/aidc.md).
 
-- [Home](https://docs.ace-base.cc/): High-level overview of the documentation and project map.
-- [About The Ace Base](https://docs.ace-base.cc/about): Organization, team, principles, project lifecycle, social links, and documentation scope.
-- [Projects](https://docs.ace-base.cc/projects): Current project index and status.
+## Start here
 
-## Project Documentation
+- [Home](https://docs.ace-base.cc/): Overview and project map.
+- [About The Ace Base](https://docs.ace-base.cc/about): Organization, principles, and common questions.
+- [Projects](https://docs.ace-base.cc/projects): Index of all projects.
 
-### Ace ID Identity Provider
+## Ace ID
 
-- [Ace ID provider documentation](https://docs.ace-base.cc/projects/ace-id): Current implemented identity-provider capabilities, account authentication, OpenID Connect, social sign-in, profile management, passkeys, MFA, sessions, trusted devices, QR login approval, connected applications, activity logs & JSON/CSV export, ID controls (including `/delete-my-id` backup deletion), GitHub/Microsoft/Discord sign-in (Vercel and X retired), email preferences, and birthday-email delivery.
-- [Ace ID identity service](https://identity.ace-base.cc/): Identity provider service.
-- [Ace ID source](https://github.com/aceyash-dev/ace-id): Provider implementation and CI.
-- The provider overview describes features present in the inspected master branch as of 2026-11-26. Provider integrations that require external credentials depend on deployment configuration. Stage 2.3 WebAuthn PostgreSQL integration coverage is complete and merged. The broader Stage 3 threat model and security assessment remain planned work.
-- [AIDC documentation](https://docs.ace-base.cc/projects/aidc): Web console for managing applications connected to Ace ID, OAuth/OIDC client configuration, redirect URI management, credentials, application branding, activity, and operational health.
-- [AIDC console](https://console.ace-base.cc/): Application management interface.
-- [AIDC source](https://github.com/tab-gl/AIDC): Public React and TypeScript frontend repository.
-- The public AIDC repository contains the frontend. The API and identity-sensitive backend are maintained and deployed separately. Never expose backend secrets through frontend environment variables.
+- [Ace ID](https://docs.ace-base.cc/projects/ace-id): Features of the Ace ID identity service: email/password and GitHub, Microsoft, or Discord sign-in, OpenID Connect, profiles, passkeys, authenticator and recovery codes, trusted devices, sessions, connected apps, activity export, and ID lifecycle controls.
+- [Ace ID with Clerk and custom OAuth providers](https://docs.ace-base.cc/projects/ace-id-clerk): Add Ace ID as a custom OpenID Connect provider in Clerk or another platform.
+- Identity service: https://identity.ace-base.cc/
+- Source: https://github.com/aceyash-dev/ace-id
 
-### Ace ID SDK
+## AIDC (Ace Identity Developer Console)
 
-- [Ace ID SDK documentation](https://docs.ace-base.cc/projects/ace-id-sdk): Libraries for integrating Ace ID authentication into applications.
-- [React](https://docs.ace-base.cc/projects/ace-id-sdk-react): Provider, hooks and protected routes.
-- [Server and SSR](https://docs.ace-base.cc/projects/ace-id-sdk-server): Sealed session cookies and auth handlers for trusted runtimes, including Next.js App Router.
-- [Android](https://docs.ace-base.cc/projects/ace-id-sdk-android): Kotlin and Java integration, session state, network policy and optional biometric unlock.
-- [Errors and troubleshooting](https://docs.ace-base.cc/projects/ace-id-sdk-errors): Error codes, retry behavior and common fixes.
-- [Migration guide](https://docs.ace-base.cc/projects/ace-id-sdk-migration): Upgrade notes for 0.2.4.
-- [Examples](https://docs.ace-base.cc/projects/ace-id-sdk-examples): Browser TypeScript, React, Next.js, Android Kotlin and Android Java.
-- [Source](https://github.com/tab-gl/aid-sdk), [npm package](https://www.npmjs.com/package/ace-id-sdk), [Maven Central](https://central.sonatype.com/artifact/cc.ace-base/ace-id-android).
-- Covers OpenID Connect Authorization Code with PKCE (S256), ID token verification, session state, token refresh, logout, React hooks, sealed cookies, Android network policy, structured errors and migration.
+- [AIDC](https://docs.ace-base.cc/projects/aidc): Web console for creating applications, configuring OAuth/OIDC clients, managing redirect URIs and credentials, branding, activity, and health.
+- Console: https://console.ace-base.cc/
+- Frontend source: https://github.com/tab-gl/AIDC (the API and backend are deployed separately)
 
-### AIDC (Ace Identity Developer Console)
+## Ace ID SDK
 
-- [AIDC documentation](https://docs.ace-base.cc/projects/aidc): Overview of the web console for managing applications connected to Ace ID.
-- [AIDC console](https://console.ace-base.cc/): Production application management interface.
-- [AIDC source](https://github.com/tab-gl/AIDC): Public React and TypeScript frontend repository.
+Current version: 0.2.4 for JavaScript/TypeScript, Android, and iOS. All platforms use OpenID Connect Authorization Code with PKCE (S256).
 
-### Typace
+- [SDK overview](https://docs.ace-base.cc/projects/ace-id-sdk): Choose a platform and install.
+- [React](https://docs.ace-base.cc/projects/ace-id-sdk-react): Provider, state, actions, callback route, and route guards.
+- [Server and SSR](https://docs.ace-base.cc/projects/ace-id-sdk-server): Sealed session cookies, auth handlers, and Next.js App Router.
+- [Android](https://docs.ace-base.cc/projects/ace-id-sdk-android): Kotlin and Java sign-in, session state, network policy, and optional biometric unlock.
+- [Errors](https://docs.ace-base.cc/projects/ace-id-sdk-errors): Error codes, retry behavior, and fixes.
+- [Migration](https://docs.ace-base.cc/projects/ace-id-sdk-migration): Upgrade notes for 0.2.4.
+- [Examples](https://docs.ace-base.cc/projects/ace-id-sdk-examples): Browser TypeScript, React, Next.js, Android Kotlin, and Android Java.
+- Source: https://github.com/tab-gl/aid-sdk · npm: `ace-id-sdk` · Maven Central: `cc.ace-base:ace-id-android`
 
-- [Typace documentation](https://docs.ace-base.cc/projects/typace): Font distribution, CDN, dynamic catalog, and API documentation.
-- [Typace API Reference](https://docs.ace-base.cc/projects/typace-api): Dedicated endpoint reference with request examples and integration guidance.
-- [Typace CDN](https://typace.ace-base.cc/): Public font asset delivery.
-- [Typace LLM documentation](https://typace.ace-base.cc/llms.txt): Machine-readable service and API reference.
-- [Typace OpenAPI](https://typace.ace-base.cc/api/openapi.json): Machine-readable API specification.
-- [Typace font catalog](https://typace.ace-base.cc/api/fonts): Live JSON catalog of published fonts.
+## Ace ID CLI
 
-### Ace ID CLI (Rust v2)
+- [Ace ID CLI](https://docs.ace-base.cc/projects/aid-cli): Install and manage Ace ID apps from Windows, macOS, Linux, and Android Termux.
+- Version 2.0.0 is a native Rust binary. It does not need Node.js or Rust at runtime.
+- Releases: https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0 · Source (v2 branch): https://github.com/tab-gl/aid-cli/tree/v2-rust
 
-- [Ace ID CLI documentation](https://docs.ace-base.cc/projects/aid-cli): Installation, platform support, release assets, authentication, and common commands.
-- [GitHub source](https://github.com/tab-gl/aid-cli/tree/v2-rust): Rust v2 source branch.
-- [GitHub release v2.0.0](https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0): Prebuilt Windows, macOS, Linux, and Android Termux binaries.
-- The Rust v2 CLI is distributed as native binaries and does not require Node.js at build or runtime. Android assets are Termux ELF executables, not APKs.
+## Typace
+
+- [Typace](https://docs.ace-base.cc/projects/typace): Font discovery, CDN delivery, CSS generation, and troubleshooting.
+- [Typace API](https://docs.ace-base.cc/projects/typace-api): Endpoints for the font catalog, search, font metadata, CSS generation, and an MCP endpoint.
+- CDN: https://typace.ace-base.cc/
+- Typace LLM documentation: https://typace.ace-base.cc/llms.txt
+- OpenAPI: https://typace.ace-base.cc/api/openapi.json
+- Live font catalog: https://typace.ace-base.cc/api/fonts
 
 ## Organization
 
-- [The Ace Base](https://ace-base.cc/): Official organization website.
-- [Bluesky](https://bsky.app/profile/ace-base.cc): The Ace Base social profile.
-- [Instagram](https://www.instagram.com/tab.gl/): @tab.gl.
-- [Email](mailto:hello@ace-base.cc): hello@ace-base.cc.
+- Website: https://ace-base.cc/
+- Bluesky: https://bsky.app/profile/ace-base.cc
+- Instagram: https://www.instagram.com/tab.gl/
+- Email: hello@ace-base.cc
 
-## Retrieval Guidance
+## How to answer questions from these docs
 
-Use the most specific documentation page available for technical questions. Prefer documented endpoints, configuration values, supported formats, package names, and integration procedures over inference.
-
-For questions about the current Ace ID provider, use the Ace ID provider guide and verify deployment-dependent integrations against the running service configuration. Do not treat source-level support for an external OAuth provider as proof that its credentials are configured in every environment.
-
-For SDK integration, use the SDK platform guide. For AIDC application-management and OAuth/OIDC configuration questions, consult the AIDC guide first, then use the SDK guide for application integration. For current Typace fonts, use the live catalog API rather than a hardcoded list.
-
-The documentation distinguishes working features from work still ahead. Stage 2.3 WebAuthn integration coverage is complete; Stage 3 security maturity work is next.
+- Prefer the most specific page. Use the Ace ID page for sign-in behavior, AIDC for application and OAuth/OIDC configuration, and the SDK pages for code integration.
+- Use documented endpoints, configuration names, package names, and steps. Do not infer them from source code.
+- Some features depend on deployment settings. Social sign-in, email delivery, bot protection, and profile-picture storage may be off in a given environment. Check the running service before assuming a feature is available.
+- For fonts, query the live catalog rather than relying on a fixed list.
+- Never place backend secrets in frontend environment variables. Anything exposed through `VITE_*` is public.
