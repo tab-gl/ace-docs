@@ -127,7 +127,9 @@
   box-shadow: 0 18px 48px color-mix(in srgb, var(--ace-ink) 18%, transparent);
   overflow: hidden;
   transform: translateY(var(--ask-drag, 0px));
-  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    max-height 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ask-tab__panel.is-dragging {
@@ -241,12 +243,16 @@
 }
 
 .ask-tab__ghost {
-  padding: 4px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
   border: 1px solid var(--ace-line);
   border-radius: 999px;
   background: transparent;
   color: var(--ace-ink-soft);
   font-size: 12px;
+  line-height: 1;
   cursor: pointer;
   transition: color var(--ace-transition), border-color var(--ace-transition);
 }
@@ -552,13 +558,17 @@ a.ask-tab__cite:focus-visible {
 }
 
 .ask-tab__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   min-height: 28px;
-  padding: 3px 10px;
+  padding: 4px 10px;
   border: 1px solid var(--ace-line);
   border-radius: 999px;
   background: transparent;
   color: var(--ace-ink-soft);
   font-size: 12px;
+  line-height: 1;
   cursor: pointer;
   transition: color var(--ace-transition), border-color var(--ace-transition);
 }
@@ -749,14 +759,17 @@ a.ask-tab__cite:focus-visible {
 .ask-tab__field textarea {
   flex: 1 1 auto;
   min-width: 0;
-  max-height: 140px;
-  padding: 7px 8px;
+  min-height: 36px;
+  max-height: 160px;
+  box-sizing: border-box;
+  padding: 8px 8px;
   border: 0;
   background: transparent;
   color: var(--ace-ink);
   font-family: inherit;
   font-size: 14px;
-  line-height: 1.45;
+  line-height: 20px;
+  overflow-y: hidden;
   resize: none;
   outline: none;
 }
@@ -807,8 +820,10 @@ a.ask-tab__cite:focus-visible {
   flex: 0 0 auto;
   min-height: 36px;
   min-width: 36px;
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   padding: 0 12px;
   border: 1px solid var(--ace-orange);
   border-radius: 999px;
@@ -880,8 +895,26 @@ a.ask-tab__cite:focus-visible {
     animation: ask-sheet-exit 200ms ease-in forwards;
   }
 
+  .ask-tab__panel.is-expanded {
+    height: 94vh;
+    height: 94dvh;
+    max-height: 94vh;
+    max-height: 94dvh;
+  }
+
   .ask-tab__grabber {
     display: block;
+  }
+
+  .ask-tab__header {
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+  }
+
+  .ask-tab__panel.is-dragging .ask-tab__grabber,
+  .ask-tab__panel.is-dragging .ask-tab__header {
+    cursor: grabbing;
   }
 
   .ask-tab__composer {

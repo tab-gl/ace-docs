@@ -22,6 +22,7 @@ import {
 } from "../../api/_lib/rate-limit.js";
 import { createSseParser } from "./theme/lib/sse.js";
 import { renderMarkdown } from "./theme/lib/markdown.js";
+import { answerFromIndex, isEventStreamResponse } from "./theme/lib/local-fallback.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const docsDir = path.resolve(root, "..");
@@ -390,4 +391,43 @@ test("the dialog, focus handling and markdown come from libraries, not hand-roll
   assert.ok(component.includes('import("../lib/markdown.js")'));
   assert.equal(/from "\.\.\/lib\/markdown\.js"/.test(component), false);
   assert.ok(component.includes("useLocalStorage"));
+});
+
+test("local fallback detects non-SSE responses and answers from ask-tab-index.json", () => {
+  const emptyStatic200 = new Response("", { status: 200, headers: { "content-length": "0" } });
+  assert.equal(isEventStreamResponse(emptyStatic200), false);
+  const html404 = new Response("<html>404</html>", { status: 404, headers: { "content-type": "text/html" } });
+  assert.equal(isEventStreamResponse(html404), false);
+  const validSse = new Response("event: done\ndata: {}\n\n", {
+    status: 200,
+    headers: { "content-type": "text/event-stream; charset=utf-8" }
+  });
+  assert.equal(isEventStreamResponse(validSse), true);
+
+  const index = buildIndex({ docsDir });
+  const result = answerFromIndex(index, 'Explain "What is within these pages?" from the The Ace Base Documentation page.', {
+    page: "/"
+  });
+  assert.ok(result);
+  assert.equal(result.mode, "docs-only");
+  assert.ok(result.sources.length > 0);
+  assert.ok(result.content.includes("[1]"));
+});
+
+test("Solar icons are single-tone linear/outline (never duotone) and wired into Ask TAB", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const solar = await readFile(path.join(root, "theme", "components", "SolarIcon.vue"), "utf8");
+  assert.equal(/opacity|duotone/i.test(solar.replace("never duotone", "")), false);
+  assert.ok(solar.includes('fill="none"'));
+  assert.ok(solar.includes('stroke="currentColor"'));
+
+  const askTab = await readFile(path.join(root, "theme", "components", "AskTab.vue"), "utf8");
+  assert.ok(askTab.includes('import SolarIcon from "./SolarIcon.vue"'));
+  assert.ok(askTab.includes('<SolarIcon name="microphone"'));
+  assert.ok(askTab.includes('<SolarIcon name="arrow-up"'));
+  assert.equal(askTab.includes("<svg"), false);
+
+  const copyBtn = await readFile(path.join(root, "theme", "components", "CopyMarkdownButton.vue"), "utf8");
+  assert.ok(copyBtn.includes('import SolarIcon from "./SolarIcon.vue"'));
+  assert.equal(copyBtn.includes("<svg"), false);
 });
