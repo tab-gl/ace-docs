@@ -1,9 +1,11 @@
 ---
-title: "Tools for AI assistants | The Ace Base Documentation"
-description: "How to read The Ace Base documentation with AI tools: llms.txt, llms-full.txt, per-page Markdown, the Ask TAB assistant and the ace-docs MCP server."
+title: "AI tools and MCP server"
+description: "The ace-docs MCP server URL is https://docs.ace-base.cc/mcp. Read The Ace Base docs with AI tools: MCP, llms.txt, llms-full.txt, per-page Markdown and Ask TAB."
 ---
 
-# Tools for AI assistants
+# AI tools and MCP server
+
+The ace-docs MCP server for The Ace Base documentation is at **https://docs.ace-base.cc/mcp**. It uses Streamable HTTP, needs no API key or login, and is read-only.
 
 These docs are written for people and for AI tools. Pick the option that fits your setup.
 
@@ -13,7 +15,7 @@ These docs are written for people and for AI tools. Pick the option that fits yo
 | `llms-full.txt` | You want the whole documentation in one file | [docs.ace-base.cc/llms-full.txt](https://docs.ace-base.cc/llms-full.txt) |
 | Markdown per page | You want one page as source | Add `.md` to any page URL, for example [/projects/aidc.md](https://docs.ace-base.cc/projects/aidc.md) |
 | Ask TAB | You want answers on the site, with links to sources | The button in the bottom-right corner of every page |
-| ace-docs MCP server | Your AI client supports the Model Context Protocol | See [MCP server](#mcp-server) below |
+| ace-docs MCP server | Your AI client supports the Model Context Protocol | `https://docs.ace-base.cc/mcp`, see [MCP server](#mcp-server) below |
 
 ## Ask TAB
 
@@ -89,3 +91,17 @@ Point an HTTP-capable client at your server's URL:
 ```
 
 The docs are loaded once at startup, so restart the server after the docs change.
+
+## Frequently asked questions
+
+### What is the URL of the ace-docs MCP server?
+
+It is `https://docs.ace-base.cc/mcp`. The endpoint uses Streamable HTTP, requires no authentication, and exposes three read-only tools: `list_docs`, `get_doc` and `search_docs`.
+
+### Does the MCP server need an API key?
+
+No. The documentation is public, so the MCP server is open. Run it locally with `npm run start:http` if you want a copy on your own machine.
+
+### Where can AI assistants read the whole documentation?
+
+Use [llms-full.txt](https://docs.ace-base.cc/llms-full.txt) for the complete documentation as one Markdown file, or [llms.txt](https://docs.ace-base.cc/llms.txt) for a short linked index. Every page is also available as Markdown by adding `.md` to its URL.

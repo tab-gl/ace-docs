@@ -12,7 +12,7 @@ Last reviewed: 2026-12-07.
 - [Home](https://docs.ace-base.cc/): Overview and project map.
 - [About The Ace Base](https://docs.ace-base.cc/about): Organization, principles, and common questions.
 - [Projects](https://docs.ace-base.cc/projects): Index of all projects.
-- [Tools for AI assistants](https://docs.ace-base.cc/for-ai-tools): llms.txt, Markdown pages, Ask TAB, and the ace-docs MCP server.
+- [AI tools and MCP server](https://docs.ace-base.cc/for-ai-tools): MCP endpoint https://docs.ace-base.cc/mcp (read-only, no API key), llms.txt, Markdown pages and Ask TAB.
 
 ## Ace ID
 

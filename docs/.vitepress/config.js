@@ -88,6 +88,7 @@ export default defineConfig({
   },
   head: [
     ["link", { rel: "preconnect", href: "https://fonts.googleapis.com" }],
+    ["meta", { name: "msvalidate.01", content: "731E9CA64F96E9410C2A9254A25C3F99" }],
     ["link", { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" }],
     ["link", { rel: "stylesheet", href: TYPOGRAPHY_FONT_URL }],
     ["link", { rel: "stylesheet", href: DISPLAY_FONT_URL }],
