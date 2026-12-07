@@ -2,6 +2,7 @@ import { h } from "vue";
 import DefaultTheme from "vitepress/theme-without-fonts";
 import BranchedMenu from "./components/BranchedMenu.vue";
 import HomeSlats from "./components/HomeSlats.vue";
+import CopyMarkdownButton from "./components/CopyMarkdownButton.vue";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/layout.css";
@@ -16,7 +17,8 @@ import "./styles/home-background.css";
 
 const Layout = () => h(DefaultTheme.Layout, null, {
   "sidebar-nav-before": () => h(BranchedMenu),
-  "home-hero-before": () => h(HomeSlats)
+  "home-hero-before": () => h(HomeSlats),
+  "doc-before": () => h(CopyMarkdownButton)
 });
 
 export default { ...DefaultTheme, Layout };

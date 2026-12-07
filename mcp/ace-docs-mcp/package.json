@@ -1,0 +1,22 @@
+{
+  "name": "ace-docs-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MCP server exposing The Ace Base documentation (docs/*.md) to AI clients",
+  "type": "module",
+  "bin": {
+    "ace-docs-mcp": "src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/docs.test.js test/server.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "minisearch": "7.2.0",
+    "zod": "4.6.7"
+  }
+}

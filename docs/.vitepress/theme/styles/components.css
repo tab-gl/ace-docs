@@ -235,3 +235,66 @@ div[class*='language-'] > button.copy:hover {
   color: var(--ace-orange);
 }
 
+
+/*  Copy Markdown button (doc pages)                                          */
+.copy-markdown {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 1rem;
+}
+
+.copy-markdown__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--ace-line);
+  border-radius: 999px;
+  background: var(--ace-white-pure);
+  color: var(--ace-ink-soft);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color var(--ace-transition), border-color var(--ace-transition), color var(--ace-transition);
+}
+
+.copy-markdown__button:hover:not(:disabled) {
+  background-color: var(--ace-orange-soft);
+  border-color: var(--ace-orange);
+  color: var(--ace-ink);
+}
+
+.copy-markdown__button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.copy-markdown__button.is-copied {
+  color: var(--ace-link);
+  border-color: var(--ace-link);
+}
+
+.copy-markdown__button.is-error {
+  color: var(--ace-danger-text);
+  border-color: var(--ace-danger-border);
+  background: var(--ace-danger-bg);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .copy-markdown {
+    margin-inline: 16px;
+  }
+}
