@@ -163,7 +163,7 @@ Add it to a client that uses stdio. For Claude Code, put this in the project's `
 
 ### Run it over HTTP
 
-The HTTP server uses Streamable HTTP at `/mcp`. It has no authentication, because the content is public.
+The hosted MCP server is at `https://docs.ace-base.cc/mcp` (Streamable HTTP, stateless, no authentication, because the content is public). The same endpoint runs locally with `start:http`.
 
 ```bash
 cd mcp/ace-docs-mcp
@@ -183,7 +183,7 @@ Point an HTTP-capable client at your server's URL:
   "mcpServers": {
     "ace-docs": {
       "type": "http",
-      "url": "https://your-host.example/mcp"
+      "url": "https://docs.ace-base.cc/mcp"
     }
   }
 }

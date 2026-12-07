@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-07T01:56:43.234Z",
+  "generatedAt": "2026-12-07T02:11:53.559Z",
   "site": "https://docs.ace-base.cc",
   "pages": [
     {
@@ -308,7 +308,7 @@
       "heading": "Run it over HTTP",
       "anchor": "#run-it-over-http",
       "level": 3,
-      "text": "The HTTP server uses Streamable HTTP at /mcp. It has no authentication, because the content is public.\n\n```bash\ncd mcp/ace-docs-mcp\nnpm ci\nnpm run start:http\n```\n\n- Default address: http://0.0.0.0:3000/mcp. Set PORT and HOST to change it.\n- Health check: GET /healthz returns the number of pages loaded.\n- Requests are limited to 1 MB.\n- Set ACE_DOCS_DIR to read a different copy of the docs.\n\nPoint an HTTP-capable client at your server's URL:\n\n```json\n{\n  \"mcpServers\": {\n    \"ace-docs\": {\n      \"type\": \"http\",\n      \"url\": \"https://your-host.example/mcp\"\n    }\n  }\n}\n```\n\nThe docs are loaded once at startup, so restart the server after the docs change."
+      "text": "The hosted MCP server is at https://docs.ace-base.cc/mcp (Streamable HTTP, stateless, no authentication, because the content is public). The same endpoint runs locally with start:http.\n\n```bash\ncd mcp/ace-docs-mcp\nnpm ci\nnpm run start:http\n```\n\n- Default address: http://0.0.0.0:3000/mcp. Set PORT and HOST to change it.\n- Health check: GET /healthz returns the number of pages loaded.\n- Requests are limited to 1 MB.\n- Set ACE_DOCS_DIR to read a different copy of the docs.\n\nPoint an HTTP-capable client at your server's URL:\n\n```json\n{\n  \"mcpServers\": {\n    \"ace-docs\": {\n      \"type\": \"http\",\n      \"url\": \"https://docs.ace-base.cc/mcp\"\n    }\n  }\n}\n```\n\nThe docs are loaded once at startup, so restart the server after the docs change."
     },
     {
       "id": "/#0",
