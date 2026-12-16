@@ -7,7 +7,7 @@
     "build": "npm test && npm run index:ask-tab && vitepress build docs",
     "preview": "vitepress preview docs",
     "index:ask-tab": "node scripts/build-ask-tab-index.mjs",
-    "test": "node --test docs/.vitepress/seo.test.js docs/.vitepress/theme.test.js docs/.vitepress/ask-tab.test.js docs/.vitepress/llms-full.test.js"
+    "test": "node --test docs/.vitepress/seo.test.js docs/.vitepress/theme.test.js docs/.vitepress/ask-tab.test.js docs/.vitepress/llms-full.test.js docs/.vitepress/web-search.test.js"
   },
   "devDependencies": {
     "@vueuse/core": "^12.8.2",

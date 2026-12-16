@@ -941,3 +941,34 @@ a.ask-tab__cite:focus-visible {
     animation: none;
   }
 }
+
+.ask-tab__web {
+  margin: 0 0 0.5rem;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  align-items: center;
+  font-size: 0.8125rem;
+}
+
+.ask-tab__web legend {
+  padding: 0;
+  margin-right: 0.5rem;
+  color: inherit;
+  opacity: 0.8;
+}
+
+.ask-tab__web-option {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+  cursor: pointer;
+}
+
+.ask-tab__web-option input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: currentColor;
+}

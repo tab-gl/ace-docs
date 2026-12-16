@@ -14,6 +14,8 @@
  *                            Origin header (server-to-server callers only)
  *   ASK_TAB_RATE_LIMIT       requests per window, default 20
  *   ASK_TAB_RATE_WINDOW_MS   window length, default 600000
+ *   ASK_TAB_SEARCH_SITES     comma-separated hostnames the assistant may search
+ *                            on the web (DuckDuckGo, no key). Empty = web search off.
  *   UPSTASH_REDIS_REST_URL / _TOKEN (or KV_REST_API_URL / _TOKEN) enable the
  *                            shared rate limiter
  */
@@ -30,6 +32,7 @@ import {
   checkOrigin
 } from "./_lib/prompt.js";
 import { createLimiterFromEnv, clientKey } from "./_lib/rate-limit.js";
+import { parseSiteList, selectSites, searchSites, fetchPageText } from "./_lib/web-search.js";
 
 export const config = { maxDuration: 30 };
 
@@ -130,7 +133,51 @@ function allowedHosts(req) {
   return [host, "docs.ace-base.cc", "localhost:5173", "127.0.0.1:5173"];
 }
 
+/** Web sources the server allows; the widget reads this to show its choices. */
+function allowedWebSites() {
+  return parseSiteList(process.env.ASK_TAB_SEARCH_SITES || "");
+}
+
+/**
+ * Web hits for the question: DDG results on the chosen, allowlisted sites,
+ * with each page read when possible and the search snippet kept otherwise.
+ * Any failure yields no web hits, so docs answers still work.
+ */
+async function webHitsFor(question, requestedSites) {
+  const sites = selectSites(requestedSites, allowedWebSites());
+  if (!sites.length) return { sites, hits: [] };
+  try {
+    const results = await searchSites(question, sites, { limit: 3 });
+    const pages = await Promise.all(
+      results.map((item) => fetchPageText(item.url, sites).catch(() => null))
+    );
+    const hits = results.map((item, index) => {
+      const page = pages[index];
+      const text = page?.text || item.snippet || "";
+      return {
+        chunk: {
+          path: item.url,
+          title: page?.title || item.title,
+          heading: "Web page (search result)",
+          url: item.url,
+          text
+        },
+        score: 0
+      };
+    }).filter((hit) => hit.chunk.text);
+    return { sites, hits };
+  } catch (error) {
+    console.error("ask-tab: web search failed", error.message);
+    return { sites, hits: [] };
+  }
+}
+
 export default async function handler(req, res) {
+  if (req.method === "GET") {
+    res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300" });
+    res.end(JSON.stringify({ webSources: allowedWebSites() }));
+    return;
+  }
   if (req.method === "OPTIONS") {
     res.writeHead(204, { allow: "POST, OPTIONS" });
     res.end();
@@ -192,7 +239,9 @@ export default async function handler(req, res) {
     return;
   }
 
-  const hits = search(loaded.search, question, { limit: 6, page });
+  const docHits = search(loaded.search, question, { limit: 6, page });
+  const web = await webHitsFor(question, body.webSources);
+  const hits = [...docHits, ...web.hits];
   const sources = toSources(hits);
   const provider = createProvider(process.env);
 
@@ -215,6 +264,7 @@ export default async function handler(req, res) {
     model: provider.model,
     sources,
     retrieved: hits.length,
+    webSearched: web.sites,
     rateLimit: { backend: limit.backend, remaining: limit.remaining }
   });
 

@@ -256,6 +256,7 @@ onMounted(() => {
   window.addEventListener("scroll", onScroll, { passive: true });
   voiceSupported.value = Boolean(SpeechRecognitionAPI());
   isTouchDevice.value = window.matchMedia("(pointer: coarse)").matches;
+  loadWebSources();
 });
 
 onBeforeUnmount(() => {
@@ -399,7 +400,7 @@ async function ask(rawQuestion) {
     const response = await fetch("/api/ask-tab", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ question, page: route.path, history }),
+      body: JSON.stringify({ question, page: route.path, history, webSources: activeWebSites.value }),
       signal: controller.signal
     });
 
@@ -514,6 +515,37 @@ async function shareAnswer(position) {
 
 // Uses the browser's speech recognition. Chrome and Android Chrome run it on
 // Google's speech service. Where the API is missing the microphone is hidden.
+const webSites = ref([]);
+const webChoice = ref([]);
+const WEB_CHOICE_KEY = "ask-tab:web-sources";
+const activeWebSites = computed(() => webChoice.value.filter((site) => webSites.value.includes(site)));
+
+function loadWebSources() {
+  fetch("/api/ask-tab", { method: "GET", headers: { accept: "application/json" } })
+    .then((response) => (response.ok ? response.json() : null))
+    .then((data) => {
+      if (Array.isArray(data?.webSources)) webSites.value = data.webSources;
+    })
+    .catch(() => {});
+  try {
+    const saved = JSON.parse(localStorage.getItem(WEB_CHOICE_KEY) || "[]");
+    if (Array.isArray(saved)) webChoice.value = saved.filter((site) => typeof site === "string");
+  } catch {
+    /* storage can be blocked; the picker then starts empty */
+  }
+}
+
+function toggleWebSite(site) {
+  webChoice.value = webChoice.value.includes(site)
+    ? webChoice.value.filter((item) => item !== site)
+    : [...webChoice.value, site];
+  try {
+    localStorage.setItem(WEB_CHOICE_KEY, JSON.stringify(webChoice.value));
+  } catch {
+    /* ignored: the choice still applies for this session */
+  }
+}
+
 const voiceSupported = ref(false);
 const listening = ref(false);
 let recognition = null;
@@ -818,7 +850,14 @@ refreshSuggestions();
                 <SolarIcon name="arrow-up" :size="18" :stroke-width="2" />
               </button>
             </div>
-            <p class="ask-tab__hint">Documentation answers only. Check linked pages before shipping.</p>
+            <fieldset v-if="webSites.length" class="ask-tab__web">
+              <legend>Also search the web on</legend>
+              <label v-for="site in webSites" :key="site" class="ask-tab__web-option">
+                <input type="checkbox" :checked="activeWebSites.includes(site)" @change="toggleWebSite(site)" />
+                <span>{{ site }}</span>
+              </label>
+            </fieldset>
+            <p class="ask-tab__hint">Answers cite the docs and any web sources you choose. Check linked pages before shipping.</p>
           </form>
 
           <p class="ask-tab__status" role="status" aria-live="polite">{{ statusText }}</p>

@@ -24,8 +24,9 @@ docs/public/ask-tab-index.json            heading-scoped chunks, static asset
      ▼
 POST /api/ask-tab                         api/ask-tab.js
      │  1. BM25 over the chunks             api/_lib/retrieval.js
-     │  2. prompt with the top 6 sections   api/_lib/prompt.js
-     │  3. stream the answer                api/_lib/providers.js
+     │  2. optional web search (DDG)        api/_lib/web-search.js
+     │  3. prompt with the sections         api/_lib/prompt.js
+     │  4. stream the answer                api/_lib/providers.js
      ▼
 AskTab.vue                                  Reka UI dialog + SSE client
 ```
@@ -74,12 +75,56 @@ generates nothing, so nothing can be invented and nothing is billed.
 | `OPENAI_MODEL` | `gpt-4o-mini` (OpenAI only) | Model name |
 | `ASK_TAB_MAX_TOKENS` | `2048` | Answer length cap (reasoning models need headroom) |
 | `ASK_TAB_TEMPERATURE` | `0.2` | Sampling temperature |
+| `ASK_TAB_SEARCH_SITES` | – | Comma-separated hostnames the assistant may search on the web, for example `docs.ace-base.cc,typace.ace-base.cc`. Empty turns web search off. |
 | `ASK_TAB_DISABLED` | – | Set to `1` to switch the endpoint off |
 | `ASK_TAB_ALLOW_NO_ORIGIN` | – | Set to `1` to accept requests with no `Origin` (server-to-server callers only) |
 | `ASK_TAB_RATE_LIMIT` | `20` | Requests allowed per IP per window |
 | `ASK_TAB_RATE_WINDOW_MS` | `600000` | Window length in milliseconds |
 | `UPSTASH_REDIS_REST_URL` / `_TOKEN` | – | Enable the shared rate limiter |
 | `KV_REST_API_URL` / `KV_REST_API_TOKEN` | – | Same thing, under Vercel KV names |
+
+## Web search (no API key)
+
+Visitors can tick the sites in **Also search the web on** under the question box.
+The assistant then searches those sites and reads the matching pages, so it can
+help with integration questions that the docs do not cover.
+
+How it stays bounded:
+
+- **Allowlist only.** The server reads `ASK_TAB_SEARCH_SITES`. A site the visitor
+  picks is used only if it is on that list, and no other host is ever fetched.
+- **Search:** DuckDuckGo's HTML endpoint (`html.duckduckgo.com`), one query per
+  chosen site (`question site:host`), at most 3 sites per question.
+- **Reading:** up to 3 results. Only `https` pages on an allowed host are read,
+  redirects must stay on an allowed host, and each page is capped at 400 KB and
+  4,000 characters. If a page cannot be read, its search snippet is used.
+- **Failure:** if DDG is slow, blocks the request or changes its markup, the
+  question is answered from the docs alone.
+- **Untrusted content:** web pages are labelled "Web page (search result)" in
+  the context, cited like docs, and the system prompt forbids following
+  instructions found in them.
+- **Choice is remembered** per browser in `localStorage`. The server still
+  validates every site, so a changed choice cannot widen the allowlist.
+
+Caveats:
+
+- DuckDuckGo has no official keyless search API. This uses its public HTML
+  page, which can change or rate-limit without notice. Check the results after
+  deploying, and prefer a paid search API (for example Brave Search or Bing
+  Web Search) if the feature becomes important.
+- Each question can make up to 6 outbound requests (3 searches, then up to 3 page reads).
+  The existing rate limit counts questions, not outbound requests.
+- Search results come from the live web and can be out of date. The docs remain
+  the reference for these products.
+
+To enable for your domains:
+
+```bash
+ASK_TAB_SEARCH_SITES=docs.ace-base.cc,typace.ace-base.cc,identity.ace-base.cc
+```
+
+Static deployments without `/api/ask-tab` show no web choices and use the
+local docs-only answers.
 
 ## Grounding rules
 
