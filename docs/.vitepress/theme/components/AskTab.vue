@@ -563,15 +563,6 @@ function faviconFor(url = "") {
   return host && /^https?:/.test(url) ? `https://icons.duckduckgo.com/ip3/${host}.ico` : "";
 }
 
-const carouselEl = ref(null);
-function scrollCarousel(direction) {
-  const track = carouselEl.value;
-  if (!track) return;
-  const card = track.querySelector("li");
-  const step = card ? card.getBoundingClientRect().width + 12 : track.clientWidth * 0.8;
-  track.scrollBy({ left: direction * step, behavior: "smooth" });
-}
-
 function loadWebSources() {
   try {
     const saved = JSON.parse(localStorage.getItem(WEB_CHOICE_KEY) || "null");
@@ -797,24 +788,11 @@ refreshSuggestions();
           >
             <div v-if="!hasConversation" class="ask-tab__empty">
               <p>Ask about Typace, Ace ID SDK, Ace ID CLI or these documentation pages.</p>
-              <div class="ask-tab__carousel" role="region" aria-roledescription="carousel" aria-label="Suggested questions">
-                <div class="ask-tab__carousel-head">
-                  <button type="button" class="ask-tab__carousel-nav" aria-label="Previous suggestions" @click="scrollCarousel(-1)">
-                    <SolarIcon name="chevron-down" :size="16" class="is-prev" />
-                  </button>
-                  <button type="button" class="ask-tab__carousel-nav" aria-label="Next suggestions" @click="scrollCarousel(1)">
-                    <SolarIcon name="chevron-down" :size="16" class="is-next" />
-                  </button>
-                </div>
-                <ul ref="carouselEl" class="ask-tab__suggestions">
-                  <li v-for="item in suggestions" :key="item.label">
-                    <button type="button" class="ask-tab__suggestion" @click="ask(item.question)">
-                      <span>{{ item.label }}</span>
-                      <SolarIcon name="chevron-down" :size="16" class="is-next" />
-                    </button>
-                  </li>
-                </ul>
-              </div>
+              <ul class="ask-tab__carousel ask-tab__suggestions" aria-label="Suggested questions">
+                <li v-for="item in suggestions" :key="item.label">
+                  <button type="button" class="ask-tab__suggestion" @click="ask(item.question)">{{ item.label }}</button>
+                </li>
+              </ul>
             </div>
 
             <article

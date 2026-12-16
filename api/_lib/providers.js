@@ -1,4 +1,4 @@
-import { excerpt } from "./excerpt.js";
+import { renderExtractive } from "./answer.js";
 
 /**
  * Model adapter for Ask TAB. Every model call goes through one OpenAI-compatible
@@ -155,7 +155,7 @@ function stripThinking() {
   return { push, flush };
 }
 
-async function* streamOpenAI(config, { system, messages, signal, hits }) {
+async function* streamOpenAI(config, { system, messages, signal, hits, question = "" }) {
   const response = await fetch(`${config.baseUrl}/chat/completions`, {
     method: "POST",
     signal,
@@ -191,7 +191,7 @@ async function* streamOpenAI(config, { system, messages, signal, hits }) {
   // model spends its whole token budget thinking). Answer from the retrieved
   // sections rather than leaving the reader with an empty reply.
   if (!emitted && hits?.length) {
-    yield* streamExtractive(config, { hits });
+    yield* streamExtractive(config, { hits, question });
   }
 }
 
@@ -199,17 +199,9 @@ async function* streamOpenAI(config, { system, messages, signal, hits }) {
  * Documentation-only mode. Deterministic, free and impossible to hallucinate
  * with: it quotes the best retrieved sections and links every one of them.
  */
-async function* streamExtractive(_config, { hits }) {
-  const top = hits.slice(0, 3);
-  if (!top.length) {
-    yield "I could not find anything in the ACE-DOCS pages that answers this. Try rephrasing with a product or API name (Typace, Ace ID SDK, Ace ID CLI).";
-    return;
-  }
-  yield "Here is what the documentation says. Live model answers are disabled, so this is quoted directly from the docs.\n\n";
-  for (const [position, hit] of top.entries()) {
-    yield `**[${position + 1}] ${hit.chunk.title} › ${hit.chunk.heading}**\n\n${excerpt(hit.chunk.text, 900)}\n\n`;
-  }
-  yield "Open the numbered sources below for the full section.";
+async function* streamExtractive(_config, { hits, question = "" }) {
+  const text = renderExtractive(question, hits);
+  yield text || "I could not find anything in the ACE-DOCS pages that answers this. Try rephrasing with a product or API name (Typace, Ace ID SDK, Ace ID CLI).";
 }
 
 async function httpError(scope, response) {

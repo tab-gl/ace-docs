@@ -20,6 +20,8 @@ function getSearchIndex(indexData) {
   return cached;
 }
 
+import { renderExtractive } from "../../../../api/_lib/answer.js";
+
 /** True only when a fetch response is a usable SSE stream. */
 export function isEventStreamResponse(response) {
   if (!response || !response.ok || !response.body) return false;
@@ -47,16 +49,7 @@ export function answerFromIndex(indexData, question, { page = "", limit = 6 } = 
     };
   }
 
-  const top = hits.slice(0, 3);
-  const sections = top.map((hit, position) => {
-    return `**[${position + 1}] ${hit.chunk.title} › ${hit.chunk.heading}**\n\n${excerpt(hit.chunk.text, 900)}`;
-  });
-
-  const content = [
-    "Here is what the documentation says (quoted directly from ACE-DOCS):",
-    ...sections,
-    "Open the numbered sources below for the full section."
-  ].join("\n\n");
+  const content = renderExtractive(question, hits);
 
   return { mode: "docs-only", sources, content };
 }

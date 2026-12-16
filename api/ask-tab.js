@@ -282,6 +282,7 @@ export default async function handler(req, res) {
         system,
         messages,
         hits,
+        question,
         signal: controller.signal
       })) {
         if (controller.signal.aborted) break;
