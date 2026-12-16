@@ -1315,181 +1315,210 @@ Source: https://docs.ace-base.cc/projects/aid-cli
 
 # Ace ID CLI
 
-**A simple way to manage your Ace Identity projects from your terminal.**
+**Version 2.1.0.** The CLI manages your Ace Identity apps and projects from the terminal. It is written in Rust, has no Node.js runtime dependency, and is MIT licensed.
 
-Ace ID CLI is a tool made by The Ace Base. It lets developers work with their Ace Identity account without having to open the dashboard for every task.
+The installed command is `aid`. The aliases `ace-id` and `aidc` run the same program.
 
-You can sign in, view and manage your applications, manage OAuth clients, and connect your local project to an app. It is built with Rust and is available as a ready-to-use download for supported devices.
+- **Source:** [github.com/tab-gl/aid-cli](https://github.com/tab-gl/aid-cli)
+- **Release notes:** [CHANGELOG.md](https://github.com/tab-gl/aid-cli/blob/master/CHANGELOG.md)
+- **Downloads:** [v2.1.0 release](https://github.com/tab-gl/aid-cli/releases/tag/v2.1.0), with a `SHA256SUMS` file
+- **npm:** [@tab-gl/aid-cli](https://www.npmjs.com/package/@tab-gl/aid-cli)
+- **crates.io:** [aid-cli](https://crates.io/crates/aid-cli)
 
-## What is this project?
+## What you need
 
-Ace ID CLI is part of the Ace ID project family. While the Ace ID SDK helps developers add sign-in features to their own apps, the CLI helps them manage the apps and settings connected to Ace Identity.
+- An Ace Identity account. Sign-in uses browser OAuth 2.0 with PKCE, so the CLI never asks for your password.
+- One of the supported platforms listed in [Install](#install).
+- Rust 1.88 or newer, only if you install with Cargo.
 
-Think of it as a small helper that works in your terminal. Instead of clicking through the dashboard to do every task, you can type a command and get it done.
+## Quick start
 
-## What can you do with it?
+Run these in your project folder:
 
-- **Sign in:** Connect the CLI to your Ace Identity account.
-- **Manage apps:** View, create, update, and delete your applications.
-- **Manage clients:** View and manage the OAuth clients your apps use.
-- **Connect a project:** Link a local project to an Ace Identity app.
-- **Sync settings:** Keep local project settings in sync. Preview changes first with dry-run mode.
-- **Check your account:** See which account is currently signed in.
+```bash
+aid login                 # opens the browser sign-in
+aid whoami                # confirms which account is signed in
+aid setup --interactive   # creates or links an app and writes .aid.json
+aid test-auth             # checks that the saved session works
+aid doctor                # read-only health check
+```
 
-## Who is it for?
+If the app already exists in Ace ID, attach it instead of creating one:
 
-Ace ID CLI is made for developers who use Ace Identity and prefer working in a terminal. You do not need to know Rust to use it. Rust is the language used to build the tool, not something you need to learn before running it.
+```bash
+aid link <app_id>
+aid sync --dry-run        # preview changes
+aid sync                  # apply them
+```
 
-## Get started
+Run `aid` with no arguments in an interactive terminal to open the status dashboard and command launcher.
 
-Choose the instructions for your device.
+## Install
 
-### npm or Cargo (any platform)
+Pick one method. Every method installs the `aid` command.
 
-~~~sh
+### npm (any platform with Node.js)
+
+```bash
 npm install -g @tab-gl/aid-cli
-# or, with Rust 1.88 or newer:
+aid --version             # ace-id 2.1.0
+```
+
+### Cargo (Rust 1.88 or newer)
+
+```bash
 cargo install aid-cli --locked
-~~~
+```
 
-Both install the `aid` command, plus the `ace-id` and `aidc` aliases.
+### Homebrew (macOS and Linux)
 
-### macOS
-
-Install with Homebrew:
-
-~~~sh
+```bash
 brew tap tab-gl/tap
 brew install aid
-~~~
+brew upgrade aid          # later updates
+```
 
-### Windows
+### Scoop (Windows)
 
-Install with Scoop:
-
-~~~powershell
+```powershell
 scoop bucket add tab-gl https://github.com/tab-gl/scoop-bucket
 scoop install aid
-~~~
+scoop update aid          # later updates
+```
 
-### Linux
+### Standalone binary
 
-Download the Linux file that matches your device from the [v2.1.0 release](https://github.com/tab-gl/aid-cli/releases/tag/v2.1.0).
+Download the file for your platform from the [v2.1.0 release](https://github.com/tab-gl/aid-cli/releases/tag/v2.1.0), then verify it against `SHA256SUMS` before you run it.
 
-For most 64-bit Intel or AMD Linux computers, run:
+| Platform | Architecture | Asset name |
+| --- | --- | --- |
+| Linux (glibc) | x86_64 | `aid-x86_64-unknown-linux-gnu` |
+| Linux (glibc) | ARM64 | `aid-aarch64-unknown-linux-gnu` |
+| Linux (glibc) | ARMv7 | `aid-armv7-unknown-linux-gnueabihf` |
+| macOS | Apple Silicon | `aid-aarch64-apple-darwin` |
+| macOS | Intel | `aid-x86_64-apple-darwin` |
+| Windows | x86_64 | `aid-x86_64-pc-windows-msvc.exe` |
+| Windows | ARM64 | `aid-aarch64-pc-windows-msvc.exe` |
+| Android (Termux) | ARM64 | `aid-aarch64-linux-android` |
+| Android (Termux) | ARMv7 | `aid-armv7-linux-androideabi` |
+| Android (Termux) | x86_64 | `aid-x86_64-linux-android` |
 
-~~~sh
-mkdir -p "$HOME/.local/bin"
-curl -fL -o aid https://github.com/tab-gl/aid-cli/releases/download/v2.1.0/aid-x86_64-unknown-linux-gnu
-chmod 755 aid
-install -m 0755 aid "$HOME/.local/bin/aid"
-"$HOME/.local/bin/aid" --version
-~~~
+**Linux example:**
 
-If your terminal cannot find aid afterwards, add $HOME/.local/bin to your PATH.
-
-### Android with Termux
-
-You can also use Ace ID CLI on Android through the [Termux](https://termux.dev/) app. These downloads are command-line programs for Termux, not Android APK apps.
-
-Open Termux and run:
-
-~~~sh
-pkg update
-pkg install curl coreutils
-curl -fL https://github.com/tab-gl/aid-cli/releases/download/v2.1.0/aid-aarch64-linux-android -o "$PREFIX/bin/aid"
-chmod 755 "$PREFIX/bin/aid"
+```bash
+ASSET=aid-x86_64-unknown-linux-gnu
+curl -fLO "https://github.com/tab-gl/aid-cli/releases/download/v2.1.0/${ASSET}"
+curl -fLO "https://github.com/tab-gl/aid-cli/releases/download/v2.1.0/SHA256SUMS"
+grep "  ${ASSET}$" SHA256SUMS | sha256sum -c -
+chmod +x "${ASSET}"
+sudo mv "${ASSET}" /usr/local/bin/aid
 aid --version
-~~~
+```
 
-This command is for ARM64 Android devices. Other Android builds are available in the release for ARMv7 and x86_64 devices.
+On macOS, use `shasum -a 256 -c -` in place of `sha256sum -c -`.
 
-## Your first commands
+**Android (Termux):** these are command-line programs for Termux, not APK apps.
 
-After installing, you can start with these:
+```bash
+pkg update && pkg install curl coreutils
+curl -fL https://github.com/tab-gl/aid-cli/releases/download/v2.1.0/aid-aarch64-linux-android -o "$PREFIX/bin/aid"
+chmod +x "$PREFIX/bin/aid"
+aid --version
+```
 
-~~~sh
-aid login
-aid setup
-aid whoami
-~~~
+Use the ARMv7 or x86_64 asset for other Android devices.
 
-- aid login opens the sign-in process.
-- aid setup helps prepare the project with default settings.
-- aid whoami shows which account is signed in.
+### Shell completions
 
-To see all available commands, run:
+```bash
+aid completions bash > ~/.local/share/bash-completion/completions/aid
+aid completions zsh > ~/.zfunc/_aid
+aid completions fish > ~/.config/fish/completions/aid.fish
+aid completions powershell | Out-String | Invoke-Expression
+```
 
-~~~sh
-aid help
-~~~
-
-## Useful commands
+## Commands you will use most
 
 | Command | What it does |
 | --- | --- |
-| `aid login` | Sign in to your account |
-| `aid logout` | Sign out |
+| `aid login` / `aid logout` | Sign in or out |
 | `aid whoami` | Show the signed-in account |
-| `aid apps list` | Show your applications |
-| `aid apps create --name "My App"` | Create an application |
-| `aid clients list` | Show your OAuth clients |
-| `aid link <app-id>` | Connect the current project to an app |
-| `aid sync --dry-run` | Preview sync changes without applying them |
-| `aid doctor --offline` | Run read-only diagnostics |
-| `aid config profile list` | List named configuration profiles |
-| `aid project list` | List registered projects |
-| `aid migrate status` | Check for legacy CLI and SDK leftovers |
-| `aid help` | Show command help |
+| `aid setup --interactive` | Guided project setup (`back` and `cancel` work at every prompt) |
+| `aid setup --name ... --redirect ... --scope ...` | Non-interactive setup for CI and scripts |
+| `aid link <app_id>` | Attach the current project to an existing app |
+| `aid sync --dry-run` | Preview config changes, then run `aid sync` to apply |
+| `aid apps list` / `aid apps create --name "My App"` | Manage applications |
+| `aid clients list` | List OAuth clients |
+| `aid sdk status` | Show the declared, installed and pinned `ace-id` SDK versions |
+| `aid project list` / `aid project switch` | Work across linked projects |
+| `aid config profile list` | List named profiles |
+| `aid doctor` | Read-only diagnostics |
+| `aid search <keyword>` | Find commands by keyword |
+| `aid help` | Show help for any command |
 
-## Downloads
+See [Getting Started](https://github.com/tab-gl/aid-cli/blob/master/docs/getting-started.md) and the full command reference in the repository for every flag.
 
-Ace ID CLI is available for these platforms:
+## Profiles and projects
 
-| Device | Download |
+- **Profiles** keep credentials and settings separate, for example one for development and one for production. Use `aid config profile create`, `aid config profile use <name>`, or set `AIDC_PROFILE=<name>` for a single command.
+- **Projects** are local folders linked to an app. `aid setup` and `aid link` register them automatically. `aid project switch <name>` moves between them, and `aid project prune --dry-run` previews removing broken links.
+
+Settings are applied in this order, highest first: explicit environment variables, the active profile, then defaults.
+
+## Where files are stored
+
+- Tokens are saved with owner-only permissions (`0600` on Unix) in your platform configuration directory. Run `aid config path` to see it.
+- The CLI never prints access tokens, refresh tokens or client secrets.
+- Keep the token files private. Do not commit them to a repository.
+
+## Troubleshooting
+
+Start with a read-only snapshot:
+
+```bash
+aid doctor --verbose
+aid doctor --report       # secret-safe Markdown to paste into an issue
+```
+
+Preview repairs before applying them:
+
+```bash
+aid doctor --fix --dry-run
+aid doctor --fix          # asks for confirmation in a terminal
+```
+
+`doctor --fix` only changes file permissions, removes leftover `*.tmp` files and deletes a corrupt `update-check.json`. It never deletes `tokens.json`.
+
+| Error code | What to do |
 | --- | --- |
-| Linux 64-bit (Intel/AMD) | `aid-x86_64-unknown-linux-gnu` |
-| Linux ARM64 | `aid-aarch64-unknown-linux-gnu` |
-| Linux ARMv7 | `aid-armv7-unknown-linux-gnueabihf` |
-| macOS Apple Silicon | `aid-aarch64-apple-darwin` |
-| macOS Intel | `aid-x86_64-apple-darwin` |
-| Windows 64-bit | `aid-x86_64-pc-windows-msvc.exe` |
-| Windows ARM64 | `aid-aarch64-pc-windows-msvc.exe` |
-| Android Termux ARM64 | `aid-aarch64-linux-android` |
-| Android Termux ARMv7 | `aid-armv7-linux-androideabi` |
-| Android Termux x86_64 | `aid-x86_64-linux-android` |
+| `AUTH_REQUIRED` / `SESSION_EXPIRED` | Run `aid login`. Check the active profile with `aid config profile current`. |
+| `NETWORK_ERROR` / `NETWORK_TIMEOUT` | Run `aid network diagnose --timeout 10000`. Proxy passwords are redacted automatically. |
+| `CONFIG_INVALID` / `INVALID_JSON` | Run `aid config validate --json` to check environment variables, `profiles.json`, proxy URLs and `.aid.json`. |
+| `SDK_ERROR` | Run `aid sdk status`. If `sdk_pin` blocks the change, run `aid sdk unpin`, or `aid sdk upgrade --force`. Reinstall with `aid sdk repair`. |
+| `CHECKSUM_MISMATCH` | The downloaded binary or `.aar` did not match its SHA-256. Your existing install was not changed. Download again on a trusted network. |
+| `CLI_UNKNOWN_COMMAND` | Run `aid --help`, `aid search <keyword>` or `aid menu`. |
 
-Each release also publishes a `SHA256SUMS` file for verifying downloads. [See all downloads on GitHub](https://github.com/tab-gl/aid-cli/releases/tag/v2.1.0).
+**Corporate networks:** `aid` checks TLS against bundled root certificates. A proxy that re-signs HTTPS traffic with a private certificate authority will fail these checks.
 
-## Is it safe?
+## Upgrading from the older CLI
 
-The CLI uses a secure sign-in process called OpenID Connect with PKCE. In simple terms, it lets you sign in through the identity provider without asking you to paste your account password into the terminal.
+The Node.js v1 CLI (`ace-id-cli`) is discontinued. Your sign-in carries over, because v1 and v2 use the same token location.
 
-Keep your access tokens, refresh tokens, client secrets, and local sign-in files private. Do not share them with anyone.
+```bash
+npm uninstall -g ace-id-cli
+npm install -g @tab-gl/aid-cli
+aid migrate status
+aid migrate apply --dry-run
+aid migrate apply
+```
 
-## Do I need Node.js or Rust?
+`aid migrate` never overwrites an existing `tokens.json`, refuses symlinks, and copies (does not delete) old config directories. To undo a CLI upgrade, use `aid upgrade --rollback`.
 
-No. You can download and run the prebuilt CLI without installing Node.js or Rust.
+## Related
 
-You only need Rust 1.88 or newer if you want to build the CLI yourself from its source code.
-
-## Project links
-
-- **Source code:** [GitHub repository](https://github.com/tab-gl/aid-cli)
-- **Downloads:** [Ace ID CLI v2.1.0](https://github.com/tab-gl/aid-cli/releases/tag/v2.1.0)
-- **npm:** [@tab-gl/aid-cli](https://www.npmjs.com/package/@tab-gl/aid-cli)
-- **crates.io:** [aid-cli](https://crates.io/crates/aid-cli)
-- **Homebrew:** [tab-gl/homebrew-tap](https://github.com/tab-gl/homebrew-tap)
-- **Scoop:** [tab-gl/scoop-bucket](https://github.com/tab-gl/scoop-bucket)
-- **License:** MIT
-
-## Project history
-
-The first version of Ace ID CLI was built with Node.js (`ace-id` on npm). That version is discontinued and its source has been removed from the repository. The supported CLI is the Rust version, which now lives on the default branch under `rust/`. Its release history is in the [changelog](https://github.com/tab-gl/aid-cli/blob/master/CHANGELOG.md).
-
-If you used the old CLI, run `aid migrate status` to find legacy binaries, config directories, and `ace-id-sdk` references. The Ace ID SDK npm package is now named `ace-id`.
-
-The CLI is an independent developer tool in the Ace ID project family. It is not the Ace ID SDK.
+- [Ace ID SDK](/projects/ace-id-sdk): the libraries your app uses to sign users in
+- [Ace ID](/projects/ace-id): the identity platform
+- [MIT license](https://github.com/tab-gl/aid-cli/blob/master/LICENSE)
 
 ---
 

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T12:10:01.222Z",
+  "generatedAt": "2026-12-16T12:12:52.564Z",
   "site": "https://docs.ace-base.cc",
   "pages": [
     {
@@ -71,7 +71,7 @@
     {
       "path": "/projects/aid-cli",
       "title": "Ace ID CLI",
-      "description": "Meet Ace ID CLI, a simple command-line project for managing your Ace Identity apps from Windows, macOS, Linux, and Android Termux."
+      "description": "Install and use the Ace ID CLI (aid, v2.1.0) to sign in, set up projects, manage apps and OAuth clients, and troubleshoot from your terminal."
     },
     {
       "path": "/projects/aidc",
@@ -1305,187 +1305,176 @@
       "path": "/projects/aid-cli",
       "url": "https://docs.ace-base.cc/projects/aid-cli",
       "title": "Ace ID CLI",
-      "description": "Meet Ace ID CLI, a simple command-line project for managing your Ace Identity apps from Windows, macOS, Linux, and Android Termux.",
+      "description": "Install and use the Ace ID CLI (aid, v2.1.0) to sign in, set up projects, manage apps and OAuth clients, and troubleshoot from your terminal.",
       "heading": "Ace ID CLI",
       "anchor": "",
       "level": 1,
-      "text": "A simple way to manage your Ace Identity projects from your terminal.\n\nAce ID CLI is a tool made by The Ace Base. It lets developers work with their Ace Identity account without having to open the dashboard for every task.\n\nYou can sign in, view and manage your applications, manage OAuth clients, and connect your local project to an app. It is built with Rust and is available as a ready-to-use download for supported devices."
+      "text": "Version 2.1.0. The CLI manages your Ace Identity apps and projects from the terminal. It is written in Rust, has no Node.js runtime dependency, and is MIT licensed.\n\nThe installed command is aid. The aliases ace-id and aidc run the same program.\n\n- Source: github.com/tab-gl/aid-cli\n- Release notes: CHANGELOG.md\n- Downloads: v2.1.0 release, with a SHA256SUMS file\n- npm: @tab-gl/aid-cli\n- crates.io: aid-cli"
     },
     {
       "id": "/projects/aid-cli#1",
       "path": "/projects/aid-cli",
-      "url": "https://docs.ace-base.cc/projects/aid-cli#what-is-this-project",
+      "url": "https://docs.ace-base.cc/projects/aid-cli#what-you-need",
       "title": "Ace ID CLI",
-      "description": "Meet Ace ID CLI, a simple command-line project for managing your Ace Identity apps from Windows, macOS, Linux, and Android Termux.",
-      "heading": "What is this project?",
-      "anchor": "#what-is-this-project",
+      "description": "Install and use the Ace ID CLI (aid, v2.1.0) to sign in, set up projects, manage apps and OAuth clients, and troubleshoot from your terminal.",
+      "heading": "What you need",
+      "anchor": "#what-you-need",
       "level": 2,
-      "text": "Ace ID CLI is part of the Ace ID project family. While the Ace ID SDK helps developers add sign-in features to their own apps, the CLI helps them manage the apps and settings connected to Ace Identity.\n\nThink of it as a small helper that works in your terminal. Instead of clicking through the dashboard to do every task, you can type a command and get it done."
+      "text": "- An Ace Identity account. Sign-in uses browser OAuth 2.0 with PKCE, so the CLI never asks for your password.\n- One of the supported platforms listed in Install.\n- Rust 1.88 or newer, only if you install with Cargo."
     },
     {
       "id": "/projects/aid-cli#2",
       "path": "/projects/aid-cli",
-      "url": "https://docs.ace-base.cc/projects/aid-cli#what-can-you-do-with-it",
+      "url": "https://docs.ace-base.cc/projects/aid-cli#quick-start",
       "title": "Ace ID CLI",
-      "description": "Meet Ace ID CLI, a simple command-line project for managing your Ace Identity apps from Windows, macOS, Linux, and Android Termux.",
-      "heading": "What can you do with it?",
-      "anchor": "#what-can-you-do-with-it",
+      "description": "Install and use the Ace ID CLI (aid, v2.1.0) to sign in, set up projects, manage apps and OAuth clients, and troubleshoot from your terminal.",
+      "heading": "Quick start",
+      "anchor": "#quick-start",
       "level": 2,
-      "text": "- Sign in: Connect the CLI to your Ace Identity account.\n- Manage apps: View, create, update, and delete your applications.\n- Manage clients: View and manage the OAuth clients your apps use.\n- Connect a project: Link a local project to an Ace Identity app.\n- Sync settings: Keep local project settings in sync. Preview changes first with dry-run mode.\n- Check your account: See which account is currently signed in."
+      "text": "Run these in your project folder:\n\n```bash\naid login                 # opens the browser sign-in\naid whoami                # confirms which account is signed in\naid setup --interactive   # creates or links an app and writes .aid.json\naid test-auth             # checks that the saved session works\naid doctor                # read-only health check\n```\n\nIf the app already exists in Ace ID, attach it instead of creating one:\n\n```bash\naid link <app_id>\naid sync --dry-run        # preview changes\naid sync                  # apply them\n```\n\nRun aid with no arguments in an interactive terminal to open the status dashboard and command launcher."
     },
     {
       "id": "/projects/aid-cli#3",
       "path": "/projects/aid-cli",
-      "url": "https://docs.ace-base.cc/projects/aid-cli#who-is-it-for",
+      "url": "https://docs.ace-base.cc/projects/aid-cli#install",
       "title": "Ace ID CLI",
-      "description": "Meet Ace ID CLI, a simple command-line project for managing your Ace Identity apps from Windows, macOS, Linux, and Android Termux.",
-      "heading": "Who is it for?",
-      "anchor": "#who-is-it-for",
+      "description": "Install and use the Ace ID CLI (aid, v2.1.0) to sign in, set up projects, manage apps and OAuth clients, and troubleshoot from your terminal.",
+      "heading": "Install",
+      "anchor": "#install",
       "level": 2,
-      "text": "Ace ID CLI is made for developers who use Ace Identity and prefer working in a terminal. You do not need to know Rust to use it. Rust is the language used to build the tool, not something you need to learn before running it."
+      "text": "Pick one method. Every method installs the aid command."
     },
     {
       "id": "/projects/aid-cli#4",
       "path": "/projects/aid-cli",
-      "url": "https://docs.ace-base.cc/projects/aid-cli#get-started",
+      "url": "https://docs.ace-base.cc/projects/aid-cli#npm-any-platform-with-node-js",
       "title": "Ace ID CLI",
-      "description": "Meet Ace ID CLI, a simple command-line project for managing your Ace Identity apps from Windows, macOS, Linux, and Android Termux.",
-      "heading": "Get started",
-      "anchor": "#get-started",
-      "level": 2,
-      "text": "Choose the instructions for your device."
+      "description": "Install and use the Ace ID CLI (aid, v2.1.0) to sign in, set up projects, manage apps and OAuth clients, and troubleshoot from your terminal.",
+      "heading": "npm (any platform with Node.js)",
+      "anchor": "#npm-any-platform-with-node-js",
+      "level": 3,
+      "text": "```bash\nnpm install -g @tab-gl/aid-cli\naid --version             # ace-id 2.1.0\n```"
     },
     {
       "id": "/projects/aid-cli#5",
       "path": "/projects/aid-cli",
-      "url": "https://docs.ace-base.cc/projects/aid-cli#npm-or-cargo-any-platform",
+      "url": "https://docs.ace-base.cc/projects/aid-cli#cargo-rust-1-88-or-newer",
       "title": "Ace ID CLI",
-      "description": "Meet Ace ID CLI, a simple command-line project for managing your Ace Identity apps from Windows, macOS, Linux, and Android Termux.",
-      "heading": "npm or Cargo (any platform)",
-      "anchor": "#npm-or-cargo-any-platform",
+      "description": "Install and use the Ace ID CLI (aid, v2.1.0) to sign in, set up projects, manage apps and OAuth clients, and troubleshoot from your terminal.",
+      "heading": "Cargo (Rust 1.88 or newer)",
+      "anchor": "#cargo-rust-1-88-or-newer",
       "level": 3,
-      "text": "~~~sh\nnpm install -g @tab-gl/aid-cli\n# or, with Rust 1.88 or newer:\ncargo install aid-cli --locked\n~~~\n\nBoth install the aid command, plus the ace-id and aidc aliases."
+      "text": "```bash\ncargo install aid-cli --locked\n```"
     },
     {
       "id": "/projects/aid-cli#6",
       "path": "/projects/aid-cli",
-      "url": "https://docs.ace-base.cc/projects/aid-cli#macos",
+      "url": "https://docs.ace-base.cc/projects/aid-cli#homebrew-macos-and-linux",
       "title": "Ace ID CLI",
-      "description": "Meet Ace ID CLI, a simple command-line project for managing your Ace Identity apps from Windows, macOS, Linux, and Android Termux.",
-      "heading": "macOS",
-      "anchor": "#macos",
+      "description": "Install and use the Ace ID CLI (aid, v2.1.0) to sign in, set up projects, manage apps and OAuth clients, and troubleshoot from your terminal.",
+      "heading": "Homebrew (macOS and Linux)",
+      "anchor": "#homebrew-macos-and-linux",
       "level": 3,
-      "text": "Install with Homebrew:\n\n~~~sh\nbrew tap tab-gl/tap\nbrew install aid\n~~~"
+      "text": "```bash\nbrew tap tab-gl/tap\nbrew install aid\nbrew upgrade aid          # later updates\n```"
     },
     {
       "id": "/projects/aid-cli#7",
       "path": "/projects/aid-cli",
-      "url": "https://docs.ace-base.cc/projects/aid-cli#windows",
+      "url": "https://docs.ace-base.cc/projects/aid-cli#scoop-windows",
       "title": "Ace ID CLI",
-      "description": "Meet Ace ID CLI, a simple command-line project for managing your Ace Identity apps from Windows, macOS, Linux, and Android Termux.",
-      "heading": "Windows",
-      "anchor": "#windows",
+      "description": "Install and use the Ace ID CLI (aid, v2.1.0) to sign in, set up projects, manage apps and OAuth clients, and troubleshoot from your terminal.",
+      "heading": "Scoop (Windows)",
+      "anchor": "#scoop-windows",
       "level": 3,
-      "text": "Install with Scoop:\n\n~~~powershell\nscoop bucket add tab-gl https://github.com/tab-gl/scoop-bucket\nscoop install aid\n~~~"
+      "text": "```powershell\nscoop bucket add tab-gl https://github.com/tab-gl/scoop-bucket\nscoop install aid\nscoop update aid          # later updates\n```"
     },
     {
       "id": "/projects/aid-cli#8",
       "path": "/projects/aid-cli",
-      "url": "https://docs.ace-base.cc/projects/aid-cli#linux",
+      "url": "https://docs.ace-base.cc/projects/aid-cli#standalone-binary",
       "title": "Ace ID CLI",
-      "description": "Meet Ace ID CLI, a simple command-line project for managing your Ace Identity apps from Windows, macOS, Linux, and Android Termux.",
-      "heading": "Linux",
-      "anchor": "#linux",
+      "description": "Install and use the Ace ID CLI (aid, v2.1.0) to sign in, set up projects, manage apps and OAuth clients, and troubleshoot from your terminal.",
+      "heading": "Standalone binary",
+      "anchor": "#standalone-binary",
       "level": 3,
-      "text": "Download the Linux file that matches your device from the v2.1.0 release.\n\nFor most 64-bit Intel or AMD Linux computers, run:\n\n~~~sh\nmkdir -p \"$HOME/.local/bin\"\ncurl -fL -o aid https://github.com/tab-gl/aid-cli/releases/download/v2.1.0/aid-x86_64-unknown-linux-gnu\nchmod 755 aid\ninstall -m 0755 aid \"$HOME/.local/bin/aid\"\n\"$HOME/.local/bin/aid\" --version\n~~~\n\nIf your terminal cannot find aid afterwards, add $HOME/.local/bin to your PATH."
+      "text": "Download the file for your platform from the v2.1.0 release, then verify it against SHA256SUMS before you run it.\n\n| Platform | Architecture | Asset name |\n| --- | --- | --- |\n| Linux (glibc) | x86_64 | aid-x86_64-unknown-linux-gnu |\n| Linux (glibc) | ARM64 | aid-aarch64-unknown-linux-gnu |\n| Linux (glibc) | ARMv7 | aid-armv7-unknown-linux-gnueabihf |\n| macOS | Apple Silicon | aid-aarch64-apple-darwin |\n| macOS | Intel | aid-x86_64-apple-darwin |\n| Windows | x86_64 | aid-x86_64-pc-windows-msvc.exe |\n| Windows | ARM64 | aid-aarch64-pc-windows-msvc.exe |\n| Android (Termux) | ARM64 | aid-aarch64-linux-android |\n| Android (Termux) | ARMv7 | aid-armv7-linux-androideabi |\n| Android (Termux) | x86_64 | aid-x86_64-linux-android |\n\nLinux example:\n\n```bash\nASSET=aid-x86_64-unknown-linux-gnu\ncurl -fLO \"https://github.com/tab-gl/aid-cli/releases/download/v2.1.0/${ASSET}\"\ncurl -fLO \"https://github.com/tab-gl/aid-cli/releases/download/v2.1.0/SHA256SUMS\"\ngrep \"  ${ASSET}$\" SHA256SUMS | sha256sum -c -\nchmod +x \"${ASSET}\"\nsudo mv \"${ASSET}\" /usr/local/bin/aid\naid --version\n```\n\nOn macOS, use shasum -a 256 -c - in place of sha256sum -c -.\n\nAndroid (Termux): these are command-line programs for Termux, not APK apps.\n\n```bash\npkg update && pkg install curl coreutils\ncurl -fL https://github.com/tab-gl/aid-cli/releases/download/v2.1.0/aid-aarch64-linux-android -o \"$PREFIX/bin/aid\"\nchmod +x \"$PREFIX/bin/aid\"\naid --version\n```\n\nUse the ARMv7 or x86_64 asset for other Android devices."
     },
     {
       "id": "/projects/aid-cli#9",
       "path": "/projects/aid-cli",
-      "url": "https://docs.ace-base.cc/projects/aid-cli#android-with-termux",
+      "url": "https://docs.ace-base.cc/projects/aid-cli#shell-completions",
       "title": "Ace ID CLI",
-      "description": "Meet Ace ID CLI, a simple command-line project for managing your Ace Identity apps from Windows, macOS, Linux, and Android Termux.",
-      "heading": "Android with Termux",
-      "anchor": "#android-with-termux",
+      "description": "Install and use the Ace ID CLI (aid, v2.1.0) to sign in, set up projects, manage apps and OAuth clients, and troubleshoot from your terminal.",
+      "heading": "Shell completions",
+      "anchor": "#shell-completions",
       "level": 3,
-      "text": "You can also use Ace ID CLI on Android through the Termux app. These downloads are command-line programs for Termux, not Android APK apps.\n\nOpen Termux and run:\n\n~~~sh\npkg update\npkg install curl coreutils\ncurl -fL https://github.com/tab-gl/aid-cli/releases/download/v2.1.0/aid-aarch64-linux-android -o \"$PREFIX/bin/aid\"\nchmod 755 \"$PREFIX/bin/aid\"\naid --version\n~~~\n\nThis command is for ARM64 Android devices. Other Android builds are available in the release for ARMv7 and x86_64 devices."
+      "text": "```bash\naid completions bash > ~/.local/share/bash-completion/completions/aid\naid completions zsh > ~/.zfunc/_aid\naid completions fish > ~/.config/fish/completions/aid.fish\naid completions powershell | Out-String | Invoke-Expression\n```"
     },
     {
       "id": "/projects/aid-cli#10",
       "path": "/projects/aid-cli",
-      "url": "https://docs.ace-base.cc/projects/aid-cli#your-first-commands",
+      "url": "https://docs.ace-base.cc/projects/aid-cli#commands-you-will-use-most",
       "title": "Ace ID CLI",
-      "description": "Meet Ace ID CLI, a simple command-line project for managing your Ace Identity apps from Windows, macOS, Linux, and Android Termux.",
-      "heading": "Your first commands",
-      "anchor": "#your-first-commands",
+      "description": "Install and use the Ace ID CLI (aid, v2.1.0) to sign in, set up projects, manage apps and OAuth clients, and troubleshoot from your terminal.",
+      "heading": "Commands you will use most",
+      "anchor": "#commands-you-will-use-most",
       "level": 2,
-      "text": "After installing, you can start with these:\n\n~~~sh\naid login\naid setup\naid whoami\n~~~\n\n- aid login opens the sign-in process.\n- aid setup helps prepare the project with default settings.\n- aid whoami shows which account is signed in.\n\nTo see all available commands, run:\n\n~~~sh\naid help\n~~~"
+      "text": "| Command | What it does |\n| --- | --- |\n| aid login / aid logout | Sign in or out |\n| aid whoami | Show the signed-in account |\n| aid setup --interactive | Guided project setup (back and cancel work at every prompt) |\n| aid setup --name ... --redirect ... --scope ... | Non-interactive setup for CI and scripts |\n| aid link | Attach the current project to an existing app |\n| aid sync --dry-run | Preview config changes, then run aid sync to apply |\n| aid apps list / aid apps create --name \"My App\" | Manage applications |\n| aid clients list | List OAuth clients |\n| aid sdk status | Show the declared, installed and pinned ace-id SDK versions |\n| aid project list / aid project switch | Work across linked projects |\n| aid config profile list | List named profiles |\n| aid doctor | Read-only diagnostics |\n| aid search | Find commands by keyword |\n| aid help | Show help for any command |\n\nSee Getting Started and the full command reference in the repository for every flag."
     },
     {
       "id": "/projects/aid-cli#11",
       "path": "/projects/aid-cli",
-      "url": "https://docs.ace-base.cc/projects/aid-cli#useful-commands",
+      "url": "https://docs.ace-base.cc/projects/aid-cli#profiles-and-projects",
       "title": "Ace ID CLI",
-      "description": "Meet Ace ID CLI, a simple command-line project for managing your Ace Identity apps from Windows, macOS, Linux, and Android Termux.",
-      "heading": "Useful commands",
-      "anchor": "#useful-commands",
+      "description": "Install and use the Ace ID CLI (aid, v2.1.0) to sign in, set up projects, manage apps and OAuth clients, and troubleshoot from your terminal.",
+      "heading": "Profiles and projects",
+      "anchor": "#profiles-and-projects",
       "level": 2,
-      "text": "| Command | What it does |\n| --- | --- |\n| aid login | Sign in to your account |\n| aid logout | Sign out |\n| aid whoami | Show the signed-in account |\n| aid apps list | Show your applications |\n| aid apps create --name \"My App\" | Create an application |\n| aid clients list | Show your OAuth clients |\n| aid link | Connect the current project to an app |\n| aid sync --dry-run | Preview sync changes without applying them |\n| aid doctor --offline | Run read-only diagnostics |\n| aid config profile list | List named configuration profiles |\n| aid project list | List registered projects |\n| aid migrate status | Check for legacy CLI and SDK leftovers |\n| aid help | Show command help |"
+      "text": "- Profiles keep credentials and settings separate, for example one for development and one for production. Use aid config profile create, aid config profile use , or set AIDC_PROFILE= for a single command.\n- Projects are local folders linked to an app. aid setup and aid link register them automatically. aid project switch moves between them, and aid project prune --dry-run previews removing broken links.\n\nSettings are applied in this order, highest first: explicit environment variables, the active profile, then defaults."
     },
     {
       "id": "/projects/aid-cli#12",
       "path": "/projects/aid-cli",
-      "url": "https://docs.ace-base.cc/projects/aid-cli#downloads",
+      "url": "https://docs.ace-base.cc/projects/aid-cli#where-files-are-stored",
       "title": "Ace ID CLI",
-      "description": "Meet Ace ID CLI, a simple command-line project for managing your Ace Identity apps from Windows, macOS, Linux, and Android Termux.",
-      "heading": "Downloads",
-      "anchor": "#downloads",
+      "description": "Install and use the Ace ID CLI (aid, v2.1.0) to sign in, set up projects, manage apps and OAuth clients, and troubleshoot from your terminal.",
+      "heading": "Where files are stored",
+      "anchor": "#where-files-are-stored",
       "level": 2,
-      "text": "Ace ID CLI is available for these platforms:\n\n| Device | Download |\n| --- | --- |\n| Linux 64-bit (Intel/AMD) | aid-x86_64-unknown-linux-gnu |\n| Linux ARM64 | aid-aarch64-unknown-linux-gnu |\n| Linux ARMv7 | aid-armv7-unknown-linux-gnueabihf |\n| macOS Apple Silicon | aid-aarch64-apple-darwin |\n| macOS Intel | aid-x86_64-apple-darwin |\n| Windows 64-bit | aid-x86_64-pc-windows-msvc.exe |\n| Windows ARM64 | aid-aarch64-pc-windows-msvc.exe |\n| Android Termux ARM64 | aid-aarch64-linux-android |\n| Android Termux ARMv7 | aid-armv7-linux-androideabi |\n| Android Termux x86_64 | aid-x86_64-linux-android |\n\nEach release also publishes a SHA256SUMS file for verifying downloads. See all downloads on GitHub."
+      "text": "- Tokens are saved with owner-only permissions (0600 on Unix) in your platform configuration directory. Run aid config path to see it.\n- The CLI never prints access tokens, refresh tokens or client secrets.\n- Keep the token files private. Do not commit them to a repository."
     },
     {
       "id": "/projects/aid-cli#13",
       "path": "/projects/aid-cli",
-      "url": "https://docs.ace-base.cc/projects/aid-cli#is-it-safe",
+      "url": "https://docs.ace-base.cc/projects/aid-cli#troubleshooting",
       "title": "Ace ID CLI",
-      "description": "Meet Ace ID CLI, a simple command-line project for managing your Ace Identity apps from Windows, macOS, Linux, and Android Termux.",
-      "heading": "Is it safe?",
-      "anchor": "#is-it-safe",
+      "description": "Install and use the Ace ID CLI (aid, v2.1.0) to sign in, set up projects, manage apps and OAuth clients, and troubleshoot from your terminal.",
+      "heading": "Troubleshooting",
+      "anchor": "#troubleshooting",
       "level": 2,
-      "text": "The CLI uses a secure sign-in process called OpenID Connect with PKCE. In simple terms, it lets you sign in through the identity provider without asking you to paste your account password into the terminal.\n\nKeep your access tokens, refresh tokens, client secrets, and local sign-in files private. Do not share them with anyone."
+      "text": "Start with a read-only snapshot:\n\n```bash\naid doctor --verbose\naid doctor --report       # secret-safe Markdown to paste into an issue\n```\n\nPreview repairs before applying them:\n\n```bash\naid doctor --fix --dry-run\naid doctor --fix          # asks for confirmation in a terminal\n```\n\ndoctor --fix only changes file permissions, removes leftover *.tmp files and deletes a corrupt update-check.json. It never deletes tokens.json.\n\n| Error code | What to do |\n| --- | --- |\n| AUTH_REQUIRED / SESSION_EXPIRED | Run aid login. Check the active profile with aid config profile current. |\n| NETWORK_ERROR / NETWORK_TIMEOUT | Run aid network diagnose --timeout 10000. Proxy passwords are redacted automatically. |\n| CONFIG_INVALID / INVALID_JSON | Run aid config validate --json to check environment variables, profiles.json, proxy URLs and .aid.json. |\n| SDK_ERROR | Run aid sdk status. If sdk_pin blocks the change, run aid sdk unpin, or aid sdk upgrade --force. Reinstall with aid sdk repair. |\n| CHECKSUM_MISMATCH | The downloaded binary or .aar did not match its SHA-256. Your existing install was not changed. Download again on a trusted network. |\n| CLI_UNKNOWN_COMMAND | Run aid --help, aid search or aid menu. |\n\nCorporate networks: aid checks TLS against bundled root certificates. A proxy that re-signs HTTPS traffic with a private certificate authority will fail these checks."
     },
     {
       "id": "/projects/aid-cli#14",
       "path": "/projects/aid-cli",
-      "url": "https://docs.ace-base.cc/projects/aid-cli#do-i-need-node-js-or-rust",
+      "url": "https://docs.ace-base.cc/projects/aid-cli#upgrading-from-the-older-cli",
       "title": "Ace ID CLI",
-      "description": "Meet Ace ID CLI, a simple command-line project for managing your Ace Identity apps from Windows, macOS, Linux, and Android Termux.",
-      "heading": "Do I need Node.js or Rust?",
-      "anchor": "#do-i-need-node-js-or-rust",
+      "description": "Install and use the Ace ID CLI (aid, v2.1.0) to sign in, set up projects, manage apps and OAuth clients, and troubleshoot from your terminal.",
+      "heading": "Upgrading from the older CLI",
+      "anchor": "#upgrading-from-the-older-cli",
       "level": 2,
-      "text": "No. You can download and run the prebuilt CLI without installing Node.js or Rust.\n\nYou only need Rust 1.88 or newer if you want to build the CLI yourself from its source code."
+      "text": "The Node.js v1 CLI (ace-id-cli) is discontinued. Your sign-in carries over, because v1 and v2 use the same token location.\n\n```bash\nnpm uninstall -g ace-id-cli\nnpm install -g @tab-gl/aid-cli\naid migrate status\naid migrate apply --dry-run\naid migrate apply\n```\n\naid migrate never overwrites an existing tokens.json, refuses symlinks, and copies (does not delete) old config directories. To undo a CLI upgrade, use aid upgrade --rollback."
     },
     {
       "id": "/projects/aid-cli#15",
       "path": "/projects/aid-cli",
-      "url": "https://docs.ace-base.cc/projects/aid-cli#project-links",
+      "url": "https://docs.ace-base.cc/projects/aid-cli#related",
       "title": "Ace ID CLI",
-      "description": "Meet Ace ID CLI, a simple command-line project for managing your Ace Identity apps from Windows, macOS, Linux, and Android Termux.",
-      "heading": "Project links",
-      "anchor": "#project-links",
+      "description": "Install and use the Ace ID CLI (aid, v2.1.0) to sign in, set up projects, manage apps and OAuth clients, and troubleshoot from your terminal.",
+      "heading": "Related",
+      "anchor": "#related",
       "level": 2,
-      "text": "- Source code: GitHub repository\n- Downloads: Ace ID CLI v2.1.0\n- npm: @tab-gl/aid-cli\n- crates.io: aid-cli\n- Homebrew: tab-gl/homebrew-tap\n- Scoop: tab-gl/scoop-bucket\n- License: MIT"
-    },
-    {
-      "id": "/projects/aid-cli#16",
-      "path": "/projects/aid-cli",
-      "url": "https://docs.ace-base.cc/projects/aid-cli#project-history",
-      "title": "Ace ID CLI",
-      "description": "Meet Ace ID CLI, a simple command-line project for managing your Ace Identity apps from Windows, macOS, Linux, and Android Termux.",
-      "heading": "Project history",
-      "anchor": "#project-history",
-      "level": 2,
-      "text": "The first version of Ace ID CLI was built with Node.js (ace-id on npm). That version is discontinued and its source has been removed from the repository. The supported CLI is the Rust version, which now lives on the default branch under rust/. Its release history is in the changelog.\n\nIf you used the old CLI, run aid migrate status to find legacy binaries, config directories, and ace-id-sdk references. The Ace ID SDK npm package is now named ace-id.\n\nThe CLI is an independent developer tool in the Ace ID project family. It is not the Ace ID SDK."
+      "text": "- Ace ID SDK: the libraries your app uses to sign users in\n- Ace ID: the identity platform\n- MIT license"
     },
     {
       "id": "/projects/aidc#0",
