@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from "vue";
-import { useRoute } from "vitepress";
+import { useData, useRoute } from "vitepress";
 import { copyText } from "../lib/clipboard.js";
 import SolarIcon from "./SolarIcon.vue";
 
@@ -37,6 +37,10 @@ onBeforeUnmount(() => {
 });
 
 const route = useRoute();
+const { page, frontmatter } = useData();
+
+// Home and 404 pages have no documentation text to copy, so no button is shown.
+const hidden = computed(() => page.value.isNotFound || frontmatter.value.layout === "home" || route.path === "/" || route.path === "/404.html");
 const state = ref("idle");
 let resetTimer = null;
 
@@ -76,6 +80,7 @@ async function copyMarkdown() {
 </script>
 
 <template>
+  <template v-if="!hidden">
   <button
     v-if="fab"
     type="button"
@@ -122,4 +127,5 @@ async function copyMarkdown() {
     </button>
     <span class="visually-hidden" role="status" aria-live="polite">{{ state === "idle" ? "" : label }}</span>
   </div>
+  </template>
 </template>
