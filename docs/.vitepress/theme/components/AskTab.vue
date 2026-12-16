@@ -260,6 +260,7 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  composerObserver?.disconnect();
   window.removeEventListener("scroll", onScroll);
   if (scrollFrame) cancelAnimationFrame(scrollFrame);
   stopVoice(true);
@@ -274,6 +275,18 @@ const statusText = ref("");
 const mode = ref("");
 const pageSuggestions = ref([]);
 const log = ref(null);
+const composerEl = ref(null);
+watch(composerEl, (el) => {
+  composerObserver?.disconnect();
+  composerObserver = null;
+  if (!el || typeof ResizeObserver === "undefined") return;
+  composerObserver = new ResizeObserver(([entry]) => {
+    composerSpace.value = Math.ceil(entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height) + 24;
+  });
+  composerObserver.observe(el);
+}, { flush: "post" });
+const composerSpace = ref(0);
+let composerObserver = null;
 const inputEl = ref(null);
 const logoSrc = withBase("/ask-tab.png");
 
@@ -758,20 +771,18 @@ refreshSuggestions();
               <img class="ask-tab__logo" :src="logoSrc" alt="" width="34" height="34" aria-hidden="true" />
               <div>
                 <DialogTitle class="ask-tab__title">Ask TAB</DialogTitle>
-                <DialogDescription class="ask-tab__subtitle">
+                <DialogDescription class="visually-hidden">
                   {{ mode === "docs-only" ? "Answers quoted from the docs" : "Grounded in ACE-DOCS" }}
                 </DialogDescription>
               </div>
             </div>
             <div class="ask-tab__actions">
-              <button v-if="hasConversation" type="button" class="ask-tab__ghost" @click="reset">
-                <SolarIcon name="new-chat" :size="14" />
-                <span>New</span>
+              <button v-if="hasConversation" type="button" class="ask-tab__icon-button" aria-label="New chat" title="New chat" @click="reset">
+                <SolarIcon name="new-chat" :size="18" />
               </button>
               <DialogClose as-child>
-                <button type="button" class="ask-tab__ghost" aria-label="Close Ask TAB">
-                  <SolarIcon name="close" :size="14" />
-                  <span>Close</span>
+                <button type="button" class="ask-tab__icon-button" aria-label="Close Ask TAB" title="Close">
+                  <SolarIcon name="close" :size="18" />
                 </button>
               </DialogClose>
             </div>
@@ -780,6 +791,7 @@ refreshSuggestions();
           <div
             ref="log"
             class="ask-tab__log"
+            :style="{ paddingBlockEnd: composerSpace + 'px' }"
             :aria-busy="streaming"
             @touchstart.passive="onLogTouchStart"
             @touchmove="onLogTouchMove"
@@ -793,6 +805,7 @@ refreshSuggestions();
                   <button type="button" class="ask-tab__suggestion" @click="ask(item.question)">{{ item.label }}</button>
                 </li>
               </ul>
+              <p class="ask-tab__hint">Answers cite the docs and any web sources you choose. Check linked pages before shipping.</p>
             </div>
 
             <article
@@ -804,34 +817,16 @@ refreshSuggestions();
               <p class="ask-tab__role">{{ message.role === "user" ? "You" : "Ask TAB" }}</p>
 
               <template v-if="message.role === 'assistant'">
-                <div
-                  v-if="streaming && position === messages.length - 1 && !message.content"
-                  class="ask-tab__typing"
-                  role="img"
-                  aria-label="Writing an answer"
-                >
-                  <span /><span /><span />
-                </div>
-                <div v-else class="ask-tab__body" v-html="rendered[position] || ''" />
-
-                <div
-                  v-if="message.content && !message.error && !(streaming && position === messages.length - 1)"
-                  class="ask-tab__answer-actions"
-                >
-                  <button
-                    type="button"
-                    class="ask-tab__action"
-                    :class="{ 'is-done': copiedIndex === position }"
-                    @click="copyAnswer(position)"
+                <div class="ask-tab__card">
+                  <div
+                    v-if="streaming && position === messages.length - 1 && !message.content"
+                    class="ask-tab__typing"
+                    role="img"
+                    aria-label="Writing an answer"
                   >
-                    <SolarIcon :name="copiedIndex === position ? 'check' : 'copy'" :size="14" />
-                    <span>{{ copiedIndex === position ? "Copied" : "Copy" }}</span>
-                  </button>
-                  <button type="button" class="ask-tab__action" @click="shareAnswer(position)">
-                    <SolarIcon name="share" :size="14" />
-                    <span>Share</span>
-                  </button>
-                </div>
+                    <span /><span /><span />
+                  </div>
+                  <div v-else class="ask-tab__body" v-html="rendered[position] || ''" />
 
                 <section
                   v-if="message.sources && message.sources.length"
@@ -887,13 +882,33 @@ refreshSuggestions();
                     </li>
                   </ol>
                 </section>
+                </div>
+
+                <div
+                  v-if="message.content && !message.error && !(streaming && position === messages.length - 1)"
+                  class="ask-tab__answer-actions"
+                >
+                  <button
+                    type="button"
+                    class="ask-tab__action"
+                    :class="{ 'is-done': copiedIndex === position }"
+                    @click="copyAnswer(position)"
+                  >
+                    <SolarIcon :name="copiedIndex === position ? 'check' : 'copy'" :size="14" />
+                    <span>{{ copiedIndex === position ? "Copied" : "Copy" }}</span>
+                  </button>
+                  <button type="button" class="ask-tab__action" @click="shareAnswer(position)">
+                    <SolarIcon name="share" :size="14" />
+                    <span>Share</span>
+                  </button>
+                </div>
               </template>
 
               <p v-else class="ask-tab__body">{{ message.content }}</p>
             </article>
           </div>
 
-          <form class="ask-tab__composer" @submit.prevent="submit">
+          <form ref="composerEl" class="ask-tab__composer" @submit.prevent="submit">
             <label class="ask-tab__label" for="ask-tab-input">Ask a question</label>
             <div class="ask-tab__field" :class="{ 'is-listening': listening }">
               <textarea
@@ -935,7 +950,6 @@ refreshSuggestions();
                 <span>{{ site }}</span>
               </label>
             </fieldset>
-            <p class="ask-tab__hint">Answers cite the docs and any web sources you choose. Check linked pages before shipping.</p>
           </form>
 
           <p class="ask-tab__status" role="status" aria-live="polite">{{ statusText }}</p>

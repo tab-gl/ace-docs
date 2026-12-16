@@ -1206,3 +1206,68 @@ a.ask-tab__cite:focus-visible {
     animation: none;
   }
 }
+
+/* Floating composer: sits over the log, which reserves space for it. */
+.ask-tab__panel {
+  position: fixed;
+}
+
+.ask-tab__composer {
+  position: absolute;
+  inset-inline: 10px;
+  inset-block-end: 10px;
+  z-index: 1;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--ace-line);
+  border-radius: 16px;
+  background: var(--ace-white);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--ace-ink) 14%, transparent);
+}
+
+/* Answer card: content sits in a card; copy and share sit below it. */
+.ask-tab__card {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--ace-line-soft);
+  border-radius: 16px;
+  background: var(--ace-white-pure);
+  min-width: 0;
+}
+
+.ask-tab__card .ask-tab__body {
+  min-width: 0;
+}
+
+.ask-tab__answer-actions {
+  margin-block-start: -6px;
+}
+
+.ask-tab__empty .ask-tab__hint {
+  margin: 4px 0 0;
+}
+
+.ask-tab__body h1 {
+  font-size: 18px;
+}
+
+.ask-tab__body h2 {
+  font-size: 16px;
+}
+
+.ask-tab__body h3,
+.ask-tab__body h4 {
+  font-size: 14px;
+}
+
+.ask-tab__message--assistant {
+  gap: 8px;
+}
+
+/* Sentence case labels, no tracked caps. */
+.ask-tab__sources-label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
