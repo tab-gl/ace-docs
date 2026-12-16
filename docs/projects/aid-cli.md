@@ -34,6 +34,16 @@ Ace ID CLI is made for developers who use Ace Identity and prefer working in a t
 
 Choose the instructions for your device.
 
+### npm or Cargo (any platform)
+
+~~~sh
+npm install -g @tab-gl/aid-cli
+# or, with Rust 1.88 or newer:
+cargo install aid-cli --locked
+~~~
+
+Both install the `aid` command, plus the `ace-id` and `aidc` aliases.
+
 ### macOS
 
 Install with Homebrew:
@@ -54,15 +64,15 @@ scoop install aid
 
 ### Linux
 
-Download the Linux file that matches your device from the [v2.0.0 release](https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0).
+Download the Linux file that matches your device from the [v2.1.0 release](https://github.com/tab-gl/aid-cli/releases/tag/v2.1.0).
 
 For most 64-bit Intel or AMD Linux computers, run:
 
 ~~~sh
 mkdir -p "$HOME/.local/bin"
-curl -fL -o aid.bin https://github.com/tab-gl/aid-cli/releases/download/v2.0.0/aid-x86_64-unknown-linux-gnu.bin
-chmod 755 aid.bin
-install -m 0755 aid.bin "$HOME/.local/bin/aid"
+curl -fL -o aid https://github.com/tab-gl/aid-cli/releases/download/v2.1.0/aid-x86_64-unknown-linux-gnu
+chmod 755 aid
+install -m 0755 aid "$HOME/.local/bin/aid"
 "$HOME/.local/bin/aid" --version
 ~~~
 
@@ -77,7 +87,7 @@ Open Termux and run:
 ~~~sh
 pkg update
 pkg install curl coreutils
-curl -fL https://github.com/tab-gl/aid-cli/releases/download/v2.0.0/aid-aarch64-linux-android.bin -o "$PREFIX/bin/aid"
+curl -fL https://github.com/tab-gl/aid-cli/releases/download/v2.1.0/aid-aarch64-linux-android -o "$PREFIX/bin/aid"
 chmod 755 "$PREFIX/bin/aid"
 aid --version
 ~~~
@@ -116,6 +126,10 @@ aid help
 | `aid clients list` | Show your OAuth clients |
 | `aid link <app-id>` | Connect the current project to an app |
 | `aid sync --dry-run` | Preview sync changes without applying them |
+| `aid doctor --offline` | Run read-only diagnostics |
+| `aid config profile list` | List named configuration profiles |
+| `aid project list` | List registered projects |
+| `aid migrate status` | Check for legacy CLI and SDK leftovers |
 | `aid help` | Show command help |
 
 ## Downloads
@@ -124,16 +138,18 @@ Ace ID CLI is available for these platforms:
 
 | Device | Download |
 | --- | --- |
-| Linux 64-bit (Intel/AMD) | `aid-x86_64-unknown-linux-gnu.bin` |
-| Linux ARM64 | `aid-aarch64-unknown-linux-gnu.bin` |
-| macOS Apple Silicon | `aid-aarch64-apple-darwin.bin` |
-| macOS Intel | `aid-x86_64-apple-darwin.bin` |
+| Linux 64-bit (Intel/AMD) | `aid-x86_64-unknown-linux-gnu` |
+| Linux ARM64 | `aid-aarch64-unknown-linux-gnu` |
+| Linux ARMv7 | `aid-armv7-unknown-linux-gnueabihf` |
+| macOS Apple Silicon | `aid-aarch64-apple-darwin` |
+| macOS Intel | `aid-x86_64-apple-darwin` |
 | Windows 64-bit | `aid-x86_64-pc-windows-msvc.exe` |
-| Android Termux ARM64 | `aid-aarch64-linux-android.bin` |
-| Android Termux ARMv7 | `aid-armv7-linux-androideabi.bin` |
-| Android Termux x86_64 | `aid-x86_64-linux-android.bin` |
+| Windows ARM64 | `aid-aarch64-pc-windows-msvc.exe` |
+| Android Termux ARM64 | `aid-aarch64-linux-android` |
+| Android Termux ARMv7 | `aid-armv7-linux-androideabi` |
+| Android Termux x86_64 | `aid-x86_64-linux-android` |
 
-[See all downloads on GitHub](https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0).
+Each release also publishes a `SHA256SUMS` file for verifying downloads. [See all downloads on GitHub](https://github.com/tab-gl/aid-cli/releases/tag/v2.1.0).
 
 ## Is it safe?
 
@@ -145,18 +161,22 @@ Keep your access tokens, refresh tokens, client secrets, and local sign-in files
 
 No. You can download and run the prebuilt CLI without installing Node.js or Rust.
 
-You only need Rust 1.75 or newer if you want to build the CLI yourself from its source code.
+You only need Rust 1.88 or newer if you want to build the CLI yourself from its source code.
 
 ## Project links
 
-- **Source code:** [GitHub repository](https://github.com/tab-gl/aid-cli/tree/v2-rust)
-- **Downloads:** [Ace ID CLI v2.0.0](https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0)
+- **Source code:** [GitHub repository](https://github.com/tab-gl/aid-cli)
+- **Downloads:** [Ace ID CLI v2.1.0](https://github.com/tab-gl/aid-cli/releases/tag/v2.1.0)
+- **npm:** [@tab-gl/aid-cli](https://www.npmjs.com/package/@tab-gl/aid-cli)
+- **crates.io:** [aid-cli](https://crates.io/crates/aid-cli)
 - **Homebrew:** [tab-gl/homebrew-tap](https://github.com/tab-gl/homebrew-tap)
 - **Scoop:** [tab-gl/scoop-bucket](https://github.com/tab-gl/scoop-bucket)
 - **License:** MIT
 
 ## Project history
 
-The first version of Ace ID CLI was built with Node.js. Version 2.0.0 is a separate rebuild made with Rust. The older version remains on the main branch of the source repository, while the Rust version is maintained on the v2-rust branch.
+The first version of Ace ID CLI was built with Node.js (`ace-id` on npm). That version is discontinued and its source has been removed from the repository. The supported CLI is the Rust version, which now lives on the default branch under `rust/`. Its release history is in the [changelog](https://github.com/tab-gl/aid-cli/blob/master/CHANGELOG.md).
 
-The CLI is an independent developer tool in the Ace ID project family. It is not the Ace ID SDK, and it is not an npm command-line package.
+If you used the old CLI, run `aid migrate status` to find legacy binaries, config directories, and `ace-id-sdk` references. The Ace ID SDK npm package is now named `ace-id`.
+
+The CLI is an independent developer tool in the Ace ID project family. It is not the Ace ID SDK.

@@ -49,7 +49,7 @@ The Ace ID SDK gives apps a ready path to sign in with Ace ID. Guides cover Java
 
 - **Guide:** [/projects/ace-id-sdk](/projects/ace-id-sdk)
 - **Source:** [GitHub](https://github.com/tab-gl/aid-sdk)
-- **Package:** [npm](https://www.npmjs.com/package/ace-id-sdk)
+- **Package:** [npm](https://www.npmjs.com/package/ace-id)
 - **State:** Active development
 
 ## Ace ID CLI
@@ -59,9 +59,9 @@ The Ace ID SDK gives apps a ready path to sign in with Ace ID. Guides cover Java
 The Ace ID CLI lets you sign in, manage apps and OAuth clients, and connect a local project from the command line. It is built with Rust and has ready-made downloads for Windows, macOS, Linux, and Android through Termux.
 
 - **Guide:** [/projects/aid-cli](/projects/aid-cli)
-- **Source:** [GitHub](https://github.com/tab-gl/aid-cli/tree/v2-rust)
-- **Downloads:** [Version 2.0.0](https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0)
-- **State:** Version 2.0.0 released
+- **Source:** [GitHub](https://github.com/tab-gl/aid-cli)
+- **Downloads:** [Version 2.1.0](https://github.com/tab-gl/aid-cli/releases/tag/v2.1.0)
+- **State:** Version 2.1.0 released
 
 ## A final word
 

@@ -5,12 +5,12 @@ description: "Developer guide for the Ace ID SDK: JavaScript/TypeScript, React, 
 
 # Ace ID SDK
 
-Ace ID SDK is a collection of libraries that helps your application sign users in with **Ace ID**. It supports JavaScript and TypeScript, React, server-side applications, Android, and iOS.
+Ace ID SDK is a collection of libraries that helps your application sign users in with **Ace ID**. It supports JavaScript and TypeScript, React, server-side applications, Python, Go, Rust, Android, and iOS.
 
 Use the SDK that matches your app. The libraries handle the sign-in flow and session work so you can focus on building your product.
 
 **Source:** [tab-gl/aid-sdk](https://github.com/tab-gl/aid-sdk)  
-**npm package:** [ace-id-sdk](https://www.npmjs.com/package/ace-id-sdk)  
+**npm package:** [ace-id](https://www.npmjs.com/package/ace-id)  
 **Maven Central:** [cc.ace-base:ace-id-android](https://central.sonatype.com/artifact/cc.ace-base/ace-id-android)  
 **Identity provider:** [identity.ace-base.cc](https://identity.ace-base.cc)
 
@@ -18,9 +18,14 @@ Use the SDK that matches your app. The libraries handle the sign-in flow and ses
 
 | Platform | Version | Distribution |
 | --- | --- | --- |
-| JavaScript / TypeScript | `0.2.4` | [npm](https://www.npmjs.com/package/ace-id-sdk) |
-| Android | `0.2.4` | [Maven Central](https://central.sonatype.com/artifact/cc.ace-base/ace-id-android) |
-| iOS (Swift Package) | `0.2.4` | Source distribution from the GitHub repository |
+| JavaScript / TypeScript | `0.2.6` | [npm](https://www.npmjs.com/package/ace-id) (`ace-id`) |
+| Python 3.10+ | `0.2.6` | [`python/`](https://github.com/tab-gl/aid-sdk/tree/main/python) in the repository (`pip install ace-id`) |
+| Go 1.22+ | `0.2.6` | [`go/`](https://github.com/tab-gl/aid-sdk/tree/main/go) (`github.com/tab-gl/aid-sdk/go`) |
+| Rust 1.75+ | `0.2.6` | [`rust/`](https://github.com/tab-gl/aid-sdk/tree/main/rust) (crate `ace-id`) |
+| Android | `0.2.6` | [Maven Central](https://central.sonatype.com/artifact/cc.ace-base/ace-id-android) (`cc.ace-base:ace-id-android`) |
+| iOS (Swift Package) | `0.2.6` | Source distribution from the GitHub repository |
+
+The npm package was previously published as `ace-id-sdk`; it is now `ace-id`. The repository README is the source of truth for release status.
 
 Before upgrading, read the [migration guide](/projects/ace-id-sdk-migration).
 
@@ -35,21 +40,21 @@ Before upgrading, read the [migration guide](/projects/ace-id-sdk-migration).
 ## Install
 
 ```bash
-npm install ace-id-sdk
+npm install ace-id
 ```
 
 ```kotlin
 dependencies {
-    implementation("cc.ace-base:ace-id-android:0.2.4")
+    implementation("cc.ace-base:ace-id-android:0.2.6")
 }
 ```
 
-For iOS, add `https://github.com/tab-gl/aid-sdk` as a Swift Package dependency and select version `0.2.4`.
+For iOS, add `https://github.com/tab-gl/aid-sdk` as a Swift Package dependency and select version `0.2.6`.
 
 ## Quick start
 
 ```ts
-import { AID } from "ace-id-sdk";
+import { AID } from "ace-id";
 
 const aid = new AID({
   issuer: "https://identity.ace-base.cc",

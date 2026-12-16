@@ -1,119 +1,50 @@
 ---
-title: "Ace ID SDK Migration Guide"
-description: "Upgrade notes for Ace ID SDK 0.2.4: behavior changes, new APIs and what to re-test."
+title: "Ace ID SDK 0.2.6 migration"
+description: "Upgrade notes for Ace ID SDK 0.2.6: stricter security defaults, new APIs and what to re-test."
 ---
 
-# Ace ID SDK Migration Guide
+# Migrating to Ace ID SDK 0.2.6
 
-0.2.4 is additive. No public method was removed, no default scope changed, and a
-correctly configured client keeps working without edits. This page lists what to
-adopt, in order of value.
+The npm package is now `ace-id` (previously `ace-id-sdk`). Update imports and `package.json` when you upgrade; subpaths are `ace-id/react`, `ace-id/server`, `ace-id/ui`, `ace-id/testing` and `ace-id/diagnostics`.
 
-## 1. Replace nullable-session checks with session state
+`ace-id` `v0.2.6` is designed as a **drop-in upgrade** from `v0.2.5` for standard OIDC configurations, while closing security, concurrency, and cross-language parity gaps audited directly from the source code.
 
-Before:
+## 1. Backwards Compatibility Summary
 
-```ts
-const session = aid.getSession();
-if (session && aid.isAuthenticated()) { /* signed in */ }
-```
+- **Existing persisted browser sessions**: Legacy `aid:session` records written by `v0.2.5` (which do not yet contain `issuer` / `clientId` stamps) continue to load cleanly and are automatically stamped on the next refresh or sign-in.
+- **Public TypeScript / React / Server / UI entry points**: All `v0.2.5` exports, subpath imports (`ace-id`, `ace-id/react`, `ace-id/server`, `ace-id/ui`, `ace-id/testing`, `ace-id/diagnostics`), and default `storageKeyPrefix` (`"aid"`) are preserved.
+- **Single runtime dependency**: `jose` remains the sole production dependency of the npm package.
 
-After:
+## 2. Stricter Security Defaults to Check Before Upgrading
 
-```ts
-const unsubscribe = aid.onAuthStateChange((state) => {
-  switch (state.status) {
-    case 'authenticated': return renderDashboard(state.session.user);
-    case 'expired': return refreshOrPrompt();
-    case 'refresh-failed': return showRetry(state.error);
-    case 'unauthenticated': return renderSignIn();
-  }
-});
-```
+Review these hardened defaults if you run custom test harnesses or private-network environments:
 
-`expired` and `refresh-failed` previously arrived as `null` from `getSession()`
-or as a thrown error; both are now observable states.
+1. **SSRF host blocking on OIDC issuer, discovery endpoints, and JWKS URIs**
+   - Private IPv4/IPv6 ranges (`10/8`, `172.16/12`, `192.168/16`, `fc00::/7`), CGNAT (`100.64/10`), link-local & cloud metadata hosts (`169.254.169.254`, `fe80::/10`, `metadata.google.internal`), IPv4-mapped IPv6 addresses (`::ffff:...`), unspecified/multicast addresses, and non-loopback HTTPS issuers advertising loopback endpoints are now **rejected**.
+   - **Local development**: `http://localhost`, `http://127.0.0.1`, and `http://[::1]` remain explicitly supported when the issuer itself is loopback.
+   - **Action**: If local integration tests previously pointed at a raw RFC 1918 IP (e.g., `https://192.168.x.x`), switch test fixtures to `localhost` / `127.0.0.1` or an HTTPS hostname.
 
-## 2. Let the SDK refresh
+2. **Secret-safe error sanitization**
+   - `AIDError` now automatically scrubs standalone/embedded JWTs, `Bearer`/`Basic` tokens, sensitive keys, and sensitive URL query parameters from `message`, `recovery`, and `details`.
+   - **Action**: If any test asserted that a raw JWT or query secret appeared inside an `AIDError.message`, update the test — raw secrets are no longer echoed.
 
-Before: a timer per app, or a manual `refresh()` before every request.
+3. **Direct `verifyIdToken` algorithm allowlist enforcement**
+   - Calling `verifyIdToken({ ..., algorithms: ['HS256'] })` directly now throws an `AIDTokenError` (previously only `resolveSigningAlgorithms` filtered non-asymmetric algorithms).
+   - **Action**: Use asymmetric JWS algorithms (`RS256`, `ES256`, `PS256`, `EdDSA`).
 
-```ts
-const aid = new AID({ ...config, autoRefresh: true });
-const token = await aid.getValidAccessToken();
-```
+4. **Cross-tenant storage isolation**
+   - Sessions persisted by `v0.2.6` include `issuer` and `clientId`. An `AID` client configured for a different issuer or `clientId` on the same storage prefix ignores foreign sessions (returning `null`) without deleting them.
+   - **Action**: For multi-tenant apps, prefer distinct `storageKeyPrefix` values or `AIDMultiProvider`.
 
-`getValidAccessToken()` already refreshed on demand; `autoRefresh` adds a timer
-that fires `leewaySeconds` before expiry.
+5. **Canonical 9-category error taxonomy (Go & Rust)**
+   - Go and Rust now emit the exact same 9 error categories as TypeScript and Python (`configuration`, `discovery`, `callback`, `token`, `authentication`, `session`, `profile`, `network`, `storage`) instead of collapsing `discovery`/`callback`/`token`/`session` into `network`/`validation`/`authentication`.
+   - **Action (Go/Rust)**: Replace any references to `CategoryValidation` / `AidErrorCategory::Validation` with `CategoryCallback` / `AidErrorCategory::Callback`.
 
-## 3. Use the profile API
+## 3. New Capabilities Available in `v0.2.6`
 
-```ts
-const user = await aid.fetchUserProfile();
-```
-
-Instead of a bespoke UserInfo request, which had to verify `sub` itself.
-
-## 4. Check the callback path
-
-`handleCallback()` now requires the callback to arrive on the registered origin
-**and** path. If your app serves the callback on several paths, register each one
-as its own client, or pass `additionalRedirectOrigins` for extra origins. A path
-mismatch that previously "worked" was a misconfiguration the SDK could not see.
-
-## 5. Rename nothing, but know the aliases
-
-| Before | Also available |
-| --- | --- |
-| `getSession()` | `currentSession()` |
-| `refresh()` | `refreshSession()` |
-| `signOut()` | `logout()` |
-| `AuthProvider` | `AceIDProvider` |
-| `useAuth()` | `useAceID()` |
-
-## 6. Adopt the error codes
-
-```ts
-import { aidErrorCode, isRetryableError } from 'ace-id-sdk';
-
-if (isRetryableError(error)) return retryLater();
-if (aidErrorCode(error) === 'AUTHENTICATION_ERROR') return showSignIn();
-```
-
-`NETWORK_ERROR`, `SESSION_ERROR`, `PROFILE_ERROR` and `STORAGE_ERROR` are new;
-previously these surfaced as `TOKEN_ERROR` or a generic `AIDError`.
-
-## 7. Turn on diagnostics in staging
-
-```ts
-const report = await aid.validateConfiguration();
-if (!report.ok) console.table(report.checks.filter((c) => c.status !== 'pass'));
-```
-
-This catches the classic setup mistakes — HTTP issuer, wrong redirect URI, a
-provider without S256 PKCE, a missing JWKS endpoint — before a user hits them.
-
-## Android
-
-- The constructor gained a trailing `networkPolicy` parameter with a default, so
-  existing call sites and `@JvmOverloads` Java calls are unaffected.
-- `AidSessionState` gained `RefreshFailed`. A `when` over the sealed interface
-  that is exhaustive will need that branch; one with an `else` keeps compiling.
-- Token and refresh calls are never retried, even when `maxRetries` is set. If
-  you were retrying them yourself, stop: a retried code or refresh can fail the
-  whole flow.
-
-## Behaviour changes to be aware of
-
-1. Discovery is cached for 5 minutes per client. Call `clearDiscoveryCache()`
-   after rotating issuer endpoints in development.
-2. ID token verification applies an asymmetric algorithm allowlist. A provider
-   that only offers HS* will now be refused, which is the intended behaviour.
-3. The SDK logs nothing unless you pass `logger` or `debug`.
-4. A callback with duplicated authorization parameters is refused.
-
-## Related resources
-
-- [Ace ID SDK overview](/projects/ace-id-sdk)
-- [Source on GitHub](https://github.com/tab-gl/aid-sdk)
-- [ace-id-sdk on npm](https://www.npmjs.com/package/ace-id-sdk)
+- **Request cancellation (`AbortSignal`)**: `aid.refresh({ signal })`, `aid.getValidAccessToken(leeway, { signal })`, `aid.recoverSession({ signal })`, `aid.fetchUserProfile({ signal })`, and `aid.validateConfiguration({ signal })`. Calling `aid.destroy()` also aborts all in-flight operations and removes `visibilitychange`, `focus`, and `online` listeners.
+- **Cross-tab refresh coordination**: Automatic exclusive locking via Web Locks (`navigator.locks`) plus `invalid_grant` concurrent-rotation recovery and stale-tab overwrite protection.
+- **HTTP `Cache-Control` & bounded discovery cache**: `DiscoveryCache` honors `no-store`/`no-cache`, clamps TTL to `max-age`, and bounds memory (`maxEntries: 64`).
+- **Session introspection, events, hooks & multi-provider**: `introspectSession()`, `on`/`once`/`onSessionExpiring`/`onSessionExpired`, `recoverSession()`, `createAuthorizedFetch()`, `AIDMultiProvider`, and React hooks (`useAuth`, `useAccessToken`, `useUser`).
+- **Official Python, Go, and Rust SDKs** sharing the 98-vector OIDC conformance suite (`conformance/oidc-vectors.json`) and automated API-surface parity report (`docs/API-PARITY.md`).
+- **Diagnostics & benchmarks**: `npm run diagnose` (secret-safe CLI) and `npm run benchmark`.
