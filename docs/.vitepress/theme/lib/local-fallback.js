@@ -6,6 +6,7 @@
  * from the static /ask-tab-index.json asset using the same BM25 retrieval as
  * the serverless endpoint.
  */
+import { excerpt } from "../../../../api/_lib/excerpt.js";
 import { createSearchIndex, search, toSources } from "../../../../api/_lib/retrieval.js";
 
 const indexCache = new WeakMap();
@@ -48,9 +49,7 @@ export function answerFromIndex(indexData, question, { page = "", limit = 6 } = 
 
   const top = hits.slice(0, 3);
   const sections = top.map((hit, position) => {
-    const body = hit.chunk.text.replace(/\s+/g, " ").trim();
-    const trimmed = body.length > 520 ? `${body.slice(0, 520).trim()}…` : body;
-    return `**[${position + 1}] ${hit.chunk.title} › ${hit.chunk.heading}**\n\n${trimmed}`;
+    return `**[${position + 1}] ${hit.chunk.title} › ${hit.chunk.heading}**\n\n${excerpt(hit.chunk.text, 900)}`;
   });
 
   const content = [

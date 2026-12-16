@@ -1,3 +1,5 @@
+import { excerpt } from "./excerpt.js";
+
 /**
  * Model adapter for Ask TAB. Every model call goes through one OpenAI-compatible
  * Chat Completions endpoint, so any provider works by changing two variables:
@@ -205,9 +207,7 @@ async function* streamExtractive(_config, { hits }) {
   }
   yield "Here is what the documentation says. Live model answers are disabled, so this is quoted directly from the docs.\n\n";
   for (const [position, hit] of top.entries()) {
-    const body = hit.chunk.text.replace(/\s+/g, " ").trim();
-    const trimmed = body.length > 520 ? `${body.slice(0, 520).trim()}…` : body;
-    yield `**[${position + 1}] ${hit.chunk.title} › ${hit.chunk.heading}**\n\n${trimmed}\n\n`;
+    yield `**[${position + 1}] ${hit.chunk.title} › ${hit.chunk.heading}**\n\n${excerpt(hit.chunk.text, 900)}\n\n`;
   }
   yield "Open the numbered sources below for the full section.";
 }
