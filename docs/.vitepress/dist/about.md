@@ -25,17 +25,17 @@ The [Projects page](/projects) is the map. Each project guide explains what is r
 
 ## The team
 
-### Ace Yash
+### Yash Gupta (Ace Yash)
 
-**CEO · [@aceyash-dev](https://github.com/aceyash-dev)**
+**Founder & CEO · [@aceyash-dev](https://github.com/aceyash-dev)**
 
-Ace Yash leads the direction, products, and engineering work of The Ace Base.
+Yash Gupta, known publicly as Ace Yash, founded The Ace Base and leads the direction, products, and engineering work of the company.
 
-### Yash Gupta
+### Swastik Gupta (acetheticsx)
 
 **CCO & Technology · [@acetheticsx](https://github.com/acetheticsx)**
 
-Yash Gupta works across communications and technical development, helping bring the team's products and systems together.
+Swastik Gupta works across communications and technical development, helping bring the team's products and systems together.
 
 We are a small team by choice. Product, design, engineering, and day-to-day decisions stay close to the people doing the work.
 

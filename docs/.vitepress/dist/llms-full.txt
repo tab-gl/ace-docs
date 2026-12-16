@@ -28,17 +28,17 @@ The [Projects page](/projects) is the map. Each project guide explains what is r
 
 ## The team
 
-### Ace Yash
+### Yash Gupta (Ace Yash)
 
-**CEO · [@aceyash-dev](https://github.com/aceyash-dev)**
+**Founder & CEO · [@aceyash-dev](https://github.com/aceyash-dev)**
 
-Ace Yash leads the direction, products, and engineering work of The Ace Base.
+Yash Gupta, known publicly as Ace Yash, founded The Ace Base and leads the direction, products, and engineering work of the company.
 
-### Yash Gupta
+### Swastik Gupta (acetheticsx)
 
 **CCO & Technology · [@acetheticsx](https://github.com/acetheticsx)**
 
-Yash Gupta works across communications and technical development, helping bring the team's products and systems together.
+Swastik Gupta works across communications and technical development, helping bring the team's products and systems together.
 
 We are a small team by choice. Product, design, engineering, and day-to-day decisions stay close to the people doing the work.
 
@@ -275,6 +275,7 @@ Typace helps you find fonts and use them in websites and apps through the Typace
 
 - **Guide:** [/projects/typace](/projects/typace)
 - **Website:** https://typace.ace-base.cc
+- **Source:** [GitHub](https://github.com/aceyash-dev/Typace) (application code is MIT; the font files are not open source and keep their own licenses)
 - **State:** Active
 
 ## Ace ID SDK
@@ -1774,9 +1775,9 @@ Example response:
 }
 ```
 
-The SHA and message identify the revision. `date` is an ISO 8601 timestamp or `null` if a reliable timestamp cannot be resolved. `source` is `deployment` or `github`. The response intentionally omits repository URLs because the source repository is private. A client can calculate relative time from `date`, while keeping the absolute timestamp available as a tooltip or accessible label.
+The SHA and message identify the revision. `date` is an ISO 8601 timestamp or `null` if a reliable timestamp cannot be resolved. `source` is `deployment` or `github`. The response intentionally omits repository URLs. A client can calculate relative time from `date`, while keeping the absolute timestamp available as a tooltip or accessible label.
 
-Because the Typace repository is private, the deployment needs a server-side `GITHUB_TOKEN` or `GITHUB_PAT` with read-only repository access to retrieve commit dates when the Vercel deployment does not supply a valid `VERCEL_GIT_COMMIT_AUTHOR_DATE`. Preview and production environments must each have the required variable configured. Never expose that token to browser code. If timestamp lookup is unavailable, `date` correctly remains `null` and the About UI must not invent relative timing. The endpoint caches successful results briefly and does not return credentials.
+When the Vercel deployment does not supply a valid `VERCEL_GIT_COMMIT_AUTHOR_DATE`, the deployment looks up commit dates from GitHub and can use an optional server-side `GITHUB_TOKEN` or `GITHUB_PAT` with read-only repository access. Never expose that token to browser code. If timestamp lookup is unavailable, `date` correctly remains `null` and the About UI must not invent relative timing. The endpoint caches successful results briefly and does not return credentials.
 
 ## MCP endpoint
 
@@ -1814,7 +1815,7 @@ Use this document for client generation and schema-aware integrations. If this h
 
 ## Licensing
 
-Typace is font delivery infrastructure; it does not make every font's licensing terms identical. Verify the license attached to each typeface before embedding, redistributing, modifying, or bundling it in an application.
+The Typace application code is open source under the MIT license, which covers the software only. The font files are not distributed under an open-source license. Typace is font delivery infrastructure; it does not make every font's licensing terms identical, and each font keeps its own license and attribution requirements. Verify the license attached to each typeface before embedding, redistributing, modifying, or bundling it in an application.
 
 ## Related resources
 
@@ -1987,7 +1988,9 @@ The catalog reflects assets in the current deployment. A repository change or pu
 
 ## Licensing
 
-Each font can have different license terms. Check the applicable license before embedding, modifying, redistributing, self-hosting, or bundling an asset. Access through a CDN does not change the font's underlying license.
+**Software.** The Typace application code is open source under the MIT license. That license covers the software only.
+
+**Fonts.** The font files are not distributed under an open-source license. Each font keeps its own license, copyright, and attribution requirements, and the MIT license grants no rights to them. Do not assume a font can be freely redistributed or used commercially. Check the applicable license before embedding, modifying, redistributing, self-hosting, or bundling an asset. Access through a CDN does not change the font's underlying license.
 
 ## Related resources
 
@@ -1997,4 +2000,4 @@ Each font can have different license terms. Check the applicable license before 
 - [Commit metadata](https://typace.ace-base.cc/api/commit)
 - [OpenAPI specification](https://typace.ace-base.cc/api/openapi.json)
 - [LLM documentation](https://typace.ace-base.cc/llms.txt)
-- [Typace repository](https://github.com/aceyash-dev/Typace)
+- [Typace repository](https://github.com/aceyash-dev/Typace) (application code, MIT)

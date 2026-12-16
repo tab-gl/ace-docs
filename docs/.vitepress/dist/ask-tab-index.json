@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-07T10:08:30.364Z",
+  "generatedAt": "2026-12-16T06:51:10.954Z",
   "site": "https://docs.ace-base.cc",
   "pages": [
     {
@@ -126,24 +126,24 @@
     {
       "id": "/about#3",
       "path": "/about",
-      "url": "https://docs.ace-base.cc/about#ace-yash",
+      "url": "https://docs.ace-base.cc/about#yash-gupta-ace-yash",
       "title": "About The Ace Base",
       "description": "Meet The Ace Base, learn what it builds, and find its projects and source code.",
-      "heading": "Ace Yash",
-      "anchor": "#ace-yash",
+      "heading": "Yash Gupta (Ace Yash)",
+      "anchor": "#yash-gupta-ace-yash",
       "level": 3,
-      "text": "CEO · @aceyash-dev\n\nAce Yash leads the direction, products, and engineering work of The Ace Base."
+      "text": "Founder & CEO · @aceyash-dev\n\nYash Gupta, known publicly as Ace Yash, founded The Ace Base and leads the direction, products, and engineering work of the company."
     },
     {
       "id": "/about#4",
       "path": "/about",
-      "url": "https://docs.ace-base.cc/about#yash-gupta",
+      "url": "https://docs.ace-base.cc/about#swastik-gupta-acetheticsx",
       "title": "About The Ace Base",
       "description": "Meet The Ace Base, learn what it builds, and find its projects and source code.",
-      "heading": "Yash Gupta",
-      "anchor": "#yash-gupta",
+      "heading": "Swastik Gupta (acetheticsx)",
+      "anchor": "#swastik-gupta-acetheticsx",
       "level": 3,
-      "text": "CCO & Technology · @acetheticsx\n\nYash Gupta works across communications and technical development, helping bring the team's products and systems together.\n\nWe are a small team by choice. Product, design, engineering, and day-to-day decisions stay close to the people doing the work."
+      "text": "CCO & Technology · @acetheticsx\n\nSwastik Gupta works across communications and technical development, helping bring the team's products and systems together.\n\nWe are a small team by choice. Product, design, engineering, and day-to-day decisions stay close to the people doing the work."
     },
     {
       "id": "/about#5",
@@ -418,7 +418,7 @@
       "heading": "Fonts for the web",
       "anchor": "#fonts-for-the-web",
       "level": 3,
-      "text": "Typace helps you find fonts and use them in websites and apps through the Typace CDN.\n\n- Guide: /projects/typace\n- Website: https://typace.ace-base.cc\n- State: Active"
+      "text": "Typace helps you find fonts and use them in websites and apps through the Typace CDN.\n\n- Guide: /projects/typace\n- Website: https://typace.ace-base.cc\n- Source: GitHub (application code is MIT; the font files are not open source and keep their own licenses)\n- State: Active"
     },
     {
       "id": "/projects#4",
@@ -1738,7 +1738,7 @@
       "heading": "Current commit metadata",
       "anchor": "#current-commit-metadata",
       "level": 2,
-      "text": "```http\nGET https://typace.ace-base.cc/api/commit\n```\n\nReturns metadata for the current Vercel deployment commit when deployment Git metadata is available. If deployment metadata is absent, the API attempts to resolve the latest commit on the repository's main branch.\n\nExample response:\n\n```json\n{\n  \"sha\": \"0123456789abcdef0123456789abcdef01234567\",\n  \"shortSha\": \"0123456\",\n  \"message\": \"Improve font catalog metadata\",\n  \"date\": \"2026-10-09T12:00:00Z\",\n  \"source\": \"deployment\"\n}\n```\n\nThe SHA and message identify the revision. date is an ISO 8601 timestamp or null if a reliable timestamp cannot be resolved. source is deployment or github. The response intentionally omits repository URLs because the source repository is private. A client can calculate relative time from date, while keeping the absolute timestamp available as a tooltip or accessible label.\n\nBecause the Typace repository is private, the deployment needs a server-side GITHUB_TOKEN or GITHUB_PAT with read-only repository access to retrieve commit dates when the Vercel deployment does not supply a valid VERCEL_GIT_COMMIT_AUTHOR_DATE. Preview and production environments must each have the required variable configured. Never expose that token to browser code. If timestamp lookup is unavailable, date correctly remains null and the About UI must not invent relative timing. The endpoint caches successful results briefly and does not return credentials."
+      "text": "```http\nGET https://typace.ace-base.cc/api/commit\n```\n\nReturns metadata for the current Vercel deployment commit when deployment Git metadata is available. If deployment metadata is absent, the API attempts to resolve the latest commit on the repository's main branch.\n\nExample response:\n\n```json\n{\n  \"sha\": \"0123456789abcdef0123456789abcdef01234567\",\n  \"shortSha\": \"0123456\",\n  \"message\": \"Improve font catalog metadata\",\n  \"date\": \"2026-10-09T12:00:00Z\",\n  \"source\": \"deployment\"\n}\n```\n\nThe SHA and message identify the revision. date is an ISO 8601 timestamp or null if a reliable timestamp cannot be resolved. source is deployment or github. The response intentionally omits repository URLs. A client can calculate relative time from date, while keeping the absolute timestamp available as a tooltip or accessible label.\n\nWhen the Vercel deployment does not supply a valid VERCEL_GIT_COMMIT_AUTHOR_DATE, the deployment looks up commit dates from GitHub and can use an optional server-side GITHUB_TOKEN or GITHUB_PAT with read-only repository access. Never expose that token to browser code. If timestamp lookup is unavailable, date correctly remains null and the About UI must not invent relative timing. The endpoint caches successful results briefly and does not return credentials."
     },
     {
       "id": "/projects/typace-api#9",
@@ -1782,7 +1782,7 @@
       "heading": "Licensing",
       "anchor": "#licensing",
       "level": 2,
-      "text": "Typace is font delivery infrastructure; it does not make every font's licensing terms identical. Verify the license attached to each typeface before embedding, redistributing, modifying, or bundling it in an application."
+      "text": "The Typace application code is open source under the MIT license, which covers the software only. The font files are not distributed under an open-source license. Typace is font delivery infrastructure; it does not make every font's licensing terms identical, and each font keeps its own license and attribution requirements. Verify the license attached to each typeface before embedding, redistributing, modifying, or bundling it in an application."
     },
     {
       "id": "/projects/typace-api#13",
@@ -1936,7 +1936,7 @@
       "heading": "Licensing",
       "anchor": "#licensing",
       "level": 2,
-      "text": "Each font can have different license terms. Check the applicable license before embedding, modifying, redistributing, self-hosting, or bundling an asset. Access through a CDN does not change the font's underlying license."
+      "text": "Software. The Typace application code is open source under the MIT license. That license covers the software only.\n\nFonts. The font files are not distributed under an open-source license. Each font keeps its own license, copyright, and attribution requirements, and the MIT license grants no rights to them. Do not assume a font can be freely redistributed or used commercially. Check the applicable license before embedding, modifying, redistributing, self-hosting, or bundling an asset. Access through a CDN does not change the font's underlying license."
     },
     {
       "id": "/projects/typace#13",
@@ -1947,7 +1947,7 @@
       "heading": "Related resources",
       "anchor": "#related-resources",
       "level": 2,
-      "text": "- Typace API reference\n- Live catalog\n- Search API\n- Commit metadata\n- OpenAPI specification\n- LLM documentation\n- Typace repository"
+      "text": "- Typace API reference\n- Live catalog\n- Search API\n- Commit metadata\n- OpenAPI specification\n- LLM documentation\n- Typace repository (application code, MIT)"
     }
   ]
 }
