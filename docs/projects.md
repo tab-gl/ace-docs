@@ -38,6 +38,7 @@ Typace helps you find fonts and use them in websites and apps through the Typace
 
 - **Guide:** [/projects/typace](/projects/typace)
 - **Website:** https://typace.ace-base.cc
+- **Source:** [GitHub](https://github.com/aceyash-dev/Typace) (application code is MIT; the font files are not open source and keep their own licenses)
 - **State:** Active
 
 ## Ace ID SDK

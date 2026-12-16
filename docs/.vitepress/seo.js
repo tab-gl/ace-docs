@@ -74,7 +74,7 @@ export function transformHead({ page, title, description }) {
       headline: title,
       description,
       url: canonical,
-      author: { "@type": "Person", name: "Ace Yash" },
+      author: { "@type": "Person", name: "Yash Gupta", alternateName: "Ace Yash", url: "https://github.com/aceyash-dev" },
       publisher: { "@id": `${SITE}/#organization` },
       mainEntityOfPage: { "@id": `${canonical}#webpage` },
       inLanguage: LANGUAGE,

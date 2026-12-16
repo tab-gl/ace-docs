@@ -159,7 +159,9 @@ The catalog reflects assets in the current deployment. A repository change or pu
 
 ## Licensing
 
-Each font can have different license terms. Check the applicable license before embedding, modifying, redistributing, self-hosting, or bundling an asset. Access through a CDN does not change the font's underlying license.
+**Software.** The Typace application code is open source under the MIT license. That license covers the software only.
+
+**Fonts.** The font files are not distributed under an open-source license. Each font keeps its own license, copyright, and attribution requirements, and the MIT license grants no rights to them. Do not assume a font can be freely redistributed or used commercially. Check the applicable license before embedding, modifying, redistributing, self-hosting, or bundling an asset. Access through a CDN does not change the font's underlying license.
 
 ## Related resources
 
@@ -169,4 +171,4 @@ Each font can have different license terms. Check the applicable license before 
 - [Commit metadata](https://typace.ace-base.cc/api/commit)
 - [OpenAPI specification](https://typace.ace-base.cc/api/openapi.json)
 - [LLM documentation](https://typace.ace-base.cc/llms.txt)
-- [Typace repository](https://github.com/aceyash-dev/Typace)
+- [Typace repository](https://github.com/aceyash-dev/Typace) (application code, MIT)
