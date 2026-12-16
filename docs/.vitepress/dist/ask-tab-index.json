@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T06:51:10.954Z",
+  "generatedAt": "2026-12-16T12:10:01.222Z",
   "site": "https://docs.ace-base.cc",
   "pages": [
     {
@@ -45,8 +45,8 @@
     },
     {
       "path": "/projects/ace-id-sdk-migration",
-      "title": "Ace ID SDK Migration Guide",
-      "description": "Upgrade notes for Ace ID SDK 0.2.4: behavior changes, new APIs and what to re-test."
+      "title": "Ace ID SDK 0.2.6 migration",
+      "description": "Upgrade notes for Ace ID SDK 0.2.6: stricter security defaults, new APIs and what to re-test."
     },
     {
       "path": "/projects/ace-id-sdk-react",
@@ -440,7 +440,7 @@
       "heading": "Work with Ace ID from a terminal",
       "anchor": "#work-with-ace-id-from-a-terminal",
       "level": 3,
-      "text": "The Ace ID CLI lets you sign in, manage apps and OAuth clients, and connect a local project from the command line. It is built with Rust and has ready-made downloads for Windows, macOS, Linux, and Android through Termux.\n\n- Guide: /projects/aid-cli\n- Source: GitHub\n- Downloads: Version 2.0.0\n- State: Version 2.0.0 released"
+      "text": "The Ace ID CLI lets you sign in, manage apps and OAuth clients, and connect a local project from the command line. It is built with Rust and has ready-made downloads for Windows, macOS, Linux, and Android through Termux.\n\n- Guide: /projects/aid-cli\n- Source: GitHub\n- Downloads: Version 2.1.0\n- State: Version 2.1.0 released"
     },
     {
       "id": "/projects#6",
@@ -715,7 +715,7 @@
       "heading": "Related resources",
       "anchor": "#related-resources",
       "level": 2,
-      "text": "- Ace ID SDK overview\n- Source on GitHub\n- ace-id-sdk on npm"
+      "text": "- Ace ID SDK overview\n- Source on GitHub\n- ace-id on npm"
     },
     {
       "id": "/projects/ace-id-sdk-errors#0",
@@ -726,7 +726,7 @@
       "heading": "Ace ID SDK Errors and Troubleshooting",
       "anchor": "",
       "level": 1,
-      "text": "Every failure the SDK raises is an AIDError (Android: AidException) with a\nstable code. The codes are identical across JavaScript, Android and Swift, so one\npiece of UI logic can map them everywhere.\n\n| Code | Meaning | Usually retryable |\n| --- | --- | --- |\n| CONFIGURATION_ERROR | The client was constructed or called with unusable input. | no |\n| DISCOVERY_ERROR | The issuer's discovery document was missing, invalid or unreachable. | yes (transport / 5xx) |\n| CALLBACK_ERROR | The authorization response was malformed, replayed, expired or rejected. | no |\n| TOKEN_ERROR | The token endpoint failed or returned an unusable response. | no |\n| AUTHENTICATION_ERROR | No usable session, or the provider rejected the credentials. | no |\n| SESSION_ERROR | The stored session was corrupt or ended mid-operation. | no |\n| PROFILE_ERROR | The UserInfo request failed or returned the wrong subject. | yes (transport / 5xx) |\n| NETWORK_ERROR | The request never completed: offline, DNS, timeout, abort. | yes |\n| STORAGE_ERROR | The configured storage rejected a read or write. | no |"
+      "text": "Every failure the SDK raises is an AIDError (Android: AidException) with a\nstable code. The codes are identical across JavaScript, Android and Swift, and the nine error categories are shared with the Python, Go and Rust SDKs, so one\npiece of UI logic can map them everywhere.\n\n| Code | Meaning | Usually retryable |\n| --- | --- | --- |\n| CONFIGURATION_ERROR | The client was constructed or called with unusable input. | no |\n| DISCOVERY_ERROR | The issuer's discovery document was missing, invalid or unreachable. | yes (transport / 5xx) |\n| CALLBACK_ERROR | The authorization response was malformed, replayed, expired or rejected. | no |\n| TOKEN_ERROR | The token endpoint failed or returned an unusable response. | no |\n| AUTHENTICATION_ERROR | No usable session, or the provider rejected the credentials. | no |\n| SESSION_ERROR | The stored session was corrupt or ended mid-operation. | no |\n| PROFILE_ERROR | The UserInfo request failed or returned the wrong subject. | yes (transport / 5xx) |\n| NETWORK_ERROR | The request never completed: offline, DNS, timeout, abort. | yes |\n| STORAGE_ERROR | The configured storage rejected a read or write. | no |"
     },
     {
       "id": "/projects/ace-id-sdk-errors#1",
@@ -737,7 +737,7 @@
       "heading": "Reading an error",
       "anchor": "#reading-an-error",
       "level": 2,
-      "text": "```ts\nimport { aidErrorCode, isRetryableError, AIDError } from 'ace-id-sdk';\n\ntry {\n  await aid.getValidAccessToken();\n} catch (error) {\n  if (isRetryableError(error)) return scheduleRetry();\n  if (aidErrorCode(error) === 'AUTHENTICATION_ERROR') return showSignIn();\n  throw error;\n}\n```\n\nAIDError fields:\n\n- code — one of the codes above.\n- message — human-readable, safe to log. Never contains a token or code.\n- retryable — whether repeating the same call could succeed.\n- details — optional structured, non-secret context (for example ).\n- cause — the underlying error, when there is one."
+      "text": "```ts\nimport { aidErrorCode, isRetryableError, AIDError } from 'ace-id';\n\ntry {\n  await aid.getValidAccessToken();\n} catch (error) {\n  if (isRetryableError(error)) return scheduleRetry();\n  if (aidErrorCode(error) === 'AUTHENTICATION_ERROR') return showSignIn();\n  throw error;\n}\n```\n\nAIDError fields:\n\n- code — one of the codes above.\n- message — human-readable, safe to log. Never contains a token or code.\n- retryable — whether repeating the same call could succeed.\n- details — optional structured, non-secret context (for example ).\n- cause — the underlying error, when there is one."
     },
     {
       "id": "/projects/ace-id-sdk-errors#2",
@@ -770,7 +770,7 @@
       "heading": "Related resources",
       "anchor": "#related-resources",
       "level": 2,
-      "text": "- Ace ID SDK overview\n- Source on GitHub\n- ace-id-sdk on npm"
+      "text": "- Ace ID SDK overview\n- Source on GitHub\n- ace-id on npm"
     },
     {
       "id": "/projects/ace-id-sdk-examples#0",
@@ -792,128 +792,62 @@
       "heading": "Related resources",
       "anchor": "#related-resources",
       "level": 2,
-      "text": "- Ace ID SDK overview\n- Source on GitHub\n- ace-id-sdk on npm"
+      "text": "- Ace ID SDK overview\n- Source on GitHub\n- ace-id on npm"
     },
     {
       "id": "/projects/ace-id-sdk-migration#0",
       "path": "/projects/ace-id-sdk-migration",
       "url": "https://docs.ace-base.cc/projects/ace-id-sdk-migration",
-      "title": "Ace ID SDK Migration Guide",
-      "description": "Upgrade notes for Ace ID SDK 0.2.4: behavior changes, new APIs and what to re-test.",
-      "heading": "Ace ID SDK Migration Guide",
+      "title": "Ace ID SDK 0.2.6 migration",
+      "description": "Upgrade notes for Ace ID SDK 0.2.6: stricter security defaults, new APIs and what to re-test.",
+      "heading": "Migrating to Ace ID SDK 0.2.6",
       "anchor": "",
       "level": 1,
-      "text": "0.2.4 is additive. No public method was removed, no default scope changed, and a\ncorrectly configured client keeps working without edits. This page lists what to\nadopt, in order of value."
+      "text": "The npm package is now ace-id (previously ace-id-sdk). Update imports and package.json when you upgrade; subpaths are ace-id/react, ace-id/server, ace-id/ui, ace-id/testing and ace-id/diagnostics.\n\nace-id v0.2.6 is designed as a drop-in upgrade from v0.2.5 for standard OIDC configurations, while closing security, concurrency, and cross-language parity gaps audited directly from the source code."
     },
     {
       "id": "/projects/ace-id-sdk-migration#1",
       "path": "/projects/ace-id-sdk-migration",
-      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-migration#_1-replace-nullable-session-checks-with-session-state",
-      "title": "Ace ID SDK Migration Guide",
-      "description": "Upgrade notes for Ace ID SDK 0.2.4: behavior changes, new APIs and what to re-test.",
-      "heading": "1. Replace nullable-session checks with session state",
-      "anchor": "#_1-replace-nullable-session-checks-with-session-state",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-migration#_1-backwards-compatibility-summary",
+      "title": "Ace ID SDK 0.2.6 migration",
+      "description": "Upgrade notes for Ace ID SDK 0.2.6: stricter security defaults, new APIs and what to re-test.",
+      "heading": "1. Backwards Compatibility Summary",
+      "anchor": "#_1-backwards-compatibility-summary",
       "level": 2,
-      "text": "Before:\n\n```ts\nconst session = aid.getSession();\nif (session && aid.isAuthenticated()) { /* signed in */ }\n```\n\nAfter:\n\n```ts\nconst unsubscribe = aid.onAuthStateChange((state) => {\n  switch (state.status) {\n    case 'authenticated': return renderDashboard(state.session.user);\n    case 'expired': return refreshOrPrompt();\n    case 'refresh-failed': return showRetry(state.error);\n    case 'unauthenticated': return renderSignIn();\n  }\n});\n```\n\nexpired and refresh-failed previously arrived as null from getSession()\nor as a thrown error; both are now observable states."
+      "text": "- Existing persisted browser sessions: Legacy aid:session records written by v0.2.5 (which do not yet contain issuer / clientId stamps) continue to load cleanly and are automatically stamped on the next refresh or sign-in.\n- Public TypeScript / React / Server / UI entry points: All v0.2.5 exports, subpath imports (ace-id, ace-id/react, ace-id/server, ace-id/ui, ace-id/testing, ace-id/diagnostics), and default storageKeyPrefix (\"aid\") are preserved.\n- Single runtime dependency: jose remains the sole production dependency of the npm package."
     },
     {
       "id": "/projects/ace-id-sdk-migration#2",
       "path": "/projects/ace-id-sdk-migration",
-      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-migration#_2-let-the-sdk-refresh",
-      "title": "Ace ID SDK Migration Guide",
-      "description": "Upgrade notes for Ace ID SDK 0.2.4: behavior changes, new APIs and what to re-test.",
-      "heading": "2. Let the SDK refresh",
-      "anchor": "#_2-let-the-sdk-refresh",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-migration#_2-stricter-security-defaults-to-check-before-upgrading",
+      "title": "Ace ID SDK 0.2.6 migration",
+      "description": "Upgrade notes for Ace ID SDK 0.2.6: stricter security defaults, new APIs and what to re-test.",
+      "heading": "2. Stricter Security Defaults to Check Before Upgrading",
+      "anchor": "#_2-stricter-security-defaults-to-check-before-upgrading",
       "level": 2,
-      "text": "Before: a timer per app, or a manual refresh() before every request.\n\n```ts\nconst aid = new AID({ ...config, autoRefresh: true });\nconst token = await aid.getValidAccessToken();\n```\n\ngetValidAccessToken() already refreshed on demand; autoRefresh adds a timer\nthat fires leewaySeconds before expiry."
+      "text": "Review these hardened defaults if you run custom test harnesses or private-network environments:\n\n1. SSRF host blocking on OIDC issuer, discovery endpoints, and JWKS URIs\n- Private IPv4/IPv6 ranges (10/8, 172.16/12, 192.168/16, fc00::/7), CGNAT (100.64/10), link-local & cloud metadata hosts (169.254.169.254, fe80::/10, metadata.google.internal), IPv4-mapped IPv6 addresses (::ffff:...), unspecified/multicast addresses, and non-loopback HTTPS issuers advertising loopback endpoints are now rejected.\n- Local development: http://localhost, http://127.0.0.1, and http://[::1] remain explicitly supported when the issuer itself is loopback.\n- Action: If local integration tests previously pointed at a raw RFC 1918 IP (e.g., https://192.168.x.x), switch test fixtures to localhost / 127.0.0.1 or an HTTPS hostname.\n\n2. Secret-safe error sanitization\n- AIDError now automatically scrubs standalone/embedded JWTs, Bearer/Basic tokens, sensitive keys, and sensitive URL query parameters from message, recovery, and details.\n- Action: If any test asserted that a raw JWT or query secret appeared inside an AIDError.message, update the test — raw secrets are no longer echoed.\n\n3. Direct verifyIdToken algorithm allowlist enforcement\n- Calling verifyIdToken() directly now throws an AIDTokenError (previously only resolveSigningAlgorithms filtered non-asymmetric algorithms).\n- Action: Use asymmetric JWS algorithms (RS256, ES256, PS256, EdDSA).\n\n4. Cross-tenant storage isolation\n- Sessions persisted by v0.2.6 include issuer and clientId. An AID client configured for a different issuer or clientId on the same storage prefix ignores foreign sessions (returning null) without deleting them.\n- Action: For multi-tenant apps, prefer distinct storageKeyPrefix values or AIDMultiProvider."
     },
     {
       "id": "/projects/ace-id-sdk-migration#3",
       "path": "/projects/ace-id-sdk-migration",
-      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-migration#_3-use-the-profile-api",
-      "title": "Ace ID SDK Migration Guide",
-      "description": "Upgrade notes for Ace ID SDK 0.2.4: behavior changes, new APIs and what to re-test.",
-      "heading": "3. Use the profile API",
-      "anchor": "#_3-use-the-profile-api",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-migration#_2-stricter-security-defaults-to-check-before-upgrading",
+      "title": "Ace ID SDK 0.2.6 migration",
+      "description": "Upgrade notes for Ace ID SDK 0.2.6: stricter security defaults, new APIs and what to re-test.",
+      "heading": "2. Stricter Security Defaults to Check Before Upgrading",
+      "anchor": "#_2-stricter-security-defaults-to-check-before-upgrading",
       "level": 2,
-      "text": "```ts\nconst user = await aid.fetchUserProfile();\n```\n\nInstead of a bespoke UserInfo request, which had to verify sub itself."
+      "text": "5. Canonical 9-category error taxonomy (Go & Rust)\n- Go and Rust now emit the exact same 9 error categories as TypeScript and Python (configuration, discovery, callback, token, authentication, session, profile, network, storage) instead of collapsing discovery/callback/token/session into network/validation/authentication.\n- Action (Go/Rust): Replace any references to CategoryValidation / AidErrorCategory::Validation with CategoryCallback / AidErrorCategory::Callback."
     },
     {
       "id": "/projects/ace-id-sdk-migration#4",
       "path": "/projects/ace-id-sdk-migration",
-      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-migration#_4-check-the-callback-path",
-      "title": "Ace ID SDK Migration Guide",
-      "description": "Upgrade notes for Ace ID SDK 0.2.4: behavior changes, new APIs and what to re-test.",
-      "heading": "4. Check the callback path",
-      "anchor": "#_4-check-the-callback-path",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-migration#_3-new-capabilities-available-in-v0-2-6",
+      "title": "Ace ID SDK 0.2.6 migration",
+      "description": "Upgrade notes for Ace ID SDK 0.2.6: stricter security defaults, new APIs and what to re-test.",
+      "heading": "3. New Capabilities Available in v0.2.6",
+      "anchor": "#_3-new-capabilities-available-in-v0-2-6",
       "level": 2,
-      "text": "handleCallback() now requires the callback to arrive on the registered origin\nand path. If your app serves the callback on several paths, register each one\nas its own client, or pass additionalRedirectOrigins for extra origins. A path\nmismatch that previously \"worked\" was a misconfiguration the SDK could not see."
-    },
-    {
-      "id": "/projects/ace-id-sdk-migration#5",
-      "path": "/projects/ace-id-sdk-migration",
-      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-migration#_5-rename-nothing-but-know-the-aliases",
-      "title": "Ace ID SDK Migration Guide",
-      "description": "Upgrade notes for Ace ID SDK 0.2.4: behavior changes, new APIs and what to re-test.",
-      "heading": "5. Rename nothing, but know the aliases",
-      "anchor": "#_5-rename-nothing-but-know-the-aliases",
-      "level": 2,
-      "text": "| Before | Also available |\n| --- | --- |\n| getSession() | currentSession() |\n| refresh() | refreshSession() |\n| signOut() | logout() |\n| AuthProvider | AceIDProvider |\n| useAuth() | useAceID() |"
-    },
-    {
-      "id": "/projects/ace-id-sdk-migration#6",
-      "path": "/projects/ace-id-sdk-migration",
-      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-migration#_6-adopt-the-error-codes",
-      "title": "Ace ID SDK Migration Guide",
-      "description": "Upgrade notes for Ace ID SDK 0.2.4: behavior changes, new APIs and what to re-test.",
-      "heading": "6. Adopt the error codes",
-      "anchor": "#_6-adopt-the-error-codes",
-      "level": 2,
-      "text": "```ts\nimport { aidErrorCode, isRetryableError } from 'ace-id-sdk';\n\nif (isRetryableError(error)) return retryLater();\nif (aidErrorCode(error) === 'AUTHENTICATION_ERROR') return showSignIn();\n```\n\nNETWORK_ERROR, SESSION_ERROR, PROFILE_ERROR and STORAGE_ERROR are new;\npreviously these surfaced as TOKEN_ERROR or a generic AIDError."
-    },
-    {
-      "id": "/projects/ace-id-sdk-migration#7",
-      "path": "/projects/ace-id-sdk-migration",
-      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-migration#_7-turn-on-diagnostics-in-staging",
-      "title": "Ace ID SDK Migration Guide",
-      "description": "Upgrade notes for Ace ID SDK 0.2.4: behavior changes, new APIs and what to re-test.",
-      "heading": "7. Turn on diagnostics in staging",
-      "anchor": "#_7-turn-on-diagnostics-in-staging",
-      "level": 2,
-      "text": "```ts\nconst report = await aid.validateConfiguration();\nif (!report.ok) console.table(report.checks.filter((c) => c.status !== 'pass'));\n```\n\nThis catches the classic setup mistakes — HTTP issuer, wrong redirect URI, a\nprovider without S256 PKCE, a missing JWKS endpoint — before a user hits them."
-    },
-    {
-      "id": "/projects/ace-id-sdk-migration#8",
-      "path": "/projects/ace-id-sdk-migration",
-      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-migration#android",
-      "title": "Ace ID SDK Migration Guide",
-      "description": "Upgrade notes for Ace ID SDK 0.2.4: behavior changes, new APIs and what to re-test.",
-      "heading": "Android",
-      "anchor": "#android",
-      "level": 2,
-      "text": "- The constructor gained a trailing networkPolicy parameter with a default, so\nexisting call sites and @JvmOverloads Java calls are unaffected.\n- AidSessionState gained RefreshFailed. A when over the sealed interface\nthat is exhaustive will need that branch; one with an else keeps compiling.\n- Token and refresh calls are never retried, even when maxRetries is set. If\nyou were retrying them yourself, stop: a retried code or refresh can fail the\nwhole flow."
-    },
-    {
-      "id": "/projects/ace-id-sdk-migration#9",
-      "path": "/projects/ace-id-sdk-migration",
-      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-migration#behaviour-changes-to-be-aware-of",
-      "title": "Ace ID SDK Migration Guide",
-      "description": "Upgrade notes for Ace ID SDK 0.2.4: behavior changes, new APIs and what to re-test.",
-      "heading": "Behaviour changes to be aware of",
-      "anchor": "#behaviour-changes-to-be-aware-of",
-      "level": 2,
-      "text": "1. Discovery is cached for 5 minutes per client. Call clearDiscoveryCache()\nafter rotating issuer endpoints in development.\n2. ID token verification applies an asymmetric algorithm allowlist. A provider\nthat only offers HS* will now be refused, which is the intended behaviour.\n3. The SDK logs nothing unless you pass logger or debug.\n4. A callback with duplicated authorization parameters is refused."
-    },
-    {
-      "id": "/projects/ace-id-sdk-migration#10",
-      "path": "/projects/ace-id-sdk-migration",
-      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-migration#related-resources",
-      "title": "Ace ID SDK Migration Guide",
-      "description": "Upgrade notes for Ace ID SDK 0.2.4: behavior changes, new APIs and what to re-test.",
-      "heading": "Related resources",
-      "anchor": "#related-resources",
-      "level": 2,
-      "text": "- Ace ID SDK overview\n- Source on GitHub\n- ace-id-sdk on npm"
+      "text": "- Request cancellation (AbortSignal): aid.refresh(), aid.getValidAccessToken(leeway, ), aid.recoverSession(), aid.fetchUserProfile(), and aid.validateConfiguration(). Calling aid.destroy() also aborts all in-flight operations and removes visibilitychange, focus, and online listeners.\n- Cross-tab refresh coordination: Automatic exclusive locking via Web Locks (navigator.locks) plus invalid_grant concurrent-rotation recovery and stale-tab overwrite protection.\n- HTTP Cache-Control & bounded discovery cache: DiscoveryCache honors no-store/no-cache, clamps TTL to max-age, and bounds memory (maxEntries: 64).\n- Session introspection, events, hooks & multi-provider: introspectSession(), on/once/onSessionExpiring/onSessionExpired, recoverSession(), createAuthorizedFetch(), AIDMultiProvider, and React hooks (useAuth, useAccessToken, useUser).\n- Official Python, Go, and Rust SDKs sharing the 98-vector OIDC conformance suite (conformance/oidc-vectors.json) and automated API-surface parity report (docs/API-PARITY.md).\n- Diagnostics & benchmarks: npm run diagnose (secret-safe CLI) and npm run benchmark."
     },
     {
       "id": "/projects/ace-id-sdk-react#0",
@@ -924,7 +858,7 @@
       "heading": "Ace ID SDK for React",
       "anchor": "",
       "level": 1,
-      "text": "The ace-id-sdk/react entry point is a thin adapter over the client. It owns no\ntoken store and no refresh logic: it subscribes to the client's session-state\nstream, so a sign-out in another component, another tab or a server helper is\nreflected everywhere without a second source of truth.\n\n```tsx\nimport { AID } from 'ace-id-sdk';\nimport { AceIDProvider, useAceID, useAceIDActions, ProtectedRoute } from 'ace-id-sdk/react';\n\nconst client = new AID({\n  issuer: 'https://id.ace-base.cc',\n  clientId: 'your-public-client-id',\n  redirectUri: window.location.origin + '/auth/callback',\n});\n\nexport function Root() {\n  return (\n    <AceIDProvider client={client}>\n      <App />\n    </AceIDProvider>\n  );\n}\n```\n\nAuthProvider is an alias of AceIDProvider, and useAuth an alias of\nuseAceID, so existing code keeps working."
+      "text": "The ace-id/react entry point is a thin adapter over the client. It owns no\ntoken store and no refresh logic: it subscribes to the client's session-state\nstream, so a sign-out in another component, another tab or a server helper is\nreflected everywhere without a second source of truth.\n\n```tsx\nimport { AID } from 'ace-id';\nimport { AceIDProvider, useAceID, useAceIDActions, ProtectedRoute } from 'ace-id/react';\n\nconst client = new AID({\n  issuer: 'https://id.ace-base.cc',\n  clientId: 'your-public-client-id',\n  redirectUri: window.location.origin + '/auth/callback',\n});\n\nexport function Root() {\n  return (\n    <AceIDProvider client={client}>\n      <App />\n    </AceIDProvider>\n  );\n}\n```\n\nAuthProvider is an alias of AceIDProvider, and useAuth an alias of\nuseAceID, so existing code keeps working."
     },
     {
       "id": "/projects/ace-id-sdk-react#1",
@@ -979,7 +913,7 @@
       "heading": "Server rendering",
       "anchor": "#server-rendering",
       "level": 2,
-      "text": "During SSR the provider reports loading, because the session is read on the\nclient. For SSR, resolve the session on the server with\nace-id-sdk/server (see SERVER.md) and pass the user into your\ntree, or render a skeleton until hydration completes."
+      "text": "During SSR the provider reports loading, because the session is read on the\nclient. For SSR, resolve the session on the server with\nace-id/server (see SERVER.md) and pass the user into your\ntree, or render a skeleton until hydration completes."
     },
     {
       "id": "/projects/ace-id-sdk-react#6",
@@ -990,7 +924,7 @@
       "heading": "Related resources",
       "anchor": "#related-resources",
       "level": 2,
-      "text": "- Ace ID SDK overview\n- Source on GitHub\n- ace-id-sdk on npm"
+      "text": "- Ace ID SDK overview\n- Source on GitHub\n- ace-id on npm"
     },
     {
       "id": "/projects/ace-id-sdk-server#0",
@@ -1001,7 +935,7 @@
       "heading": "Ace ID SDK Server and SSR",
       "anchor": "",
       "level": 1,
-      "text": "ace-id-sdk/server covers two things: a confidential-client wrapper around the\nOIDC endpoints (AIDServer), and Web-Fetch-compatible request handlers that keep\nthe session in an encrypted cookie.\n\nTokens never reach the browser as readable values: the session cookie is sealed\nwith AES-GCM under a key derived from your secret, and the /session endpoint\nreturns the user, not the tokens."
+      "text": "ace-id/server covers two things: a confidential-client wrapper around the\nOIDC endpoints (AIDServer), and Web-Fetch-compatible request handlers that keep\nthe session in an encrypted cookie.\n\nTokens never reach the browser as readable values: the session cookie is sealed\nwith AES-GCM under a key derived from your secret, and the /session endpoint\nreturns the user, not the tokens."
     },
     {
       "id": "/projects/ace-id-sdk-server#1",
@@ -1012,7 +946,7 @@
       "heading": "Next.js App Router",
       "anchor": "#next-js-app-router",
       "level": 2,
-      "text": "```ts\n// app/api/auth/[...ace]/route.ts\nimport { AIDServer, createAuthHandlers } from 'ace-id-sdk/server';\n\nconst client = new AIDServer({\n  issuer: process.env.ACE_ID_ISSUER!,\n  clientId: process.env.ACE_ID_CLIENT_ID!,\n  clientSecret: process.env.ACE_ID_CLIENT_SECRET!,\n});\n\nconst handlers = createAuthHandlers({\n  client,\n  redirectUri: process.env.ACE_ID_REDIRECT_URI!,   // https://app.example.com/api/auth/callback\n  secret: process.env.ACE_ID_SESSION_SECRET!,       // 32+ random bytes, per environment\n  afterLogin: '/dashboard',\n  afterLogout: '/',\n});\n\nconst routes: Record<string, (request: Request) => Promise<Response>> = {\n  signin: handlers.signIn,\n  callback: handlers.callback,\n  session: handlers.session,\n  refresh: handlers.refresh,\n  signout: handlers.signOut,\n};\n\nexport async function GET(request: Request, context: { params: Promise<{ ace: string[] }> }) {\n  const { ace } = await context.params;\n  const handler = routes[ace?.[0] ?? ''];\n  if (!handler) return new Response('Not found', { status: 404 });\n  return handler(request);\n}\n```\n\nRoutes: /api/auth/signin, /api/auth/callback, /api/auth/session,\n/api/auth/refresh, /api/auth/signout.\n\nThe same handlers work unchanged in a Remix loader/action, a Hono route\n(app.get('/api/auth/signin', (c) => handlers.signIn(c.req.raw))) and a Worker."
+      "text": "```ts\n// app/api/auth/[...ace]/route.ts\nimport { AIDServer, createAuthHandlers } from 'ace-id/server';\n\nconst client = new AIDServer({\n  issuer: process.env.ACE_ID_ISSUER!,\n  clientId: process.env.ACE_ID_CLIENT_ID!,\n  clientSecret: process.env.ACE_ID_CLIENT_SECRET!,\n});\n\nconst handlers = createAuthHandlers({\n  client,\n  redirectUri: process.env.ACE_ID_REDIRECT_URI!,   // https://app.example.com/api/auth/callback\n  secret: process.env.ACE_ID_SESSION_SECRET!,       // 32+ random bytes, per environment\n  afterLogin: '/dashboard',\n  afterLogout: '/',\n});\n\nconst routes: Record<string, (request: Request) => Promise<Response>> = {\n  signin: handlers.signIn,\n  callback: handlers.callback,\n  session: handlers.session,\n  refresh: handlers.refresh,\n  signout: handlers.signOut,\n};\n\nexport async function GET(request: Request, context: { params: Promise<{ ace: string[] }> }) {\n  const { ace } = await context.params;\n  const handler = routes[ace?.[0] ?? ''];\n  if (!handler) return new Response('Not found', { status: 404 });\n  return handler(request);\n}\n```\n\nRoutes: /api/auth/signin, /api/auth/callback, /api/auth/session,\n/api/auth/refresh, /api/auth/signout.\n\nThe same handlers work unchanged in a Remix loader/action, a Hono route\n(app.get('/api/auth/signin', (c) => handlers.signIn(c.req.raw))) and a Worker."
     },
     {
       "id": "/projects/ace-id-sdk-server#2",
@@ -1023,7 +957,7 @@
       "heading": "Reading the session",
       "anchor": "#reading-the-session",
       "level": 2,
-      "text": "```ts\nimport { getServerSession } from 'ace-id-sdk/server';\n\nexport default async function Page({ request }: { request: Request }) {\n  const session = await getServerSession(request, { secret: process.env.ACE_ID_SESSION_SECRET! });\n  if (!session) return redirect('/api/auth/signin');\n  return <h1>Hello {session.user.email}</h1>;\n}\n```\n\nsession.exp is enforced when the cookie is opened, so an expired cookie is\nindistinguishable from no cookie."
+      "text": "```ts\nimport { getServerSession } from 'ace-id/server';\n\nexport default async function Page({ request }: { request: Request }) {\n  const session = await getServerSession(request, { secret: process.env.ACE_ID_SESSION_SECRET! });\n  if (!session) return redirect('/api/auth/signin');\n  return <h1>Hello {session.user.email}</h1>;\n}\n```\n\nsession.exp is enforced when the cookie is opened, so an expired cookie is\nindistinguishable from no cookie."
     },
     {
       "id": "/projects/ace-id-sdk-server#3",
@@ -1089,7 +1023,7 @@
       "heading": "Related resources",
       "anchor": "#related-resources",
       "level": 2,
-      "text": "- Ace ID SDK overview\n- Source on GitHub\n- ace-id-sdk on npm"
+      "text": "- Ace ID SDK overview\n- Source on GitHub\n- ace-id on npm"
     },
     {
       "id": "/projects/ace-id-sdk#0",
@@ -1100,7 +1034,7 @@
       "heading": "Ace ID SDK",
       "anchor": "",
       "level": 1,
-      "text": "Ace ID SDK is a collection of libraries that helps your application sign users in with Ace ID. It supports JavaScript and TypeScript, React, server-side applications, Android, and iOS.\n\nUse the SDK that matches your app. The libraries handle the sign-in flow and session work so you can focus on building your product.\n\nSource: tab-gl/aid-sdk\nnpm package: ace-id-sdk\nMaven Central: cc.ace-base:ace-id-android\nIdentity provider: identity.ace-base.cc"
+      "text": "Ace ID SDK is a collection of libraries that helps your application sign users in with Ace ID. It supports JavaScript and TypeScript, React, server-side applications, Python, Go, Rust, Android, and iOS.\n\nUse the SDK that matches your app. The libraries handle the sign-in flow and session work so you can focus on building your product.\n\nSource: tab-gl/aid-sdk\nnpm package: ace-id\nMaven Central: cc.ace-base:ace-id-android\nIdentity provider: identity.ace-base.cc"
     },
     {
       "id": "/projects/ace-id-sdk#1",
@@ -1111,7 +1045,7 @@
       "heading": "Release status",
       "anchor": "#release-status",
       "level": 2,
-      "text": "| Platform | Version | Distribution |\n| --- | --- | --- |\n| JavaScript / TypeScript | 0.2.4 | npm |\n| Android | 0.2.4 | Maven Central |\n| iOS (Swift Package) | 0.2.4 | Source distribution from the GitHub repository |\n\nBefore upgrading, read the migration guide."
+      "text": "| Platform | Version | Distribution |\n| --- | --- | --- |\n| JavaScript / TypeScript | 0.2.6 | npm (ace-id) |\n| Python 3.10+ | 0.2.6 | python/ in the repository (pip install ace-id) |\n| Go 1.22+ | 0.2.6 | go/ (github.com/tab-gl/aid-sdk/go) |\n| Rust 1.75+ | 0.2.6 | rust/ (crate ace-id) |\n| Android | 0.2.6 | Maven Central (cc.ace-base:ace-id-android) |\n| iOS (Swift Package) | 0.2.6 | Source distribution from the GitHub repository |\n\nThe npm package was previously published as ace-id-sdk; it is now ace-id. The repository README is the source of truth for release status.\n\nBefore upgrading, read the migration guide."
     },
     {
       "id": "/projects/ace-id-sdk#2",
@@ -1133,7 +1067,7 @@
       "heading": "Install",
       "anchor": "#install",
       "level": 2,
-      "text": "```bash\nnpm install ace-id-sdk\n```\n\n```kotlin\ndependencies {\n    implementation(\"cc.ace-base:ace-id-android:0.2.4\")\n}\n```\n\nFor iOS, add https://github.com/tab-gl/aid-sdk as a Swift Package dependency and select version 0.2.4."
+      "text": "```bash\nnpm install ace-id\n```\n\n```kotlin\ndependencies {\n    implementation(\"cc.ace-base:ace-id-android:0.2.6\")\n}\n```\n\nFor iOS, add https://github.com/tab-gl/aid-sdk as a Swift Package dependency and select version 0.2.6."
     },
     {
       "id": "/projects/ace-id-sdk#4",
@@ -1144,7 +1078,7 @@
       "heading": "Quick start",
       "anchor": "#quick-start",
       "level": 2,
-      "text": "```ts\nimport { AID } from \"ace-id-sdk\";\n\nconst aid = new AID({\n  issuer: \"https://identity.ace-base.cc\",\n  clientId: \"your-public-client-id\",\n  redirectUri: \"https://app.example.com/callback\",\n});\n\nawait aid.signIn();\n\n// On the registered callback route:\nconst session = await aid.handleCallback();\nconsole.log(session.user);\n```\n\nRegister the redirect URI with the identity provider exactly as configured, including its path."
+      "text": "```ts\nimport { AID } from \"ace-id\";\n\nconst aid = new AID({\n  issuer: \"https://identity.ace-base.cc\",\n  clientId: \"your-public-client-id\",\n  redirectUri: \"https://app.example.com/callback\",\n});\n\nawait aid.signIn();\n\n// On the registered callback route:\nconst session = await aid.handleCallback();\nconsole.log(session.user);\n```\n\nRegister the redirect URI with the identity provider exactly as configured, including its path."
     },
     {
       "id": "/projects/ace-id-sdk#5",
@@ -1424,6 +1358,17 @@
     {
       "id": "/projects/aid-cli#5",
       "path": "/projects/aid-cli",
+      "url": "https://docs.ace-base.cc/projects/aid-cli#npm-or-cargo-any-platform",
+      "title": "Ace ID CLI",
+      "description": "Meet Ace ID CLI, a simple command-line project for managing your Ace Identity apps from Windows, macOS, Linux, and Android Termux.",
+      "heading": "npm or Cargo (any platform)",
+      "anchor": "#npm-or-cargo-any-platform",
+      "level": 3,
+      "text": "~~~sh\nnpm install -g @tab-gl/aid-cli\n# or, with Rust 1.88 or newer:\ncargo install aid-cli --locked\n~~~\n\nBoth install the aid command, plus the ace-id and aidc aliases."
+    },
+    {
+      "id": "/projects/aid-cli#6",
+      "path": "/projects/aid-cli",
       "url": "https://docs.ace-base.cc/projects/aid-cli#macos",
       "title": "Ace ID CLI",
       "description": "Meet Ace ID CLI, a simple command-line project for managing your Ace Identity apps from Windows, macOS, Linux, and Android Termux.",
@@ -1433,7 +1378,7 @@
       "text": "Install with Homebrew:\n\n~~~sh\nbrew tap tab-gl/tap\nbrew install aid\n~~~"
     },
     {
-      "id": "/projects/aid-cli#6",
+      "id": "/projects/aid-cli#7",
       "path": "/projects/aid-cli",
       "url": "https://docs.ace-base.cc/projects/aid-cli#windows",
       "title": "Ace ID CLI",
@@ -1444,7 +1389,7 @@
       "text": "Install with Scoop:\n\n~~~powershell\nscoop bucket add tab-gl https://github.com/tab-gl/scoop-bucket\nscoop install aid\n~~~"
     },
     {
-      "id": "/projects/aid-cli#7",
+      "id": "/projects/aid-cli#8",
       "path": "/projects/aid-cli",
       "url": "https://docs.ace-base.cc/projects/aid-cli#linux",
       "title": "Ace ID CLI",
@@ -1452,10 +1397,10 @@
       "heading": "Linux",
       "anchor": "#linux",
       "level": 3,
-      "text": "Download the Linux file that matches your device from the v2.0.0 release.\n\nFor most 64-bit Intel or AMD Linux computers, run:\n\n~~~sh\nmkdir -p \"$HOME/.local/bin\"\ncurl -fL -o aid.bin https://github.com/tab-gl/aid-cli/releases/download/v2.0.0/aid-x86_64-unknown-linux-gnu.bin\nchmod 755 aid.bin\ninstall -m 0755 aid.bin \"$HOME/.local/bin/aid\"\n\"$HOME/.local/bin/aid\" --version\n~~~\n\nIf your terminal cannot find aid afterwards, add $HOME/.local/bin to your PATH."
+      "text": "Download the Linux file that matches your device from the v2.1.0 release.\n\nFor most 64-bit Intel or AMD Linux computers, run:\n\n~~~sh\nmkdir -p \"$HOME/.local/bin\"\ncurl -fL -o aid https://github.com/tab-gl/aid-cli/releases/download/v2.1.0/aid-x86_64-unknown-linux-gnu\nchmod 755 aid\ninstall -m 0755 aid \"$HOME/.local/bin/aid\"\n\"$HOME/.local/bin/aid\" --version\n~~~\n\nIf your terminal cannot find aid afterwards, add $HOME/.local/bin to your PATH."
     },
     {
-      "id": "/projects/aid-cli#8",
+      "id": "/projects/aid-cli#9",
       "path": "/projects/aid-cli",
       "url": "https://docs.ace-base.cc/projects/aid-cli#android-with-termux",
       "title": "Ace ID CLI",
@@ -1463,10 +1408,10 @@
       "heading": "Android with Termux",
       "anchor": "#android-with-termux",
       "level": 3,
-      "text": "You can also use Ace ID CLI on Android through the Termux app. These downloads are command-line programs for Termux, not Android APK apps.\n\nOpen Termux and run:\n\n~~~sh\npkg update\npkg install curl coreutils\ncurl -fL https://github.com/tab-gl/aid-cli/releases/download/v2.0.0/aid-aarch64-linux-android.bin -o \"$PREFIX/bin/aid\"\nchmod 755 \"$PREFIX/bin/aid\"\naid --version\n~~~\n\nThis command is for ARM64 Android devices. Other Android builds are available in the release for ARMv7 and x86_64 devices."
+      "text": "You can also use Ace ID CLI on Android through the Termux app. These downloads are command-line programs for Termux, not Android APK apps.\n\nOpen Termux and run:\n\n~~~sh\npkg update\npkg install curl coreutils\ncurl -fL https://github.com/tab-gl/aid-cli/releases/download/v2.1.0/aid-aarch64-linux-android -o \"$PREFIX/bin/aid\"\nchmod 755 \"$PREFIX/bin/aid\"\naid --version\n~~~\n\nThis command is for ARM64 Android devices. Other Android builds are available in the release for ARMv7 and x86_64 devices."
     },
     {
-      "id": "/projects/aid-cli#9",
+      "id": "/projects/aid-cli#10",
       "path": "/projects/aid-cli",
       "url": "https://docs.ace-base.cc/projects/aid-cli#your-first-commands",
       "title": "Ace ID CLI",
@@ -1477,7 +1422,7 @@
       "text": "After installing, you can start with these:\n\n~~~sh\naid login\naid setup\naid whoami\n~~~\n\n- aid login opens the sign-in process.\n- aid setup helps prepare the project with default settings.\n- aid whoami shows which account is signed in.\n\nTo see all available commands, run:\n\n~~~sh\naid help\n~~~"
     },
     {
-      "id": "/projects/aid-cli#10",
+      "id": "/projects/aid-cli#11",
       "path": "/projects/aid-cli",
       "url": "https://docs.ace-base.cc/projects/aid-cli#useful-commands",
       "title": "Ace ID CLI",
@@ -1485,10 +1430,10 @@
       "heading": "Useful commands",
       "anchor": "#useful-commands",
       "level": 2,
-      "text": "| Command | What it does |\n| --- | --- |\n| aid login | Sign in to your account |\n| aid logout | Sign out |\n| aid whoami | Show the signed-in account |\n| aid apps list | Show your applications |\n| aid apps create --name \"My App\" | Create an application |\n| aid clients list | Show your OAuth clients |\n| aid link | Connect the current project to an app |\n| aid sync --dry-run | Preview sync changes without applying them |\n| aid help | Show command help |"
+      "text": "| Command | What it does |\n| --- | --- |\n| aid login | Sign in to your account |\n| aid logout | Sign out |\n| aid whoami | Show the signed-in account |\n| aid apps list | Show your applications |\n| aid apps create --name \"My App\" | Create an application |\n| aid clients list | Show your OAuth clients |\n| aid link | Connect the current project to an app |\n| aid sync --dry-run | Preview sync changes without applying them |\n| aid doctor --offline | Run read-only diagnostics |\n| aid config profile list | List named configuration profiles |\n| aid project list | List registered projects |\n| aid migrate status | Check for legacy CLI and SDK leftovers |\n| aid help | Show command help |"
     },
     {
-      "id": "/projects/aid-cli#11",
+      "id": "/projects/aid-cli#12",
       "path": "/projects/aid-cli",
       "url": "https://docs.ace-base.cc/projects/aid-cli#downloads",
       "title": "Ace ID CLI",
@@ -1496,10 +1441,10 @@
       "heading": "Downloads",
       "anchor": "#downloads",
       "level": 2,
-      "text": "Ace ID CLI is available for these platforms:\n\n| Device | Download |\n| --- | --- |\n| Linux 64-bit (Intel/AMD) | aid-x86_64-unknown-linux-gnu.bin |\n| Linux ARM64 | aid-aarch64-unknown-linux-gnu.bin |\n| macOS Apple Silicon | aid-aarch64-apple-darwin.bin |\n| macOS Intel | aid-x86_64-apple-darwin.bin |\n| Windows 64-bit | aid-x86_64-pc-windows-msvc.exe |\n| Android Termux ARM64 | aid-aarch64-linux-android.bin |\n| Android Termux ARMv7 | aid-armv7-linux-androideabi.bin |\n| Android Termux x86_64 | aid-x86_64-linux-android.bin |\n\nSee all downloads on GitHub."
+      "text": "Ace ID CLI is available for these platforms:\n\n| Device | Download |\n| --- | --- |\n| Linux 64-bit (Intel/AMD) | aid-x86_64-unknown-linux-gnu |\n| Linux ARM64 | aid-aarch64-unknown-linux-gnu |\n| Linux ARMv7 | aid-armv7-unknown-linux-gnueabihf |\n| macOS Apple Silicon | aid-aarch64-apple-darwin |\n| macOS Intel | aid-x86_64-apple-darwin |\n| Windows 64-bit | aid-x86_64-pc-windows-msvc.exe |\n| Windows ARM64 | aid-aarch64-pc-windows-msvc.exe |\n| Android Termux ARM64 | aid-aarch64-linux-android |\n| Android Termux ARMv7 | aid-armv7-linux-androideabi |\n| Android Termux x86_64 | aid-x86_64-linux-android |\n\nEach release also publishes a SHA256SUMS file for verifying downloads. See all downloads on GitHub."
     },
     {
-      "id": "/projects/aid-cli#12",
+      "id": "/projects/aid-cli#13",
       "path": "/projects/aid-cli",
       "url": "https://docs.ace-base.cc/projects/aid-cli#is-it-safe",
       "title": "Ace ID CLI",
@@ -1510,7 +1455,7 @@
       "text": "The CLI uses a secure sign-in process called OpenID Connect with PKCE. In simple terms, it lets you sign in through the identity provider without asking you to paste your account password into the terminal.\n\nKeep your access tokens, refresh tokens, client secrets, and local sign-in files private. Do not share them with anyone."
     },
     {
-      "id": "/projects/aid-cli#13",
+      "id": "/projects/aid-cli#14",
       "path": "/projects/aid-cli",
       "url": "https://docs.ace-base.cc/projects/aid-cli#do-i-need-node-js-or-rust",
       "title": "Ace ID CLI",
@@ -1518,10 +1463,10 @@
       "heading": "Do I need Node.js or Rust?",
       "anchor": "#do-i-need-node-js-or-rust",
       "level": 2,
-      "text": "No. You can download and run the prebuilt CLI without installing Node.js or Rust.\n\nYou only need Rust 1.75 or newer if you want to build the CLI yourself from its source code."
+      "text": "No. You can download and run the prebuilt CLI without installing Node.js or Rust.\n\nYou only need Rust 1.88 or newer if you want to build the CLI yourself from its source code."
     },
     {
-      "id": "/projects/aid-cli#14",
+      "id": "/projects/aid-cli#15",
       "path": "/projects/aid-cli",
       "url": "https://docs.ace-base.cc/projects/aid-cli#project-links",
       "title": "Ace ID CLI",
@@ -1529,10 +1474,10 @@
       "heading": "Project links",
       "anchor": "#project-links",
       "level": 2,
-      "text": "- Source code: GitHub repository\n- Downloads: Ace ID CLI v2.0.0\n- Homebrew: tab-gl/homebrew-tap\n- Scoop: tab-gl/scoop-bucket\n- License: MIT"
+      "text": "- Source code: GitHub repository\n- Downloads: Ace ID CLI v2.1.0\n- npm: @tab-gl/aid-cli\n- crates.io: aid-cli\n- Homebrew: tab-gl/homebrew-tap\n- Scoop: tab-gl/scoop-bucket\n- License: MIT"
     },
     {
-      "id": "/projects/aid-cli#15",
+      "id": "/projects/aid-cli#16",
       "path": "/projects/aid-cli",
       "url": "https://docs.ace-base.cc/projects/aid-cli#project-history",
       "title": "Ace ID CLI",
@@ -1540,7 +1485,7 @@
       "heading": "Project history",
       "anchor": "#project-history",
       "level": 2,
-      "text": "The first version of Ace ID CLI was built with Node.js. Version 2.0.0 is a separate rebuild made with Rust. The older version remains on the main branch of the source repository, while the Rust version is maintained on the v2-rust branch.\n\nThe CLI is an independent developer tool in the Ace ID project family. It is not the Ace ID SDK, and it is not an npm command-line package."
+      "text": "The first version of Ace ID CLI was built with Node.js (ace-id on npm). That version is discontinued and its source has been removed from the repository. The supported CLI is the Rust version, which now lives on the default branch under rust/. Its release history is in the changelog.\n\nIf you used the old CLI, run aid migrate status to find legacy binaries, config directories, and ace-id-sdk references. The Ace ID SDK npm package is now named ace-id.\n\nThe CLI is an independent developer tool in the Ace ID project family. It is not the Ace ID SDK."
     },
     {
       "id": "/projects/aidc#0",

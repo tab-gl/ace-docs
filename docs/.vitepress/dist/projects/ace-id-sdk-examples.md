@@ -35,4 +35,4 @@ Related guides: [React](/projects/ace-id-sdk-react),
 
 - [Ace ID SDK overview](/projects/ace-id-sdk)
 - [Source on GitHub](https://github.com/tab-gl/aid-sdk)
-- [ace-id-sdk on npm](https://www.npmjs.com/package/ace-id-sdk)
+- [ace-id on npm](https://www.npmjs.com/package/ace-id)

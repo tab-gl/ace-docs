@@ -5,14 +5,14 @@ description: "Provider, hooks and protected routes for using Ace ID authenticati
 
 # Ace ID SDK for React
 
-The `ace-id-sdk/react` entry point is a thin adapter over the client. It owns no
+The `ace-id/react` entry point is a thin adapter over the client. It owns no
 token store and no refresh logic: it subscribes to the client's session-state
 stream, so a sign-out in another component, another tab or a server helper is
 reflected everywhere without a second source of truth.
 
 ```tsx
-import { AID } from 'ace-id-sdk';
-import { AceIDProvider, useAceID, useAceIDActions, ProtectedRoute } from 'ace-id-sdk/react';
+import { AID } from 'ace-id';
+import { AceIDProvider, useAceID, useAceIDActions, ProtectedRoute } from 'ace-id/react';
 
 const client = new AID({
   issuer: 'https://id.ace-base.cc',
@@ -108,11 +108,11 @@ The SDK never navigates after a callback; the application decides when and where
 
 During SSR the provider reports `loading`, because the session is read on the
 client. For SSR, resolve the session on the server with
-`ace-id-sdk/server` (see [SERVER.md](/projects/ace-id-sdk-server)) and pass the user into your
+`ace-id/server` (see [SERVER.md](/projects/ace-id-sdk-server)) and pass the user into your
 tree, or render a skeleton until hydration completes.
 
 ## Related resources
 
 - [Ace ID SDK overview](/projects/ace-id-sdk)
 - [Source on GitHub](https://github.com/tab-gl/aid-sdk)
-- [ace-id-sdk on npm](https://www.npmjs.com/package/ace-id-sdk)
+- [ace-id on npm](https://www.npmjs.com/package/ace-id)

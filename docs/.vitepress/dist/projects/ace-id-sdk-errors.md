@@ -6,7 +6,7 @@ description: "Error codes, retry behavior and troubleshooting steps for the Ace 
 # Ace ID SDK Errors and Troubleshooting
 
 Every failure the SDK raises is an `AIDError` (Android: `AidException`) with a
-stable code. The codes are identical across JavaScript, Android and Swift, so one
+stable code. The codes are identical across JavaScript, Android and Swift, and the nine error categories are shared with the Python, Go and Rust SDKs, so one
 piece of UI logic can map them everywhere.
 
 | Code | Meaning | Usually retryable |
@@ -24,7 +24,7 @@ piece of UI logic can map them everywhere.
 ## Reading an error
 
 ```ts
-import { aidErrorCode, isRetryableError, AIDError } from 'ace-id-sdk';
+import { aidErrorCode, isRetryableError, AIDError } from 'ace-id';
 
 try {
   await aid.getValidAccessToken();
@@ -70,4 +70,4 @@ and the provider's machine-readable `errorCode` where one exists.
 
 - [Ace ID SDK overview](/projects/ace-id-sdk)
 - [Source on GitHub](https://github.com/tab-gl/aid-sdk)
-- [ace-id-sdk on npm](https://www.npmjs.com/package/ace-id-sdk)
+- [ace-id on npm](https://www.npmjs.com/package/ace-id)

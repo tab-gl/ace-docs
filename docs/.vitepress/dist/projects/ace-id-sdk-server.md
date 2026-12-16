@@ -5,7 +5,7 @@ description: "Server-side Ace ID helpers: sealed session cookies, auth handlers 
 
 # Ace ID SDK Server and SSR
 
-`ace-id-sdk/server` covers two things: a confidential-client wrapper around the
+`ace-id/server` covers two things: a confidential-client wrapper around the
 OIDC endpoints (`AIDServer`), and Web-Fetch-compatible request handlers that keep
 the session in an encrypted cookie.
 
@@ -17,7 +17,7 @@ returns the user, not the tokens.
 
 ```ts
 // app/api/auth/[...ace]/route.ts
-import { AIDServer, createAuthHandlers } from 'ace-id-sdk/server';
+import { AIDServer, createAuthHandlers } from 'ace-id/server';
 
 const client = new AIDServer({
   issuer: process.env.ACE_ID_ISSUER!,
@@ -58,7 +58,7 @@ The same handlers work unchanged in a Remix loader/action, a Hono route
 ## Reading the session
 
 ```ts
-import { getServerSession } from 'ace-id-sdk/server';
+import { getServerSession } from 'ace-id/server';
 
 export default async function Page({ request }: { request: Request }) {
   const session = await getServerSession(request, { secret: process.env.ACE_ID_SESSION_SECRET! });
@@ -127,4 +127,4 @@ verification, and this method exists so no application needs to write that code.
 
 - [Ace ID SDK overview](/projects/ace-id-sdk)
 - [Source on GitHub](https://github.com/tab-gl/aid-sdk)
-- [ace-id-sdk on npm](https://www.npmjs.com/package/ace-id-sdk)
+- [ace-id on npm](https://www.npmjs.com/package/ace-id)
