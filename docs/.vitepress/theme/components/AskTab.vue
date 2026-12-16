@@ -381,15 +381,40 @@ async function ask(rawQuestion) {
 
   controller = new AbortController();
 
+  let pending = "";
+  let frame = 0;
+  const flushPending = () => {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    if (pending) messages.value[replyIndex].content += pending;
+    pending = "";
+  };
+  // Releases buffered text a few characters per frame, so the answer types out
+  // like a chat reply even when the server sends whole sections at once.
+  const pump = () => {
+    if (frame) return;
+    const step = () => {
+      frame = 0;
+      if (!pending) return;
+      const take = Math.max(1, Math.ceil(pending.length / 14));
+      messages.value[replyIndex].content += pending.slice(0, take);
+      pending = pending.slice(take);
+      renderStreaming();
+      scrollToBottom();
+      frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+  };
+
   const handleEvent = (event, payload) => {
     if (event === "meta") {
       messages.value[replyIndex].sources = payload.sources || [];
       mode.value = payload.mode || "";
     } else if (event === "delta") {
-      messages.value[replyIndex].content += payload.text || "";
-      renderStreaming();
-      scrollToBottom();
+      pending += payload.text || "";
+      pump();
     } else if (event === "error") {
+      flushPending();
       messages.value[replyIndex].error = true;
       messages.value[replyIndex].content +=
         (messages.value[replyIndex].content ? "\n\n" : "") + (payload.message || "Something went wrong.");
@@ -432,13 +457,14 @@ async function ask(rawQuestion) {
     parser.push(decoder.decode());
     parser.flush();
 
-    if (!messages.value[replyIndex].content) {
+    if (!messages.value[replyIndex].content && !pending) {
       if (!(await applyLocalFallback(replyIndex, question))) {
         messages.value[replyIndex].error = true;
         messages.value[replyIndex].content = "No answer came back. Try asking again.";
       }
     }
   } catch (error) {
+    flushPending();
     if (error.name === "AbortError") {
       if (!messages.value[replyIndex].content) messages.value[replyIndex].content = "Stopped.";
     } else if (!(await applyLocalFallback(replyIndex, question))) {
@@ -446,6 +472,7 @@ async function ask(rawQuestion) {
       messages.value[replyIndex].content = error.message;
     }
   } finally {
+    flushPending();
     streaming.value = false;
     controller = null;
     await renderMessage(replyIndex);
@@ -520,19 +547,50 @@ const webChoice = ref([]);
 const WEB_CHOICE_KEY = "ask-tab:web-sources";
 const activeWebSites = computed(() => webChoice.value.filter((site) => webSites.value.includes(site)));
 
+const brokenIcons = ref(new Set());
+let hasSavedWebChoice = false;
+
+function hostOf(url = "") {
+  try {
+    return new URL(url, "https://docs.ace-base.cc").hostname.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}
+
+function faviconFor(url = "") {
+  const host = hostOf(url);
+  return host && /^https?:/.test(url) ? `https://icons.duckduckgo.com/ip3/${host}.ico` : "";
+}
+
+const carouselEl = ref(null);
+function scrollCarousel(direction) {
+  const track = carouselEl.value;
+  if (!track) return;
+  const card = track.querySelector("li");
+  const step = card ? card.getBoundingClientRect().width + 12 : track.clientWidth * 0.8;
+  track.scrollBy({ left: direction * step, behavior: "smooth" });
+}
+
 function loadWebSources() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(WEB_CHOICE_KEY) || "null");
+    if (Array.isArray(saved)) {
+      hasSavedWebChoice = true;
+      webChoice.value = saved.filter((site) => typeof site === "string");
+    }
+  } catch {
+    /* storage can be blocked; the defaults below still apply */
+  }
   fetch("/api/ask-tab", { method: "GET", headers: { accept: "application/json" } })
     .then((response) => (response.ok ? response.json() : null))
     .then((data) => {
-      if (Array.isArray(data?.webSources)) webSites.value = data.webSources;
+      if (!Array.isArray(data?.webSources)) return;
+      webSites.value = data.webSources;
+      // Web search is on by default; a visitor's saved choice wins.
+      if (!hasSavedWebChoice) webChoice.value = [...data.webSources];
     })
     .catch(() => {});
-  try {
-    const saved = JSON.parse(localStorage.getItem(WEB_CHOICE_KEY) || "[]");
-    if (Array.isArray(saved)) webChoice.value = saved.filter((site) => typeof site === "string");
-  } catch {
-    /* storage can be blocked; the picker then starts empty */
-  }
 }
 
 function toggleWebSite(site) {
@@ -739,11 +797,24 @@ refreshSuggestions();
           >
             <div v-if="!hasConversation" class="ask-tab__empty">
               <p>Ask about Typace, Ace ID SDK, Ace ID CLI or these documentation pages.</p>
-              <ul class="ask-tab__suggestions">
-                <li v-for="item in suggestions" :key="item.label">
-                  <button type="button" @click="ask(item.question)">{{ item.label }}</button>
-                </li>
-              </ul>
+              <div class="ask-tab__carousel" role="region" aria-roledescription="carousel" aria-label="Suggested questions">
+                <div class="ask-tab__carousel-head">
+                  <button type="button" class="ask-tab__carousel-nav" aria-label="Previous suggestions" @click="scrollCarousel(-1)">
+                    <SolarIcon name="chevron-down" :size="16" class="is-prev" />
+                  </button>
+                  <button type="button" class="ask-tab__carousel-nav" aria-label="Next suggestions" @click="scrollCarousel(1)">
+                    <SolarIcon name="chevron-down" :size="16" class="is-next" />
+                  </button>
+                </div>
+                <ul ref="carouselEl" class="ask-tab__suggestions">
+                  <li v-for="item in suggestions" :key="item.label">
+                    <button type="button" class="ask-tab__suggestion" @click="ask(item.question)">
+                      <span>{{ item.label }}</span>
+                      <SolarIcon name="chevron-down" :size="16" class="is-next" />
+                    </button>
+                  </li>
+                </ul>
+              </div>
             </div>
 
             <article
@@ -789,8 +860,37 @@ refreshSuggestions();
                   class="ask-tab__sources"
                   aria-label="Sources for this answer"
                 >
-                  <p class="ask-tab__sources-label">Sources</p>
-                  <ol class="ask-tab__source-rail">
+                  <button
+                    type="button"
+                    class="ask-tab__sources-toggle"
+                    :aria-expanded="message.sourcesOpen ? 'true' : 'false'"
+                    @click="message.sourcesOpen = !message.sourcesOpen"
+                  >
+                    <span class="ask-tab__sources-label">Sources</span>
+                    <span class="ask-tab__favicons" aria-hidden="true">
+                      <span
+                        v-for="source in message.sources.slice(0, 4)"
+                        :key="source.n"
+                        class="ask-tab__favicon"
+                        :data-tone="sourceIdentity(source.url).tone"
+                      >
+                        <img
+                          v-if="faviconFor(source.url) && !brokenIcons.has(hostOf(source.url))"
+                          :src="faviconFor(source.url)"
+                          alt=""
+                          width="20"
+                          height="20"
+                          loading="lazy"
+                          decoding="async"
+                          @error="brokenIcons.add(hostOf(source.url))"
+                        />
+                        <span v-else>{{ sourceIdentity(source.url).mark }}</span>
+                      </span>
+                    </span>
+                    <span class="ask-tab__sources-count">{{ message.sources.length }}</span>
+                    <SolarIcon name="chevron-down" :size="14" class="ask-tab__sources-chevron" />
+                  </button>
+                  <ol v-if="message.sourcesOpen" class="ask-tab__source-rail">
                     <li v-for="source in message.sources" :key="source.n">
                       <a class="ask-tab__source" :href="source.url" target="_blank" rel="noreferrer noopener">
                         <span class="ask-tab__source-top">

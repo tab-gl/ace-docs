@@ -929,6 +929,7 @@ a.ask-tab__cite:focus-visible {
   .ask-tab__message,
   .ask-tab__source,
   .ask-tab__suggestions button,
+  .ask-tab__carousel .ask-tab__suggestion,
   .copy-markdown__fab {
     transition: none;
   }
@@ -971,4 +972,170 @@ a.ask-tab__cite:focus-visible {
   width: 1rem;
   height: 1rem;
   accent-color: currentColor;
+}
+
+/* Opens from the launcher: the card grows out of the bottom-right corner, where the FAB sits. */
+@keyframes ask-tab-expand {
+  from {
+    opacity: 0;
+    transform: translateY(var(--ask-drag, 0px)) scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(var(--ask-drag, 0px)) scale(1);
+  }
+}
+
+.ask-tab__panel {
+  transform-origin: 100% 100%;
+  animation: ask-tab-expand 340ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-tab__panel {
+    animation: none;
+  }
+}
+
+/* Sources: favicon circles by default, cards on tap. */
+.ask-tab__sources-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ask-tab__favicons {
+  display: inline-flex;
+  padding-inline-start: 0.25rem;
+}
+
+.ask-tab__favicon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-inline-start: -8px;
+  border: 2px solid var(--ace-white);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ace-ink) 8%, var(--ace-white));
+  font-size: 0.7rem;
+  font-weight: 600;
+  overflow: hidden;
+}
+
+.ask-tab__favicon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 3px;
+}
+
+.ask-tab__sources-count {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.ask-tab__sources-chevron {
+  margin-inline-start: auto;
+  transition: transform 200ms ease;
+}
+
+.ask-tab__sources-toggle[aria-expanded="true"] .ask-tab__sources-chevron {
+  transform: rotate(180deg);
+}
+
+/* Suggestions: a scroll-snap carousel of rounded tonal cards. */
+.ask-tab__carousel-head {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.ask-tab__carousel-nav {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ace-ink) 8%, var(--ace-white));
+  color: inherit;
+  cursor: pointer;
+}
+
+.ask-tab__carousel-nav .is-prev {
+  transform: rotate(90deg);
+}
+
+.ask-tab__carousel-nav .is-next,
+.ask-tab__carousel .ask-tab__suggestion .is-next {
+  transform: rotate(-90deg);
+}
+
+.ask-tab__carousel .ask-tab__suggestions {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0 2px 6px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.ask-tab__carousel .ask-tab__suggestions::-webkit-scrollbar {
+  display: none;
+}
+
+.ask-tab__carousel .ask-tab__suggestions li {
+  flex: 0 0 min(78%, 260px);
+  scroll-snap-align: start;
+}
+
+.ask-tab__carousel .ask-tab__suggestions .ask-tab__suggestion {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 112px;
+  padding: 16px;
+  border: 0;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--ace-ink) 7%, var(--ace-white));
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 180ms ease;
+}
+
+.ask-tab__carousel .ask-tab__suggestions .ask-tab__suggestion:hover {
+  background: color-mix(in srgb, var(--ace-ink) 12%, var(--ace-white));
+}
+
+.ask-tab__carousel .ask-tab__suggestions .ask-tab__suggestion:active {
+  transform: scale(0.97);
+}
+
+.ask-tab__carousel .ask-tab__suggestions .ask-tab__suggestion:focus-visible {
+  outline: 2px solid var(--ace-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-tab__carousel .ask-tab__suggestion,
+  .ask-tab__sources-chevron {
+    transition: none;
+  }
 }
