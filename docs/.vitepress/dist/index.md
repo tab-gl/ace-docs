@@ -28,6 +28,9 @@ features:
   - title: "Typace"
     details: "Find fonts and bring them to your websites and apps."
     link: /projects/typace
+  - title: "Ace ID CLI"
+    details: "Manage your Ace ID apps and projects from the terminal."
+    link: /projects/aid-cli
   - title: "Projects"
     details: "Meet the tools and services built by The Ace Base."
     link: /projects
