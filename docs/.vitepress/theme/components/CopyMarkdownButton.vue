@@ -10,7 +10,8 @@ import SolarIcon from "./SolarIcon.vue";
 //  - fab:      floating icon button, stacked above the Ask TAB launcher
 const props = defineProps({
   mobile: { type: Boolean, default: false },
-  fab: { type: Boolean, default: false }
+  fab: { type: Boolean, default: false },
+  collapsed: { type: Boolean, default: false }
 });
 
 // The mobile menu's .items panel exists only while the menu is open, so the
@@ -85,7 +86,7 @@ async function copyMarkdown() {
     v-if="fab"
     type="button"
     class="copy-markdown__fab"
-    :class="`is-${state}`"
+    :class="[`is-${state}`, { 'is-collapsed': collapsed }]"
     :aria-label="label"
     :title="label"
     :aria-busy="state === 'loading'"

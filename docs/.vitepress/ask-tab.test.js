@@ -232,6 +232,14 @@ test("answers render through markdown-it, with citations and safe links", () => 
   const html = renderMarkdown("**Bold** answer [1]\n\n```bash\nbrew install aid\n```\n\n- one\n- two");
   assert.ok(html.includes("<strong>Bold</strong>"));
   assert.ok(html.includes('<span class="ask-tab__cite">[1]</span>'));
+
+  const cited = renderMarkdown("A documented claim [1].", [
+    { n: 1, url: "https://docs.ace-base.cc/projects/aid-cli#install" }
+  ]);
+  assert.ok(cited.includes('class="ask-tab__cite"'));
+  assert.ok(cited.includes('class="ask-tab__cite-icon"'));
+  assert.ok(cited.includes('href="https://docs.ace-base.cc/projects/aid-cli#install"'));
+  assert.equal(cited.includes(">[1]</a>"), false, "resolved citations should show the source favicon, not a number");
   assert.ok(html.includes("<pre><code"));
   assert.ok(html.includes("<li>one</li>"));
 

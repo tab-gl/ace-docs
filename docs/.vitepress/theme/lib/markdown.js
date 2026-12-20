@@ -23,7 +23,17 @@ md.renderer.rules.text = (tokens, index, options, env) => {
     if (!source || !/^https?:|^\//.test(source.url || "")) {
       return `<span class="ask-tab__cite">[${number}]</span>`;
     }
-    return `<a class="ask-tab__cite" href="${md.utils.escapeHtml(source.url)}" target="_blank" rel="noreferrer noopener" aria-label="Source ${number}">[${number}]</a>`;
+
+    let host = "";
+    try {
+      host = new URL(source.url, "https://docs.ace-base.cc").hostname.replace(/^www\./, "");
+    } catch {
+      return `<span class="ask-tab__cite">[${number}]</span>`;
+    }
+    const iconUrl = `https://icons.duckduckgo.com/ip3/${encodeURIComponent(host)}.ico`;
+    const href = md.utils.escapeHtml(source.url);
+    const label = md.utils.escapeHtml(`Open source ${number}: ${host}`);
+    return `<a class="ask-tab__cite" href="${href}" target="_blank" rel="noreferrer noopener" aria-label="${label}" title="${label}"><img class="ask-tab__cite-icon" src="${iconUrl}" alt="" width="16" height="16" loading="lazy" decoding="async"><span class="ask-tab__cite-fallback" hidden>[${number}]</span><span class="visually-hidden">[${number}]</span></a>`;
   });
 };
 

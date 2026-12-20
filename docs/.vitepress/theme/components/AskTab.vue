@@ -21,9 +21,9 @@ import SolarIcon from "./SolarIcon.vue";
 const route = useRoute();
 
 const FALLBACK_SUGGESTIONS = [
-  "How do I install the Ace ID SDK?",
-  "Which fonts are available in Typace?",
-  "How do I authenticate the Ace ID CLI?"
+  { label: "Show me a quick start", question: "Give me a practical quick start for this project, including prerequisites, setup steps, and a minimal working example. Use only documented commands and APIs." },
+  { label: "Explain the key concepts", question: "Explain the most important concepts on this page in plain language, show how they fit together, and include a small practical example." },
+  { label: "Common mistakes to avoid", question: "What are the common mistakes, edge cases, or security considerations covered by this documentation? Explain how to avoid them." }
 ];
 
 const VOICE_ERRORS = {
@@ -45,8 +45,15 @@ const isTouchDevice = ref(false);
 // The launcher is a pill while the reader is at the top or scrolling up, and
 // shrinks to its icon while they scroll down, so it never hides content.
 const collapsed = ref(false);
+const sidebarOpen = ref(false);
+let sidebarObserver = null;
 let lastScrollY = 0;
 let scrollFrame = 0;
+
+function updateSidebarState() {
+  const isMobile = window.matchMedia("(max-width: 960px)").matches;
+  sidebarOpen.value = isMobile && Boolean(document.querySelector(".VPSidebar.open, .VPSidebar.is-open"));
+}
 
 function updateCollapsed() {
   scrollFrame = 0;
@@ -256,11 +263,17 @@ onMounted(() => {
   window.addEventListener("scroll", onScroll, { passive: true });
   voiceSupported.value = Boolean(SpeechRecognitionAPI());
   isTouchDevice.value = window.matchMedia("(pointer: coarse)").matches;
+  updateSidebarState();
+  sidebarObserver = new MutationObserver(updateSidebarState);
+  sidebarObserver.observe(document.documentElement, { attributes: true, childList: true, subtree: true, attributeFilter: ["class"] });
+  window.addEventListener("resize", updateSidebarState, { passive: true });
   loadWebSources();
 });
 
 onBeforeUnmount(() => {
   composerObserver?.disconnect();
+  sidebarObserver?.disconnect();
+  window.removeEventListener("resize", updateSidebarState);
   window.removeEventListener("scroll", onScroll);
   if (scrollFrame) cancelAnimationFrame(scrollFrame);
   stopVoice(true);
@@ -305,9 +318,7 @@ const rendered = ref({});
 const hasConversation = computed(() => messages.value.length > 0);
 
 const suggestions = computed(() =>
-  pageSuggestions.value.length
-    ? pageSuggestions.value
-    : FALLBACK_SUGGESTIONS.map((question) => ({ label: question, question }))
+  pageSuggestions.value.length ? pageSuggestions.value : FALLBACK_SUGGESTIONS
 );
 
 /* ----------------------------------------------------------------- suggest */
@@ -333,9 +344,29 @@ async function refreshSuggestions() {
     }
     if (headings.length >= 3) break;
   }
-  pageSuggestions.value = headings.length
-    ? headings.map((heading) => ({ label: heading, question: `Explain "${heading}" from the ${page.title} page.` }))
-    : FALLBACK_SUGGESTIONS.map((question) => ({ label: question, question }));
+  if (!headings.length) {
+    pageSuggestions.value = FALLBACK_SUGGESTIONS;
+    return;
+  }
+
+  const [first, second, third] = headings;
+  const shortLabel = (value, max = 28) => value.length > max ? `${value.slice(0, max - 1).trimEnd()}…` : value;
+  pageSuggestions.value = [
+    {
+      label: `Explain ${shortLabel(first)}`,
+      question: `Explain "${first}" from the ${page.title} documentation in plain language, then give a small practical example using the documented APIs or commands.`
+    },
+    {
+      label: second ? `How to use ${shortLabel(second)}` : "Show a practical example",
+      question: second
+        ? `How do I use "${second}" in ${page.title}? Walk through the documented steps, prerequisites, and a minimal working example.`
+        : `Show me a practical, step-by-step example based on ${page.title}. Include prerequisites and explain each important step.`
+    },
+    {
+      label: "Common pitfalls",
+      question: `What should I watch out for when working with ${[first, second, third].filter(Boolean).map((heading) => `"${heading}"`).join(", ")} on the ${page.title} page? Cover documented edge cases and how to avoid common mistakes.`
+    }
+  ];
 }
 
 /* --------------------------------------------------------------- rendering */
@@ -576,6 +607,14 @@ function faviconFor(url = "") {
   return host && /^https?:/.test(url) ? `https://icons.duckduckgo.com/ip3/${host}.ico` : "";
 }
 
+function onCitationIconError(event) {
+  const image = event.target;
+  if (!(image instanceof HTMLImageElement) || !image.matches(".ask-tab__cite-icon")) return;
+  image.hidden = true;
+  const fallback = image.nextElementSibling;
+  if (fallback) fallback.hidden = false;
+}
+
 function loadWebSources() {
   try {
     const saved = JSON.parse(localStorage.getItem(WEB_CHOICE_KEY) || "null");
@@ -720,14 +759,14 @@ refreshSuggestions();
 
 <template>
   <div class="ask-tab">
-    <CopyMarkdownButton v-if="!open" fab />
+    <CopyMarkdownButton v-if="!open" fab :collapsed="sidebarOpen" />
 
     <DialogRoot :open="open" :modal="false" @update:open="open = $event">
       <DialogTrigger as-child>
         <button
           type="button"
           class="ask-tab__launcher"
-          :class="{ 'is-collapsed': collapsed && !open }"
+          :class="{ 'is-collapsed': (collapsed || sidebarOpen) && !open }"
           :aria-label="open ? 'Close Ask TAB' : 'Ask TAB about these docs'"
         >
           <img
@@ -826,7 +865,7 @@ refreshSuggestions();
                   >
                     <span /><span /><span />
                   </div>
-                  <div v-else class="ask-tab__body" v-html="rendered[position] || ''" />
+                  <div v-else class="ask-tab__body" v-html="rendered[position] || ''" @error.capture="onCitationIconError" />
 
                 <section
                   v-if="message.sources && message.sources.length"
