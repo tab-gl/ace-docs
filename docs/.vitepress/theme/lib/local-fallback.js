@@ -49,11 +49,11 @@ export function answerFromIndex(indexData, question, { page = "", limit = 6 } = 
   }
 
   const rendered = renderExtractive(question, hits);
-  const citations = sources.map((source) => `[${source.n}]`).join(" ");
-  const hasSourceCitation = sources.some((source) => rendered?.includes(`[${source.n}]`));
-  const content = hasSourceCitation
+  const citationMarkers = sources.map((_, index) => `[${index + 1}]`).join(" ");
+  const hasCitations = /\[\d+\]/.test(rendered || "");
+  const content = hasCitations
     ? rendered
-    : `${rendered || "I found related documentation, but could not extract a direct answer from the retrieved text."}\n\nSources: ${citations}`;
+    : `${rendered || "I found related documentation, but could not extract a direct answer from the retrieved text."}\n\nSources: ${citationMarkers}`;
 
   return { mode: "docs-only", sources, content };
 }
