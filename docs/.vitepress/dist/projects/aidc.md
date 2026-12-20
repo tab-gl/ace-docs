@@ -10,7 +10,6 @@ AIDC (Ace Identity Developer Console) is the web console for managing applicatio
 - **Console:** [console.ace-base.cc](https://console.ace-base.cc/)
 - **Documentation:** [Ace ID SDK](/projects/ace-id-sdk)
 - **Identity service:** [identity.ace-base.cc](https://identity.ace-base.cc/)
-- **Source code:** [tab-gl/AIDC on GitHub](https://github.com/tab-gl/AIDC)
 
 ## What can you manage with AIDC?
 
@@ -33,7 +32,7 @@ For implementation details, start with the [Ace ID SDK guide](/projects/ace-id-s
 
 ## Deployment and security model
 
-The public AIDC repository contains the React and TypeScript frontend. The API and identity-sensitive operations are maintained and deployed separately.
+The React and TypeScript console frontend is separate from the API and identity-sensitive operations, which are maintained and deployed independently.
 
 The production console uses same-origin `/api` and `/auth` proxy routes to communicate with its backend. The backend must be configured for the production console origin and its session/CSRF model.
 
@@ -57,6 +56,6 @@ Sign in to the [AIDC console](https://console.ace-base.cc/) and open the relevan
 
 Start with the [Ace ID SDK documentation](/projects/ace-id-sdk) and choose the integration guide for your runtime.
 
-### Is the AIDC backend part of the public frontend repository?
+### Does the console handle identity operations?
 
-No. The public [AIDC repository](https://github.com/tab-gl/AIDC) contains the frontend. The API and identity-sensitive backend are maintained and deployed separately.
+No. The identity service handles identity operations, while the console provides application-management controls. The API and identity-sensitive backend are maintained and deployed separately.

@@ -25,7 +25,6 @@ Last reviewed: 2026-12-07.
 
 - [AIDC](https://docs.ace-base.cc/projects/aidc): Web console for creating applications, configuring OAuth/OIDC clients, managing redirect URIs and credentials, branding, activity, and health.
 - Console: https://console.ace-base.cc/
-- Frontend source: https://github.com/tab-gl/AIDC (the API and backend are deployed separately)
 
 ## Ace ID SDK
 
