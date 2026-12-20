@@ -36,7 +36,6 @@ export function extractiveAnswer(question, hits) {
   const top = (hits || []).slice(0, 6);
   if (!top.length) return null;
   const terms = new Set(tokenize(question).filter((term) => term.length > 2));
-  if (!terms.size) return null;
 
   const ranked = top
     .flatMap((hit, position) =>
@@ -46,8 +45,11 @@ export function extractiveAnswer(question, hits) {
     )
     .sort((a, b) => b.value - a.value || a.position - b.position);
 
+  // Retrieval already ranked these chunks. If a generic question has no
+  // token overlap inside an individual paragraph, use the first retrieved
+  // block rather than returning an empty answer.
   const best = ranked[0];
-  if (!best || best.value === 0) return null;
+  if (!best) return null;
 
   return {
     leadText: excerpt(best.block, MAX_LEAD),
