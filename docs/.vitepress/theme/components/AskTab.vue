@@ -772,7 +772,7 @@ refreshSuggestions();
               <div>
                 <DialogTitle class="ask-tab__title">Ask TAB</DialogTitle>
                 <DialogDescription class="visually-hidden">
-                  {{ mode === "docs-only" ? "Answers quoted from the docs" : "Grounded in ACE-DOCS" }}
+                  {{ mode === "docs-only" ? "Documentation excerpt mode; AI synthesis is unavailable" : "Grounded in ACE-DOCS" }}
                 </DialogDescription>
               </div>
             </div>

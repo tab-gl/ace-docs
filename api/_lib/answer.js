@@ -1,7 +1,7 @@
 import { excerpt } from "./excerpt.js";
 import { tokenize } from "./retrieval.js";
 
-const MAX_LEAD = 700;
+const MAX_LEAD = 900;
 
 function blocksOf(text) {
   const out = [];
@@ -29,14 +29,14 @@ function score(block, terms) {
 }
 
 /**
- * Builds a direct answer without a language model: the block that best matches
- * the question leads, followed by the cited sections. Shared by the API and the
- * static-host fallback so both answer the same way.
+ * Selects the single most relevant documentation block when no model is
+ * configured. This is deliberately an excerpt fallback, not fake synthesis.
  */
 export function extractiveAnswer(question, hits) {
-  const top = (hits || []).slice(0, 3);
+  const top = (hits || []).slice(0, 6);
   if (!top.length) return null;
-  const terms = new Set(tokenize(question).filter((t) => t.length > 2));
+  const terms = new Set(tokenize(question).filter((term) => term.length > 2));
+  if (!terms.size) return null;
 
   const ranked = top
     .flatMap((hit, position) =>
@@ -47,21 +47,16 @@ export function extractiveAnswer(question, hits) {
     .sort((a, b) => b.value - a.value || a.position - b.position);
 
   const best = ranked[0];
-  const lead = best && best.value > 0 ? best : null;
-  const leadText = lead ? excerpt(lead.block, MAX_LEAD) : "";
-  const citations = top.map((hit, position) => ({
-    label: `**[${position + 1}] ${hit.chunk.title} › ${hit.chunk.heading}**`,
-    body: excerpt(hit.chunk.text, 900)
-  }));
+  if (!best || best.value === 0) return null;
 
-  return { leadText, citations };
+  return {
+    leadText: excerpt(best.block, MAX_LEAD),
+    sourceNumber: best.position + 1
+  };
 }
 
 export function renderExtractive(question, hits) {
   const answer = extractiveAnswer(question, hits);
-  if (!answer) return null;
-  const parts = [];
-  if (answer.leadText) parts.push(answer.leadText);
-  for (const cite of answer.citations) parts.push(`${cite.label}\n\n${cite.body}`);
-  return parts.join("\n\n");
+  if (!answer?.leadText) return null;
+  return `**Closest documented passage:**\n\n${answer.leadText} [${answer.sourceNumber}]`;
 }

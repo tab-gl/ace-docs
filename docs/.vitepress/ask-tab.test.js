@@ -9,6 +9,7 @@ import { resolveProviderConfig, createProvider } from "../../api/_lib/providers.
 import {
   normalizeHistory,
   normalizeQuestion,
+  buildRetrievalQuery,
   checkOrigin,
   buildSystemPrompt,
   buildConversationBlock,
@@ -23,6 +24,7 @@ import {
 import { createSseParser } from "./theme/lib/sse.js";
 import { renderMarkdown } from "./theme/lib/markdown.js";
 import { answerFromIndex, isEventStreamResponse } from "./theme/lib/local-fallback.js";
+import { renderExtractive } from "../../api/_lib/answer.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const docsDir = path.resolve(root, "..");
@@ -175,8 +177,22 @@ test("docs-only mode answers from retrieved sections and cites them", async () =
   const provider = createProvider({});
   let answer = "";
   for await (const delta of provider.stream({ system: "", messages: [], hits })) answer += delta;
-  assert.ok(answer.includes("[1] Typace"));
-  assert.ok(answer.includes("https://docs.ace-base.cc/projects/typace#cdn") || answer.includes("Typace"));
+  assert.ok(answer.includes("Closest documented passage"));
+  assert.ok(answer.includes("Font assets are served from the Typace CDN."));
+  assert.ok(answer.includes("[1]"));
+  assert.equal(answer.includes("[1] Typace"), false, "fallback should not append a duplicate source excerpt");
+});
+
+test("extractive fallback returns one relevant passage instead of duplicating whole source sections", () => {
+  const hits = [
+    { chunk: { title: "Ace ID CLI", heading: "Install", url: "https://docs.ace-base.cc/projects/aid-cli#install", text: "On Windows, install the CLI with the documented PowerShell installer.\n\n## Troubleshooting\n\nIf authentication fails, check your token and project link before retrying." } },
+    { chunk: { title: "Ace ID SDK", heading: "Setup", url: "https://docs.ace-base.cc/projects/ace-id-sdk#setup", text: "The SDK is configured separately from the CLI and uses a project-specific client." } }
+  ];
+  const answer = renderExtractive("How do I install the CLI on Windows?", hits);
+  assert.ok(answer.includes("PowerShell installer"));
+  assert.ok(answer.includes("[1]"));
+  assert.equal(answer.includes("If authentication fails"), false);
+  assert.equal(answer.includes("The SDK is configured separately"), false);
 });
 
 test("provider streams flush a final frame that has no trailing blank line", async () => {
@@ -271,6 +287,20 @@ test("history is bounded and replayed as an unverified transcript, not as model 
   assert.ok(message.indexOf("Conversation so far") < message.indexOf("Current question:"));
   assert.equal(buildUserMessage("What is Typace?", []), "What is Typace?");
   assert.ok(buildSystemPrompt("ctx", "/about").includes("/about"));
+  const answerPrompt = buildSystemPrompt("ctx");
+  assert.ok(answerPrompt.includes("Synthesize relevant facts across multiple excerpts"));
+  assert.ok(answerPrompt.includes("Do not copy whole paragraphs"));
+  assert.ok(answerPrompt.includes("Start with the direct answer"));
+
+  assert.equal(
+    buildRetrievalQuery("What about Windows?", [{ role: "user", content: "How do I install the Ace ID CLI?" }]),
+    "How do I install the Ace ID CLI? What about Windows?"
+  );
+  assert.equal(
+    buildRetrievalQuery("How do I configure the SDK?", [{ role: "user", content: "How do I install the CLI?" }]),
+    "How do I configure the SDK?",
+    "standalone questions must not inherit an unrelated previous topic"
+  );
 });
 
 test("memory limiter blocks past its window budget", () => {

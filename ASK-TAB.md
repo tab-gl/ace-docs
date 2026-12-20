@@ -62,9 +62,11 @@ Set these in the Vercel project's environment variables and redeploy.
 Anything that speaks the Chat Completions streaming format works, including
 self-hosted vLLM or LM Studio.
 
-**Docs-only mode.** With no `OPENAI_API_KEY` (and no local base URL), or with no
-model set, the assistant quotes the best-matching sections and links them. It
-generates nothing, so nothing can be invented and nothing is billed.
+**Docs-only mode.** With no usable model configuration, the assistant cannot
+synthesize a natural-language answer. It now shows only the single closest
+matching documentation passage and links the retrieved sources, rather than
+repeating several full sections. The panel's accessible description identifies
+this as excerpt mode. Configure a model to enable generated explanations.
 
 ### Environment variables
 
@@ -138,6 +140,19 @@ local docs-only answers.
   the docs name;
 - surface conflicting excerpts to the user rather than silently picking one;
 - refuse off-topic questions and offer the pages that are covered.
+
+## Answer behavior
+
+When a model is configured, Ask TAB should answer the user's task rather than
+paraphrase a search result: it combines relevant sections, explains the steps
+or trade-offs in its own words, preserves exact commands and identifiers, and
+cites each supported claim. It must say when the docs do not specify something
+instead of filling gaps with guesses.
+
+Short follow-up questions such as "What about Windows?" include the previous
+user question in the retrieval query so BM25 can resolve the missing topic.
+Standalone questions are searched independently. The actual question remains
+the model's current task; prior conversation is context, not an instruction.
 
 ## Security and cost control
 

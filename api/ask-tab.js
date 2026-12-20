@@ -27,6 +27,7 @@ import { createSearchIndex, search, toSources, buildContext } from "./_lib/retri
 import {
   buildSystemPrompt,
   buildUserMessage,
+  buildRetrievalQuery,
   normalizeHistory,
   normalizeQuestion,
   checkOrigin
@@ -228,6 +229,7 @@ export default async function handler(req, res) {
   }
 
   const history = normalizeHistory(body.history);
+  const retrievalQuery = buildRetrievalQuery(question, history);
   const page = typeof body.page === "string" && body.page.startsWith("/") ? body.page : "";
 
   let loaded;
@@ -239,8 +241,8 @@ export default async function handler(req, res) {
     return;
   }
 
-  const docHits = search(loaded.search, question, { limit: 6, page });
-  const web = await webHitsFor(question, body.webSources);
+  const docHits = search(loaded.search, retrievalQuery, { limit: 6, page });
+  const web = await webHitsFor(retrievalQuery, body.webSources);
   const hits = [...docHits, ...web.hits];
   const sources = toSources(hits);
   const provider = createProvider(process.env);
