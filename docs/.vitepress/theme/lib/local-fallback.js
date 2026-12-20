@@ -50,10 +50,11 @@ export function answerFromIndex(indexData, question, { page = "", limit = 6 } = 
 
   const rendered = renderExtractive(question, hits);
   const citationMarkers = sources.map((_, index) => `[${index + 1}]`).join(" ");
-  const hasCitations = /\[\d+\]/.test(rendered || "");
-  const content = hasCitations
-    ? rendered
-    : `${rendered || "I found related documentation, but could not extract a direct answer from the retrieved text."}\n\nSources: ${citationMarkers}`;
+  const answerText =
+    rendered || "I found related documentation, but could not extract a direct answer from the retrieved text.";
 
+  // Always append the source list from the exact hit order. This keeps the
+  // client-side fallback citations deterministic regardless of excerpt shape.
+  const content = `${answerText}\n\nSources: ${citationMarkers}`;
   return { mode: "docs-only", sources, content };
 }
