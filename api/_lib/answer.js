@@ -51,9 +51,8 @@ export function extractiveAnswer(question, hits) {
   const best = ranked[0];
   if (!best) return null;
 
-  // Keep the excerpt helper's block-aware truncation where possible. A single
-  // oversized line (for example, a wide Markdown table row) still needs a
-  // bounded fallback so the assistant never emits an empty response.
+  // Keep block-aware truncation where possible. A single oversized line still
+  // needs a bounded fallback so the assistant never emits an empty response.
   const leadText = excerpt(best.block, MAX_LEAD) || best.block.slice(0, MAX_LEAD).trim();
   return {
     leadText,
@@ -63,6 +62,12 @@ export function extractiveAnswer(question, hits) {
 
 export function renderExtractive(question, hits) {
   const answer = extractiveAnswer(question, hits);
-  if (!answer?.leadText) return null;
-  return `**Closest documented passage:**\n\n${answer.leadText} [${answer.sourceNumber}]`;
+  if (answer?.leadText) {
+    return `**Closest documented passage:**\n\n${answer.leadText} [${answer.sourceNumber}]`;
+  }
+
+  const sourceRefs = (hits || []).slice(0, 3).map((_, index) => `[${index + 1}]`).join(" ");
+  if (!sourceRefs) return null;
+
+  return `I found related documentation, but could not extract a direct answer from the retrieved text. The closest matches are ${sourceRefs}. Try asking about a specific product, feature or API.`;
 }
