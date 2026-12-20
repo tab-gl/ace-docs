@@ -51,8 +51,12 @@ export function extractiveAnswer(question, hits) {
   const best = ranked[0];
   if (!best) return null;
 
+  // Keep the excerpt helper's block-aware truncation where possible. A single
+  // oversized line (for example, a wide Markdown table row) still needs a
+  // bounded fallback so the assistant never emits an empty response.
+  const leadText = excerpt(best.block, MAX_LEAD) || best.block.slice(0, MAX_LEAD).trim();
   return {
-    leadText: excerpt(best.block, MAX_LEAD),
+    leadText,
     sourceNumber: best.position + 1
   };
 }
