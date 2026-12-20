@@ -176,7 +176,7 @@ test("docs-only mode answers from retrieved sections and cites them", async () =
   ];
   const provider = createProvider({});
   let answer = "";
-  for await (const delta of provider.stream({ system: "", messages: [], hits })) answer += delta;
+  for await (const delta of provider.stream({ system: "", messages: [], hits, question: "Where are Typace font assets served?" })) answer += delta;
   assert.ok(answer.includes("Closest documented passage"));
   assert.ok(answer.includes("Font assets are served from the Typace CDN."));
   assert.ok(answer.includes("[1]"));
