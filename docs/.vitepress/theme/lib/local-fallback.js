@@ -6,7 +6,6 @@
  * from the static /ask-tab-index.json asset using the same BM25 retrieval as
  * the serverless endpoint.
  */
-import { excerpt } from "../../../../api/_lib/excerpt.js";
 import { createSearchIndex, search, toSources } from "../../../../api/_lib/retrieval.js";
 
 const indexCache = new WeakMap();
@@ -49,7 +48,12 @@ export function answerFromIndex(indexData, question, { page = "", limit = 6 } = 
     };
   }
 
-  const content = renderExtractive(question, hits);
+  const rendered = renderExtractive(question, hits);
+  const citations = sources.map((source) => `[${source.n}]`).join(" ");
+  const hasSourceCitation = sources.some((source) => rendered?.includes(`[${source.n}]`));
+  const content = hasSourceCitation
+    ? rendered
+    : `${rendered || "I found related documentation, but could not extract a direct answer from the retrieved text."}\n\nSources: ${citations}`;
 
   return { mode: "docs-only", sources, content };
 }
