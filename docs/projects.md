@@ -27,7 +27,6 @@ AIDC is the web console for apps connected to Ace ID. Use it to set up OAuth and
 
 - **Guide:** [/projects/aidc](/projects/aidc)
 - **Console:** https://console.ace-base.cc
-- **Source:** [GitHub](https://github.com/tab-gl/AIDC)
 - **State:** Active
 
 ## Typace
