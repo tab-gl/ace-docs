@@ -11,12 +11,27 @@ defineProps({
 });
 
 defineEmits(["select"]);
+
+/** Spotlight follows the pointer across the card (Magic UI / React Bits pattern). */
+function trackSpotlight(event) {
+  const el = event.currentTarget;
+  if (!el?.getBoundingClientRect) return;
+  const box = el.getBoundingClientRect();
+  el.style.setProperty("--mx", `${event.clientX - box.left}px`);
+  el.style.setProperty("--my", `${event.clientY - box.top}px`);
+}
 </script>
 
 <template>
   <ul class="ask-tab__starters" aria-label="Suggested questions">
     <li v-for="(item, index) in items" :key="item.question">
-      <button type="button" class="ask-tab__starter" @click="$emit('select', item.question)">
+      <button
+        type="button"
+        class="ask-tab__starter"
+        @pointermove="trackSpotlight"
+        @pointerdown="trackSpotlight"
+        @click="$emit('select', item.question)"
+      >
         <span class="ask-tab__starter-index" aria-hidden="true">{{ String(index + 1).padStart(2, "0") }}</span>
         <span class="ask-tab__starter-copy">
           <span class="ask-tab__starter-title">{{ item.label }}</span>

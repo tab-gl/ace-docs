@@ -1,0 +1,62 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import path from "node:path";
+import { readdir, readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+const docsDir = path.resolve(root, "..");
+
+// Repositories this site may link to. Everything here is public; the private
+// ones (tab-gl/AIDC, tab-gl/site, aceyash-dev/ace-id) are deliberately absent —
+// a link to them is a dead end for a reader who is not signed in.
+const PUBLIC_REPOS = new Set([
+  "tab-gl/aid-sdk",
+  "tab-gl/aid-cli",
+  "tab-gl/ace-docs",
+  "tab-gl/homebrew-tap",
+  "tab-gl/scoop-bucket",
+  "tab-gl/Typace",
+  "aceyash-dev/Typace",
+  // third-party, not ours
+  "openid/AppAuth-iOS"
+]);
+
+async function markdownFiles(dir) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === ".vitepress" || entry.name === "public") continue;
+      files.push(...(await markdownFiles(full)));
+    } else if (entry.name.endsWith(".md")) {
+      files.push(full);
+    }
+  }
+  return files;
+}
+
+test("documentation links only to public repositories", async () => {
+  const files = await markdownFiles(docsDir);
+  assert.ok(files.length > 10, "expected the documentation pages to be found");
+
+  const offenders = [];
+  for (const file of files) {
+    const text = await readFile(file, "utf8");
+    for (const match of text.matchAll(/https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)/g)) {
+      const repo = `${match[1]}/${match[2]}`;
+      if (!PUBLIC_REPOS.has(repo)) {
+        offenders.push(`${path.relative(docsDir, file)} -> ${repo}`);
+      }
+    }
+  }
+
+  assert.deepEqual(offenders, [], `links to repositories that are not known-public:\n${offenders.join("\n")}`);
+});
+
+test("the private implementation stays unlinked and is described as private", async () => {
+  const aceId = await readFile(path.join(docsDir, "projects", "ace-id.md"), "utf8");
+  assert.match(aceId, /private/i, "the Ace ID guide says the implementation is private");
+  assert.equal(/github\.com\/tab-gl\/AceID|github\.com\/aceyash-dev\/ace-id/.test(aceId), false);
+});

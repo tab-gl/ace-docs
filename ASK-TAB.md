@@ -142,6 +142,22 @@ ASK_TAB_SEARCH_SITES=docs.ace-base.cc,typace.ace-base.cc,identity.ace-base.cc
 Static deployments without `/api/ask-tab` show no web choices and use the
 local docs-only answers.
 
+## Motion and source icons
+
+Small effects, all CSS over tokens and all switched off under
+`prefers-reduced-motion`:
+
+- **Starter cards** carry a pointer spotlight — a soft pool of `--ace-orange` under
+  the cursor, positioned from `--mx` / `--my` set on pointer move.
+- **The panel title** has a light band that crosses it every few seconds.
+- **The orb** has the border beam described above.
+
+Source icons are real icons: documentation pages use the site's own `/icon.png`,
+GitHub pages use the owner avatar (`https://github.com/<owner>.png`), and any other
+host goes through a favicon service. An image that fails to load falls back to the
+letter mark, so the row never shows an empty square. Citations stay numeric chips,
+since the number is the marker the answer text uses.
+
 ## Citations
 
 A citation is a numbered chip, not a favicon: `[1]` becomes a small `1` badge that
@@ -271,16 +287,22 @@ control; "Use text" returns to the field with the transcript kept, and the send
 button asks what was heard so far. Speech recognition is still the browser's own
 API — the orb is the interface, not the recogniser.
 
-`docs/.vitepress/theme/components/FluidOrb.vue` is a dependency-free Vue port: one
-fragment shader over a full-screen quad, `size` and `color` props, the colour
-defaulting to the `--ace-orange` token. It draws nothing when the tab is hidden,
-holds a still frame under `prefers-reduced-motion: reduce`, and falls back to a
-CSS gradient circle where WebGL is unavailable.
+**It is reactive.** `level` (0–1) comes from the recogniser's own
+`onsoundstart` / `onspeechstart` / `onspeechend` events, eased in a frame loop, so
+the fluid speeds up, widens and brightens as the room gets louder — no second
+microphone stream is opened, which is what would break recognition on Android. The
+pointer (or a finger) pulls the fluid toward it and lights the spot it hovers. A
+border beam travels round the rim, faster while the level is up.
 
-It is a recreation of the voice-mode orb pattern popularised by ChatGPT and
-published as **Fluid Orb** by [Rare UI](https://rareui.com), whose licence asks for
-a visible credit; the panel links to them under the orb. The shader here is
-written for this site, not copied from their React source.
+`docs/.vitepress/theme/components/FluidOrb.vue` is dependency-free: one fragment
+shader over a full-screen quad, with `size`, `color`, `level` and `interactive`
+props; the colour defaults to the `--ace-orange` token. It draws nothing when the
+tab is hidden, holds a still frame under `prefers-reduced-motion: reduce`, and falls
+back to a CSS gradient circle where WebGL is unavailable.
+
+The shader is written for this site. The look follows the voice-mode orbs and
+motion details published by rareui.com, magicui.design and reactbits.dev; the
+panel carries no attribution line.
 
 ## Icebreakers
 
@@ -360,6 +382,9 @@ enabled on this deployment instead of failing silently.
   origin guards, untrusted history, both rate limiter backends, SSE frame
   flushing on both sides, markdown rendering and escaping, and the library
   wiring (dialog primitives, no hand-rolled focus code).
+- `docs/.vitepress/links.test.js` fails when a documentation page links to a
+  repository that is not on its public allowlist — `tab-gl/AIDC`, `tab-gl/site` and
+  `aceyash-dev/ace-id` are private, so they are never linked.
 - CI now runs the tests and the full build on pull requests; only `main` commits
   the generated site back.
 

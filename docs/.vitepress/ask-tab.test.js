@@ -498,13 +498,18 @@ test("voice mode is the fluid orb, and the icebreakers are cards with their ques
   assert.ok(component.includes('v-if="listening" class="ask-tab__voice"'));
   assert.ok(component.includes('@click="finishVoice"'), "tapping the orb leaves voice mode");
   assert.ok(component.includes('@click="submitVoice"'), "the transcript can be sent without leaving voice mode");
-  assert.ok(component.includes("https://rareui.com"), "the orb credits the design it follows");
+  assert.equal(/rareui|magicui|reactbits/i.test(component), false, "no visible credit line in the panel");
+  assert.ok(component.includes(':level="orbLevel"'), "the orb is driven by voice energy");
+  assert.ok(component.includes("onsoundstart"), "speech events set the level without a second mic stream");
+  assert.ok(component.includes("function faviconFor"), "sources ask for a real icon");
 
   // WebGL only, no canvas library, and a still frame under reduced motion.
   assert.ok(orb.includes('getContext("webgl"'));
   assert.ok(orb.includes("prefers-reduced-motion: reduce"));
   assert.ok(orb.includes("ask-tab__orb-fallback"), "a CSS orb covers a device without WebGL");
-  assert.equal(/<img|https:\/\/icons\./.test(orb), false, "the orb loads nothing from the network");
+  assert.equal(/<img/.test(orb), false, "the orb draws on a canvas, it loads no image");
+  assert.ok(orb.includes("uPointer"), "the pointer pulls the fluid");
+  assert.ok(orb.includes("uLevel"), "voice energy widens the bands");
 
   // The cards state the question they will ask, and carry their own class names.
   assert.ok(cards.includes('class="ask-tab__starter"'));

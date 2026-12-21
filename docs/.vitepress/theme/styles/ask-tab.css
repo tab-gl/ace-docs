@@ -297,6 +297,8 @@
 }
 
 .ask-tab__starter {
+  position: relative;
+  overflow: hidden;
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
@@ -325,6 +327,27 @@
 .ask-tab__starter:focus-visible {
   outline: 2px solid var(--ace-link);
   outline-offset: 2px;
+}
+
+/* Pointer spotlight: a soft pool of colour under the cursor. */
+.ask-tab__starter::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    150px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--ace-orange) 18%, transparent),
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 180ms ease;
+  content: "";
+  pointer-events: none;
+}
+
+.ask-tab__starter:hover::before,
+.ask-tab__starter:focus-visible::before {
+  opacity: 1;
 }
 
 .ask-tab__starter-index {
@@ -548,6 +571,36 @@
 }
 
 /* Inline citations: [1] links to its source. */
+/* Title shimmer: a light band crosses the panel name now and then. */
+.ask-tab__title {
+  background: linear-gradient(
+    100deg,
+    var(--ace-ink) 0%,
+    var(--ace-ink) 38%,
+    var(--ace-orange) 50%,
+    var(--ace-ink) 62%,
+    var(--ace-ink) 100%
+  );
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ask-tab-shimmer 7s ease-in-out infinite;
+}
+
+@keyframes ask-tab-shimmer {
+  0%,
+  62%,
+  100% {
+    background-position: 130% 0;
+  }
+
+  24% {
+    background-position: -30% 0;
+  }
+}
+
 .ask-tab__cite {
   display: inline-block;
   min-width: 1.6em;
@@ -1148,6 +1201,36 @@ a.ask-tab__cite:focus-visible {
   box-shadow: 0 12px 32px color-mix(in srgb, var(--ace-orange) 22%, transparent);
 }
 
+/* Border beam: a highlight travelling round the rim, faster while listening. */
+.ask-tab__orb::after {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    color-mix(in srgb, var(--ace-orange) 70%, transparent) 40deg,
+    transparent 95deg
+  );
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 3px), var(--ace-ink) 100%);
+  mask: radial-gradient(closest-side, transparent calc(100% - 3px), var(--ace-ink) 100%);
+  opacity: 0.5;
+  animation: ask-tab-beam 7s linear infinite;
+  content: "";
+  pointer-events: none;
+}
+
+.ask-tab__orb.is-live::after {
+  opacity: 1;
+  animation-duration: 2.6s;
+}
+
+@keyframes ask-tab-beam {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
 .ask-tab__orb-canvas {
   display: block;
   width: 100%;
@@ -1205,16 +1288,6 @@ a.ask-tab__cite:focus-visible {
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-.ask-tab__voice-credit {
-  margin: 0;
-  color: var(--ace-ink-muted);
-  font-size: 11px;
-}
-
-.ask-tab__voice-credit a {
-  color: var(--ace-link);
 }
 
 /* Sources: favicon circles by default, cards on tap. */
@@ -1447,7 +1520,13 @@ a.ask-tab__cite:focus-visible {
   .ask-tab__launcher,
   .copy-markdown__fab,
   .ask-tab__starter,
+  .ask-tab__starter::before,
   .ask-tab__cite {
     transition: none;
+  }
+
+  .ask-tab__orb::after,
+  .ask-tab__title {
+    animation: none;
   }
 }

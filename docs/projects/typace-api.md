@@ -1,11 +1,11 @@
 ---
 title: "Typace API Reference"
-description: "Reference for Typace font catalog, search, individual font metadata, CSS generation, and current commit metadata endpoints."
+description: "Reference for the Typace API: font catalog, search, individual font metadata, CSS generation, commit metadata, health, pages, sitemap and image endpoints."
 ---
 
 # Typace API Reference
 
-Typace provides a public API for discovering published font assets, searching the catalog, retrieving a single font record, generating CSS, and inspecting the deployed source revision.
+Typace provides a public API for discovering published font assets, searching the catalog, retrieving a single font record, generating CSS, inspecting the deployed source revision, and checking service health.
 
 **Base URL:** `https://typace.ace-base.cc`
 
@@ -20,6 +20,10 @@ The catalog is derived from the font assets published by the deployment. Use the
 | `GET` | `/api/fonts/{slug}` | Retrieve one font record |
 | `GET` | `/api/css/{slug}` | Generate a CSS `@font-face` rule |
 | `GET` | `/api/commit` | Read current source revision metadata |
+| `GET` | `/api/health` | Service and catalog health |
+| `GET` | `/api/pages?page={slug}` | Server-rendered page HTML |
+| `GET` | `/api/sitemap` | XML sitemap of pages and fonts |
+| `GET` | `/api/image` | Same-origin proxy for specimen images |
 | `GET` | `/api/openapi.json` | Read the OpenAPI contract |
 | `POST` | `/mcp` | Model Context Protocol endpoint (JSON-RPC 2.0) |
 
@@ -176,6 +180,41 @@ Example response:
 The SHA and message identify the revision. `date` is an ISO 8601 timestamp or `null` if a reliable timestamp cannot be resolved. `source` is `deployment` or `github`. The response intentionally omits repository URLs. A client can calculate relative time from `date`, while keeping the absolute timestamp available as a tooltip or accessible label.
 
 When the Vercel deployment does not supply a valid `VERCEL_GIT_COMMIT_AUTHOR_DATE`, the deployment looks up commit dates from GitHub and can use an optional server-side `GITHUB_TOKEN` or `GITHUB_PAT` with read-only repository access. Never expose that token to browser code. If timestamp lookup is unavailable, `date` correctly remains `null` and the About UI must not invent relative timing. The endpoint caches successful results briefly and does not return credentials.
+
+## Health
+
+`GET https://typace.ace-base.cc/api/health` reports whether the deployment and its
+catalog are healthy, and how the rate limiter is wired:
+
+```json
+{
+  "status": "ok",
+  "service": "typace-api",
+  "apiVersion": "…",
+  "checkedAt": "2026-12-21T09:00:00.000Z",
+  "catalog": { "status": "ok", "count": 0, "ageSeconds": 12, "stale": false, "issue": null },
+  "rateLimit": { "mode": "shared", "note": "One global quota across instances." },
+  "image": { "providers": ["…"] },
+  "links": { "catalog": "/api/fonts", "search": "/api/search", "openapi": "/api/openapi.json" }
+}
+```
+
+`status` is `degraded` when the catalog cannot be read, and `catalog.issue` then says
+why. `rateLimit.mode` is `shared` only when Redis credentials are configured; the
+per-request `RateLimit-*` headers alone cannot tell you which limiter is active.
+The response is cached for 10 seconds.
+
+## Pages, sitemap, and images
+
+- `GET /api/pages?page={slug}` returns the server-rendered HTML for a page (`faq`,
+  `formats`, and the other static routes). An unknown slug returns the 404 page
+  rather than an error, and the slug is matched against a fixed route table.
+- `GET /api/sitemap` returns the XML sitemap: the static pages plus one entry per
+  catalog font. It still lists the static pages when the catalog is unavailable.
+- `GET /api/image` proxies a specimen image from the same origin, which is what
+  lets the client-side palette extractor read canvas pixels. Responses are cached
+  for a day in the browser and much longer at the edge, with a per-provider timeout
+  and an overall budget so one dead source cannot stall the request.
 
 ## MCP endpoint
 

@@ -730,6 +730,36 @@ const activeWebSites = computed(() => webChoice.value.filter((site) => webSites.
 
 let hasSavedWebChoice = false;
 
+// Icons: docs pages use the site's own icon, GitHub pages use the owner avatar,
+// anything else goes through a favicon service. A broken image falls back to the
+// letter mark, so the row never shows an empty square.
+const brokenIcons = ref(new Set());
+const LOCAL_HOSTS = new Set(["docs.ace-base.cc", "ace-base.cc", "localhost", "127.0.0.1"]);
+
+function hostOf(url = "") {
+  try {
+    return new URL(url, "https://docs.ace-base.cc").hostname.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}
+
+function faviconFor(url = "") {
+  const host = hostOf(url);
+  if (!host) return "";
+  if (LOCAL_HOSTS.has(host)) return withBase("/icon.png");
+  if (host === "github.com") {
+    try {
+      const owner = new URL(url, "https://docs.ace-base.cc").pathname.split("/").filter(Boolean)[0];
+      if (owner) return `https://github.com/${owner}.png?size=64`;
+    } catch {
+      return "";
+    }
+    return "";
+  }
+  return `https://www.google.com/s2/favicons?sz=64&domain=${encodeURIComponent(host)}`;
+}
+
 function loadWebSources() {
   try {
     const saved = JSON.parse(localStorage.getItem(WEB_CHOICE_KEY) || "null");
@@ -767,6 +797,29 @@ const listening = ref(false);
 let recognition = null;
 let voiceBase = "";
 
+// Voice energy for the orb: the browser fires sound/speech events, so the orb
+// reacts to the room without opening a second microphone stream.
+const orbLevel = ref(0);
+let levelTarget = 0;
+let levelFrame = 0;
+
+function startLevelLoop() {
+  if (levelFrame) return;
+  const step = () => {
+    const next = orbLevel.value + (levelTarget - orbLevel.value) * 0.18;
+    orbLevel.value = Math.abs(next - levelTarget) < 0.01 ? levelTarget : next;
+    levelFrame = requestAnimationFrame(step);
+  };
+  levelFrame = requestAnimationFrame(step);
+}
+
+function stopLevelLoop() {
+  if (levelFrame) cancelAnimationFrame(levelFrame);
+  levelFrame = 0;
+  levelTarget = 0;
+  orbLevel.value = 0;
+}
+
 function SpeechRecognitionAPI() {
   if (typeof window === "undefined") return null;
   return window.SpeechRecognition || window.webkitSpeechRecognition || null;
@@ -791,6 +844,19 @@ function toggleVoice() {
     let transcript = "";
     for (let i = 0; i < event.results.length; i++) transcript += event.results[i][0].transcript;
     input.value = `${voiceBase}${transcript}`.trimStart();
+    levelTarget = Math.min(1, Math.max(levelTarget, 0.5) + 0.12);
+  };
+  recognition.onsoundstart = () => {
+    levelTarget = 0.75;
+  };
+  recognition.onsoundend = () => {
+    levelTarget = 0.12;
+  };
+  recognition.onspeechstart = () => {
+    levelTarget = 1;
+  };
+  recognition.onspeechend = () => {
+    levelTarget = 0.25;
   };
   recognition.onerror = (event) => {
     statusText.value = VOICE_ERRORS[event.error] || "Voice input stopped.";
@@ -798,15 +864,18 @@ function toggleVoice() {
   recognition.onend = () => {
     listening.value = false;
     recognition = null;
+    stopLevelLoop();
     inputEl.value?.focus?.();
   };
 
   try {
     recognition.start();
     listening.value = true;
+    startLevelLoop();
     statusText.value = "Listening.";
   } catch {
     recognition = null;
+    stopLevelLoop();
     statusText.value = "Voice input could not start.";
   }
 }
@@ -1018,7 +1087,18 @@ refreshSuggestions();
                         class="ask-tab__favicon"
                         :data-tone="sourceIdentity(source.url).tone"
                       >
-                        <span>{{ sourceIdentity(source.url).mark }}</span>
+                        <img
+                          v-if="faviconFor(source.url) && !brokenIcons.has(hostOf(source.url))"
+                          :src="faviconFor(source.url)"
+                          alt=""
+                          width="20"
+                          height="20"
+                          loading="lazy"
+                          decoding="async"
+                          referrerpolicy="no-referrer"
+                          @error="brokenIcons.add(hostOf(source.url))"
+                        />
+                        <span v-else>{{ sourceIdentity(source.url).mark }}</span>
                       </span>
                     </span>
                     <span class="ask-tab__sources-count">{{ message.sources.length }}</span>
@@ -1074,7 +1154,7 @@ refreshSuggestions();
 
             <div v-if="listening" class="ask-tab__voice" role="group" aria-label="Voice input">
               <button type="button" class="ask-tab__voice-trigger" aria-label="Stop voice input" @click="finishVoice">
-                <FluidOrb :size="172" />
+                <FluidOrb :size="172" :level="orbLevel" />
               </button>
               <p class="ask-tab__voice-status">{{ voiceStatus }}</p>
               <p class="ask-tab__voice-transcript" :class="{ 'is-empty': !input.trim() }">
@@ -1092,10 +1172,6 @@ refreshSuggestions();
                   <SolarIcon name="arrow-up" :size="18" :stroke-width="2" />
                 </button>
               </div>
-              <p class="ask-tab__voice-credit">
-                Fluid orb after
-                <a href="https://rareui.com" target="_blank" rel="noreferrer noopener">Rare UI</a>
-              </p>
             </div>
 
             <div v-else class="ask-tab__field">
