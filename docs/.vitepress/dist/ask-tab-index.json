@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T15:45:08.834Z",
+  "generatedAt": "2026-12-21T16:46:35.327Z",
   "site": "https://docs.ace-base.cc",
   "pages": [
     {
@@ -267,7 +267,7 @@
       "heading": "Is every project ready for production?",
       "anchor": "#is-every-project-ready-for-production",
       "level": 3,
-      "text": "No. Each project has its own level of maturity. Check its guide, releases, and deployment before relying on it for important work.\n\nAnd that is the tale so far. The work continues."
+      "text": "No. Each project has its own level of maturity. Check its guide, releases, and deployment before relying on it for important work.\n\nAnd that is the tale so far. The work continues.\n\nSome interface pieces on this site — the voice orb and the code blocks — are components from Rare UI."
     },
     {
       "id": "/for-ai-tools#0",
