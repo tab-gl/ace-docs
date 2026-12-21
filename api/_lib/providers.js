@@ -73,6 +73,11 @@ async function* parseSse(response, extract) {
       } catch {
         continue;
       }
+      if (parsed && parsed.error) {
+        const failure = new Error(`provider stream error: ${parsed.error.message || parsed.error}`);
+        failure.detail = JSON.stringify(parsed.error).slice(0, 300);
+        throw failure;
+      }
       const text = extract(parsed);
       if (text) pieces.push(text);
     }
@@ -155,23 +160,51 @@ function stripThinking() {
   return { push, flush };
 }
 
-async function* streamOpenAI(config, { system, messages, signal, hits, question = "" }) {
-  const response = await fetch(`${config.baseUrl}/chat/completions`, {
-    method: "POST",
-    signal,
-    headers: {
-      "content-type": "application/json",
-      ...(config.apiKey ? { authorization: `Bearer ${config.apiKey}` } : {})
-    },
-    body: JSON.stringify({
+/**
+ * Newer OpenAI-compatible models reject `max_tokens` (they want
+ * `max_completion_tokens`) or any non-default `temperature`. Try the portable
+ * request first, then adapt once or twice based on the provider's own error
+ * instead of failing the whole answer.
+ */
+async function openChatStream(config, { system, messages, signal }) {
+  const variants = [
+    { completionTokens: false, omitTemperature: false },
+    { completionTokens: true, omitTemperature: false },
+    { completionTokens: true, omitTemperature: true }
+  ];
+  let lastError = null;
+  for (const variant of variants) {
+    const body = {
       model: config.model,
       stream: true,
-      temperature: config.temperature,
-      max_tokens: config.maxTokens,
       messages: [{ role: "system", content: system }, ...messages]
-    })
-  });
-  if (!response.ok) throw await httpError("provider", response);
+    };
+    if (variant.completionTokens) body.max_completion_tokens = config.maxTokens;
+    else body.max_tokens = config.maxTokens;
+    if (!variant.omitTemperature) body.temperature = config.temperature;
+
+    const response = await fetch(`${config.baseUrl}/chat/completions`, {
+      method: "POST",
+      signal,
+      headers: {
+        "content-type": "application/json",
+        ...(config.apiKey ? { authorization: `Bearer ${config.apiKey}` } : {})
+      },
+      body: JSON.stringify(body)
+    });
+    if (response.ok) return response;
+
+    lastError = await httpError("provider", response);
+    const retryable =
+      (response.status === 400 || response.status === 422) &&
+      /max_tokens|max_completion_tokens|temperature|unsupported (?:parameter|value)/i.test(lastError.detail || "");
+    if (!retryable) break;
+  }
+  throw lastError;
+}
+
+async function* streamOpenAI(config, { system, messages, signal, hits, question = "" }) {
+  const response = await openChatStream(config, { system, messages, signal });
   const strip = stripThinking();
   let emitted = false;
   for await (const piece of parseSse(response, (event) => event.choices?.[0]?.delta?.content || "")) {

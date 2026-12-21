@@ -119,6 +119,7 @@ function sseHead(res, extraHeaders = {}) {
 }
 
 function send(res, event, data) {
+  if (res.writableEnded || res.destroyed) return;
   res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
 }
 
@@ -270,6 +271,13 @@ export default async function handler(req, res) {
     rateLimit: { backend: limit.backend, remaining: limit.remaining }
   });
 
+  // Reasoning models can take several seconds before the first token. A comment
+  // frame keeps proxies from closing or buffering the idle stream; the client
+  // parser ignores frames without data.
+  const heartbeat = setInterval(() => {
+    if (!res.writableEnded && !res.destroyed) res.write(": keep-alive\n\n");
+  }, 10000);
+
   try {
     if (!hits.length) {
       send(res, "delta", {
@@ -304,6 +312,7 @@ export default async function handler(req, res) {
     }
   } finally {
     finished = true;
+    clearInterval(heartbeat);
     res.end();
   }
 }

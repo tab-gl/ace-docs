@@ -469,3 +469,19 @@ test("Solar icons are single-tone linear/outline (never duotone) and wired into 
   assert.ok(copyBtn.includes('import SolarIcon from "./SolarIcon.vue"'));
   assert.equal(copyBtn.includes("<svg"), false);
 });
+
+test("citations: grouped numbers expand, invented numbers are dropped, code-like indexes survive", () => {
+  const sources = [
+    { n: 1, title: "A", heading: "H", url: "https://docs.ace-base.cc/a" },
+    { n: 2, title: "B", heading: "H", url: "https://docs.ace-base.cc/b" }
+  ];
+  const html = renderMarkdown("Use it [1, 2]. Invented [9]. Index items[0] stays.", sources);
+  assert.equal((html.match(/class="ask-tab__cite"/g) || []).length, 2);
+  assert.equal(html.includes("[9]"), false);
+  assert.ok(html.includes("items[0]"));
+});
+
+test("history: citation markers are stripped from earlier assistant turns", () => {
+  const [turn] = normalizeHistory([{ role: "assistant", content: "Run it [1][2] or [3, 4]." }]);
+  assert.equal(turn.content, "Run it or.");
+});
