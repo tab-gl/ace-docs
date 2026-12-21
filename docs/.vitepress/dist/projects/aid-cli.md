@@ -60,7 +60,9 @@ aid --version             # ace-id 2.1.0
 cargo install aid-cli --locked
 ```
 
-### Homebrew (macOS and Linux)
+### Homebrew (macOS)
+
+The formula lives in [`tab-gl/homebrew-tap`](https://github.com/tab-gl/homebrew-tap). It is macOS only, and the tap currently publishes v2.0.0, so use npm, Cargo or the standalone binary when you need 2.1.0.
 
 ```bash
 brew tap tab-gl/tap
@@ -84,7 +86,6 @@ Download the file for your platform from the [v2.1.0 release](https://github.com
 | --- | --- | --- |
 | Linux (glibc) | x86_64 | `aid-x86_64-unknown-linux-gnu` |
 | Linux (glibc) | ARM64 | `aid-aarch64-unknown-linux-gnu` |
-| Linux (glibc) | ARMv7 | `aid-armv7-unknown-linux-gnueabihf` |
 | macOS | Apple Silicon | `aid-aarch64-apple-darwin` |
 | macOS | Intel | `aid-x86_64-apple-darwin` |
 | Windows | x86_64 | `aid-x86_64-pc-windows-msvc.exe` |
@@ -146,7 +147,7 @@ aid completions powershell | Out-String | Invoke-Expression
 | `aid search <keyword>` | Find commands by keyword |
 | `aid help` | Show help for any command |
 
-See [Getting Started](https://github.com/tab-gl/aid-cli/blob/master/docs/getting-started.md) and the full command reference in the repository for every flag.
+See [Getting Started](https://github.com/tab-gl/aid-cli/blob/master/docs/getting-started.md), the [command reference](/projects/aid-cli-commands) on this site, and the full reference in the repository for every flag.
 
 ## Profiles and projects
 
@@ -207,5 +208,6 @@ aid migrate apply
 ## Related
 
 - [Ace ID SDK](/projects/ace-id-sdk): the libraries your app uses to sign users in
+- [Command reference](/projects/aid-cli-commands): every command and global flag
 - [Ace ID](/projects/ace-id): the identity platform
 - [MIT license](https://github.com/tab-gl/aid-cli/blob/master/LICENSE)

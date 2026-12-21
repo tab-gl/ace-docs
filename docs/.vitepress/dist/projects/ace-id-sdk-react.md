@@ -15,7 +15,7 @@ import { AID } from 'ace-id';
 import { AceIDProvider, useAceID, useAceIDActions, ProtectedRoute } from 'ace-id/react';
 
 const client = new AID({
-  issuer: 'https://id.ace-base.cc',
+  issuer: 'https://identity.ace-base.cc',
   clientId: 'your-public-client-id',
   redirectUri: window.location.origin + '/auth/callback',
 });

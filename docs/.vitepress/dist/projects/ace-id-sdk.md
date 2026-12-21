@@ -34,6 +34,10 @@ Before upgrading, read the [migration guide](/projects/ace-id-sdk-migration).
 - [React](/projects/ace-id-sdk-react): provider, hooks, and protected routes.
 - [Server and SSR](/projects/ace-id-sdk-server): session handling for trusted server runtimes.
 - [Android](/projects/ace-id-sdk-android): Kotlin and Java integration.
+- [iOS](/projects/ace-id-sdk-ios): Swift package, sign-in, callback handling and sign-out.
+- [Python](/projects/ace-id-sdk-python): `ace-id` for Python 3.10+, including the server client.
+- [Go](/projects/ace-id-sdk-go): the zero-dependency Go module.
+- [Rust](/projects/ace-id-sdk-rust): the async `ace-id` crate.
 - [Errors and troubleshooting](/projects/ace-id-sdk-errors)
 - [Examples](/projects/ace-id-sdk-examples)
 
@@ -49,7 +53,7 @@ dependencies {
 }
 ```
 
-For iOS, add `https://github.com/tab-gl/aid-sdk` as a Swift Package dependency and select version `0.2.6`.
+For iOS, add `https://github.com/tab-gl/aid-sdk` as a Swift Package dependency and select version `0.2.6`. The `AceID` package targets iOS 15 and newer and depends on AppAuth-iOS; see [Ace ID SDK for iOS](/projects/ace-id-sdk-ios).
 
 ## Quick start
 

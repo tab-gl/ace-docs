@@ -281,7 +281,7 @@ Typace helps you find fonts and use them in websites and apps through the Typace
 
 ### Add sign-in to your app
 
-The Ace ID SDK gives apps a ready path to sign in with Ace ID. Guides cover JavaScript, TypeScript, React, server-side apps, Android, and iOS.
+The Ace ID SDK gives apps a ready path to sign in with Ace ID. Guides cover JavaScript, TypeScript, React, server-side apps, Android, iOS, Python, Go, and Rust.
 
 - **Guide:** [/projects/ace-id-sdk](/projects/ace-id-sdk)
 - **Source:** [GitHub](https://github.com/tab-gl/aid-sdk)
@@ -445,7 +445,7 @@ Keystore, JWT verification with RS256/384/512, and coroutine-first APIs.
 
 ```kotlin
 val aceID = AceID(
-    issuer = "https://id.ace-base.cc",
+    issuer = "https://identity.ace-base.cc",
     clientId = "your-public-client-id",
     redirectUri = "com.example.app:/oauth/callback",
 )
@@ -532,7 +532,7 @@ overwriting the session.
 
 ```kotlin
 val aceID = AceID(
-    issuer = "https://id.ace-base.cc",
+    issuer = "https://identity.ace-base.cc",
     clientId = "your-public-client-id",
     redirectUri = "com.example.app:/oauth/callback",
     networkPolicy = AidNetworkPolicy(
@@ -731,6 +731,219 @@ Related guides: [React](/projects/ace-id-sdk-react),
 
 ---
 
+## Ace ID SDK for Go
+
+Source: https://docs.ace-base.cc/projects/ace-id-sdk-go
+
+# Ace ID SDK for Go
+
+The Go SDK is `github.com/tab-gl/aid-sdk/go`. It authenticates users with Ace ID through
+OpenID Connect Authorization Code with PKCE (`S256`), needs Go 1.22 or newer, and has no
+external dependencies: it is built on `crypto/*` and `net/http` alone.
+
+- **Module:** `github.com/tab-gl/aid-sdk/go`
+- **Source:** [`go/`](https://github.com/tab-gl/aid-sdk/tree/main/go) in `tab-gl/aid-sdk`
+- **Version:** `0.2.6`
+- **Identity provider:** [identity.ace-base.cc](https://identity.ace-base.cc)
+
+## Install
+
+```bash
+go get github.com/tab-gl/aid-sdk/go@v0.2.6
+```
+
+## Public client
+
+Use a public client for a CLI, a desktop app, or a native app that opens a browser.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"net/http"
+
+	aceid "github.com/tab-gl/aid-sdk/go"
+)
+
+func main() {
+	ctx := context.Background()
+	client, err := aceid.NewClient(aceid.Config{
+		Issuer:      "https://identity.ace-base.cc",
+		ClientID:    "your-public-client-id",
+		RedirectURI: "http://127.0.0.1:8080/callback",
+		Storage:     aceid.NewFileStorage("./ace-id-session.json"),
+	})
+	if err != nil {
+		panic(err)
+	}
+	defer client.Close()
+
+	req, err := client.CreateAuthorizationRequest(ctx, &aceid.AuthorizationOptions{
+		ReturnTo: "/dashboard",
+	})
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println("Open in browser:", req.AuthorizationURL)
+}
+```
+
+`AuthorizedTransport` attaches bearer tokens only to the origins you list, and refreshes and retries once on `401`:
+
+```go
+apiClient := &http.Client{
+	Transport: client.AuthorizedTransport(nil, []string{"https://api.example.com"}),
+}
+```
+
+## Confidential server client
+
+```go
+server, err := aceid.NewServerClient(aceid.ServerConfig{
+	Issuer:       "https://identity.ace-base.cc",
+	ClientID:     "your-confidential-client-id",
+	ClientSecret: "your-client-secret",
+})
+tokens, err := server.ExchangeCode(ctx, code, redirectURI, verifier)
+user, err := server.VerifyIDToken(ctx, tokens.IDToken, expectedNonce, true, 60, nil)
+cookie, err := aceid.SealPayload(sessionSecret, user, 24*time.Hour)
+```
+
+`SealPayload` returns an AES-256-GCM sealed payload, and `NewFileStorage` writes with `0600` permissions and atomic replacement.
+
+## Security
+
+- PKCE `S256` only, strict callback URL validation, constant-time `state` and `nonce` comparison.
+- Asymmetric-only JWKS and ID-token verification (`RS256/384/512`, `PS256/384/512`, `ES256/384/512`, `EdDSA`); `none` and `HS*` are rejected.
+- Single-flight token refresh and UserInfo fetching with logout-epoch protection.
+- Redacted structured logs.
+
+## Related resources
+
+- [Ace ID SDK overview](/projects/ace-id-sdk)
+- [Errors and troubleshooting](/projects/ace-id-sdk-errors)
+- [Python](/projects/ace-id-sdk-python), [Rust](/projects/ace-id-sdk-rust), [iOS](/projects/ace-id-sdk-ios)
+
+---
+
+## Ace ID SDK for iOS
+
+Source: https://docs.ace-base.cc/projects/ace-id-sdk-ios
+
+# Ace ID SDK for iOS
+
+The iOS SDK is the `AceID` Swift package. It targets iOS 15 and newer, uses AppAuth-iOS
+for the browser step, and authenticates users with Ace ID through OpenID Connect
+Authorization Code with PKCE (`S256`).
+
+- **Package:** `AceID` (Swift Package)
+- **Source:** [`Sources/AceID`](https://github.com/tab-gl/aid-sdk/tree/main/Sources/AceID) in `tab-gl/aid-sdk`
+- **Version:** `0.2.6` (a source tag and archive; there is no binary framework)
+- **Identity provider:** [identity.ace-base.cc](https://identity.ace-base.cc)
+
+## Add the package
+
+In Xcode, choose **File → Add Package Dependencies**, enter
+`https://github.com/tab-gl/aid-sdk`, and select version `0.2.6`. Add the `AceID` library
+to your app target.
+
+In a `Package.swift`:
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/tab-gl/aid-sdk", from: "0.2.6")
+],
+targets: [
+    .target(name: "YourApp", dependencies: [.product(name: "AceID", package: "AceID")])
+]
+```
+
+The package declares iOS 15 as its minimum and depends on
+[AppAuth-iOS](https://github.com/openid/AppAuth-iOS) 1.7.6 or newer.
+
+## Configure the client
+
+```swift
+import AceID
+
+let configuration = try AceIDConfiguration(
+    issuer: URL(string: "https://identity.ace-base.cc")!,
+    clientID: "your-public-client-id",
+    redirectURI: URL(string: "tab.aid.app:/oauth/callback")!
+)
+
+let client = AceIDClient(configuration: configuration)
+```
+
+`AceIDConfiguration` rejects an issuer that is not HTTPS (HTTP is allowed only for a
+loopback host during development), a redirect URI that is neither HTTPS nor a registered
+custom scheme, and a client ID that is empty or contains whitespace. Scopes default to
+`openid`, `profile` and `email`.
+
+Sessions are kept in the Keychain by default, in an account derived from the issuer and
+client ID, so two clients never read each other's session. Pass a custom
+`AceIDStateStore` to `AceIDClient(configuration:storage:)` if you need different storage.
+
+## Sign in
+
+```swift
+client.signIn(presenting: viewController) { result in
+    switch result {
+    case .success(let session):
+        print(session.claims)
+    case .failure(let error):
+        print("Sign-in failed:", error.localizedDescription)
+    }
+}
+```
+
+Forward the callback URL from your `SceneDelegate` or `AppDelegate` so the SDK can finish
+the flow:
+
+```swift
+func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey: Any] = [:]) -> Bool {
+    client.resumeAuthorizationFlow(with: url)
+}
+```
+
+`signIn(presenting:additionalParameters:prefersEphemeralSession:completion:)` accepts extra
+authorization parameters such as `max_age`, but refuses any parameter that would override
+an OAuth security value (`client_id`, `redirect_uri`, `response_type`, `scope`, `state`,
+`nonce`, the PKCE values, `grant_type`, `request`, `request_uri`).
+
+## Session and sign-out
+
+```swift
+let session = try client.currentSession()        // nil when signed out
+try client.clearSession()                        // local sign-out only
+client.signOut(presenting: viewController) { _ in }   // provider logout, then local clear
+
+// A valid access token, refreshed when it is within the leeway of expiry:
+client.validAccessToken(leeway: 60) { result in
+    if case .success(let token) = result { /* call your API */ }
+}
+```
+
+`signOut` performs provider logout when the issuer advertises an end-session endpoint and
+always clears local credentials, whether or not the provider redirects back.
+
+## Security
+
+- PKCE `S256` only; `state` and `nonce` are generated and checked by the SDK.
+- ID-token signatures are verified against the issuer's JWKS; the app never parses a token itself.
+- Keychain storage, separated per issuer and client ID.
+- Additional authorization and logout parameters cannot override OAuth security values.
+
+## Related resources
+
+- [Ace ID SDK overview](/projects/ace-id-sdk)
+- [Errors and troubleshooting](/projects/ace-id-sdk-errors)
+- [Python](/projects/ace-id-sdk-python), [Go](/projects/ace-id-sdk-go), [Rust](/projects/ace-id-sdk-rust)
+
+---
+
 ## Ace ID SDK 0.2.6 migration
 
 Source: https://docs.ace-base.cc/projects/ace-id-sdk-migration
@@ -783,6 +996,105 @@ Review these hardened defaults if you run custom test harnesses or private-netwo
 
 ---
 
+## Ace ID SDK for Python
+
+Source: https://docs.ace-base.cc/projects/ace-id-sdk-python
+
+# Ace ID SDK for Python
+
+The Python SDK is the `ace-id` package. It authenticates users with Ace ID through
+OpenID Connect Authorization Code with PKCE (`S256`) and needs Python 3.10 or newer.
+
+- **Source:** [`python/`](https://github.com/tab-gl/aid-sdk/tree/main/python) in `tab-gl/aid-sdk`
+- **Version:** `0.2.6`
+- **Identity provider:** [identity.ace-base.cc](https://identity.ace-base.cc)
+
+## Install
+
+```bash
+pip install ace-id
+```
+
+The release table in the [SDK repository](https://github.com/tab-gl/aid-sdk) is the source of truth for published versions.
+
+## Public client
+
+Use a public client for a desktop app, a CLI, or a native app that can open a browser. The client stores the session itself and never holds a client secret.
+
+```python
+from ace_id import AID, AIDAuthorizationOptions, AIDConfig, FileStorage
+
+client = AID(
+    AIDConfig(
+        issuer="https://identity.ace-base.cc",
+        client_id="your-public-client-id",
+        redirect_uri="http://127.0.0.1:8080/callback",
+        storage=FileStorage("~/.config/myapp/ace-id.json"),
+    )
+)
+
+request = client.create_authorization_request(
+    AIDAuthorizationOptions(return_to="/dashboard", max_age=300)
+)
+print("Open in browser:", request.authorization_url)
+
+# After the browser returns to your redirect URI:
+result = client.handle_callback(callback_url)
+print(result.user.sub, client.introspect_session().health)
+print(client.get_id_token_claims())
+```
+
+`authorized_request()` attaches the bearer token only to origins you allowlist, and retries once after a `401`:
+
+```python
+response = client.authorized_request(
+    "GET",
+    "https://api.example.com/me",
+    allowed_origins=["https://api.example.com"],
+)
+```
+
+## Confidential server client
+
+Server-side code that can keep a secret exchanges the code itself and verifies the ID token:
+
+```python
+from ace_id import AIDServer, AIDServerConfig, open_payload, seal_payload
+
+server = AIDServer(
+    AIDServerConfig(
+        issuer="https://identity.ace-base.cc",
+        client_id="your-confidential-client-id",
+        client_secret="your-client-secret",
+    )
+)
+
+tokens = server.exchange_code(code, redirect_uri, code_verifier=verifier)
+user = server.verify_id_token(tokens.id_token, nonce=expected_nonce)
+cookie = seal_payload(session_secret, {"sub": user.sub, "access_token": tokens.access_token})
+```
+
+`seal_payload()` / `open_payload()` produce AES-256-GCM sealed session payloads, so a cookie can carry the session without the browser being able to read or edit it.
+
+## Security
+
+- PKCE `S256` only, with a 43–128 character verifier from `secrets.token_bytes`.
+- Asymmetric-only ID-token verification (`RS256/384/512`, `PS256/384/512`, `ES256/384/512`, `EdDSA`); `none` and `HS*` are always rejected.
+- JWKS caching with a five-second rotation cooldown.
+- Strict callback validation: origin, path, duplicate parameters, constant-time `state` and `nonce` comparison, optional `iss`.
+- Single-flight token refresh and UserInfo fetching, with logout-epoch race protection.
+- Redacted structured logging.
+
+Never ship a client secret in a desktop, mobile or browser application. Authentication is not authorization: enforce permissions on your server.
+
+## Related resources
+
+- [Ace ID SDK overview](/projects/ace-id-sdk)
+- [Errors and troubleshooting](/projects/ace-id-sdk-errors)
+- [Go](/projects/ace-id-sdk-go), [Rust](/projects/ace-id-sdk-rust), [iOS](/projects/ace-id-sdk-ios)
+
+---
+
 ## Ace ID SDK for React
 
 Source: https://docs.ace-base.cc/projects/ace-id-sdk-react
@@ -799,7 +1111,7 @@ import { AID } from 'ace-id';
 import { AceIDProvider, useAceID, useAceIDActions, ProtectedRoute } from 'ace-id/react';
 
 const client = new AID({
-  issuer: 'https://id.ace-base.cc',
+  issuer: 'https://identity.ace-base.cc',
   clientId: 'your-public-client-id',
   redirectUri: window.location.origin + '/auth/callback',
 });
@@ -900,6 +1212,93 @@ tree, or render a skeleton until hydration completes.
 - [Ace ID SDK overview](/projects/ace-id-sdk)
 - [Source on GitHub](https://github.com/tab-gl/aid-sdk)
 - [ace-id on npm](https://www.npmjs.com/package/ace-id)
+
+---
+
+## Ace ID SDK for Rust
+
+Source: https://docs.ace-base.cc/projects/ace-id-sdk-rust
+
+# Ace ID SDK for Rust
+
+The Rust SDK is the `ace-id` crate. It is async, built on `rustls` and Tokio, needs Rust
+1.75 or newer, and authenticates users with Ace ID through OpenID Connect Authorization
+Code with PKCE (`S256`).
+
+- **Crate:** `ace-id`
+- **Source:** [`rust/`](https://github.com/tab-gl/aid-sdk/tree/main/rust) in `tab-gl/aid-sdk`
+- **Version:** `0.2.6`
+- **Identity provider:** [identity.ace-base.cc](https://identity.ace-base.cc)
+
+## Install
+
+```toml
+[dependencies]
+ace-id = "0.2.6"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+```
+
+## Public client
+
+Use a public client for a CLI, a desktop app, or a backend that opens a browser.
+
+```rust
+use ace_id::{AidAuthorizationOptions, AidClient, AidConfig, FileStorage};
+use std::sync::Arc;
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut config = AidConfig::new(
+        "https://identity.ace-base.cc",
+        "your-public-client-id",
+        "http://127.0.0.1:8080/callback",
+    );
+    config.storage = Some(Arc::new(FileStorage::new("./ace-id-session.json")));
+
+    let client = AidClient::new(config)?;
+    let request = client
+        .create_authorization_request(Some(&AidAuthorizationOptions {
+            return_to: Some("/dashboard".to_string()),
+            max_age: Some(300),
+            ..Default::default()
+        }))
+        .await?;
+    println!("Open in browser: {}", request.authorization_url);
+    Ok(())
+}
+```
+
+## Confidential server client
+
+```rust
+use ace_id::{seal_payload, AidServerClient, AidServerConfig};
+use std::time::Duration;
+
+let server = AidServerClient::new(AidServerConfig::new(
+    "https://identity.ace-base.cc",
+    "your-confidential-client-id",
+    "your-client-secret",
+))?;
+
+let tokens = server.exchange_code(code, redirect_uri, Some(verifier)).await?;
+let user = server
+    .verify_id_token(tokens.id_token.as_deref().unwrap(), Some(expected_nonce), true, 60, None)
+    .await?;
+let cookie = seal_payload(session_secret, &user, Duration::from_secs(86400))?;
+```
+
+## Security
+
+- PKCE `S256` only, with `OsRng` for verifier generation, strict callback validation, and constant-time `state` and `nonce` comparison.
+- Asymmetric-only JWKS and ID-token verification (`RS256/384/512`, `PS256/384/512`, `ES256/384`, `EdDSA`); `HS*` and `none` are rejected.
+- Single-flight async refresh and UserInfo fetching through `tokio::sync::watch`, with logout-epoch protection.
+- AES-256-GCM sealed server payloads, `0600` atomic `FileStorage`, redacted structured logs.
+
+## Related resources
+
+- [Ace ID SDK overview](/projects/ace-id-sdk)
+- [Errors and troubleshooting](/projects/ace-id-sdk-errors)
+- [Python](/projects/ace-id-sdk-python), [Go](/projects/ace-id-sdk-go), [iOS](/projects/ace-id-sdk-ios)
 
 ---
 
@@ -1070,6 +1469,10 @@ Before upgrading, read the [migration guide](/projects/ace-id-sdk-migration).
 - [React](/projects/ace-id-sdk-react): provider, hooks, and protected routes.
 - [Server and SSR](/projects/ace-id-sdk-server): session handling for trusted server runtimes.
 - [Android](/projects/ace-id-sdk-android): Kotlin and Java integration.
+- [iOS](/projects/ace-id-sdk-ios): Swift package, sign-in, callback handling and sign-out.
+- [Python](/projects/ace-id-sdk-python): `ace-id` for Python 3.10+, including the server client.
+- [Go](/projects/ace-id-sdk-go): the zero-dependency Go module.
+- [Rust](/projects/ace-id-sdk-rust): the async `ace-id` crate.
 - [Errors and troubleshooting](/projects/ace-id-sdk-errors)
 - [Examples](/projects/ace-id-sdk-examples)
 
@@ -1085,7 +1488,7 @@ dependencies {
 }
 ```
 
-For iOS, add `https://github.com/tab-gl/aid-sdk` as a Swift Package dependency and select version `0.2.6`.
+For iOS, add `https://github.com/tab-gl/aid-sdk` as a Swift Package dependency and select version `0.2.6`. The `AceID` package targets iOS 15 and newer and depends on AppAuth-iOS; see [Ace ID SDK for iOS](/projects/ace-id-sdk-ios).
 
 ## Quick start
 
@@ -1308,6 +1711,137 @@ The product guide describes user-facing capabilities. It does not publish privat
 
 ---
 
+## Ace ID CLI command reference
+
+Source: https://docs.ace-base.cc/projects/aid-cli-commands
+
+# Ace ID CLI command reference
+
+Complete reference for `aid` v2.1.0. The canonical binary is `aid`; `ace-id` and `aidc`
+run the same program. Every command and subcommand accepts `--help` / `-h`.
+
+For installation, profiles and troubleshooting, start with the [Ace ID CLI guide](/projects/aid-cli).
+
+## Global flags
+
+| Flag | Description |
+| --- | --- |
+| `-q, --quiet` | Suppress informational output and update notices |
+| `--verbose` | Show detailed evidence and documentation URLs on errors |
+| `--no-interactive` | Disable prompts and interactive menus (also `--non-interactive`) |
+| `--ascii` | Use ASCII-only status indicators and table borders |
+| `--screen-reader` | Plain, unstyled, screen-reader-friendly output (implies `--ascii`) |
+| `--profile <name>` | Override the active configuration profile for one invocation |
+| `-v, --version` | Print `ace-id 2.1.0` |
+| `-h, --help` | Print command help |
+
+Pass `--` to stop global flag parsing for the remaining positional arguments.
+
+Environment variables: `NO_COLOR`, `TERM=dumb`, `AIDC_PROFILE`, `AIDC_ERROR_FORMAT=json`, `AIDC_NO_UPDATE_CHECK`.
+
+## Authentication
+
+| Command | Summary |
+| --- | --- |
+| `aid login` | Sign in using browser OAuth 2.0 + PKCE |
+| `aid logout` | Delete saved session tokens for the active profile |
+| `aid whoami [--json]` | Show the currently signed-in account |
+| `aid test-auth [--json]` | Verify that the active session is accepted by the issuer |
+
+## Projects
+
+| Command | Summary |
+| --- | --- |
+| `aid setup [--interactive] [--name <n>] [--redirect <uri>] [--scope <s>] [--force] [--recover]` | Detect, configure and link a project (alias: `init`) |
+| `aid link <app_id> [--client <client_id>] [--force]` | Link an existing application to the current folder |
+| `aid sync [<app_id>] [--dry-run] [--json]` | Preview or reconcile `.aid.json` with remote metadata |
+| `aid project list [--json]` | List registered projects and link health |
+| `aid project current [--json]` | Show the current-directory or active registered project |
+| `aid project switch <name\|path> [--print-path] [--force] [--json]` | Validate and switch the active project |
+| `aid project add [path] [--name <name>] [--json]` | Register a folder containing `.aid.json` |
+| `aid project remove <name\|path> [--json]` | Remove a project from the local registry |
+| `aid project prune [--dry-run] [--json]` | Remove stale or missing registry entries |
+| `aid apps <list\|create\|get\|update\|delete>` | Manage Ace ID applications (alias: `app`) |
+
+## SDK management
+
+| Command | Summary |
+| --- | --- |
+| `aid sdk status [--json]` | Inspect the detected SDK, version compatibility, pin, legacy status and checksums |
+| `aid sdk install [<version>] [--force]` | Install the project SDK, optionally at an exact version |
+| `aid sdk pin <version> [--json]` | Record `sdk_pin` in `.aid.json` |
+| `aid sdk unpin [--json]` | Remove `sdk_pin` from `.aid.json` |
+| `aid sdk upgrade [--force]` | Upgrade the project SDK (alias: `update`; respects `sdk_pin` unless `--force`) |
+| `aid sdk repair` | Restore a missing, mismatched or corrupted SDK installation |
+
+## OAuth clients
+
+| Command | Summary |
+| --- | --- |
+| `aid clients list [--search <q>] [--limit <n>] [--json]` | List OAuth clients |
+| `aid clients create --name <n> --redirect <uri> [--public]` | Create an OAuth client |
+| `aid clients get <client_id> [--json]` | Inspect one OAuth client |
+| `aid clients delete <client_id>` | Delete an OAuth client |
+| `aid clients rotate-secret <client_id>` | Rotate a client secret |
+
+## Configuration
+
+| Command | Summary |
+| --- | --- |
+| `aid config show [--json]` | Show effective config, active profile, sources and redacted proxy settings |
+| `aid config validate [--json]` | Validate environment variables, `profiles.json`, proxy URLs and `.aid.json` |
+| `aid config path [--json]` | Print configuration directory and file paths |
+| `aid config profile <list\|current\|show\|create\|use\|delete>` | Manage named profiles and their isolated token files |
+| `aid completions <bash\|zsh\|fish\|powershell>` | Generate shell completion scripts |
+| `aid suggest [tokens...] [--json]` | Print context-aware completion suggestions |
+
+## Diagnostics
+
+| Command | Summary |
+| --- | --- |
+| `aid doctor [--offline] [--json] [--verbose] [--fix] [--dry-run] [--yes] [--report] [--check <cat>]` | Run nine-category health checks, preview repairs, or emit Markdown reports |
+| `aid network diagnose [--host <url>] [--timeout <ms>] [--json]` | Check URL, redacted proxy, DNS, TCP, TLS/discovery and `/me` reachability |
+
+## Maintenance and discovery
+
+| Command | Summary |
+| --- | --- |
+| `aid upgrade [--check] [--channel stable\|next] [--version <x.y.z>] [--rollback] [--yes] [--offline] [--json]` | Check for, install or roll back CLI releases |
+| `aid migrate [status\|apply] [--dry-run] [--yes] [--json]` | Inspect and migrate legacy `ace-id-cli` / `ace-id-sdk` state |
+| `aid cache status [--json]` | Show cached update metadata and temporary files |
+| `aid cache clean [--update] [--all] [--dry-run] [--json]` | Clean cached files without touching tokens or `.aid.json` |
+| `aid menu` | Open the categorized command menu and status dashboard |
+| `aid search <keyword> [--json]` | Search commands, keywords and workflow examples |
+| `aid examples [topic] [--json]` | Display categorized, copy-ready workflow examples |
+
+## JSON and error contracts
+
+Every `--json` response includes `"schema_version": 1` and emits no ANSI escape codes.
+Exit code `0` means success and `1` means failure.
+
+Set `AIDC_ERROR_FORMAT=json` to receive structured errors on stderr:
+
+```json
+{
+  "schema_version": 1,
+  "error": {
+    "code": "CLI_UNKNOWN_COMMAND",
+    "title": "Unknown command",
+    "message": "Unknown command: doctr",
+    "suggestion": "Did you mean `aid doctor`?",
+    "hint_command": "aid doctor --help",
+    "doc_url": "https://docs.ace-base.cc/cli/troubleshooting#unknown-command"
+  }
+}
+```
+
+## Related
+
+- [Ace ID CLI guide](/projects/aid-cli): install, profiles, upgrades and troubleshooting
+- [Source and changelog](https://github.com/tab-gl/aid-cli)
+
+---
+
 ## Ace ID CLI
 
 Source: https://docs.ace-base.cc/projects/aid-cli
@@ -1369,7 +1903,9 @@ aid --version             # ace-id 2.1.0
 cargo install aid-cli --locked
 ```
 
-### Homebrew (macOS and Linux)
+### Homebrew (macOS)
+
+The formula lives in [`tab-gl/homebrew-tap`](https://github.com/tab-gl/homebrew-tap). It is macOS only, and the tap currently publishes v2.0.0, so use npm, Cargo or the standalone binary when you need 2.1.0.
 
 ```bash
 brew tap tab-gl/tap
@@ -1393,7 +1929,6 @@ Download the file for your platform from the [v2.1.0 release](https://github.com
 | --- | --- | --- |
 | Linux (glibc) | x86_64 | `aid-x86_64-unknown-linux-gnu` |
 | Linux (glibc) | ARM64 | `aid-aarch64-unknown-linux-gnu` |
-| Linux (glibc) | ARMv7 | `aid-armv7-unknown-linux-gnueabihf` |
 | macOS | Apple Silicon | `aid-aarch64-apple-darwin` |
 | macOS | Intel | `aid-x86_64-apple-darwin` |
 | Windows | x86_64 | `aid-x86_64-pc-windows-msvc.exe` |
@@ -1455,7 +1990,7 @@ aid completions powershell | Out-String | Invoke-Expression
 | `aid search <keyword>` | Find commands by keyword |
 | `aid help` | Show help for any command |
 
-See [Getting Started](https://github.com/tab-gl/aid-cli/blob/master/docs/getting-started.md) and the full command reference in the repository for every flag.
+See [Getting Started](https://github.com/tab-gl/aid-cli/blob/master/docs/getting-started.md), the [command reference](/projects/aid-cli-commands) on this site, and the full reference in the repository for every flag.
 
 ## Profiles and projects
 
@@ -1516,6 +2051,7 @@ aid migrate apply
 ## Related
 
 - [Ace ID SDK](/projects/ace-id-sdk): the libraries your app uses to sign users in
+- [Command reference](/projects/aid-cli-commands): every command and global flag
 - [Ace ID](/projects/ace-id): the identity platform
 - [MIT license](https://github.com/tab-gl/aid-cli/blob/master/LICENSE)
 
