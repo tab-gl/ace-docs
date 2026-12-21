@@ -16,6 +16,8 @@ import { isEventStreamResponse, isMissingEndpointResponse, streamFromIndex } fro
 import { copyText } from "../lib/clipboard.js";
 import { sourceIdentity } from "../lib/sources.js";
 import CopyMarkdownButton from "./CopyMarkdownButton.vue";
+import FluidOrb from "./FluidOrb.vue";
+import SuggestionCards from "./SuggestionCards.vue";
 import SolarIcon from "./SolarIcon.vue";
 
 const route = useRoute();
@@ -818,6 +820,27 @@ function stopVoice(abort = false) {
   else current.stop();
 }
 
+const voiceStatus = computed(() => {
+  if (!listening.value) return "";
+  return input.value.trim() ? "Listening — speak, then send" : "Listening…";
+});
+
+/** Leaves voice mode and puts the cursor back in the text field. */
+function finishVoice() {
+  stopVoice();
+  nextTick(() => {
+    inputEl.value?.focus?.();
+    autoGrow();
+  });
+}
+
+/** Sends whatever was heard so far. */
+function submitVoice() {
+  const question = input.value.trim();
+  stopVoice();
+  if (question) ask(question);
+}
+
 /* ------------------------------------------------------------------ chrome */
 
 function scrollToBottom() {
@@ -952,11 +975,7 @@ refreshSuggestions();
           >
             <div v-if="!hasConversation" class="ask-tab__empty">
               <p>{{ emptyIntro }}</p>
-              <ul class="ask-tab__carousel ask-tab__suggestions" aria-label="Suggested questions">
-                <li v-for="item in suggestions" :key="item.label">
-                  <button type="button" class="ask-tab__suggestion" @click="ask(item.question)">{{ item.label }}</button>
-                </li>
-              </ul>
+              <SuggestionCards :items="suggestions" @select="ask" />
               <p class="ask-tab__hint">Every answer cites the page it came from.</p>
             </div>
 
@@ -1051,8 +1070,35 @@ refreshSuggestions();
           </div>
 
           <form ref="composerEl" class="ask-tab__composer" @submit.prevent="submit">
-            <label class="ask-tab__label" for="ask-tab-input">Ask a question</label>
-            <div class="ask-tab__field" :class="{ 'is-listening': listening }">
+            <label v-if="!listening" class="ask-tab__label" for="ask-tab-input">Ask a question</label>
+
+            <div v-if="listening" class="ask-tab__voice" role="group" aria-label="Voice input">
+              <button type="button" class="ask-tab__voice-trigger" aria-label="Stop voice input" @click="finishVoice">
+                <FluidOrb :size="172" />
+              </button>
+              <p class="ask-tab__voice-status">{{ voiceStatus }}</p>
+              <p class="ask-tab__voice-transcript" :class="{ 'is-empty': !input.trim() }">
+                {{ input.trim() || "Say what you want to ask." }}
+              </p>
+              <div class="ask-tab__voice-actions">
+                <button type="button" class="ask-tab__action" @click="finishVoice">Use text</button>
+                <button
+                  type="button"
+                  class="ask-tab__send"
+                  :disabled="!input.trim() || streaming"
+                  aria-label="Send question"
+                  @click="submitVoice"
+                >
+                  <SolarIcon name="arrow-up" :size="18" :stroke-width="2" />
+                </button>
+              </div>
+              <p class="ask-tab__voice-credit">
+                Fluid orb after
+                <a href="https://rareui.com" target="_blank" rel="noreferrer noopener">Rare UI</a>
+              </p>
+            </div>
+
+            <div v-else class="ask-tab__field">
               <textarea
                 id="ask-tab-input"
                 ref="inputEl"

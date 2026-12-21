@@ -262,9 +262,30 @@ composables.com was checked and is a Jetpack Compose / Kotlin Multiplatform
 library, so it cannot render in a VitePress site; VueUse is the equivalent for
 Vue.
 
+## Voice mode: the fluid orb
+
+Tapping the microphone swaps the composer for a voice panel built around a WebGL
+orb: three bands (white on top, a pale tint in the middle, the full colour at the
+bottom) with domain-warped noise drifting through them. The orb is the stop
+control; "Use text" returns to the field with the transcript kept, and the send
+button asks what was heard so far. Speech recognition is still the browser's own
+API — the orb is the interface, not the recogniser.
+
+`docs/.vitepress/theme/components/FluidOrb.vue` is a dependency-free Vue port: one
+fragment shader over a full-screen quad, `size` and `color` props, the colour
+defaulting to the `--ace-orange` token. It draws nothing when the tab is hidden,
+holds a still frame under `prefers-reduced-motion: reduce`, and falls back to a
+CSS gradient circle where WebGL is unavailable.
+
+It is a recreation of the voice-mode orb pattern popularised by ChatGPT and
+published as **Fluid Orb** by [Rare UI](https://rareui.com), whose licence asks for
+a visible credit; the panel links to them under the orb. The shader here is
+written for this site, not copied from their React source.
+
 ## Icebreakers
 
-The cards above the composer are questions, not topics. On a documentation page
+The cards above the composer are questions, not topics, and each one shows the
+question it will send. On a documentation page
 they come from its headings, mapped through templates: `What you need` becomes
 **Prerequisites**, `Quick start` stays **Quick start**, `Install` becomes
 **Install**, and a heading that matches nothing short and topic-like is skipped
@@ -301,6 +322,8 @@ flooded token by token.
 | `docs/.vitepress/theme/lib/markdown.js` | markdown-it renderer with citation and link rules |
 | `docs/.vitepress/theme/lib/sse.js` | SSE frame parser |
 | `docs/.vitepress/theme/lib/local-fallback.js` | Static-host answers: composed passage, word-by-word stream, missing-endpoint test |
+| `docs/.vitepress/theme/components/FluidOrb.vue` | Voice-mode orb: one WebGL fragment shader, reduced-motion still frame, CSS fallback |
+| `docs/.vitepress/theme/components/SuggestionCards.vue` | Icebreaker cards: index, label and the question it will ask |
 | `docs/.vitepress/ask-tab.test.js` | Unit tests for the pipeline |
 | `docs/public/ask-tab.png` | Logo used by the launcher and the panel header |
 

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readFile } from "node:fs/promises";
 
 import { buildIndex, chunkMarkdown, routeForFile, slugify } from "../../scripts/build-ask-tab-index.mjs";
 import { tokenize, createSearchIndex, search, toSources } from "../../api/_lib/retrieval.js";
@@ -483,6 +484,33 @@ test("local fallback detects non-SSE responses and answers from ask-tab-index.js
   assert.equal(isMissingEndpointResponse(new Response("", { status: 429 })), false);
   assert.equal(isMissingEndpointResponse(new Response("", { status: 403 })), false);
   assert.equal(isMissingEndpointResponse(new Response("", { status: 503 })), false);
+});
+
+test("voice mode is the fluid orb, and the icebreakers are cards with their question", async () => {
+  const component = await readFile(path.join(root, "theme/components/AskTab.vue"), "utf8");
+  const orb = await readFile(path.join(root, "theme/components/FluidOrb.vue"), "utf8");
+  const cards = await readFile(path.join(root, "theme/components/SuggestionCards.vue"), "utf8");
+  const css = await readFile(path.join(root, "theme/styles/ask-tab.css"), "utf8");
+
+  // Voice mode shows the orb instead of the text field, and the orb is the stop control.
+  assert.ok(component.includes('import FluidOrb from "./FluidOrb.vue"'));
+  assert.ok(component.includes('<FluidOrb :size="172"'));
+  assert.ok(component.includes('v-if="listening" class="ask-tab__voice"'));
+  assert.ok(component.includes('@click="finishVoice"'), "tapping the orb leaves voice mode");
+  assert.ok(component.includes('@click="submitVoice"'), "the transcript can be sent without leaving voice mode");
+  assert.ok(component.includes("https://rareui.com"), "the orb credits the design it follows");
+
+  // WebGL only, no canvas library, and a still frame under reduced motion.
+  assert.ok(orb.includes('getContext("webgl"'));
+  assert.ok(orb.includes("prefers-reduced-motion: reduce"));
+  assert.ok(orb.includes("ask-tab__orb-fallback"), "a CSS orb covers a device without WebGL");
+  assert.equal(/<img|https:\/\/icons\./.test(orb), false, "the orb loads nothing from the network");
+
+  // The cards state the question they will ask, and carry their own class names.
+  assert.ok(cards.includes('class="ask-tab__starter"'));
+  assert.ok(cards.includes("item.question"));
+  assert.ok(css.includes(".ask-tab__starters"));
+  assert.equal(css.includes("ask-tab__carousel"), false, "the old pill carousel is gone");
 });
 
 test("Solar icons are single-tone linear/outline (never duotone) and wired into Ask TAB", async () => {
