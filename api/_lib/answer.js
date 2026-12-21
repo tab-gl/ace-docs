@@ -3,6 +3,18 @@ import { tokenize } from "./retrieval.js";
 
 const MAX_LEAD = 900;
 
+// Below this share of the question's weighted terms, the best passage does not
+// really answer it ("how old is the company" should not return a staff bio).
+const MIN_COVERAGE = 0.28;
+
+// A question about a word the documentation never uses ("who funds the company",
+// "does it work on Fedora") cannot be answered from the corpus, however well a
+// passage scores on the words that are there.
+const STRONG_COVERAGE = 0.5;
+
+export const NOT_FOUND =
+  "I could not find this in ACE-DOCS. Try naming the product or API — Typace, Ace ID SDK, Ace ID CLI — or ask about a page from the sidebar.";
+
 // Question words that carry no meaning for block selection. "How do I install
 // it on Windows" must rank the Windows install paragraph, not every paragraph
 // that happens to contain "the" and "how".
@@ -10,7 +22,10 @@ const STOPWORDS = new Set([
   "the", "and", "for", "how", "what", "when", "where", "which", "who", "why",
   "does", "did", "can", "could", "should", "would", "with", "from", "into", "this",
   "that", "these", "those", "you", "your", "are", "was", "were", "have", "has",
-  "had", "not", "but", "its", "our", "them", "they", "there", "here", "use", "using"
+  "had", "not", "but", "its", "our", "them", "they", "there", "here", "use", "using",
+  "need", "needs", "want", "wants", "get", "gets", "please", "tell", "explain", "show",
+  "give", "about", "after", "before", "between", "also", "just", "much", "many", "more",
+  "most", "some", "any", "all", "one", "two", "like", "work", "works", "make", "made"
 ]);
 
 function blocksOf(text) {
@@ -60,6 +75,16 @@ function termWeights(terms, top) {
   return weights;
 }
 
+/** Question terms that appear in none of the retrieved chunks. */
+function unknownTerms(terms, top) {
+  const unknown = [];
+  for (const term of terms) {
+    const seen = top.some((hit) => tokenize(hit.chunk.text).includes(term));
+    if (!seen) unknown.push(term);
+  }
+  return unknown;
+}
+
 /** Selects the single most relevant documentation block when no model is
  * configured. This is deliberately an excerpt fallback, not fake synthesis. */
 export function extractiveAnswer(question, hits) {
@@ -69,6 +94,7 @@ export function extractiveAnswer(question, hits) {
     tokenize(question).filter((term) => term.length > 2 && !STOPWORDS.has(term))
   );
   const weights = termWeights(terms, top);
+  const unknown = unknownTerms(terms, top);
 
   // Walk the retrieved chunks in rank order and quote the best block from the
   // first one that actually covers the question. Retrieval already decided which
@@ -91,20 +117,29 @@ export function extractiveAnswer(question, hits) {
     if (best && best.value > 0) {
       return {
         leadText: excerpt(best.block, MAX_LEAD) || best.block.slice(0, MAX_LEAD).trim(),
-        sourceNumber: position + 1
+        sourceNumber: position + 1,
+        coverage: best.value,
+        unknown,
+        title: hit.chunk.title || "",
+        heading: hit.chunk.heading || ""
       };
     }
   }
 
   // No block shares a term with the question: quote the top hit rather than
-  // returning nothing.
+  // returning nothing, but report the coverage so the caller can say plainly
+  // that the docs do not answer it.
   const fallbackBlock = blocksOf(top[0].chunk.text)
     .map((block) => block.trim())
     .filter(Boolean)[0];
   if (!fallbackBlock) return null;
   return {
     leadText: excerpt(fallbackBlock, MAX_LEAD) || fallbackBlock.slice(0, MAX_LEAD).trim(),
-    sourceNumber: 1
+    sourceNumber: 1,
+    coverage: 0,
+    unknown,
+    title: top[0].chunk.title || "",
+    heading: top[0].chunk.heading || ""
   };
 }
 
@@ -127,14 +162,30 @@ export function withCitation(text, sourceNumber) {
   return `${body}${glued ? "\n\n" : " "}[${sourceNumber}]`;
 }
 
+/** Whether a selected passage may be presented as an answer. */
+export function answersQuestion(answer) {
+  if (!answer || answer.coverage < MIN_COVERAGE) return false;
+  // A passage can score well while the word that makes the question specific is
+  // missing entirely; that is a "not in the docs" answer, not an answer.
+  if ((answer.unknown || []).length && answer.coverage < STRONG_COVERAGE) return false;
+  return true;
+}
+
+/**
+ * Docs-only answer: the section it came from, the passage itself, cited. The
+ * label is the page and heading rather than "closest documented passage", so the
+ * reader sees where the answer lives and can open the page.
+ */
+export function formatExtractive(answer) {
+  const label = [answer.title, answer.heading].filter(Boolean).join(" › ");
+  if (!label) return withCitation(answer.leadText, answer.sourceNumber);
+  // With a label the citation belongs on the label line: after a code block or a
+  // list it would otherwise be orphaned on a line of its own.
+  return `**${label}** [${answer.sourceNumber}]\n\n${answer.leadText}`;
+}
+
 export function renderExtractive(question, hits) {
   const answer = extractiveAnswer(question, hits);
-  if (answer?.leadText) {
-    return `**Closest documented passage:**\n\n${withCitation(answer.leadText, answer.sourceNumber)}`;
-  }
-
-  const sourceRefs = (hits || []).slice(0, 3).map((_, index) => `[${index + 1}]`).join(" ");
-  if (!sourceRefs) return null;
-
-  return `I found related documentation, but could not extract a direct answer from the retrieved text. The closest matches are ${sourceRefs}. Try asking about a specific product, feature or API.`;
+  if (!answersQuestion(answer)) return NOT_FOUND;
+  return formatExtractive(answer);
 }

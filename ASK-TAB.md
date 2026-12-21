@@ -142,6 +142,19 @@ ASK_TAB_SEARCH_SITES=docs.ace-base.cc,typace.ace-base.cc,identity.ace-base.cc
 Static deployments without `/api/ask-tab` show no web choices and use the
 local docs-only answers.
 
+## Citations
+
+A citation is a numbered chip, not a favicon: `[1]` becomes a small `1` badge that
+links to the section it came from, with the page and heading in its `aria-label`
+and tooltip. Nothing is fetched from an icon service, so the chip renders on
+every connection and never appears as an empty box.
+
+- A number no source matches stays visible as a dashed "unresolved" chip instead
+  of being deleted from the sentence.
+- Brackets that are part of prose or code (`items[0]`) are left exactly as written.
+- With a labelled answer the chip sits on the label line, so it is never orphaned
+  after a code block or a list.
+
 ## Grounding rules
 
 `api/_lib/prompt.js` holds the whole contract:
@@ -174,6 +187,28 @@ Short follow-up questions such as "What about Windows?" include the previous
 user question in the retrieval query so BM25 can resolve the missing topic.
 Standalone questions are searched independently. The actual question remains
 the model's current task; prior conversation is context, not an instruction.
+
+### When there is no model
+
+Docs-only mode answers in the shape of a reply, not a dump:
+
+```
+**Ace ID CLI › npm (any platform with Node.js)** [1]
+
+npm install -g @tab-gl/aid-cli
+aid --version             # ace-id 2.1.0
+
+Related pages: …
+```
+
+- the label is the page and heading the passage came from, so the reader can open it;
+- the passage is the best block of the top-ranked section, cited, and tables or
+  bare link lists are not used as answers;
+- two related pages follow, so the reply ends with a next step;
+- if the question is not in the docs the reply says so and lists the closest
+  pages. Two signals decide that: coverage of the question's terms, and whether a
+  term the question depends on never appears in the corpus at all ("who funds the
+  company" is not answered by quoting a staff bio).
 
 ### When the answer cannot stream
 
@@ -226,6 +261,17 @@ The UI is assembled from primitives rather than hand-written plumbing:
 composables.com was checked and is a Jetpack Compose / Kotlin Multiplatform
 library, so it cannot render in a VitePress site; VueUse is the equivalent for
 Vue.
+
+## Icebreakers
+
+The cards above the composer are questions, not topics. On a documentation page
+they come from its headings, mapped through templates: `What you need` becomes
+**Prerequisites**, `Quick start` stays **Quick start**, `Install` becomes
+**Install**, and a heading that matches nothing short and topic-like is skipped
+rather than truncated. Any empty slot is filled from the curated list (What is Ace
+ID?, Add sign-in to my app, Install the CLI), so every page offers three questions
+the docs can actually answer. The composer placeholder and the intro line name the
+current page.
 
 ## Accessibility
 

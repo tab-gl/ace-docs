@@ -7,7 +7,7 @@
  * the serverless endpoint.
  */
 import { createSearchIndex, search, toSources } from "../../../../api/_lib/retrieval.js";
-import { extractiveAnswer, withCitation } from "../../../../api/_lib/answer.js";
+import { NOT_FOUND, answersQuestion, extractiveAnswer, formatExtractive } from "../../../../api/_lib/answer.js";
 
 const indexCache = new WeakMap();
 
@@ -41,30 +41,34 @@ export function isMissingEndpointResponse(response) {
   return !isEventStreamResponse(response);
 }
 
-const NO_MATCH =
-  "I could not find a section in ACE-DOCS that matches that. Try naming the product or API — Typace, Ace ID SDK, Ace ID CLI — or ask about a page from the sidebar.";
+function linkFor(source) {
+  const label = [source.title, source.heading].filter(Boolean).join(" › ");
+  return `[${label || source.url}](${source.url})`;
+}
 
 /**
- * Composes the docs-only answer: the single best passage with its citation,
- * then pointers to the other pages that came back, so the reader gets an
- * answer and a next step instead of a dump of every retrieved section.
+ * Composes the docs-only answer: the section it came from, the passage itself
+ * with its citation, and links to the other pages that came back — so the reader
+ * gets an answer and a next step instead of a dump of every retrieved section.
  */
 export function composeAnswer(question, hits, sources) {
   const best = extractiveAnswer(question, hits);
-  if (!best?.leadText) return NO_MATCH;
+  const others = (sources || []).filter(
+    (source) => source.url && /^https?:|^\//.test(source.url) && source.n !== best?.sourceNumber
+  );
 
-  const answer = `**Closest documented passage:**\n\n${withCitation(best.leadText, best.sourceNumber)}`;
-  const related = sources
-    .filter((source) => source.n !== best.sourceNumber)
-    .slice(0, 2)
-    .filter((source) => source.url && /^https?:|^\//.test(source.url))
-    .map((source) => {
-      const label = [source.title, source.heading].filter(Boolean).join(" > ");
-      return `[${label || source.url}](${source.url})`;
-    });
+  if (!answersQuestion(best)) {
+    // Nothing in the index answers the question: say so, and offer the pages
+    // that came closest instead of quoting an unrelated paragraph.
+    const closest = others.slice(0, 3).map(linkFor);
+    return closest.length
+      ? `${NOT_FOUND}\n\nClosest pages: ${closest.join(" · ")}`
+      : NOT_FOUND;
+  }
 
-  if (!related.length) return answer;
-  return `${answer}\n\nRelated pages: ${related.join(" · ")}`;
+  const answer = formatExtractive(best);
+  const related = others.slice(0, 2).map(linkFor);
+  return related.length ? `${answer}\n\nRelated pages: ${related.join(" · ")}` : answer;
 }
 
 /**
@@ -79,7 +83,7 @@ export function answerFromIndex(indexData, question, { page = "", limit = 6 } = 
   const sources = toSources(hits);
 
   if (!hits.length) {
-    return { mode: "docs-only", sources: [], content: NO_MATCH };
+    return { mode: "docs-only", sources: [], content: NOT_FOUND };
   }
 
   return { mode: "docs-only", sources, content: composeAnswer(question, hits, sources) };

@@ -20,10 +20,21 @@ import SolarIcon from "./SolarIcon.vue";
 
 const route = useRoute();
 
+// Icebreakers are questions, not topics: each one is something the docs can
+// actually answer, so the first tap produces a real reply instead of a tour.
 const FALLBACK_SUGGESTIONS = [
-  { label: "Show me a quick start", question: "Give me a practical quick start for this project, including prerequisites, setup steps, and a minimal working example. Use only documented commands and APIs." },
-  { label: "Explain the key concepts", question: "Explain the most important concepts on this page in plain language, show how they fit together, and include a small practical example." },
-  { label: "Common mistakes to avoid", question: "What are the common mistakes, edge cases, or security considerations covered by this documentation? Explain how to avoid them." }
+  {
+    label: "What is Ace ID?",
+    question: "What is Ace ID, and what can I do with it?"
+  },
+  {
+    label: "Add sign-in to my app",
+    question: "How do I add Ace ID sign-in to my app?"
+  },
+  {
+    label: "Install the CLI",
+    question: "How do I install the Ace ID CLI and sign in?"
+  }
 ];
 
 const VOICE_ERRORS = {
@@ -289,6 +300,7 @@ const mode = ref("");
 const providerName = ref("");
 const modeReason = ref("");
 const pageSuggestions = ref([]);
+const pageTitle = ref("");
 const log = ref(null);
 const composerEl = ref(null);
 watch(composerEl, (el) => {
@@ -323,6 +335,16 @@ const suggestions = computed(() =>
   pageSuggestions.value.length ? pageSuggestions.value : FALLBACK_SUGGESTIONS
 );
 
+const emptyIntro = computed(() =>
+  pageTitle.value
+    ? `Ask about ${pageTitle.value}, or anything else in these docs.`
+    : "Ask about Typace, Ace ID SDK, Ace ID CLI or these documentation pages."
+);
+
+const composerPlaceholder = computed(() =>
+  pageTitle.value ? `Ask about ${pageTitle.value}` : "Ask about these docs"
+);
+
 /* ----------------------------------------------------------------- suggest */
 
 async function loadIndex() {
@@ -334,41 +356,87 @@ async function loadIndex() {
   return indexPromise;
 }
 
+/**
+ * Turns a page heading into a question someone would actually ask, and a short
+ * label for the card. "npm (any platform with Node.js)" becomes "How do I
+ * install the Ace ID CLI?" rather than "Explain npm (any platform...)".
+ */
+const HEADING_TEMPLATES = [
+  [/^(install|installation|installing|add the package|adding the package)\b/i, (t) => ({ label: "Install", question: `How do I install ${t}?` })],
+  [/^(quick ?start|getting started|first steps)\b/i, (t) => ({ label: "Quick start", question: `What is the quickest way to get started with ${t}?` })],
+  [/^(what you need|prerequisites?|requirements?)\b/i, (t) => ({ label: "Prerequisites", question: `What do I need before I start with ${t}?` })],
+  [/^(sign ?in|signing in|log ?in|authentication)\b/i, (t) => ({ label: "Sign in", question: `How do I sign in with ${t}?` })],
+  [/^(commands?|command reference|cli reference)\b/i, (t) => ({ label: "Commands", question: `Which commands does ${t} provide, and what do they do?` })],
+  [/^(troubleshoot|errors?|known issues|common mistakes)\b/i, (t) => ({ label: "Fix an error", question: `What errors does ${t} raise, and how do I fix them?` })],
+  [/^(config|configuration|settings|profiles?)\b/i, (t) => ({ label: "Configure", question: `How do I configure ${t}?` })],
+  [/^(security|security notes|threat model)\b/i, (t) => ({ label: "Security", question: `What security guarantees does ${t} make?` })],
+  [/^(migrat|upgrading|upgrade)\b/i, (t) => ({ label: "Upgrade", question: `How do I upgrade to ${t}?` })],
+  [/^(api|endpoints?|requests?)\b/i, (t) => ({ label: "API", question: `Which API endpoints does ${t} expose?` })],
+  [/^(deploy|deployment|hosting)\b/i, (t) => ({ label: "Deploy", question: `How do I deploy ${t}?` })],
+  [/^(examples?|usage)\b/i, (t) => ({ label: "Examples", question: `Show me a working example of ${t}.` })]
+];
+
+function cleanHeading(heading = "") {
+  return String(heading)
+    .replace(/`/g, "")
+    .replace(/\([^)]*\)/g, "")
+    .replace(/\s+/g, " ")
+    .replace(/[\s:.—-]+$/, "")
+    .trim();
+}
+
+function questionForHeading(heading, title) {
+  const clean = cleanHeading(heading);
+  if (!clean) return null;
+  const subject = title || "this project";
+  for (const [pattern, build] of HEADING_TEMPLATES) {
+    if (pattern.test(clean)) return build(subject);
+  }
+  // A narrative heading ("Welcome, and wherefore begin?") makes a poor card:
+  // keep only short, topic-like ones and let the curated list fill the rest.
+  if (clean.length > 24 || /\?$/.test(clean)) return null;
+  return {
+    label: clean,
+    question: `How does "${clean}" work in ${subject}?`
+  };
+}
+
 async function refreshSuggestions() {
   const index = await loadIndex();
   const path = route.path.replace(/\/$/, "") || "/";
   const page = index?.pages?.find((entry) => entry.path === path);
   const chunks = index?.chunks?.filter((chunk) => chunk.path === page?.path) || [];
+  const title = page?.title || chunks[0]?.title || "";
+  pageTitle.value = title;
+
   const headings = [];
   for (const chunk of chunks) {
-    if (chunk.level > 1 && chunk.heading && !headings.includes(chunk.heading)) {
-      headings.push(chunk.heading);
+    const heading = chunk.heading || "";
+    if (chunk.level > 1 && heading && !headings.some((seen) => seen.toLowerCase() === heading.toLowerCase())) {
+      headings.push(heading);
     }
-    if (headings.length >= 3) break;
-  }
-  if (!headings.length) {
-    pageSuggestions.value = FALLBACK_SUGGESTIONS;
-    return;
   }
 
-  const [first, second, third] = headings;
-  const shortLabel = (value, max = 28) => value.length > max ? `${value.slice(0, max - 1).trimEnd()}…` : value;
-  pageSuggestions.value = [
-    {
-      label: `Explain ${shortLabel(first)}`,
-      question: `Explain "${first}" from the ${page.title} documentation in plain language, then give a small practical example using the documented APIs or commands.`
-    },
-    {
-      label: second ? `How to use ${shortLabel(second)}` : "Show a practical example",
-      question: second
-        ? `How do I use "${second}" in ${page.title}? Walk through the documented steps, prerequisites, and a minimal working example.`
-        : `Show me a practical, step-by-step example based on ${page.title}. Include prerequisites and explain each important step.`
-    },
-    {
-      label: "Common pitfalls",
-      question: `What should I watch out for when working with ${[first, second, third].filter(Boolean).map((heading) => `"${heading}"`).join(", ")} on the ${page.title} page? Cover documented edge cases and how to avoid common mistakes.`
-    }
-  ];
+  const cards = [];
+  const seenQuestions = new Set();
+  for (const heading of headings) {
+    const card = questionForHeading(heading, title);
+    if (!card || seenQuestions.has(card.question)) continue;
+    seenQuestions.add(card.question);
+    cards.push(card);
+    if (cards.length === 3) break;
+  }
+
+  // Fill the remaining slots with the curated icebreakers so every page offers
+  // three questions that can actually be answered.
+  for (const fallback of FALLBACK_SUGGESTIONS) {
+    if (cards.length === 3) break;
+    if (seenQuestions.has(fallback.question)) continue;
+    seenQuestions.add(fallback.question);
+    cards.push(fallback);
+  }
+
+  pageSuggestions.value = cards;
 }
 
 /* --------------------------------------------------------------- rendering */
@@ -658,29 +726,7 @@ const webChoice = ref([]);
 const WEB_CHOICE_KEY = "ask-tab:web-sources";
 const activeWebSites = computed(() => webChoice.value.filter((site) => webSites.value.includes(site)));
 
-const brokenIcons = ref(new Set());
 let hasSavedWebChoice = false;
-
-function hostOf(url = "") {
-  try {
-    return new URL(url, "https://docs.ace-base.cc").hostname.replace(/^www\./, "");
-  } catch {
-    return "";
-  }
-}
-
-function faviconFor(url = "") {
-  const host = hostOf(url);
-  return host && /^https?:/.test(url) ? `https://icons.duckduckgo.com/ip3/${host}.ico` : "";
-}
-
-function onCitationIconError(event) {
-  const image = event.target;
-  if (!(image instanceof HTMLImageElement) || !image.matches(".ask-tab__cite-icon")) return;
-  image.hidden = true;
-  const fallback = image.nextElementSibling;
-  if (fallback) fallback.hidden = false;
-}
 
 function loadWebSources() {
   try {
@@ -905,13 +951,13 @@ refreshSuggestions();
             @touchcancel="onLogTouchEnd"
           >
             <div v-if="!hasConversation" class="ask-tab__empty">
-              <p>Ask about Typace, Ace ID SDK, Ace ID CLI or these documentation pages.</p>
+              <p>{{ emptyIntro }}</p>
               <ul class="ask-tab__carousel ask-tab__suggestions" aria-label="Suggested questions">
                 <li v-for="item in suggestions" :key="item.label">
                   <button type="button" class="ask-tab__suggestion" @click="ask(item.question)">{{ item.label }}</button>
                 </li>
               </ul>
-              <p class="ask-tab__hint">Answers cite the docs and any web sources you choose. Check linked pages before shipping.</p>
+              <p class="ask-tab__hint">Every answer cites the page it came from.</p>
             </div>
 
             <article
@@ -932,7 +978,7 @@ refreshSuggestions();
                   >
                     <span /><span /><span />
                   </div>
-                  <div v-else class="ask-tab__body" v-html="rendered[position] || ''" @error.capture="onCitationIconError" />
+                  <div v-else class="ask-tab__body" v-html="rendered[position] || ''" />
 
                 <section
                   v-if="message.sources && message.sources.length"
@@ -953,17 +999,7 @@ refreshSuggestions();
                         class="ask-tab__favicon"
                         :data-tone="sourceIdentity(source.url).tone"
                       >
-                        <img
-                          v-if="faviconFor(source.url) && !brokenIcons.has(hostOf(source.url))"
-                          :src="faviconFor(source.url)"
-                          alt=""
-                          width="20"
-                          height="20"
-                          loading="lazy"
-                          decoding="async"
-                          @error="brokenIcons.add(hostOf(source.url))"
-                        />
-                        <span v-else>{{ sourceIdentity(source.url).mark }}</span>
+                        <span>{{ sourceIdentity(source.url).mark }}</span>
                       </span>
                     </span>
                     <span class="ask-tab__sources-count">{{ message.sources.length }}</span>
@@ -1024,7 +1060,7 @@ refreshSuggestions();
                 rows="1"
                 autocomplete="off"
                 :enterkeyhint="isTouchDevice ? 'enter' : 'send'"
-                placeholder="How do I refresh a session?"
+                :placeholder="composerPlaceholder"
                 :disabled="streaming"
                 @input="autoGrow"
                 @keydown="onComposerKeydown"

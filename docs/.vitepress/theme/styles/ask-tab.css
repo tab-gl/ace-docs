@@ -1321,8 +1321,9 @@ a.ask-tab__cite:focus-visible {
 
 .ask-tab__cite {
   display: inline-grid;
-  width: 1.35em;
-  height: 1.35em;
+  width: 1.5em;
+  height: 1.5em;
+  padding: 0;
   margin-inline: 0.12em;
   vertical-align: -0.22em;
   place-items: center;
@@ -1341,18 +1342,26 @@ a.ask-tab__cite:focus-visible {
 }
 
 .ask-tab__cite-icon {
-  display: block;
+  display: grid;
   width: 100%;
   height: 100%;
-  padding: 2px;
-  object-fit: contain;
+  place-items: center;
+  color: var(--ace-link);
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
 }
 
-.ask-tab__cite-fallback {
-  color: var(--ace-ink);
-  font-size: 9px;
-  font-weight: 700;
-  line-height: 1;
+.ask-tab__cite:hover .ask-tab__cite-icon {
+  color: var(--ace-link-hover);
+}
+
+.ask-tab__cite--unresolved {
+  border-style: dashed;
+  border-color: var(--ace-line);
+  color: var(--ace-ink-muted);
+  cursor: help;
 }
 
 .ask-tab__cite:focus-visible {

@@ -177,7 +177,7 @@ test("docs-only mode answers from retrieved sections and cites them", async () =
   const provider = createProvider({});
   let answer = "";
   for await (const delta of provider.stream({ system: "", messages: [], hits, question: "Where are Typace font assets served?" })) answer += delta;
-  assert.ok(answer.includes("Closest documented passage"));
+  assert.ok(answer.includes("**Typace › CDN**"), "the answer names the section it came from");
   assert.ok(answer.includes("Font assets are served from the Typace CDN."));
   assert.ok(answer.includes("[1]"));
   assert.equal(answer.includes("[1] Typace"), false, "fallback should not append a duplicate source excerpt");
@@ -231,7 +231,7 @@ test("client SSE parser handles split chunks, CRLF and an unterminated final fra
 test("answers render through markdown-it, with citations and safe links", () => {
   const html = renderMarkdown("**Bold** answer [1]\n\n```bash\nbrew install aid\n```\n\n- one\n- two");
   assert.ok(html.includes("<strong>Bold</strong>"));
-  assert.ok(html.includes('<span class="ask-tab__cite">[1]</span>'));
+  assert.ok(html.includes('<span class="ask-tab__cite">1</span>'), "a citation without sources is a numbered chip");
 
   const cited = renderMarkdown("A documented claim [1].", [
     { n: 1, url: "https://docs.ace-base.cc/projects/aid-cli#install" }
@@ -239,7 +239,13 @@ test("answers render through markdown-it, with citations and safe links", () => 
   assert.ok(cited.includes('class="ask-tab__cite"'));
   assert.ok(cited.includes('class="ask-tab__cite-icon"'));
   assert.ok(cited.includes('href="https://docs.ace-base.cc/projects/aid-cli#install"'));
-  assert.equal(cited.includes(">[1]</a>"), false, "resolved citations should show the source favicon, not a number");
+  assert.equal(cited.includes(">[1]</a>"), false, "resolved citations carry the bare number, not a bracketed one");
+  assert.ok(cited.includes('aria-label="Source 1'), "the chip names the source it opens");
+
+  // A number no source matches stays visible instead of vanishing mid-sentence.
+  const invented = renderMarkdown("See [9] for details.", [{ n: 1, url: "https://docs.ace-base.cc/a" }]);
+  assert.ok(invented.includes("ask-tab__cite--unresolved"));
+  assert.ok(invented.includes(">9</span>"));
   assert.ok(html.includes("<pre><code"));
   assert.ok(html.includes("<li>one</li>"));
 
@@ -443,16 +449,23 @@ test("local fallback detects non-SSE responses and answers from ask-tab-index.js
   assert.equal(isEventStreamResponse(validSse), true);
 
   const index = buildIndex({ docsDir });
-  const result = answerFromIndex(index, 'Explain "What is within these pages?" from the The Ace Base Documentation page.', {
-    page: "/"
+  const result = answerFromIndex(index, "How do I install the Ace ID CLI?", {
+    page: "/projects/aid-cli"
   });
   assert.ok(result);
   assert.equal(result.mode, "docs-only");
   assert.ok(result.sources.length > 0);
-  // The answer cites the source it actually quoted, and no longer appends a
+  // The answer names the section, cites it, and no longer appends a
   // "Sources: [1] [2] ..." tail that repeated every retrieved page.
-  assert.match(result.content, /\[\d\]\s*$/m);
+  assert.match(result.content, /\*\*[^*]+ › [^*]+\*\*/, "the answer is labelled with its page and heading");
+  assert.match(result.content, /\[\d\]/);
   assert.equal(/^Sources:/m.test(result.content), false);
+
+  // A question the documentation does not answer says so instead of quoting an
+  // unrelated paragraph.
+  const offTopic = answerFromIndex(index, "How old is the company and who funds it?");
+  assert.match(offTopic.content, /could not find this in ACE-DOCS/i);
+  assert.equal(/\*\*[^*]+ › [^*]+\*\*/.test(offTopic.content), false);
 
   const streamed = [];
   for await (const event of streamFromIndex(index, "How do I install the Ace ID CLI?")) streamed.push(event);
