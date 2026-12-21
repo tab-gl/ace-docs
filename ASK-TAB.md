@@ -142,6 +142,23 @@ ASK_TAB_SEARCH_SITES=docs.ace-base.cc,typace.ace-base.cc,identity.ace-base.cc
 Static deployments without `/api/ask-tab` show no web choices and use the
 local docs-only answers.
 
+## Site chrome
+
+Four small components sit outside the panel, all of them over tokens and all
+switched off under `prefers-reduced-motion`:
+
+- **Reading progress** (`ScrollProgress.vue`) — a two-pixel rail at the top of the
+  page, scaled from `scrollTop / (scrollHeight - clientHeight)` in a frame callback.
+- **FAQ accordion** (`FaqAccordion.vue`) — groups each `### question` of a
+  "Frequently asked questions" section under its answer and makes the question a
+  toggle (`role="button"`, `aria-expanded`, Enter/Space). The Markdown is untouched,
+  so the FAQPage structured data and the heading anchors still come from the source,
+  and the permalink anchor stays a link rather than a toggle.
+- **Code blocks** — a card with a header strip: the language on the left, the copy
+  control on the right, and the code inset below it.
+- **Rail table of contents** — the aside outline is a hairline with a dot per
+  section, filled in `--ace-orange` for the heading you are reading.
+
 ## Motion and source icons
 
 Small effects, all CSS over tokens and all switched off under
@@ -287,12 +304,19 @@ control; "Use text" returns to the field with the transcript kept, and the send
 button asks what was heard so far. Speech recognition is still the browser's own
 API — the orb is the interface, not the recogniser.
 
-**It is reactive.** `level` (0–1) comes from the recogniser's own
-`onsoundstart` / `onspeechstart` / `onspeechend` events, eased in a frame loop, so
-the fluid speeds up, widens and brightens as the room gets louder — no second
-microphone stream is opened, which is what would break recognition on Android. The
-pointer (or a finger) pulls the fluid toward it and lights the spot it hovers. A
-border beam travels round the rim, faster while the level is up.
+**It is reactive.** `level` (0–1) is the real microphone amplitude: a
+`getUserMedia` stream into an `AnalyserNode`, RMS per frame, eased in a frame loop.
+If the browser refuses the mic — or the recogniser loses the device because the
+meter is holding it (`audio-capture`) — the meter is dropped and the recogniser's
+own `onsoundstart` / `onspeechstart` events drive the level instead, so voice input
+keeps working on a device that cannot share the input. The pointer (or a finger)
+pulls the fluid toward it and lights the spot it hovers. A border beam travels
+round the rim, faster while the level is up.
+
+**It sends by itself.** When speech stops (`onspeechend`, then `onsoundend` after a
+1.2–1.6 s pause) the transcript is submitted — one tap to talk, no tap to send.
+Leaving voice mode by hand (`Use text`, or tapping the orb) sets `voiceCancelled`
+so the question stays in the composer instead of being sent.
 
 `docs/.vitepress/theme/components/FluidOrb.vue` is dependency-free: one fragment
 shader over a full-screen quad, with `size`, `color`, `level` and `interactive`
@@ -346,6 +370,8 @@ flooded token by token.
 | `docs/.vitepress/theme/lib/local-fallback.js` | Static-host answers: composed passage, word-by-word stream, missing-endpoint test |
 | `docs/.vitepress/theme/components/FluidOrb.vue` | Voice-mode orb: one WebGL fragment shader, reduced-motion still frame, CSS fallback |
 | `docs/.vitepress/theme/components/SuggestionCards.vue` | Icebreaker cards: index, label and the question it will ask |
+| `docs/.vitepress/theme/components/ScrollProgress.vue` | Reading-progress rail at the top of the page |
+| `docs/.vitepress/theme/components/FaqAccordion.vue` | Turns a FAQ section into an accordion without touching the Markdown |
 | `docs/.vitepress/ask-tab.test.js` | Unit tests for the pipeline |
 | `docs/public/ask-tab.png` | Logo used by the launcher and the panel header |
 

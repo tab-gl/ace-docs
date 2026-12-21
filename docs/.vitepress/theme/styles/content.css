@@ -139,3 +139,185 @@
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
+
+/* --------------------------------------------------------------------------
+   Code blocks: a card with a header strip, the language on the left and the
+   copy control on the right, instead of a floating label over the code.
+   -------------------------------------------------------------------------- */
+.vp-doc div[class*="language-"] {
+  position: relative;
+  margin: 18px 0;
+  border: 1px solid var(--ace-line);
+  border-radius: 14px;
+  background: var(--ace-white);
+  overflow: hidden;
+}
+
+.vp-doc div[class*="language-"]::before {
+  display: block;
+  height: 34px;
+  border-bottom: 1px solid var(--ace-line-soft);
+  background: var(--ace-milk);
+  content: "";
+}
+
+.vp-doc div[class*="language-"] .lang {
+  inset-block-start: 9px;
+  inset-inline-start: 14px;
+  color: var(--ace-ink-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.vp-doc div[class*="language-"] button.copy {
+  inset-block-start: 6px;
+  inset-inline-end: 10px;
+  width: 24px;
+  height: 22px;
+  border: 1px solid var(--ace-line);
+  border-radius: 7px;
+  background-color: var(--ace-white);
+  transition: border-color var(--ace-transition), background-color var(--ace-transition);
+}
+
+.vp-doc div[class*="language-"] button.copy:hover {
+  border-color: var(--ace-orange);
+  background-color: var(--ace-milk);
+}
+
+.vp-doc div[class*="language-"] pre {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 0;
+}
+
+/* --------------------------------------------------------------------------
+   FAQ accordion (FaqAccordion.vue groups the Markdown; these are its styles).
+   -------------------------------------------------------------------------- */
+.faq-item {
+  margin: 10px 0;
+  border: 1px solid var(--ace-line);
+  border-radius: 14px;
+  background: var(--ace-white);
+  overflow: hidden;
+  transition: border-color var(--ace-transition), box-shadow var(--ace-transition);
+}
+
+.faq-item:hover {
+  border-color: var(--ace-orange);
+}
+
+.faq-item.is-open {
+  box-shadow: var(--ace-shadow-subtle);
+}
+
+.vp-doc .faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 0;
+  color: var(--ace-ink);
+  font-family: var(--vp-font-family-base);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.vp-doc .faq-question::after {
+  flex: none;
+  color: var(--ace-link);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+  content: "+";
+  transition: transform var(--ace-transition);
+}
+
+.vp-doc .faq-item.is-open .faq-question::after {
+  content: "−";
+}
+
+.faq-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms ease;
+}
+
+.faq-item.is-open .faq-body {
+  grid-template-rows: 1fr;
+}
+
+.faq-inner {
+  overflow: hidden;
+}
+
+.faq-inner > :first-child {
+  margin-block-start: 0;
+}
+
+.faq-inner > :last-child {
+  margin-block-end: 0;
+}
+
+.faq-inner > * {
+  margin-inline: 16px;
+}
+
+.faq-inner > :last-child {
+  padding-block-end: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   Rail table of contents: a hairline with a dot per section, filled for the
+   heading you are reading.
+   -------------------------------------------------------------------------- */
+.VPDocAsideOutline .content {
+  position: relative;
+  padding-inline-start: 18px;
+  border-inline-start: 2px solid var(--ace-line);
+}
+
+.VPDocAsideOutline .outline-marker {
+  inset-inline-start: -2px;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--ace-orange);
+}
+
+.VPDocAsideOutline .outline-link {
+  position: relative;
+}
+
+.VPDocAsideOutline .outline-link::before {
+  position: absolute;
+  inset-block-start: 0.6em;
+  inset-inline-start: -23px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ace-line);
+  box-shadow: 0 0 0 3px var(--ace-milk);
+  transition: background var(--ace-transition), transform var(--ace-transition);
+  content: "";
+}
+
+.VPDocAsideOutline .outline-link:hover::before {
+  background: var(--ace-ink-muted);
+}
+
+.VPDocAsideOutline .outline-link.active {
+  color: var(--ace-link);
+  font-weight: 600;
+}
+
+.VPDocAsideOutline .outline-link.active::before {
+  background: var(--ace-orange);
+  transform: scale(1.35);
+}

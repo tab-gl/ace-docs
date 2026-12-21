@@ -518,6 +518,51 @@ test("voice mode is the fluid orb, and the icebreakers are cards with their ques
   assert.equal(css.includes("ask-tab__carousel"), false, "the old pill carousel is gone");
 });
 
+test("voice input measures the microphone and sends on its own", async () => {
+  const component = await readFile(path.join(root, "theme/components/AskTab.vue"), "utf8");
+
+  // Real amplitude, with the recogniser's events as the fallback path.
+  assert.ok(component.includes("getUserMedia"));
+  assert.ok(component.includes("createAnalyser"));
+  assert.ok(component.includes("stopMeter"), "the microphone track is released");
+  assert.ok(/audio-capture/.test(component), "a device that cannot share the input falls back");
+
+  // One tap: the question is sent when speech stops.
+  assert.ok(component.includes("scheduleAutoSend"));
+  assert.ok(component.includes("onspeechend"));
+  assert.ok(component.includes("voiceCancelled"), "leaving voice mode by hand does not send");
+
+  // Per-message delete and the streaming caret.
+  assert.ok(component.includes("function removeMessage"));
+  assert.ok(component.includes("ask-tab__delete"));
+  assert.ok(component.includes("is-streaming"));
+});
+
+test("the site chrome ships progress, FAQ, code and rail components", async () => {
+  const index = await readFile(path.join(root, "theme/index.js"), "utf8");
+  const faq = await readFile(path.join(root, "theme/components/FaqAccordion.vue"), "utf8");
+  const progress = await readFile(path.join(root, "theme/components/ScrollProgress.vue"), "utf8");
+  const contentCss = await readFile(path.join(root, "theme/styles/content.css"), "utf8");
+
+  assert.ok(index.includes("ScrollProgress") && index.includes("FaqAccordion"));
+  assert.ok(index.includes('"layout-top"'), "both mount above the page content");
+
+  // The accordion enhances the Markdown instead of replacing it, so the FAQPage
+  // structured data and the heading anchors survive.
+  assert.ok(faq.includes("faq-item"));
+  assert.ok(faq.includes('setAttribute("aria-expanded"'));
+  assert.ok(faq.includes("header-anchor"), "the permalink stays a link, not a toggle");
+  assert.equal(/innerHTML|v-html/.test(faq), false, "no markup is injected as HTML");
+
+  assert.ok(progress.includes("scrollHeight"));
+  assert.ok(progress.includes("scroll-progress__bar"));
+
+  // Code blocks get a header strip, the rail gets its dots.
+  assert.ok(contentCss.includes('.vp-doc div[class*="language-"]::before'));
+  assert.ok(contentCss.includes(".VPDocAsideOutline .outline-link.active::before"));
+  assert.ok(contentCss.includes(".faq-item"));
+});
+
 test("Solar icons are single-tone linear/outline (never duotone) and wired into Ask TAB", async () => {
   const { readFile } = await import("node:fs/promises");
   const solar = await readFile(path.join(root, "theme", "components", "SolarIcon.vue"), "utf8");

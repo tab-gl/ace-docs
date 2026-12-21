@@ -4,6 +4,8 @@ import BranchedMenu from "./components/BranchedMenu.vue";
 import HomeSlats from "./components/HomeSlats.vue";
 import CopyMarkdownButton from "./components/CopyMarkdownButton.vue";
 import AskTab from "./components/AskTab.vue";
+import ScrollProgress from "./components/ScrollProgress.vue";
+import FaqAccordion from "./components/FaqAccordion.vue";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/layout.css";
@@ -21,6 +23,7 @@ const Layout = () => h(DefaultTheme.Layout, null, {
   "sidebar-nav-before": () => h(BranchedMenu),
   "home-hero-before": () => h(HomeSlats),
   "aside-outline-after": () => [h(CopyMarkdownButton), h(CopyMarkdownButton, { mobile: true })],
+  "layout-top": () => [h(ScrollProgress), h(FaqAccordion)],
   "layout-bottom": () => h(AskTab)
 });
 

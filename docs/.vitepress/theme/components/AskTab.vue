@@ -820,6 +820,80 @@ function stopLevelLoop() {
   orbLevel.value = 0;
 }
 
+// Real microphone level for the orb. If the browser refuses the mic, or the
+// recogniser loses the audio device because of it, voice input still works: the
+// recogniser's own sound events drive the level instead.
+let meter = null;
+let meterActive = false;
+let meterRetried = false;
+let voiceCancelled = false;
+let autoSendTimer = 0;
+
+async function startMeter() {
+  if (!navigator.mediaDevices?.getUserMedia) return false;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return false;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const ctx = new Ctx();
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 512;
+    analyser.smoothingTimeConstant = 0.65;
+    ctx.createMediaStreamSource(stream).connect(analyser);
+    const data = new Uint8Array(analyser.fftSize);
+    meter = { ctx, stream, analyser, data, frame: 0 };
+    meterActive = true;
+
+    const tick = () => {
+      if (!meter) return;
+      analyser.getByteTimeDomainData(data);
+      let sum = 0;
+      for (let i = 0; i < data.length; i += 1) {
+        const value = (data[i] - 128) / 128;
+        sum += value * value;
+      }
+      // Speech lands around 0.03–0.25 RMS; map it onto 0..1.
+      const rms = Math.sqrt(sum / data.length);
+      levelTarget = Math.min(1, Math.max(levelTarget * 0.55, rms * 4.5));
+      meter.frame = requestAnimationFrame(tick);
+    };
+    tick();
+    return true;
+  } catch {
+    stopMeter();
+    return false;
+  }
+}
+
+function stopMeter() {
+  if (!meter) return;
+  cancelAnimationFrame(meter.frame);
+  meter.stream.getTracks().forEach((track) => track.stop());
+  meter.ctx.close?.();
+  meter = null;
+  meterActive = false;
+}
+
+function cancelAutoSend() {
+  if (autoSendTimer) clearTimeout(autoSendTimer);
+  autoSendTimer = 0;
+}
+
+/** Sends the transcript once the speaker stops, so voice input needs one tap. */
+function scheduleAutoSend(delay = 1400) {
+  cancelAutoSend();
+  autoSendTimer = setTimeout(() => {
+    autoSendTimer = 0;
+    if (!listening.value || voiceCancelled) return;
+    const question = input.value.trim();
+    if (!question) return;
+    // We are sending: the onend handler must not send the same question again.
+    voiceCancelled = true;
+    stopVoice();
+    ask(question);
+  }, delay);
+}
+
 function SpeechRecognitionAPI() {
   if (typeof window === "undefined") return null;
   return window.SpeechRecognition || window.webkitSpeechRecognition || null;
@@ -847,35 +921,61 @@ function toggleVoice() {
     levelTarget = Math.min(1, Math.max(levelTarget, 0.5) + 0.12);
   };
   recognition.onsoundstart = () => {
-    levelTarget = 0.75;
+    cancelAutoSend();
+    if (!meterActive) levelTarget = 0.75;
   };
   recognition.onsoundend = () => {
-    levelTarget = 0.12;
+    if (!meterActive) levelTarget = 0.12;
+    scheduleAutoSend(1600);
   };
   recognition.onspeechstart = () => {
-    levelTarget = 1;
+    cancelAutoSend();
+    if (!meterActive) levelTarget = 1;
   };
   recognition.onspeechend = () => {
-    levelTarget = 0.25;
+    if (!meterActive) levelTarget = 0.25;
+    scheduleAutoSend(1200);
   };
   recognition.onerror = (event) => {
     statusText.value = VOICE_ERRORS[event.error] || "Voice input stopped.";
+    // The meter took the microphone and the recogniser lost it: drop the meter
+    // and try once more, so a device that cannot share the input still works.
+    if (meterActive && !meterRetried && /audio-capture|not-allowed|aborted/.test(event.error || "")) {
+      meterRetried = true;
+      stopMeter();
+      setTimeout(() => {
+        if (!listening.value) toggleVoice();
+      }, 300);
+    }
   };
   recognition.onend = () => {
     listening.value = false;
     recognition = null;
     stopLevelLoop();
+    stopMeter();
+    cancelAutoSend();
+    if (!voiceCancelled) {
+      const question = input.value.trim();
+      if (question) {
+        ask(question);
+        return;
+      }
+    }
     inputEl.value?.focus?.();
   };
 
   try {
+    voiceCancelled = false;
+    meterRetried = false;
     recognition.start();
     listening.value = true;
     startLevelLoop();
+    startMeter();
     statusText.value = "Listening.";
   } catch {
     recognition = null;
     stopLevelLoop();
+    stopMeter();
     statusText.value = "Voice input could not start.";
   }
 }
@@ -885,6 +985,9 @@ function stopVoice(abort = false) {
   const current = recognition;
   recognition = null;
   listening.value = false;
+  cancelAutoSend();
+  stopLevelLoop();
+  stopMeter();
   if (abort) current.abort();
   else current.stop();
 }
@@ -896,6 +999,7 @@ const voiceStatus = computed(() => {
 
 /** Leaves voice mode and puts the cursor back in the text field. */
 function finishVoice() {
+  voiceCancelled = true;
   stopVoice();
   nextTick(() => {
     inputEl.value?.focus?.();
@@ -904,8 +1008,21 @@ function finishVoice() {
 }
 
 /** Sends whatever was heard so far. */
+/** Removes one message from the transcript (and its rendered HTML). */
+function removeMessage(index) {
+  if (!messages.value[index]) return;
+  messages.value.splice(index, 1);
+  rendered.value = {};
+  renderConversation();
+  if (!messages.value.length) {
+    statusText.value = "";
+    mode.value = "";
+  }
+}
+
 function submitVoice() {
   const question = input.value.trim();
+  voiceCancelled = true;
   stopVoice();
   if (question) ask(question);
 }
@@ -1054,7 +1171,18 @@ refreshSuggestions();
               class="ask-tab__message"
               :class="[`ask-tab__message--${message.role}`, { 'is-error': message.error }]"
             >
-              <p class="ask-tab__role">{{ message.role === "user" ? "You" : "Ask TAB" }}</p>
+              <p class="ask-tab__role">
+                {{ message.role === "user" ? "You" : "Ask TAB" }}
+                <button
+                  type="button"
+                  class="ask-tab__delete"
+                  :aria-label="message.role === 'user' ? 'Delete your question' : 'Delete this answer'"
+                  :title="message.role === 'user' ? 'Delete your question' : 'Delete this answer'"
+                  @click="removeMessage(position)"
+                >
+                  <SolarIcon name="trash" :size="13" />
+                </button>
+              </p>
 
               <template v-if="message.role === 'assistant'">
                 <div class="ask-tab__card">
@@ -1066,7 +1194,12 @@ refreshSuggestions();
                   >
                     <span /><span /><span />
                   </div>
-                  <div v-else class="ask-tab__body" v-html="rendered[position] || ''" />
+                  <div
+                    v-else
+                    class="ask-tab__body"
+                    :class="{ 'is-streaming': streaming && position === messages.length - 1 }"
+                    v-html="rendered[position] || ''"
+                  />
 
                 <section
                   v-if="message.sources && message.sources.length"
