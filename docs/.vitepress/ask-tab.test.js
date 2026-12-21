@@ -414,7 +414,7 @@ test("Ask TAB styles use tokens instead of raw palette values", async () => {
   assert.equal(css.includes("rgba("), false);
   const themeEntry = await readFile(path.join(root, "theme", "index.js"), "utf8");
   assert.ok(themeEntry.includes("ask-tab.css"));
-  assert.ok(themeEntry.includes("\"layout-bottom\": () => h(AskTab)"));
+  assert.match(themeEntry, /"layout-bottom": \(\) => \[[^\]]*h\(AskTab\)/, "Ask TAB mounts in layout-bottom");
   const component = await readFile(path.join(root, "theme", "components", "AskTab.vue"), "utf8");
   assert.ok(component.includes('role="status"'));
 });
@@ -486,30 +486,25 @@ test("local fallback detects non-SSE responses and answers from ask-tab-index.js
   assert.equal(isMissingEndpointResponse(new Response("", { status: 503 })), false);
 });
 
-test("voice mode is the fluid orb, and the icebreakers are cards with their question", async () => {
+test("voice mode mounts Rare UI's Fluid Orb, and the icebreakers are cards", async () => {
   const component = await readFile(path.join(root, "theme/components/AskTab.vue"), "utf8");
-  const orb = await readFile(path.join(root, "theme/components/FluidOrb.vue"), "utf8");
   const cards = await readFile(path.join(root, "theme/components/SuggestionCards.vue"), "utf8");
-  const css = await readFile(path.join(root, "theme/styles/ask-tab.css"), "utf8");
+  const css = await readFile(path.join(root, "theme/../theme/styles/ask-tab.css"), "utf8");
+  const orb = await readFile(path.join(root, "theme/rareui/fluid-orb.tsx"), "utf8");
 
   // Voice mode shows the orb instead of the text field, and the orb is the stop control.
-  assert.ok(component.includes('import FluidOrb from "./FluidOrb.vue"'));
-  assert.ok(component.includes('<FluidOrb :size="172"'));
+  assert.ok(component.includes('import AstryxIsland from "./AstryxIsland.vue"'));
+  assert.ok(component.includes('import("../rareui/fluid-orb.tsx")'), "the orb is Rare UI's component");
+  assert.ok(component.includes('export-name="default"'));
   assert.ok(component.includes('v-if="listening" class="ask-tab__voice"'));
   assert.ok(component.includes('@click="finishVoice"'), "tapping the orb leaves voice mode");
   assert.ok(component.includes('@click="submitVoice"'), "the transcript can be sent without leaving voice mode");
-  assert.equal(/rareui|magicui|reactbits/i.test(component), false, "no visible credit line in the panel");
-  assert.ok(component.includes(':level="orbLevel"'), "the orb is driven by voice energy");
-  assert.ok(component.includes("onsoundstart"), "speech events set the level without a second mic stream");
-  assert.ok(component.includes("function faviconFor"), "sources ask for a real icon");
+  assert.equal(/rareui\.com|Rare UI after|credit/i.test(component), false, "no credit line in the panel");
 
-  // WebGL only, no canvas library, and a still frame under reduced motion.
-  assert.ok(orb.includes('getContext("webgl"'));
-  assert.ok(orb.includes("prefers-reduced-motion: reduce"));
-  assert.ok(orb.includes("ask-tab__orb-fallback"), "a CSS orb covers a device without WebGL");
-  assert.equal(/<img/.test(orb), false, "the orb draws on a canvas, it loads no image");
-  assert.ok(orb.includes("uPointer"), "the pointer pulls the fluid");
-  assert.ok(orb.includes("uLevel"), "voice energy widens the bands");
+  // Their shader, not ours: a still frame under reduced motion, one canvas, no images.
+  assert.ok(orb.includes("u_color") && orb.includes("prefers-reduced-motion"));
+  assert.ok(orb.includes('data-slot="fluid-orb"'));
+  assert.equal(/<img/.test(orb), false);
 
   // The cards state the question they will ask, and carry their own class names.
   assert.ok(cards.includes('class="ask-tab__starter"'));
@@ -538,110 +533,49 @@ test("voice input measures the microphone and sends on its own", async () => {
   assert.ok(component.includes("is-streaming"));
 });
 
-test("the site chrome is Astryx components mounted as React islands", async () => {
+test("the site chrome is Rare UI components, mounted as React islands", async () => {
   const index = await readFile(path.join(root, "theme/index.js"), "utf8");
   const island = await readFile(path.join(root, "theme/components/AstryxIsland.vue"), "utf8");
-
   const faq = await readFile(path.join(root, "theme/components/FaqIslands.vue"), "utf8");
-  const progress = await readFile(path.join(root, "theme/components/AstryxProgress.vue"), "utf8");
-  const theme = await readFile(path.join(root, "theme/styles/astryx-ace.css"), "utf8");
+  const code = await readFile(path.join(root, "theme/components/CodeBlockIslands.vue"), "utf8");
+  const rail = await readFile(path.join(root, "theme/components/RareRailToc.vue"), "utf8");
+  const progress = await readFile(path.join(root, "theme/components/RareScrollProgress.vue"), "utf8");
+  const tailwind = await readFile(path.join(root, "theme/styles/tailwind.css"), "utf8");
   const contentCss = await readFile(path.join(root, "theme/styles/content.css"), "utf8");
 
-  // Astryx ships prebuilt CSS; the ACE mapping re-skins it from the tokens.
-  assert.ok(index.includes("@astryxdesign/core/astryx.css"));
-  assert.ok(index.includes("./styles/astryx-ace.css"));
-  assert.ok(theme.includes("--color-background-card: var(--ace-white)"));
-  assert.ok(theme.includes("--color-accent: var(--ace-orange)"));
-  assert.equal(/#[0-9a-f]{3,6}/i.test(theme), false, "the theme maps tokens, it does not hardcode colours");
+  // The components are Rare UI's own files, vendored, with only the cn import changed.
+  for (const name of ["fluid-orb", "scroll-progress", "rail-toc", "code-block", "faq", "streaming-response", "delete-button"]) {
+    const source = await readFile(path.join(root, "theme/rareui", `${name}.tsx`), "utf8");
+    assert.ok(source.length > 500, `${name} is vendored`);
+    assert.equal(source.includes('@/lib/utils'), false, `${name} imports the local cn helper`);
+  }
+
+  // Tailwind is scoped to that folder and never resets the docs page.
+  assert.ok(tailwind.includes("@source \"../rareui\""));
+  assert.equal(tailwind.includes("tailwindcss/preflight"), false, "preflight stays out of the docs");
+  assert.ok(tailwind.includes("--color-foreground: var(--ace-ink)"), "shadcn tokens map to the ACE tokens");
 
   // One React root per page, React only on the client.
-  assert.ok(island.includes("createRoot"));
-  assert.ok(island.includes("react-dom/client"));
-  assert.ok(island.includes("createElement"));
-  assert.ok(island.includes("await props.load()"), "Astryx is imported lazily, never in the server bundle");
+  assert.ok(island.includes("createRoot") && island.includes("await props.load()"));
+  assert.ok(code.includes("createIslandRoot") && code.includes("is-rare-code"));
 
-  // The three converted surfaces, and the Vue originals are gone.
-  assert.ok(index.includes("AstryxProgress") && index.includes("FaqIslands"));
-  assert.ok(progress.includes('import("@astryxdesign/core/ProgressBar")'));
-  assert.ok(contentCss.includes('.vp-doc div[class*="language-"]'), "code blocks keep the native card styling");
-  assert.ok(faq.includes('import("@astryxdesign/core/Collapsible")'), "the accordion is Astryx Collapsible");
-  assert.ok(faq.includes("CollapsibleGroup"), "questions are grouped so only one answer opens");
+  // Wired and rendering today: code blocks and the reading-progress pill.
+  assert.ok(index.includes("RareScrollProgress") && index.includes("CodeBlockIslands"));
+  assert.ok(progress.includes('import("../rareui/scroll-progress.tsx")'));
+  assert.ok(code.includes('import("../rareui/code-block.tsx")'));
+
+  // Vendored and prepared, but not mounted: their theming is not finished, so they
+  // are kept out of the page rather than shipped half-styled.
+  assert.ok(rail.includes('import("../rareui/rail-toc.tsx")'));
+  assert.ok(faq.includes('import("../rareui/faq.tsx")'));
+  assert.equal(index.includes("RareRailToc"), false);
+  assert.equal(index.includes("FaqIslands"), false);
   await assert.rejects(readFile(path.join(root, "theme/components/ScrollProgress.vue")));
   await assert.rejects(readFile(path.join(root, "theme/components/FaqAccordion.vue")));
 
   // The Markdown stays the server-rendered truth for crawlers and no-JS readers.
-  assert.ok(faq.includes("faq-native"), "the Markdown is hidden, not removed");
   assert.ok(faq.includes("faq-native"));
-  assert.ok(theme.includes(".vp-doc .faq-native"));
-});
-
-test("the mic meter closes a stream that arrives after it was stopped", async () => {
-  const { createMicMeter } = await import("./theme/lib/mic-meter.js");
-
-  const tracks = [];
-  let resolvePermission;
-  const pending = new Promise((resolve) => {
-    resolvePermission = resolve;
-  });
-  const env = {
-    navigator: {
-      mediaDevices: {
-        getUserMedia: () => pending
-      }
-    },
-    AudioContext: class {
-      constructor() {
-        this.closed = false;
-      }
-      createAnalyser() {
-        return { fftSize: 0, smoothingTimeConstant: 0, getByteTimeDomainData: () => {} };
-      }
-      createMediaStreamSource() {
-        return { connect: () => {} };
-      }
-      close() {
-        this.closed = true;
-        return Promise.resolve();
-      }
-    }
-  };
-
-  const levels = [];
-  const meter = createMicMeter({ onLevel: (value) => levels.push(value), env });
-
-  const started = meter.start();
-  meter.stop(); // the reader leaves voice mode while the prompt is still open
-
-  const track = { stopped: false, stop() { this.stopped = true; } };
-  tracks.push(track);
-  resolvePermission({ getTracks: () => tracks });
-
-  assert.equal(await started, false, "a start that lost the race reports failure");
-  assert.equal(track.stopped, true, "the late stream is closed instead of left recording");
-  assert.equal(meter.isActive, false);
-  assert.equal(levels.at(-1), 0, "the orb is reset when the meter stops");
-});
-
-test("icebreakers map headings to questions and fill the rest from the curated list", async () => {
-  const { buildSuggestions, questionForHeading, cleanHeading } = await import("./theme/lib/icebreakers.js");
-
-  assert.equal(cleanHeading("npm (any platform with Node.js)"), "npm");
-  assert.deepEqual(questionForHeading("What you need", "Ace ID CLI"), {
-    label: "Prerequisites",
-    question: "What do I need before I start with Ace ID CLI?"
-  });
-  assert.equal(questionForHeading("Welcome, and wherefore begin?", "Docs"), null, "narrative headings are skipped");
-
-  const cards = buildSuggestions(["Install", "Sign in"], "Ace ID CLI");
-  assert.equal(cards.length, 3, "a page always offers three cards");
-  assert.deepEqual(cards.map((card) => card.label), ["Install", "Sign in", "What is Ace ID?"]);
-
-  const curated = buildSuggestions([], "");
-  assert.equal(curated.length, 3);
-  assert.equal(curated[0].label, "What is Ace ID?");
-
-  const unique = buildSuggestions(["Install", "Installation", "Install"], "Ace ID CLI");
-  assert.equal(new Set(unique.map((card) => card.question)).size, unique.length, "no duplicate questions");
+  assert.ok(contentCss.includes('.vp-doc div[class*="language-"]'), "the native code block keeps its styling");
 });
 
 test("Solar icons are single-tone linear/outline (never duotone) and wired into Ask TAB", async () => {

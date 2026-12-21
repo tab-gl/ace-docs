@@ -1,0 +1,21 @@
+/* Tailwind for the Rare UI components only.
+   Theme + utilities are imported; preflight is deliberately left out so Tailwind
+   does not reset the VitePress page. The shadcn tokens the components use are
+   mapped onto the ACE tokens, so they follow the site's light and dark themes. */
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@source "../rareui";
+
+@theme {
+  --color-background: var(--ace-white);
+  --color-foreground: var(--ace-ink);
+  --color-border: var(--ace-line);
+  --color-muted: var(--ace-milk-deep);
+  --color-muted-foreground: var(--ace-ink-muted);
+  --color-accent: var(--ace-orange);
+  --font-sans: var(--vp-font-family-base);
+  --font-mono: var(--vp-font-family-mono);
+}

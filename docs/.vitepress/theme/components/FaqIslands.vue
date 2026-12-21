@@ -16,8 +16,7 @@ const route = useRoute();
 const FAQ_TITLE = /^(frequently asked questions|faq|questions)$/i;
 
 let island = null;
-let Collapsible = null;
-let CollapsibleGroup = null;
+let Faq = null;
 
 function isFaqHeading(node) {
   return node?.tagName === "H2" && FAQ_TITLE.test(node.textContent.replace(/​/g, "").trim());
@@ -66,32 +65,23 @@ function collect() {
     heading.after(mount);
     doc.dataset.astryxFaq = "true";
 
-    const children = items.map((item, index) => {
+    const faqItems = items.map((item, index) => {
       const body = document.createElement("div");
       body.className = "faq-answer";
       item.answers.forEach((answer) => body.append(answer));
-
-      return createElement(
-        Collapsible,
-        {
-          key: item.id || index,
-          id: item.id || undefined,
-          trigger: item.question,
-          defaultIsOpen: index === 0,
-          value: item.id || `faq-${index}`,
-          chevronPosition: "end"
-        },
-        createElement("div", { dangerouslySetInnerHTML: { __html: body.innerHTML } })
-      );
+      return {
+        id: item.id || `faq-${index}`,
+        question: item.question,
+        answer: createElement("div", { dangerouslySetInnerHTML: { __html: body.innerHTML } })
+      };
     });
 
     entries.push({
       node: mount,
-      element: createElement(
-        CollapsibleGroup,
-        { type: "single", defaultValue: items[0]?.id || "faq-0", hasDividers: true },
-        children
-      )
+      element: createElement(Faq, {
+        items: faqItems,
+        defaultValue: faqItems[0]?.id ?? null
+      })
     });
   });
   return entries;
@@ -99,10 +89,9 @@ function collect() {
 
 async function run() {
   if (typeof document === "undefined") return;
-  if (!Collapsible) {
-    const module = await import("@astryxdesign/core/Collapsible");
-    Collapsible = module.Collapsible;
-    CollapsibleGroup = module.CollapsibleGroup;
+  if (!Faq) {
+    const module = await import("../rareui/faq.tsx");
+    Faq = module.Faq;
   }
   island ??= createIslandRoot();
   const entries = collect();

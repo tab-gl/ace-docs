@@ -2,6 +2,7 @@ import { copyFile, mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitepress";
+import tailwindcss from "@tailwindcss/vite";
 import { BLUESKY_ICON, INSTAGRAM_ICON, EMAIL_ICON } from "./social-icons.js";
 import {
   AERO_DOCK_URL, BLUESKY, DOCS_PATHS, LANGUAGE, SITE, SITE_ICON,
@@ -80,7 +81,9 @@ export default defineConfig({
     server: {
       allowedHosts: true
     },
-    plugins: [serveRawMarkdownPlugin()]
+    plugins: [serveRawMarkdownPlugin(), tailwindcss()],
+    // Rare UI ships .tsx written for the automatic JSX runtime.
+    esbuild: { jsx: "automatic" }
   },
   buildEnd: async (siteConfig) => {
     await emitMarkdownFiles(siteConfig);

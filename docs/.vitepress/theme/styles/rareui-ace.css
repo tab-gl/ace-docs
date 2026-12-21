@@ -1,0 +1,31 @@
+/* --------------------------------------------------------------------------
+   Containment for the Rare UI components (theme/rareui).
+   Their layout comes from Tailwind utilities and their tokens from the @theme
+   mapping in tailwind.css; these rules only place them in the VitePress page.
+   -------------------------------------------------------------------------- */
+
+/* The scroll-progress pill sits above the Ask TAB launcher, not under it. */
+[data-slot="scroll-progress"] {
+  bottom: 96px;
+}
+
+@media (max-width: 768px) {
+  [data-slot="scroll-progress"] {
+    display: none;
+  }
+}
+
+/* Rare UI code blocks replace the VitePress <pre>, which stays in the DOM (hidden)
+   so the code is still readable without JavaScript and for crawlers. */
+.vp-doc div[class*="language-"].is-rare-code > pre,
+.vp-doc div[class*="language-"].is-rare-code::before,
+.vp-doc div[class*="language-"].is-rare-code .lang,
+.vp-doc div[class*="language-"].is-rare-code button.copy {
+  display: none;
+}
+
+.vp-doc div[class*="language-"].is-rare-code {
+  border: 0;
+  background: none;
+  overflow: visible;
+}

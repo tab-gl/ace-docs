@@ -4,8 +4,8 @@ import BranchedMenu from "./components/BranchedMenu.vue";
 import HomeSlats from "./components/HomeSlats.vue";
 import CopyMarkdownButton from "./components/CopyMarkdownButton.vue";
 import AskTab from "./components/AskTab.vue";
-import AstryxProgress from "./components/AstryxProgress.vue";
-import FaqIslands from "./components/FaqIslands.vue";
+import RareScrollProgress from "./components/RareScrollProgress.vue";
+import CodeBlockIslands from "./components/CodeBlockIslands.vue";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/layout.css";
@@ -22,13 +22,15 @@ import "./styles/ask-tab.css";
 import "@astryxdesign/core/reset.css";
 import "@astryxdesign/core/astryx.css";
 import "./styles/astryx-ace.css";
+import "./styles/tailwind.css";
+import "./styles/rareui-ace.css";
 
 const Layout = () => h(DefaultTheme.Layout, null, {
   "sidebar-nav-before": () => h(BranchedMenu),
   "home-hero-before": () => h(HomeSlats),
   "aside-outline-after": () => [h(CopyMarkdownButton), h(CopyMarkdownButton, { mobile: true })],
-  "layout-top": () => [h(AstryxProgress), h(FaqIslands)],
-  "layout-bottom": () => h(AskTab)
+  "layout-top": () => [h(CodeBlockIslands)],
+  "layout-bottom": () => [h(RareScrollProgress), h(AskTab)]
 });
 
 export default { ...DefaultTheme, Layout };

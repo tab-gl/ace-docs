@@ -18,7 +18,7 @@ import { isEventStreamResponse, isMissingEndpointResponse, streamFromIndex } fro
 import { copyText } from "../lib/clipboard.js";
 import { sourceIdentity } from "../lib/sources.js";
 import CopyMarkdownButton from "./CopyMarkdownButton.vue";
-import FluidOrb from "./FluidOrb.vue";
+import AstryxIsland from "./AstryxIsland.vue";
 import SuggestionCards from "./SuggestionCards.vue";
 import SolarIcon from "./SolarIcon.vue";
 
@@ -724,6 +724,12 @@ let voiceBase = "";
 // Voice energy for the orb: the browser fires sound/speech events, so the orb
 // reacts to the room without opening a second microphone stream.
 const orbLevel = ref(0);
+
+// Rare UI's Fluid Orb, mounted through the React island. Its colour comes from the
+// theme token so it follows light and dark.
+const loadOrb = () => import("../rareui/fluid-orb.tsx");
+const orbColor = ref("#e66f20");
+const orbProps = computed(() => ({ size: 172, color: orbColor.value }));
 let levelTarget = 0;
 let levelFrame = 0;
 
@@ -1171,7 +1177,7 @@ refreshSuggestions();
 
             <div v-if="listening" class="ask-tab__voice" role="group" aria-label="Voice input">
               <button type="button" class="ask-tab__voice-trigger" aria-label="Stop voice input" @click="finishVoice">
-                <FluidOrb :size="172" :level="orbLevel" />
+                <AstryxIsland :load="loadOrb" export-name="default" :props="orbProps" />
               </button>
               <p class="ask-tab__voice-status">{{ voiceStatus }}</p>
               <p class="ask-tab__voice-transcript" :class="{ 'is-empty': !input.trim() }">

@@ -94,3 +94,5 @@ Start with the guide for the project in question. Check its source code or live 
 No. Each project has its own level of maturity. Check its guide, releases, and deployment before relying on it for important work.
 
 And that is the tale so far. The work continues.
+
+<small>Some interface pieces on this site — the voice orb and the code blocks — are components from [Rare UI](https://rareui.com).</small>
