@@ -11,7 +11,7 @@ Keystore, JWT verification with RS256/384/512, and coroutine-first APIs.
 
 ```kotlin
 val aceID = AceID(
-    issuer = "https://id.ace-base.cc",
+    issuer = "https://identity.ace-base.cc",
     clientId = "your-public-client-id",
     redirectUri = "com.example.app:/oauth/callback",
 )
@@ -98,7 +98,7 @@ overwriting the session.
 
 ```kotlin
 val aceID = AceID(
-    issuer = "https://id.ace-base.cc",
+    issuer = "https://identity.ace-base.cc",
     clientId = "your-public-client-id",
     redirectUri = "com.example.app:/oauth/callback",
     networkPolicy = AidNetworkPolicy(

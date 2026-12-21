@@ -23,7 +23,12 @@ export const DOCS_PATHS = Object.freeze({
   aceIdSdkErrors: "/projects/ace-id-sdk-errors",
   aceIdSdkMigration: "/projects/ace-id-sdk-migration",
   aceIdSdkExamples: "/projects/ace-id-sdk-examples",
-  aidCli: "/projects/aid-cli"
+  aceIdSdkPython: "/projects/ace-id-sdk-python",
+  aceIdSdkGo: "/projects/ace-id-sdk-go",
+  aceIdSdkRust: "/projects/ace-id-sdk-rust",
+  aceIdSdkIos: "/projects/ace-id-sdk-ios",
+  aidCli: "/projects/aid-cli",
+  aidCliCommands: "/projects/aid-cli-commands"
 });
 export const PROJECTS = Object.freeze([
   {
@@ -48,6 +53,10 @@ export const PROJECTS = Object.freeze([
       { text: "React", link: DOCS_PATHS.aceIdSdkReact },
       { text: "Server / SSR", link: DOCS_PATHS.aceIdSdkServer },
       { text: "Android", link: DOCS_PATHS.aceIdSdkAndroid },
+      { text: "iOS", link: DOCS_PATHS.aceIdSdkIos },
+      { text: "Python", link: DOCS_PATHS.aceIdSdkPython },
+      { text: "Go", link: DOCS_PATHS.aceIdSdkGo },
+      { text: "Rust", link: DOCS_PATHS.aceIdSdkRust },
       { text: "Errors", link: DOCS_PATHS.aceIdSdkErrors },
       { text: "Migration", link: DOCS_PATHS.aceIdSdkMigration },
       { text: "Examples", link: DOCS_PATHS.aceIdSdkExamples }
@@ -55,7 +64,10 @@ export const PROJECTS = Object.freeze([
   },
   {
     name: "Ace ID CLI", url: "https://github.com/tab-gl/aid-cli", overviewPath: DOCS_PATHS.aidCli,
-    items: [{ text: "Overview", link: DOCS_PATHS.aidCli }]
+    items: [
+      { text: "Overview", link: DOCS_PATHS.aidCli },
+      { text: "Command reference", link: DOCS_PATHS.aidCliCommands }
+    ]
   }
 ]);
 export const TYPOGRAPHY_FONT_URL = "https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&display=swap";

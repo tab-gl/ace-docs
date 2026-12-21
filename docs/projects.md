@@ -44,7 +44,7 @@ Typace helps you find fonts and use them in websites and apps through the Typace
 
 ### Add sign-in to your app
 
-The Ace ID SDK gives apps a ready path to sign in with Ace ID. Guides cover JavaScript, TypeScript, React, server-side apps, Android, and iOS.
+The Ace ID SDK gives apps a ready path to sign in with Ace ID. Guides cover JavaScript, TypeScript, React, server-side apps, Android, iOS, Python, Go, and Rust.
 
 - **Guide:** [/projects/ace-id-sdk](/projects/ace-id-sdk)
 - **Source:** [GitHub](https://github.com/tab-gl/aid-sdk)

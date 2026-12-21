@@ -138,12 +138,22 @@ export default defineConfig({
           { text: "React", docFooterText: "Ace ID SDK — React", link: DOCS_PATHS.aceIdSdkReact },
           { text: "Server / SSR", docFooterText: "Ace ID SDK — Server / SSR", link: DOCS_PATHS.aceIdSdkServer },
           { text: "Android", docFooterText: "Ace ID SDK — Android", link: DOCS_PATHS.aceIdSdkAndroid },
+          { text: "iOS", docFooterText: "Ace ID SDK — iOS", link: DOCS_PATHS.aceIdSdkIos },
+          { text: "Python", docFooterText: "Ace ID SDK — Python", link: DOCS_PATHS.aceIdSdkPython },
+          { text: "Go", docFooterText: "Ace ID SDK — Go", link: DOCS_PATHS.aceIdSdkGo },
+          { text: "Rust", docFooterText: "Ace ID SDK — Rust", link: DOCS_PATHS.aceIdSdkRust },
           { text: "Errors", docFooterText: "Ace ID SDK — Errors", link: DOCS_PATHS.aceIdSdkErrors },
           { text: "Migration", docFooterText: "Ace ID SDK — Migration", link: DOCS_PATHS.aceIdSdkMigration },
           { text: "Examples", docFooterText: "Ace ID SDK — Examples", link: DOCS_PATHS.aceIdSdkExamples }
         ]
       },
-      { text: "Ace ID CLI", link: DOCS_PATHS.aidCli }
+      {
+        text: "Ace ID CLI",
+        items: [
+          { text: "Overview", docFooterText: "Ace ID CLI", link: DOCS_PATHS.aidCli },
+          { text: "Command reference", docFooterText: "Ace ID CLI — Command reference", link: DOCS_PATHS.aidCliCommands }
+        ]
+      }
     ],
     search: { provider: "local" },
     outline: { level: [2, 3], label: "On this page" },

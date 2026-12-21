@@ -176,8 +176,22 @@ async function webHitsFor(question, requestedSites) {
 
 export default async function handler(req, res) {
   if (req.method === "GET") {
-    res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300" });
-    res.end(JSON.stringify({ webSources: allowedWebSites() }));
+    // Health check. Besides the web-search choices it reports which provider is
+    // answering, so a deployment that is silently quoting documentation (no
+    // model configured) is visible from `curl https://<host>/api/ask-tab`
+    // instead of only showing up as "pasted docs" in the widget.
+    const provider = createProvider(process.env);
+    res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60" });
+    res.end(
+      JSON.stringify({
+        webSources: allowedWebSites(),
+        disabled: process.env.ASK_TAB_DISABLED === "1",
+        mode: provider.mode,
+        provider: provider.providerName,
+        model: provider.model,
+        reason: provider.reason
+      })
+    );
     return;
   }
   if (req.method === "OPTIONS") {
@@ -242,11 +256,17 @@ export default async function handler(req, res) {
     return;
   }
 
-  const docHits = search(loaded.search, retrievalQuery, { limit: 6, page });
+  // A model needs enough evidence to answer a task, not one section per page;
+  // docs-only mode only quotes the single best passage, so it stays lean.
+  const provider = createProvider(process.env);
+  const docHits = search(loaded.search, retrievalQuery, {
+    limit: provider.mode === "model" ? 8 : 6,
+    perPage: provider.mode === "model" ? 3 : 2,
+    page
+  });
   const web = await webHitsFor(retrievalQuery, body.webSources);
   const hits = [...docHits, ...web.hits];
   const sources = toSources(hits);
-  const provider = createProvider(process.env);
 
   const controller = new AbortController();
   // res "close" fires when the client disconnects. Listening on req instead
@@ -264,7 +284,9 @@ export default async function handler(req, res) {
   send(res, "meta", {
     mode: provider.mode,
     provider: provider.provider,
+    providerName: provider.providerName,
     model: provider.model,
+    reason: provider.reason,
     sources,
     retrieved: hits.length,
     webSearched: web.sites,

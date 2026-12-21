@@ -47,6 +47,7 @@ export function resolveProviderConfig(env = {}) {
   const usable = !reason;
   return {
     provider: usable ? "openai" : "extractive",
+    providerName: providerNameFor(baseUrl),
     model: usable ? model : "docs-only",
     baseUrl,
     apiKey,
@@ -54,6 +55,26 @@ export function resolveProviderConfig(env = {}) {
     maxTokens: Number(env.ASK_TAB_MAX_TOKENS || 2048),
     temperature: Number(env.ASK_TAB_TEMPERATURE || 0.2)
   };
+}
+
+/**
+ * Human-readable name for the configured endpoint, so the widget and the health
+ * check can say which provider is answering (OpenAI, NVIDIA NIM, Groq, ...).
+ */
+function providerNameFor(baseUrl) {
+  let host = "";
+  try {
+    host = new URL(baseUrl).hostname.replace(/^www\./, "");
+  } catch {
+    return "openai-compatible";
+  }
+  if (host === "integrate.api.nvidia.com") return "NVIDIA NIM";
+  if (host === "api.openai.com") return "OpenAI";
+  if (host === "api.groq.com") return "Groq";
+  if (host === "openrouter.ai") return "OpenRouter";
+  if (host === "generativelanguage.googleapis.com") return "Google Gemini";
+  if (/^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(host)) return "local endpoint";
+  return host || "openai-compatible";
 }
 
 async function* parseSse(response, extract) {
@@ -261,8 +282,13 @@ export function createProvider(env = {}) {
   const streamer = STREAMERS[config.provider];
   return {
     provider: config.provider,
+    providerName: config.providerName,
     model: config.model,
     mode: config.provider === "extractive" ? "docs-only" : "model",
+    // Why the assistant fell back to docs-only answers (empty when a model is
+    // configured). The health check and the widget show this instead of
+    // silently quoting documentation.
+    reason: config.reason,
     config,
     stream(options) {
       return streamer(config, options);

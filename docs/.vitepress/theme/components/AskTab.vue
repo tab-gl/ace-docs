@@ -12,7 +12,7 @@ import {
   DialogTrigger
 } from "reka-ui";
 import { createSseParser } from "../lib/sse.js";
-import { answerFromIndex, isEventStreamResponse } from "../lib/local-fallback.js";
+import { isEventStreamResponse, isMissingEndpointResponse, streamFromIndex } from "../lib/local-fallback.js";
 import { copyText } from "../lib/clipboard.js";
 import { sourceIdentity } from "../lib/sources.js";
 import CopyMarkdownButton from "./CopyMarkdownButton.vue";
@@ -286,6 +286,8 @@ const input = ref("");
 const streaming = ref(false);
 const statusText = ref("");
 const mode = ref("");
+const providerName = ref("");
+const modeReason = ref("");
 const pageSuggestions = ref([]);
 const log = ref(null);
 const composerEl = ref(null);
@@ -371,12 +373,13 @@ async function refreshSuggestions() {
 
 /* --------------------------------------------------------------- rendering */
 
-async function renderMessage(index) {
+async function renderMessage(index, text) {
   const entry = messages.value[index];
   if (!entry || entry.role !== "assistant") return;
   rendererPromise ??= import("../lib/markdown.js");
   const { renderMarkdown } = await rendererPromise;
-  rendered.value = { ...rendered.value, [index]: renderMarkdown(entry.content, entry.sources) };
+  const body = text === undefined ? entry.content : text;
+  rendered.value = { ...rendered.value, [index]: renderMarkdown(body, entry.sources) };
 }
 
 async function renderConversation() {
@@ -387,19 +390,71 @@ async function renderConversation() {
 
 // Streaming sends many small deltas; re-parsing on every one would be wasted
 // work, so rendering is throttled and the final pass runs when the stream ends.
-const renderStreaming = useThrottleFn(() => renderMessage(messages.value.length - 1), 80, true);
+const activeIndex = ref(-1);
+const renderStreaming = useThrottleFn(() => {
+  if (activeIndex.value >= 0) renderMessage(activeIndex.value, streamText.value);
+}, 80, true);
 
 /* --------------------------------------------------------------- transport */
 
+// Text of the answer being written. It stays out of the persisted conversation
+// until the stream finishes: the conversation is backed by localStorage, so
+// appending every frame re-serialised the whole transcript several times a
+// second and made long answers stutter. One commit at the end fixes that.
+const streamText = ref("");
+
+function commitStream(replyIndex) {
+  messages.value[replyIndex].content = streamText.value;
+  streamText.value = "";
+  renderMessage(replyIndex);
+}
+
+/** Turns a failed HTTP response from /api/ask-tab into the sentence the reader sees. */
+async function describeHttpFailure(response) {
+  let detail = "";
+  try {
+    const body = await response.clone().json();
+    detail = typeof body?.error === "string" ? body.error : "";
+  } catch {
+    /* not JSON */
+  }
+  if (response.status === 429) return "Ask TAB is rate limited right now. Wait a minute and ask again.";
+  if (response.status === 403) return "Ask TAB refused this request because of its origin check.";
+  if (response.status === 503) return detail || "Ask TAB is switched off or its index is unavailable.";
+  return detail
+    ? `Ask TAB could not answer that: ${detail}.`
+    : `Ask TAB could not answer that right now (HTTP ${response.status}).`;
+}
+
+/** True for a transport failure (offline, DNS, connection reset) rather than an HTTP answer. */
+function isNetworkError(error) {
+  return error?.name === "TypeError" || /fetch|network|load failed/i.test(error?.message || "");
+}
+
+/**
+ * Docs-only answer from the static index, typed out word by word so a static
+ * host still streams instead of dropping a finished paragraph on the reader.
+ */
 async function applyLocalFallback(replyIndex, question) {
   const index = await loadIndex();
-  const fallback = answerFromIndex(index, question, { page: route.path });
-  if (!fallback) return false;
-  messages.value[replyIndex].sources = fallback.sources;
-  messages.value[replyIndex].content = fallback.content;
-  messages.value[replyIndex].error = false;
-  mode.value = fallback.mode;
-  return true;
+  if (!index) return false;
+
+  let received = false;
+  for await (const event of streamFromIndex(index, question, { page: route.path })) {
+    received = true;
+    if (event.type === "meta") {
+      messages.value[replyIndex].sources = event.sources || [];
+      mode.value = event.mode || "docs-only";
+    } else if (event.type === "delta") {
+      streamText.value += event.text;
+      renderStreaming();
+      scrollToBottom();
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    }
+  }
+
+  if (received) commitStream(replyIndex);
+  return received;
 }
 
 async function ask(rawQuestion) {
@@ -420,6 +475,8 @@ async function ask(rawQuestion) {
   messages.value.push({ role: "assistant", content: "", sources: [], error: false });
   const replyIndex = messages.value.length - 1;
   streaming.value = true;
+  activeIndex.value = replyIndex;
+  streamText.value = "";
   statusText.value = "Getting an answer.";
   scrollToBottom();
 
@@ -430,7 +487,7 @@ async function ask(rawQuestion) {
   const flushPending = () => {
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
-    if (pending) messages.value[replyIndex].content += pending;
+    if (pending) streamText.value += pending;
     pending = "";
   };
   // Releases buffered text a few characters per frame, so the answer types out
@@ -441,7 +498,7 @@ async function ask(rawQuestion) {
       frame = 0;
       if (!pending) return;
       const take = Math.max(1, Math.ceil(pending.length / 14));
-      messages.value[replyIndex].content += pending.slice(0, take);
+      streamText.value += pending.slice(0, take);
       pending = pending.slice(take);
       renderStreaming();
       scrollToBottom();
@@ -454,14 +511,16 @@ async function ask(rawQuestion) {
     if (event === "meta") {
       messages.value[replyIndex].sources = payload.sources || [];
       mode.value = payload.mode || "";
+      providerName.value = payload.providerName || "";
+      modeReason.value = payload.reason || "";
     } else if (event === "delta") {
       pending += payload.text || "";
       pump();
     } else if (event === "error") {
       flushPending();
       messages.value[replyIndex].error = true;
-      messages.value[replyIndex].content +=
-        (messages.value[replyIndex].content ? "\n\n" : "") + (payload.message || "Something went wrong.");
+      streamText.value +=
+        (streamText.value ? "\n\n" : "") + (payload.message || "Something went wrong.");
     }
   };
 
@@ -474,17 +533,14 @@ async function ask(rawQuestion) {
     });
 
     if (!isEventStreamResponse(response)) {
-      // Static hosts (such as Render Static Site) return 404 or an empty 200
-      // without text/event-stream for POST /api/ask-tab. Fall back seamlessly
-      // to local BM25 docs-only search over /ask-tab-index.json.
-      if (await applyLocalFallback(replyIndex, question)) {
-        return;
+      // Only a host without the /api/ask-tab function (static hosting) falls back
+      // to the local index. A 403, 429 or 5xx is the function answering, and its
+      // reason has to reach the reader instead of being replaced by quotes.
+      if (isMissingEndpointResponse(response)) {
+        if (await applyLocalFallback(replyIndex, question)) return;
+        throw new Error("Ask TAB is not enabled on this deployment yet.");
       }
-      throw new Error(
-        response.status === 404 || response.status === 503
-          ? "Ask TAB is not enabled on this deployment yet."
-          : "Ask TAB could not answer that right now."
-      );
+      throw new Error(await describeHttpFailure(response));
     }
 
     const reader = response.body.getReader();
@@ -500,25 +556,36 @@ async function ask(rawQuestion) {
     // A stream can end without the blank line that closes the last event.
     parser.push(decoder.decode());
     parser.flush();
+    flushPending();
 
-    if (!messages.value[replyIndex].content && !pending) {
+    if (!streamText.value.trim()) {
       if (!(await applyLocalFallback(replyIndex, question))) {
         messages.value[replyIndex].error = true;
-        messages.value[replyIndex].content = "No answer came back. Try asking again.";
+        streamText.value = "No answer came back. Try asking again.";
       }
     }
   } catch (error) {
     flushPending();
     if (error.name === "AbortError") {
-      if (!messages.value[replyIndex].content) messages.value[replyIndex].content = "Stopped.";
-    } else if (!(await applyLocalFallback(replyIndex, question))) {
+      if (!streamText.value) streamText.value = "Stopped.";
+    } else if (isNetworkError(error) && (await applyLocalFallback(replyIndex, question))) {
+      // Offline or DNS failure: the static index can still answer.
+    } else {
       messages.value[replyIndex].error = true;
-      messages.value[replyIndex].content = error.message;
+      streamText.value += (streamText.value ? "\n\n" : "") + error.message;
     }
   } finally {
     flushPending();
     streaming.value = false;
     controller = null;
+    activeIndex.value = -1;
+    // Only text still buffered here is uncommitted. A stream that already
+    // committed its answer (the docs-only path) left streamText empty, so
+    // assigning it unconditionally would wipe the finished answer.
+    if (streamText.value && messages.value[replyIndex].content !== streamText.value) {
+      messages.value[replyIndex].content = streamText.value;
+    }
+    streamText.value = "";
     await renderMessage(replyIndex);
     const sources = messages.value[replyIndex].sources.length;
     statusText.value = messages.value[replyIndex].error
@@ -811,7 +878,7 @@ refreshSuggestions();
               <div>
                 <DialogTitle class="ask-tab__title">Ask TAB</DialogTitle>
                 <DialogDescription class="visually-hidden">
-                  {{ mode === "docs-only" ? "Documentation excerpt mode; AI synthesis is unavailable" : "Grounded in ACE-DOCS" }}
+                  {{ mode === "docs-only" ? `Documentation excerpt mode${modeReason ? ` — ${modeReason}` : ""}` : `Grounded in ACE-DOCS${providerName ? ` · ${providerName}` : ""}` }}
                 </DialogDescription>
               </div>
             </div>
@@ -858,7 +925,7 @@ refreshSuggestions();
               <template v-if="message.role === 'assistant'">
                 <div class="ask-tab__card">
                   <div
-                    v-if="streaming && position === messages.length - 1 && !message.content"
+                    v-if="streaming && position === messages.length - 1 && !message.content && !streamText"
                     class="ask-tab__typing"
                     role="img"
                     aria-label="Writing an answer"

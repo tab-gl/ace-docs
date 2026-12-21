@@ -1,0 +1,85 @@
+---
+title: "Ace ID SDK for Rust"
+description: "Sign users in with Ace ID from async Rust using the ace-id crate (rustls, Tokio) and OpenID Connect Authorization Code with PKCE."
+---
+
+# Ace ID SDK for Rust
+
+The Rust SDK is the `ace-id` crate. It is async, built on `rustls` and Tokio, needs Rust
+1.75 or newer, and authenticates users with Ace ID through OpenID Connect Authorization
+Code with PKCE (`S256`).
+
+- **Crate:** `ace-id`
+- **Source:** [`rust/`](https://github.com/tab-gl/aid-sdk/tree/main/rust) in `tab-gl/aid-sdk`
+- **Version:** `0.2.6`
+- **Identity provider:** [identity.ace-base.cc](https://identity.ace-base.cc)
+
+## Install
+
+```toml
+[dependencies]
+ace-id = "0.2.6"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+```
+
+## Public client
+
+Use a public client for a CLI, a desktop app, or a backend that opens a browser.
+
+```rust
+use ace_id::{AidAuthorizationOptions, AidClient, AidConfig, FileStorage};
+use std::sync::Arc;
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut config = AidConfig::new(
+        "https://identity.ace-base.cc",
+        "your-public-client-id",
+        "http://127.0.0.1:8080/callback",
+    );
+    config.storage = Some(Arc::new(FileStorage::new("./ace-id-session.json")));
+
+    let client = AidClient::new(config)?;
+    let request = client
+        .create_authorization_request(Some(&AidAuthorizationOptions {
+            return_to: Some("/dashboard".to_string()),
+            max_age: Some(300),
+            ..Default::default()
+        }))
+        .await?;
+    println!("Open in browser: {}", request.authorization_url);
+    Ok(())
+}
+```
+
+## Confidential server client
+
+```rust
+use ace_id::{seal_payload, AidServerClient, AidServerConfig};
+use std::time::Duration;
+
+let server = AidServerClient::new(AidServerConfig::new(
+    "https://identity.ace-base.cc",
+    "your-confidential-client-id",
+    "your-client-secret",
+))?;
+
+let tokens = server.exchange_code(code, redirect_uri, Some(verifier)).await?;
+let user = server
+    .verify_id_token(tokens.id_token.as_deref().unwrap(), Some(expected_nonce), true, 60, None)
+    .await?;
+let cookie = seal_payload(session_secret, &user, Duration::from_secs(86400))?;
+```
+
+## Security
+
+- PKCE `S256` only, with `OsRng` for verifier generation, strict callback validation, and constant-time `state` and `nonce` comparison.
+- Asymmetric-only JWKS and ID-token verification (`RS256/384/512`, `PS256/384/512`, `ES256/384`, `EdDSA`); `HS*` and `none` are rejected.
+- Single-flight async refresh and UserInfo fetching through `tokio::sync::watch`, with logout-epoch protection.
+- AES-256-GCM sealed server payloads, `0600` atomic `FileStorage`, redacted structured logs.
+
+## Related resources
+
+- [Ace ID SDK overview](/projects/ace-id-sdk)
+- [Errors and troubleshooting](/projects/ace-id-sdk-errors)
+- [Python](/projects/ace-id-sdk-python), [Go](/projects/ace-id-sdk-go), [iOS](/projects/ace-id-sdk-ios)

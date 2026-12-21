@@ -54,6 +54,7 @@ Examples:
 | --- | --- | --- |
 | OpenAI | `https://api.openai.com/v1` | `gpt-4o-mini` |
 | Groq | `https://api.groq.com/openai/v1` | `llama-3.3-70b-versatile` |
+| NVIDIA NIM | `https://integrate.api.nvidia.com/v1` | the model name from the NIM catalogue, for example `meta/llama-3.3-70b-instruct` |
 | OpenRouter | `https://openrouter.ai/api/v1` | any `:free` model |
 | Google Gemini (OpenAI-compatible endpoint) | `https://generativelanguage.googleapis.com/v1beta/openai` | `gemini-2.0-flash` |
 | Ollama (local, no key) | `http://localhost:11434/v1` | `llama3.2` |
@@ -63,10 +64,23 @@ Anything that speaks the Chat Completions streaming format works, including
 self-hosted vLLM or LM Studio.
 
 **Docs-only mode.** With no usable model configuration, the assistant cannot
-synthesize a natural-language answer. It now shows only the single closest
-matching documentation passage and links the retrieved sources, rather than
-repeating several full sections. The panel's accessible description identifies
-this as excerpt mode. Configure a model to enable generated explanations.
+synthesize a natural-language answer. It then answers with the single closest
+matching documentation passage, cited, plus links to the other pages that came
+back, rather than repeating several full sections. The panel's accessible
+description identifies this as excerpt mode and names the reason
+(`OPENAI_MODEL is not set`, `OPENAI_API_KEY is not set`).
+
+`GET /api/ask-tab` reports the same thing as JSON — `mode`, `provider`, `model`
+and `reason` — so a deployment that is quoting documentation instead of
+answering can be diagnosed with one request instead of by reading the widget.
+
+```bash
+curl -s https://docs.ace-base.cc/api/ask-tab
+# {"webSources":[],"disabled":false,"mode":"model",
+#  "provider":"NVIDIA NIM","model":"meta/llama-3.3-70b-instruct","reason":""}
+```
+
+Configure a model to enable generated explanations.
 
 ### Environment variables
 
@@ -143,16 +157,37 @@ local docs-only answers.
 
 ## Answer behavior
 
-When a model is configured, Ask TAB should answer the user's task rather than
-paraphrase a search result: it combines relevant sections, explains the steps
-or trade-offs in its own words, preserves exact commands and identifiers, and
-cites each supported claim. It must say when the docs do not specify something
-instead of filling gaps with guesses.
+When a model is configured, Ask TAB answers the user's task rather than
+paraphrasing a search result: it combines the retrieved sections, explains the
+steps or trade-offs in its own words, keeps exact commands and identifiers, and
+cites each supported claim inline (`[1]`, `[1][2]`). It never ends with a
+"Sources" or "References" list — the panel lists every source with its link —
+and it says what the docs do not specify instead of filling the gap with
+general knowledge.
+
+Retrieval is sized for synthesis: a model answer gets up to 8 sections with up
+to 3 from the same page, so one task (install, configure, then sign in) arrives
+whole. Docs-only mode keeps the leaner 6-section, 2-per-page shape because it
+quotes a single passage.
 
 Short follow-up questions such as "What about Windows?" include the previous
 user question in the retrieval query so BM25 can resolve the missing topic.
 Standalone questions are searched independently. The actual question remains
 the model's current task; prior conversation is context, not an instruction.
+
+### When the answer cannot stream
+
+The client keeps the text being written outside the persisted conversation and
+commits it once when the stream ends, so a long answer no longer re-serialises
+the transcript on every frame. Three cases end a stream:
+
+- **The host has no function** (404, 405, 501, or a 200 without
+  `text/event-stream`): the widget answers from the static index and types the
+  passage out, so a static deployment still streams.
+- **The function refused** (403 origin, 429 rate limit, 5xx): the real reason
+  is shown. It is not replaced by documentation quotes — that masked the cause
+  and made every failure look like "pasted docs".
+- **The network failed**: the static index answers instead.
 
 ## Security and cost control
 
@@ -219,6 +254,7 @@ flooded token by token.
 | `docs/.vitepress/theme/styles/ask-tab.css` | Styles, token-based for light and dark |
 | `docs/.vitepress/theme/lib/markdown.js` | markdown-it renderer with citation and link rules |
 | `docs/.vitepress/theme/lib/sse.js` | SSE frame parser |
+| `docs/.vitepress/theme/lib/local-fallback.js` | Static-host answers: composed passage, word-by-word stream, missing-endpoint test |
 | `docs/.vitepress/ask-tab.test.js` | Unit tests for the pipeline |
 | `docs/public/ask-tab.png` | Logo used by the launcher and the panel header |
 
@@ -260,14 +296,17 @@ enabled on this deployment instead of failing silently.
 
 ## Known follow-ups
 
-Two documentation inconsistencies are visible from the index and are worth
-fixing in the content (the assistant is instructed to surface conflicts rather
-than choose a side):
+Resolved in the last content pass, and worth keeping in check:
 
-- the Ace ID SDK pages use both `identity.ace-base.cc` and `id.ace-base.cc` as
-  the issuer URL;
-- `about.md` and `typace.md` link to repositories under a different GitHub owner
-  than the `tab-gl` organisation used elsewhere.
+- every Ace ID SDK page now uses `identity.ace-base.cc` as the issuer URL;
+  `id.ace-base.cc` was a stale example on the React and Android pages;
+- the Ace ID CLI page no longer claims a Linux Homebrew formula (the tap is
+  macOS only and currently publishes v2.0.0) or an ARMv7 Linux binary (the
+  release workflow builds x86_64 and ARM64 only);
+- the language SDKs the repository documents (Python, Go, Rust, iOS) now have
+  pages, and the CLI has a command reference;
+- `about.md` and `typace.md` link to `aceyash-dev/Typace`, which is where that
+  repository actually lives; every other project links to `tab-gl`.
 
 ## Cost and performance notes
 

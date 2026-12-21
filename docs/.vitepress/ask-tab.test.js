@@ -23,7 +23,7 @@ import {
 } from "../../api/_lib/rate-limit.js";
 import { createSseParser } from "./theme/lib/sse.js";
 import { renderMarkdown } from "./theme/lib/markdown.js";
-import { answerFromIndex, isEventStreamResponse } from "./theme/lib/local-fallback.js";
+import { answerFromIndex, isEventStreamResponse, isMissingEndpointResponse, streamFromIndex } from "./theme/lib/local-fallback.js";
 import { renderExtractive } from "../../api/_lib/answer.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -431,7 +431,7 @@ test("the dialog, focus handling and markdown come from libraries, not hand-roll
   assert.ok(component.includes("useLocalStorage"));
 });
 
-test("local fallback detects non-SSE responses and answers from ask-tab-index.json", () => {
+test("local fallback detects non-SSE responses and answers from ask-tab-index.json", async () => {
   const emptyStatic200 = new Response("", { status: 200, headers: { "content-length": "0" } });
   assert.equal(isEventStreamResponse(emptyStatic200), false);
   const html404 = new Response("<html>404</html>", { status: 404, headers: { "content-type": "text/html" } });
@@ -449,7 +449,27 @@ test("local fallback detects non-SSE responses and answers from ask-tab-index.js
   assert.ok(result);
   assert.equal(result.mode, "docs-only");
   assert.ok(result.sources.length > 0);
-  assert.ok(result.content.includes("[1]"));
+  // The answer cites the source it actually quoted, and no longer appends a
+  // "Sources: [1] [2] ..." tail that repeated every retrieved page.
+  assert.match(result.content, /\[\d\]\s*$/m);
+  assert.equal(/^Sources:/m.test(result.content), false);
+
+  const streamed = [];
+  for await (const event of streamFromIndex(index, "How do I install the Ace ID CLI?")) streamed.push(event);
+  assert.equal(streamed[0].type, "meta");
+  assert.ok(streamed.slice(1).every((event) => event.type === "delta" && event.text.length > 0));
+  assert.equal(
+    streamed.slice(1).map((event) => event.text).join(""),
+    answerFromIndex(index, "How do I install the Ace ID CLI?").content
+  );
+
+  // A refused request (origin, rate limit, disabled) is not a missing endpoint:
+  // it must surface as an error instead of silently quoting the docs.
+  assert.equal(isMissingEndpointResponse(new Response("", { status: 404 })), true);
+  assert.equal(isMissingEndpointResponse(new Response("", { status: 501 })), true);
+  assert.equal(isMissingEndpointResponse(new Response("", { status: 429 })), false);
+  assert.equal(isMissingEndpointResponse(new Response("", { status: 403 })), false);
+  assert.equal(isMissingEndpointResponse(new Response("", { status: 503 })), false);
 });
 
 test("Solar icons are single-tone linear/outline (never duotone) and wired into Ask TAB", async () => {
