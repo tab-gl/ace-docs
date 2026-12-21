@@ -18,8 +18,12 @@
     "vitepress": "1.6.4"
   },
   "dependencies": {
+    "@astryxdesign/core": "^0.7.31",
     "@modelcontextprotocol/sdk": "1.32.2",
+    "@stylexjs/stylex": "^0.19.2",
     "minisearch": "7.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "zod": "4.6.7"
   }
 }

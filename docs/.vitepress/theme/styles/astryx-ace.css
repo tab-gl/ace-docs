@@ -1,0 +1,89 @@
+/* --------------------------------------------------------------------------
+   Astryx, themed with the ACE tokens.
+
+   Astryx ships prebuilt CSS (imported once in theme/index.js) and takes its look
+   from CSS custom properties, so the design system can be re-skinned without
+   forking it: the mapping below is the whole theme. Values come from tokens.css,
+   so light and dark follow the site.
+
+   Everything is scoped to :root and wins only because it is unlayered — Astryx's
+   own defaults live in @layer astryx-base.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Surfaces */
+  --color-background-body: var(--ace-milk);
+  --color-background-card: var(--ace-white);
+  --color-background-surface: var(--ace-white);
+  --color-background-muted: var(--ace-milk-deep);
+  --color-background-popover: var(--ace-white);
+
+  /* Text */
+  --color-text-primary: var(--ace-ink);
+  --color-text-secondary: var(--ace-ink-soft);
+  --color-text-accent: var(--ace-link);
+
+  /* Lines */
+  --color-border: var(--ace-line);
+  --color-border-control: var(--ace-line);
+  --color-border-emphasized: var(--ace-ink-muted);
+
+  /* Brand */
+  --color-accent: var(--ace-orange);
+  --color-accent-muted: var(--ace-orange-soft);
+  --color-on-accent: var(--ace-white-pure);
+  --color-icon-primary: var(--ace-ink);
+  --color-icon-secondary: var(--ace-ink-soft);
+  --color-icon-accent: var(--ace-orange);
+
+  /* Shape and type */
+  --radius-element: 10px;
+  --radius-inner: 8px;
+  --radius-container: 14px;
+  --font-family-body: var(--vp-font-family-base);
+  --font-family-code: var(--vp-font-family-mono);
+}
+
+/* The island host is a plain box: it must not add layout of its own. */
+.astryx-island {
+  display: contents;
+}
+
+/* Progress rail: pinned to the top of the page, no layout contribution. */
+.astryx-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.astryx-progress [role="progressbar"] {
+  border-radius: 0;
+  height: 2px;
+}
+
+/* FAQ: the Markdown section is replaced by the Astryx accordion once mounted. */
+.vp-doc .faq-native {
+  display: none;
+}
+
+/* The accordion needs air between questions once it is out of the Markdown flow. */
+.faq-astryx [data-astryx-collapsible] + [data-astryx-collapsible] {
+  margin-block-start: 4px;
+}
+
+.faq-astryx .faq-answer > :first-child {
+  margin-block-start: 0;
+}
+
+.faq-astryx .faq-answer > :last-child {
+  margin-block-end: 0;
+}
+
+/* Astryx's collapsible trigger inherits a tight line box inside .vp-doc; give the
+   questions the same breathing room the rest of the page has. */
+.faq-astryx button {
+  min-height: 44px;
+  padding-block: 10px;
+  line-height: 1.4;
+}

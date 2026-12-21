@@ -142,6 +142,44 @@ ASK_TAB_SEARCH_SITES=docs.ace-base.cc,typace.ace-base.cc,identity.ace-base.cc
 Static deployments without `/api/ask-tab` show no web choices and use the
 local docs-only answers.
 
+## Astryx islands
+
+The site chrome is Meta's **Astryx** design system (`@astryxdesign/core`, React 19 +
+StyleX), mounted inside this Vue theme through one seam:
+
+- `AstryxIsland.vue` renders a React root into a Vue element. The component is a
+  dynamic import, so Astryx never enters the server bundle; `props` is watched, so
+  Vue state (the progress value) drives the React component.
+- `lib/react-islands.js` mounts one root per page and portals each Astryx surface
+  into the place the Vue page already renders, instead of a root per code block or
+  per question.
+- `styles/astryx-ace.css` is the whole theme: Astryx's `--color-*`, `--radius-*` and
+  `--font-*` variables are mapped onto the ACE tokens, so it follows light and dark
+  without forking a component.
+
+Astryx was chosen over MagicUI, ReactBits, AnimateUI and RareUI because those ship
+Tailwind-based React components and this site has no Tailwind; Astryx ships
+prebuilt CSS and themes by CSS variables, which is what a token-driven VitePress
+theme can absorb.
+
+Converted: **reading progress** (Astryx `ProgressBar`, replacing the hand-written
+rail) and the **FAQ accordion** (Astryx `CollapsibleGroup`, replacing the hand-rolled
+DOM accordion; the Markdown is moved into a hidden block, so structured data, anchors
+and the no-JS page survive).
+
+Not converted, and why:
+
+- **Code blocks** — Astryx's `CodeBlock` positions its header over the top of the
+  `<pre>`, which inside `.vp-doc` covers the first line. Tried `container="card"` and
+  `"section"`, with and without Astryx's reset; the block stayed clipped, so the
+  native VitePress block keeps the card styling in `content.css`.
+- **Rail table of contents** — Astryx has no scrollspy; a `List` would mean
+  re-implementing VitePress's heading tracking for a worse result, so the aside keeps
+  its CSS rail over VitePress's own outline.
+- **Ask TAB panel** — the answer re-renders on every streamed frame; putting that
+  through a React root would re-render the panel dozens of times a second. It stays
+  Vue, with its own motion work (fluid orb, spotlight, caret).
+
 ## Site chrome
 
 Four small components sit outside the panel, all of them over tokens and all

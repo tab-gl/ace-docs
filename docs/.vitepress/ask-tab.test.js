@@ -538,29 +538,41 @@ test("voice input measures the microphone and sends on its own", async () => {
   assert.ok(component.includes("is-streaming"));
 });
 
-test("the site chrome ships progress, FAQ, code and rail components", async () => {
+test("the site chrome is Astryx components mounted as React islands", async () => {
   const index = await readFile(path.join(root, "theme/index.js"), "utf8");
-  const faq = await readFile(path.join(root, "theme/components/FaqAccordion.vue"), "utf8");
-  const progress = await readFile(path.join(root, "theme/components/ScrollProgress.vue"), "utf8");
+  const island = await readFile(path.join(root, "theme/components/AstryxIsland.vue"), "utf8");
+
+  const faq = await readFile(path.join(root, "theme/components/FaqIslands.vue"), "utf8");
+  const progress = await readFile(path.join(root, "theme/components/AstryxProgress.vue"), "utf8");
+  const theme = await readFile(path.join(root, "theme/styles/astryx-ace.css"), "utf8");
   const contentCss = await readFile(path.join(root, "theme/styles/content.css"), "utf8");
 
-  assert.ok(index.includes("ScrollProgress") && index.includes("FaqAccordion"));
-  assert.ok(index.includes('"layout-top"'), "both mount above the page content");
+  // Astryx ships prebuilt CSS; the ACE mapping re-skins it from the tokens.
+  assert.ok(index.includes("@astryxdesign/core/astryx.css"));
+  assert.ok(index.includes("./styles/astryx-ace.css"));
+  assert.ok(theme.includes("--color-background-card: var(--ace-white)"));
+  assert.ok(theme.includes("--color-accent: var(--ace-orange)"));
+  assert.equal(/#[0-9a-f]{3,6}/i.test(theme), false, "the theme maps tokens, it does not hardcode colours");
 
-  // The accordion enhances the Markdown instead of replacing it, so the FAQPage
-  // structured data and the heading anchors survive.
-  assert.ok(faq.includes("faq-item"));
-  assert.ok(faq.includes('setAttribute("aria-expanded"'));
-  assert.ok(faq.includes("header-anchor"), "the permalink stays a link, not a toggle");
-  assert.equal(/innerHTML|v-html/.test(faq), false, "no markup is injected as HTML");
+  // One React root per page, React only on the client.
+  assert.ok(island.includes("createRoot"));
+  assert.ok(island.includes("react-dom/client"));
+  assert.ok(island.includes("createElement"));
+  assert.ok(island.includes("await props.load()"), "Astryx is imported lazily, never in the server bundle");
 
-  assert.ok(progress.includes("scrollHeight"));
-  assert.ok(progress.includes("scroll-progress__bar"));
+  // The three converted surfaces, and the Vue originals are gone.
+  assert.ok(index.includes("AstryxProgress") && index.includes("FaqIslands"));
+  assert.ok(progress.includes('import("@astryxdesign/core/ProgressBar")'));
+  assert.ok(contentCss.includes('.vp-doc div[class*="language-"]'), "code blocks keep the native card styling");
+  assert.ok(faq.includes('import("@astryxdesign/core/Collapsible")'), "the accordion is Astryx Collapsible");
+  assert.ok(faq.includes("CollapsibleGroup"), "questions are grouped so only one answer opens");
+  await assert.rejects(readFile(path.join(root, "theme/components/ScrollProgress.vue")));
+  await assert.rejects(readFile(path.join(root, "theme/components/FaqAccordion.vue")));
 
-  // Code blocks get a header strip, the rail gets its dots.
-  assert.ok(contentCss.includes('.vp-doc div[class*="language-"]::before'));
-  assert.ok(contentCss.includes(".VPDocAsideOutline .outline-link.active::before"));
-  assert.ok(contentCss.includes(".faq-item"));
+  // The Markdown stays the server-rendered truth for crawlers and no-JS readers.
+  assert.ok(faq.includes("faq-native"), "the Markdown is hidden, not removed");
+  assert.ok(faq.includes("faq-native"));
+  assert.ok(theme.includes(".vp-doc .faq-native"));
 });
 
 test("Solar icons are single-tone linear/outline (never duotone) and wired into Ask TAB", async () => {

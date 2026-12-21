@@ -142,7 +142,8 @@
 
 /* --------------------------------------------------------------------------
    Code blocks: a card with a header strip, the language on the left and the
-   copy control on the right, instead of a floating label over the code.
+   copy control on the right. (Astryx's CodeBlock was tried here and its header
+   overlays the first line inside .vp-doc, so the native block keeps its own.)
    -------------------------------------------------------------------------- */
 .vp-doc div[class*="language-"] {
   position: relative;
@@ -179,99 +180,12 @@
   border: 1px solid var(--ace-line);
   border-radius: 7px;
   background-color: var(--ace-white);
-  transition: border-color var(--ace-transition), background-color var(--ace-transition);
-}
-
-.vp-doc div[class*="language-"] button.copy:hover {
-  border-color: var(--ace-orange);
-  background-color: var(--ace-milk);
 }
 
 .vp-doc div[class*="language-"] pre {
   margin: 0;
   padding: 14px 16px;
   border-radius: 0;
-}
-
-/* --------------------------------------------------------------------------
-   FAQ accordion (FaqAccordion.vue groups the Markdown; these are its styles).
-   -------------------------------------------------------------------------- */
-.faq-item {
-  margin: 10px 0;
-  border: 1px solid var(--ace-line);
-  border-radius: 14px;
-  background: var(--ace-white);
-  overflow: hidden;
-  transition: border-color var(--ace-transition), box-shadow var(--ace-transition);
-}
-
-.faq-item:hover {
-  border-color: var(--ace-orange);
-}
-
-.faq-item.is-open {
-  box-shadow: var(--ace-shadow-subtle);
-}
-
-.vp-doc .faq-question {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 0;
-  padding: 14px 16px;
-  border: 0;
-  color: var(--ace-ink);
-  font-family: var(--vp-font-family-base);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: 0;
-  cursor: pointer;
-}
-
-.vp-doc .faq-question::after {
-  flex: none;
-  color: var(--ace-link);
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 1;
-  content: "+";
-  transition: transform var(--ace-transition);
-}
-
-.vp-doc .faq-item.is-open .faq-question::after {
-  content: "−";
-}
-
-.faq-body {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 240ms ease;
-}
-
-.faq-item.is-open .faq-body {
-  grid-template-rows: 1fr;
-}
-
-.faq-inner {
-  overflow: hidden;
-}
-
-.faq-inner > :first-child {
-  margin-block-start: 0;
-}
-
-.faq-inner > :last-child {
-  margin-block-end: 0;
-}
-
-.faq-inner > * {
-  margin-inline: 16px;
-}
-
-.faq-inner > :last-child {
-  padding-block-end: 14px;
 }
 
 /* --------------------------------------------------------------------------
