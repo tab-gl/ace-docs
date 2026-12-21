@@ -33,22 +33,3 @@ export function createIslandRoot() {
     }
   };
 }
-
-/** Small helper for the SVG icons Astryx expects as React nodes. */
-export function svgIcon(paths, { size = 16, strokeWidth = 1.75 } = {}) {
-  return createElement(
-    "svg",
-    {
-      viewBox: "0 0 24 24",
-      width: size,
-      height: size,
-      fill: "none",
-      stroke: "currentColor",
-      strokeWidth,
-      strokeLinecap: "round",
-      strokeLinejoin: "round",
-      "aria-hidden": "true"
-    },
-    paths.map((d, index) => createElement("path", { key: index, d }))
-  );
-}

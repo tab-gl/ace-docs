@@ -12,6 +12,8 @@ import {
   DialogTrigger
 } from "reka-ui";
 import { createSseParser } from "../lib/sse.js";
+import { createMicMeter } from "../lib/mic-meter.js";
+import { buildSuggestions } from "../lib/icebreakers.js";
 import { isEventStreamResponse, isMissingEndpointResponse, streamFromIndex } from "../lib/local-fallback.js";
 import { copyText } from "../lib/clipboard.js";
 import { sourceIdentity } from "../lib/sources.js";
@@ -21,23 +23,6 @@ import SuggestionCards from "./SuggestionCards.vue";
 import SolarIcon from "./SolarIcon.vue";
 
 const route = useRoute();
-
-// Icebreakers are questions, not topics: each one is something the docs can
-// actually answer, so the first tap produces a real reply instead of a tour.
-const FALLBACK_SUGGESTIONS = [
-  {
-    label: "What is Ace ID?",
-    question: "What is Ace ID, and what can I do with it?"
-  },
-  {
-    label: "Add sign-in to my app",
-    question: "How do I add Ace ID sign-in to my app?"
-  },
-  {
-    label: "Install the CLI",
-    question: "How do I install the Ace ID CLI and sign in?"
-  }
-];
 
 const VOICE_ERRORS = {
   "not-allowed": "Microphone access was refused.",
@@ -333,9 +318,7 @@ const rendered = ref({});
 
 const hasConversation = computed(() => messages.value.length > 0);
 
-const suggestions = computed(() =>
-  pageSuggestions.value.length ? pageSuggestions.value : FALLBACK_SUGGESTIONS
-);
+const suggestions = computed(() => pageSuggestions.value);
 
 const emptyIntro = computed(() =>
   pageTitle.value
@@ -363,46 +346,6 @@ async function loadIndex() {
  * label for the card. "npm (any platform with Node.js)" becomes "How do I
  * install the Ace ID CLI?" rather than "Explain npm (any platform...)".
  */
-const HEADING_TEMPLATES = [
-  [/^(install|installation|installing|add the package|adding the package)\b/i, (t) => ({ label: "Install", question: `How do I install ${t}?` })],
-  [/^(quick ?start|getting started|first steps)\b/i, (t) => ({ label: "Quick start", question: `What is the quickest way to get started with ${t}?` })],
-  [/^(what you need|prerequisites?|requirements?)\b/i, (t) => ({ label: "Prerequisites", question: `What do I need before I start with ${t}?` })],
-  [/^(sign ?in|signing in|log ?in|authentication)\b/i, (t) => ({ label: "Sign in", question: `How do I sign in with ${t}?` })],
-  [/^(commands?|command reference|cli reference)\b/i, (t) => ({ label: "Commands", question: `Which commands does ${t} provide, and what do they do?` })],
-  [/^(troubleshoot|errors?|known issues|common mistakes)\b/i, (t) => ({ label: "Fix an error", question: `What errors does ${t} raise, and how do I fix them?` })],
-  [/^(config|configuration|settings|profiles?)\b/i, (t) => ({ label: "Configure", question: `How do I configure ${t}?` })],
-  [/^(security|security notes|threat model)\b/i, (t) => ({ label: "Security", question: `What security guarantees does ${t} make?` })],
-  [/^(migrat|upgrading|upgrade)\b/i, (t) => ({ label: "Upgrade", question: `How do I upgrade to ${t}?` })],
-  [/^(api|endpoints?|requests?)\b/i, (t) => ({ label: "API", question: `Which API endpoints does ${t} expose?` })],
-  [/^(deploy|deployment|hosting)\b/i, (t) => ({ label: "Deploy", question: `How do I deploy ${t}?` })],
-  [/^(examples?|usage)\b/i, (t) => ({ label: "Examples", question: `Show me a working example of ${t}.` })]
-];
-
-function cleanHeading(heading = "") {
-  return String(heading)
-    .replace(/`/g, "")
-    .replace(/\([^)]*\)/g, "")
-    .replace(/\s+/g, " ")
-    .replace(/[\s:.—-]+$/, "")
-    .trim();
-}
-
-function questionForHeading(heading, title) {
-  const clean = cleanHeading(heading);
-  if (!clean) return null;
-  const subject = title || "this project";
-  for (const [pattern, build] of HEADING_TEMPLATES) {
-    if (pattern.test(clean)) return build(subject);
-  }
-  // A narrative heading ("Welcome, and wherefore begin?") makes a poor card:
-  // keep only short, topic-like ones and let the curated list fill the rest.
-  if (clean.length > 24 || /\?$/.test(clean)) return null;
-  return {
-    label: clean,
-    question: `How does "${clean}" work in ${subject}?`
-  };
-}
-
 async function refreshSuggestions() {
   const index = await loadIndex();
   const path = route.path.replace(/\/$/, "") || "/";
@@ -419,26 +362,7 @@ async function refreshSuggestions() {
     }
   }
 
-  const cards = [];
-  const seenQuestions = new Set();
-  for (const heading of headings) {
-    const card = questionForHeading(heading, title);
-    if (!card || seenQuestions.has(card.question)) continue;
-    seenQuestions.add(card.question);
-    cards.push(card);
-    if (cards.length === 3) break;
-  }
-
-  // Fill the remaining slots with the curated icebreakers so every page offers
-  // three questions that can actually be answered.
-  for (const fallback of FALLBACK_SUGGESTIONS) {
-    if (cards.length === 3) break;
-    if (seenQuestions.has(fallback.question)) continue;
-    seenQuestions.add(fallback.question);
-    cards.push(fallback);
-  }
-
-  pageSuggestions.value = cards;
+  pageSuggestions.value = buildSuggestions(headings, title);
 }
 
 /* --------------------------------------------------------------- rendering */
@@ -820,59 +744,19 @@ function stopLevelLoop() {
   orbLevel.value = 0;
 }
 
-// Real microphone level for the orb. If the browser refuses the mic, or the
-// recogniser loses the audio device because of it, voice input still works: the
-// recogniser's own sound events drive the level instead.
-let meter = null;
-let meterActive = false;
-let meterRetried = false;
+// State that survives one listening session: whether the reader cancelled, whether
+// the meter already cost us the recogniser once, and the auto-send timer.
 let voiceCancelled = false;
+let meterRetried = false;
 let autoSendTimer = 0;
 
-async function startMeter() {
-  if (!navigator.mediaDevices?.getUserMedia) return false;
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  if (!Ctx) return false;
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    const ctx = new Ctx();
-    const analyser = ctx.createAnalyser();
-    analyser.fftSize = 512;
-    analyser.smoothingTimeConstant = 0.65;
-    ctx.createMediaStreamSource(stream).connect(analyser);
-    const data = new Uint8Array(analyser.fftSize);
-    meter = { ctx, stream, analyser, data, frame: 0 };
-    meterActive = true;
-
-    const tick = () => {
-      if (!meter) return;
-      analyser.getByteTimeDomainData(data);
-      let sum = 0;
-      for (let i = 0; i < data.length; i += 1) {
-        const value = (data[i] - 128) / 128;
-        sum += value * value;
-      }
-      // Speech lands around 0.03–0.25 RMS; map it onto 0..1.
-      const rms = Math.sqrt(sum / data.length);
-      levelTarget = Math.min(1, Math.max(levelTarget * 0.55, rms * 4.5));
-      meter.frame = requestAnimationFrame(tick);
-    };
-    tick();
-    return true;
-  } catch {
-    stopMeter();
-    return false;
+// Real microphone level for the orb. The controller owns the generation guard, so
+// a meter stopped while the permission prompt is still open closes its stream.
+const meter = createMicMeter({
+  onLevel: (value) => {
+    levelTarget = Math.min(1, Math.max(levelTarget * 0.55, value));
   }
-}
-
-function stopMeter() {
-  if (!meter) return;
-  cancelAnimationFrame(meter.frame);
-  meter.stream.getTracks().forEach((track) => track.stop());
-  meter.ctx.close?.();
-  meter = null;
-  meterActive = false;
-}
+});
 
 function cancelAutoSend() {
   if (autoSendTimer) clearTimeout(autoSendTimer);
@@ -922,27 +806,27 @@ function toggleVoice() {
   };
   recognition.onsoundstart = () => {
     cancelAutoSend();
-    if (!meterActive) levelTarget = 0.75;
+    if (!meter.isActive) levelTarget = 0.75;
   };
   recognition.onsoundend = () => {
-    if (!meterActive) levelTarget = 0.12;
+    if (!meter.isActive) levelTarget = 0.12;
     scheduleAutoSend(1600);
   };
   recognition.onspeechstart = () => {
     cancelAutoSend();
-    if (!meterActive) levelTarget = 1;
+    if (!meter.isActive) levelTarget = 1;
   };
   recognition.onspeechend = () => {
-    if (!meterActive) levelTarget = 0.25;
+    if (!meter.isActive) levelTarget = 0.25;
     scheduleAutoSend(1200);
   };
   recognition.onerror = (event) => {
     statusText.value = VOICE_ERRORS[event.error] || "Voice input stopped.";
     // The meter took the microphone and the recogniser lost it: drop the meter
     // and try once more, so a device that cannot share the input still works.
-    if (meterActive && !meterRetried && /audio-capture|not-allowed|aborted/.test(event.error || "")) {
+    if (meter.isActive && !meterRetried && /audio-capture|not-allowed|aborted/.test(event.error || "")) {
       meterRetried = true;
-      stopMeter();
+      meter.stop();
       setTimeout(() => {
         if (!listening.value) toggleVoice();
       }, 300);
@@ -952,7 +836,7 @@ function toggleVoice() {
     listening.value = false;
     recognition = null;
     stopLevelLoop();
-    stopMeter();
+    meter.stop();
     cancelAutoSend();
     if (!voiceCancelled) {
       const question = input.value.trim();
@@ -970,12 +854,12 @@ function toggleVoice() {
     recognition.start();
     listening.value = true;
     startLevelLoop();
-    startMeter();
+    meter.start();
     statusText.value = "Listening.";
   } catch {
     recognition = null;
     stopLevelLoop();
-    stopMeter();
+    meter.stop();
     statusText.value = "Voice input could not start.";
   }
 }
@@ -987,7 +871,7 @@ function stopVoice(abort = false) {
   listening.value = false;
   cancelAutoSend();
   stopLevelLoop();
-  stopMeter();
+  meter.stop();
   if (abort) current.abort();
   else current.stop();
 }

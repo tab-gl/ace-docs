@@ -405,6 +405,8 @@ flooded token by token.
 | `docs/.vitepress/theme/styles/ask-tab.css` | Styles, token-based for light and dark |
 | `docs/.vitepress/theme/lib/markdown.js` | markdown-it renderer with citation and link rules |
 | `docs/.vitepress/theme/lib/sse.js` | SSE frame parser |
+| `docs/.vitepress/theme/lib/mic-meter.js` | Microphone level meter; closes a stream that resolves after it was stopped |
+| `docs/.vitepress/theme/lib/icebreakers.js` | Heading → question templates for the starter cards |
 | `docs/.vitepress/theme/lib/local-fallback.js` | Static-host answers: composed passage, word-by-word stream, missing-endpoint test |
 | `docs/.vitepress/theme/components/FluidOrb.vue` | Voice-mode orb: one WebGL fragment shader, reduced-motion still frame, CSS fallback |
 | `docs/.vitepress/theme/components/SuggestionCards.vue` | Icebreaker cards: index, label and the question it will ask |

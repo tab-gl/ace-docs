@@ -19,9 +19,7 @@ const props = defineProps({
   load: { type: Function, required: true },
   /** Named export to use from that module (Astryx exports components by name). */
   exportName: { type: String, default: "" },
-  props: { type: Object, default: () => ({}) },
-  /** Rendered by the server and replaced once React mounts. */
-  placeholder: { type: String, default: "" }
+  props: { type: Object, default: () => ({}) }
 });
 
 const host = ref(null);
@@ -46,7 +44,7 @@ onMounted(async () => {
     render();
     mounted.value = true;
   } catch (error) {
-    // A failed island leaves the Vue placeholder in place rather than an empty box.
+    // A failed island leaves an empty host rather than a broken tree.
     console.error("astryx island failed", error);
   }
 });
@@ -61,7 +59,5 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="host" class="astryx-island" :data-mounted="mounted ? 'true' : 'false'">
-    <slot v-if="!mounted">{{ placeholder }}</slot>
-  </div>
+  <div ref="host" class="astryx-island" :data-mounted="mounted ? 'true' : 'false'" />
 </template>

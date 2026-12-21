@@ -521,10 +521,10 @@ test("voice mode is the fluid orb, and the icebreakers are cards with their ques
 test("voice input measures the microphone and sends on its own", async () => {
   const component = await readFile(path.join(root, "theme/components/AskTab.vue"), "utf8");
 
-  // Real amplitude, with the recogniser's events as the fallback path.
-  assert.ok(component.includes("getUserMedia"));
-  assert.ok(component.includes("createAnalyser"));
-  assert.ok(component.includes("stopMeter"), "the microphone track is released");
+  // Real amplitude, with the recogniser's events as the fallback path. The meter
+  // itself lives in lib/mic-meter.js; the component only drives it.
+  assert.ok(component.includes("createMicMeter"));
+  assert.ok(component.includes("meter.start()") && component.includes("meter.stop()"));
   assert.ok(/audio-capture/.test(component), "a device that cannot share the input falls back");
 
   // One tap: the question is sent when speech stops.
@@ -573,6 +573,75 @@ test("the site chrome is Astryx components mounted as React islands", async () =
   assert.ok(faq.includes("faq-native"), "the Markdown is hidden, not removed");
   assert.ok(faq.includes("faq-native"));
   assert.ok(theme.includes(".vp-doc .faq-native"));
+});
+
+test("the mic meter closes a stream that arrives after it was stopped", async () => {
+  const { createMicMeter } = await import("./theme/lib/mic-meter.js");
+
+  const tracks = [];
+  let resolvePermission;
+  const pending = new Promise((resolve) => {
+    resolvePermission = resolve;
+  });
+  const env = {
+    navigator: {
+      mediaDevices: {
+        getUserMedia: () => pending
+      }
+    },
+    AudioContext: class {
+      constructor() {
+        this.closed = false;
+      }
+      createAnalyser() {
+        return { fftSize: 0, smoothingTimeConstant: 0, getByteTimeDomainData: () => {} };
+      }
+      createMediaStreamSource() {
+        return { connect: () => {} };
+      }
+      close() {
+        this.closed = true;
+        return Promise.resolve();
+      }
+    }
+  };
+
+  const levels = [];
+  const meter = createMicMeter({ onLevel: (value) => levels.push(value), env });
+
+  const started = meter.start();
+  meter.stop(); // the reader leaves voice mode while the prompt is still open
+
+  const track = { stopped: false, stop() { this.stopped = true; } };
+  tracks.push(track);
+  resolvePermission({ getTracks: () => tracks });
+
+  assert.equal(await started, false, "a start that lost the race reports failure");
+  assert.equal(track.stopped, true, "the late stream is closed instead of left recording");
+  assert.equal(meter.isActive, false);
+  assert.equal(levels.at(-1), 0, "the orb is reset when the meter stops");
+});
+
+test("icebreakers map headings to questions and fill the rest from the curated list", async () => {
+  const { buildSuggestions, questionForHeading, cleanHeading } = await import("./theme/lib/icebreakers.js");
+
+  assert.equal(cleanHeading("npm (any platform with Node.js)"), "npm");
+  assert.deepEqual(questionForHeading("What you need", "Ace ID CLI"), {
+    label: "Prerequisites",
+    question: "What do I need before I start with Ace ID CLI?"
+  });
+  assert.equal(questionForHeading("Welcome, and wherefore begin?", "Docs"), null, "narrative headings are skipped");
+
+  const cards = buildSuggestions(["Install", "Sign in"], "Ace ID CLI");
+  assert.equal(cards.length, 3, "a page always offers three cards");
+  assert.deepEqual(cards.map((card) => card.label), ["Install", "Sign in", "What is Ace ID?"]);
+
+  const curated = buildSuggestions([], "");
+  assert.equal(curated.length, 3);
+  assert.equal(curated[0].label, "What is Ace ID?");
+
+  const unique = buildSuggestions(["Install", "Installation", "Install"], "Ace ID CLI");
+  assert.equal(new Set(unique.map((card) => card.question)).size, unique.length, "no duplicate questions");
 });
 
 test("Solar icons are single-tone linear/outline (never duotone) and wired into Ask TAB", async () => {
