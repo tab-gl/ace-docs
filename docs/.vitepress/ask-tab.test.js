@@ -569,6 +569,9 @@ test("the site chrome is Rare UI components, mounted as React islands", async ()
   assert.ok(rail.includes('import("../rareui/rail-toc.tsx")'));
   assert.ok(faq.includes('import("../rareui/faq.tsx")'));
   assert.ok(faq.includes("ask-tab.png"), "the FAQ avatar is the Ask TAB logo");
+  // Rare UI's DeleteButton is vendored but not mounted: its confirm is a drag
+  // gesture that does not fit a 26px row control.
+  assert.ok(index.includes("delete-button") === false);
   assert.ok(index.includes('"aside-outline-before": () => h(RareRailToc)'), "the rail lives in the aside");
   assert.equal(/CopyMarkdownButton/.test(index), false, "no Copy Markdown control in the aside");
   assert.ok(index.includes("FaqIslands"), "the FAQ is mounted");
@@ -578,6 +581,23 @@ test("the site chrome is Rare UI components, mounted as React islands", async ()
   // The Markdown stays the server-rendered truth for crawlers and no-JS readers.
   assert.ok(faq.includes("faq-native"));
   assert.ok(contentCss.includes('.vp-doc div[class*="language-"]'), "the native code block keeps its styling");
+});
+
+test("deleting a question removes its answer with it", async () => {
+  const { removeExchange } = await import("./theme/lib/chat-log.js");
+  const exchange = [
+    { role: "user", content: "q1" },
+    { role: "assistant", content: "a1" },
+    { role: "user", content: "q2" },
+    { role: "assistant", content: "a2" }
+  ];
+
+  assert.deepEqual(removeExchange(exchange, 0).map((m) => m.content), ["q2", "a2"], "prompt takes its answer");
+  assert.deepEqual(removeExchange(exchange, 1).map((m) => m.content), ["q2", "a2"], "answer takes its prompt");
+  assert.deepEqual(removeExchange(exchange, 3).map((m) => m.content), ["q1", "a1"], "the last pair goes together");
+  assert.deepEqual(removeExchange(exchange, 2).map((m) => m.content), ["q1", "a1"], "a middle prompt is safe");
+  assert.equal(removeExchange(exchange, 9), exchange, "an out-of-range index changes nothing");
+  assert.deepEqual(removeExchange([{ role: "assistant", content: "lone" }], 0), [], "a lone message still deletes");
 });
 
 test("Solar icons are single-tone linear/outline (never duotone) and wired into Ask TAB", async () => {

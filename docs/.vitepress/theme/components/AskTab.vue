@@ -14,6 +14,7 @@ import {
 import { createSseParser } from "../lib/sse.js";
 import { createMicMeter } from "../lib/mic-meter.js";
 import { buildSuggestions } from "../lib/icebreakers.js";
+import { removeExchange } from "../lib/chat-log.js";
 import { isEventStreamResponse, isMissingEndpointResponse, streamFromIndex } from "../lib/local-fallback.js";
 import { copyText } from "../lib/clipboard.js";
 import { sourceIdentity } from "../lib/sources.js";
@@ -491,12 +492,12 @@ async function ask(rawQuestion) {
     const step = () => {
       frame = 0;
       if (!pending) return;
-      const take = Math.max(1, Math.ceil(pending.length / 14));
-      streamText.value += pending.slice(0, take);
-      pending = pending.slice(take);
+      // The live answer is painted by Rare UI's StreamingResponse, which animates
+      // word by word itself; typing characters here as well made the text stutter.
+      streamText.value += pending;
+      pending = "";
       renderStreaming();
       scrollToBottom();
-      frame = requestAnimationFrame(step);
     };
     frame = requestAnimationFrame(step);
   };
@@ -728,7 +729,6 @@ const orbLevel = ref(0);
 // Rare UI's Fluid Orb, mounted through the React island. Its colour comes from the
 // theme token so it follows light and dark.
 const loadOrb = () => import("../rareui/fluid-orb.tsx");
-const loadDeleteButton = () => import("../rareui/delete-button.tsx");
 const loadStreamingResponse = () => import("../rareui/streaming-response.tsx");
 
 /** True while this message is the one being written. */
@@ -739,6 +739,9 @@ function isLiveAnswer(position) {
 const streamingProps = computed(() => ({
   text: streamText.value,
   status: "streaming",
+  // Their default reveal (8) is slower than the network, so the card sat almost
+  // empty and then jumped to the finished text. Match the arrival rate instead.
+  speed: 60,
   actions: false,
   ink: "#a33f02"
 }));
@@ -915,7 +918,7 @@ function finishVoice() {
 /** Removes one message from the transcript (and its rendered HTML). */
 function removeMessage(index) {
   if (!messages.value[index]) return;
-  messages.value.splice(index, 1);
+  messages.value = removeExchange(messages.value, index);
   rendered.value = {};
   renderConversation();
   if (!messages.value.length) {
@@ -1077,13 +1080,15 @@ refreshSuggestions();
             >
               <p class="ask-tab__role">
                 {{ message.role === "user" ? "You" : "Ask TAB" }}
-                <span class="ask-tab__delete">
-                  <AstryxIsland
-                    :load="loadDeleteButton"
-                    export-name="DeleteButton"
-                    :props="{ onConfirm: () => removeMessage(position) }"
-                  />
-                </span>
+                <button
+                  type="button"
+                  class="ask-tab__delete"
+                  :aria-label="message.role === 'user' ? 'Delete this question and its answer' : 'Delete this answer and its question'"
+                  :title="message.role === 'user' ? 'Delete this question and its answer' : 'Delete this answer and its question'"
+                  @click="removeMessage(position)"
+                >
+                  <SolarIcon name="trash" :size="13" />
+                </button>
               </p>
 
               <template v-if="message.role === 'assistant'">

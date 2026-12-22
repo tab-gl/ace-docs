@@ -426,21 +426,39 @@
   color: var(--ace-ink-muted);
 }
 
-/* Delete control: Rare UI's DeleteButton, mounted in the row header. */
+/* Delete one exchange: quiet until the row is hovered or focused, always visible
+   on touch. One tap removes the question and its answer. */
 .ask-tab__delete {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.ask-tab__delete [data-slot="delete-button"],
-.ask-tab__delete button {
-  width: auto;
-  height: auto;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
   padding: 0;
-  border: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
   background: none;
   color: var(--ace-ink-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--ace-transition), color var(--ace-transition),
+    border-color var(--ace-transition);
+}
+
+.ask-tab__message:hover .ask-tab__delete,
+.ask-tab__message:focus-within .ask-tab__delete,
+.ask-tab__delete:focus-visible {
+  opacity: 1;
+}
+
+.ask-tab__delete:hover {
+  border-color: var(--ace-line);
+  color: var(--ace-link);
+}
+
+@media (hover: none) {
+  .ask-tab__delete {
+    opacity: 1;
+  }
 }
 
 /* Streaming caret: shows where the answer is still being written. */
@@ -1589,4 +1607,75 @@ a.ask-tab__cite:focus-visible {
   .ask-tab__delete {
     transition: none;
   }
+}
+
+/* --------------------------------------------------------------------------
+   Panel finish: a warmer header, answer cards that read as cards, and a composer
+   that looks like a control. Tokens only, so both themes follow.
+   -------------------------------------------------------------------------- */
+.ask-tab__header {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ace-milk) 92%, var(--ace-orange) 8%),
+    var(--ace-milk)
+  );
+  border-block-end-color: var(--ace-line);
+}
+
+.ask-tab__title {
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+
+.ask-tab__card {
+  border-color: var(--ace-line);
+  background: color-mix(in srgb, var(--ace-white) 88%, var(--ace-milk-deep));
+  box-shadow: var(--ace-shadow-subtle);
+}
+
+.ask-tab__card .ask-tab__role {
+  padding-block-end: 8px;
+  border-block-end: 1px dashed var(--ace-line-soft);
+}
+
+.ask-tab__card .ask-tab__role::before {
+  content: "";
+  inline-size: 6px;
+  block-size: 6px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+  background: var(--ace-orange);
+}
+
+.ask-tab__message--user .ask-tab__body {
+  border: 1px solid color-mix(in srgb, var(--ace-orange) 22%, transparent);
+  background: color-mix(in srgb, var(--ace-orange) 10%, var(--ace-white));
+}
+
+.ask-tab__field {
+  border-color: var(--ace-line);
+  background: var(--ace-white);
+  box-shadow: var(--ace-shadow-subtle);
+}
+
+.ask-tab__field:focus-within {
+  border-color: color-mix(in srgb, var(--ace-orange) 55%, var(--ace-line));
+}
+
+/* The row delete is a compact tile, not Rare UI's 48px surface. */
+.ask-tab__delete [data-slot="delete-button"] {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+}
+
+.ask-tab__delete [data-slot="delete-button"] button {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+}
+
+.ask-tab__delete [data-slot="delete-button"] svg {
+  width: 13px;
+  height: 13px;
 }
