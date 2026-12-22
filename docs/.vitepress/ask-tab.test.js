@@ -632,3 +632,12 @@ test("history: citation markers are stripped from earlier assistant turns", () =
   const [turn] = normalizeHistory([{ role: "assistant", content: "Run it [1][2] or [3, 4]." }]);
   assert.equal(turn.content, "Run it or.");
 });
+
+test("install-and-sign-in answers with both steps, not the upgrade note", async () => {
+  const { buildIndex } = await import("../../scripts/build-ask-tab-index.mjs");
+  const { createSearchIndex, search } = await import("../../api/_lib/retrieval.js");
+  const hits = search(createSearchIndex(buildIndex().chunks), "How do I install the Ace ID CLI and sign in?", { page: "/projects" });
+  const answer = renderExtractive("How do I install the Ace ID CLI and sign in?", hits);
+  assert.match(answer, /npm install -g @tab-gl\/aid-cli/);
+  assert.match(answer, /aid login/);
+});

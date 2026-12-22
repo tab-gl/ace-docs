@@ -30,6 +30,20 @@ function indexTerms(text) {
   return tokenize(text).filter((term) => term.length > 1 && !STOPWORDS.has(term));
 }
 
+// Sections about leaving an old version or pointing elsewhere rarely answer a
+// how-to question, so they rank lower unless the question asks for them.
+const SIDE_HEADING = /^(related|upgrading|migrat)/i;
+const SIDE_INTENT = /upgrad|migrat|older|legacy|related/i;
+
+const LOGIN_COMMAND = /^\s*(aid|ace-id) login\b/m;
+
+/** Query terms, plus the command name behind the everyday phrase for it. */
+export function queryTerms(query) {
+  const terms = indexTerms(query);
+  if (/\b(sign|log)(ing)?[\s-]?in\b/i.test(query)) terms.push("login");
+  return [...new Set(terms)];
+}
+
 /**
  * Precomputes document frequencies and lengths. Chunks are the source of
  * truth; every derived field is attached to a copy so the index file stays
@@ -38,7 +52,7 @@ function indexTerms(text) {
 export function createSearchIndex(chunks) {
   const documents = chunks.map((chunk) => {
     const bodyTerms = indexTerms(chunk.text);
-    const titleTerms = indexTerms(`${chunk.title} ${chunk.heading}`);
+    const titleTerms = indexTerms(`${chunk.title} ${chunk.parent || ""} ${chunk.heading}`);
     const counts = new Map();
     for (const term of bodyTerms) counts.set(term, (counts.get(term) || 0) + 1);
     return { chunk, counts, titleTerms: new Set(titleTerms), length: bodyTerms.length };
@@ -70,7 +84,7 @@ function idf(index, term) {
  */
 export function search(index, query, options = {}) {
   const { limit = 6, page = "", perPage = 2 } = options;
-  const terms = indexTerms(query);
+  const terms = queryTerms(query);
   if (!terms.length) return [];
 
   const normalizedQuery = String(query).toLowerCase().replace(/\s+/g, " ").trim();
@@ -94,6 +108,11 @@ export function search(index, query, options = {}) {
     if (normalizedQuery.length > 3 && haystack.includes(normalizedQuery)) score += 2.5;
     if (page && document.chunk.path === page) score += 1.2;
 
+    // A sign-in question wants the section that shows the command.
+    if (terms.includes("login") && LOGIN_COMMAND.test(document.chunk.text)) score += 3;
+
+    if (SIDE_HEADING.test(document.chunk.heading) && !SIDE_INTENT.test(query)) score *= 0.5;
+
     scored.push({ chunk: document.chunk, score });
   }
 
@@ -109,6 +128,11 @@ export function search(index, query, options = {}) {
     perPageCount.set(hit.chunk.path, used + 1);
     picked.push(hit);
     if (picked.length >= limit) break;
+  }
+  // The per-page cap must not drop the only section that shows the command.
+  if (terms.includes("login") && picked.length && !picked.some((hit) => LOGIN_COMMAND.test(hit.chunk.text))) {
+    const command = scored.find((hit) => LOGIN_COMMAND.test(hit.chunk.text));
+    if (command) picked.splice(Math.min(picked.length, limit - 1), 1, command);
   }
   return picked;
 }

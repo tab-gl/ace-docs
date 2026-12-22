@@ -120,6 +120,7 @@ export function extractiveAnswer(question, hits) {
     const chunkCoverage = score(hit.chunk.text, terms, weights);
     if (best && (best.value > 0 || chunkCoverage > 0)) {
       return {
+        signIn: signInStep(question, top, position),
         leadText: excerpt(best.block, MAX_LEAD) || best.block.slice(0, MAX_LEAD).trim(),
         sourceNumber: position + 1,
         coverage: Math.max(best.value, chunkCoverage),
@@ -145,6 +146,17 @@ export function extractiveAnswer(question, hits) {
     title: top[0].chunk.title || "",
     heading: top[0].chunk.heading || ""
   };
+}
+
+/** "Install and sign in" needs a second passage: the block with the login command. */
+function signInStep(question, hits, used) {
+  if (!/\binstall/i.test(question) || !/\b(sign|log)[\s-]?in\b/i.test(question)) return null;
+  for (const [position, hit] of hits.entries()) {
+    if (position === used) continue;
+    const block = blocksOf(hit.chunk.text).find((item) => /^\s*```[\s\S]*\blogin\b/.test(item));
+    if (block) return { text: block.trim(), sourceNumber: position + 1 };
+  }
+  return null;
 }
 
 function isLinkList(block) {
@@ -182,10 +194,13 @@ export function answersQuestion(answer) {
  */
 export function formatExtractive(answer) {
   const label = [answer.title, answer.heading].filter(Boolean).join(" › ");
-  if (!label) return withCitation(answer.leadText, answer.sourceNumber);
+  const extra = answer.signIn
+    ? `\n\n**Sign in** [${answer.signIn.sourceNumber}]\n\n${answer.signIn.text}`
+    : "";
+  if (!label) return withCitation(answer.leadText, answer.sourceNumber) + extra;
   // With a label the citation belongs on the label line: after a code block or a
   // list it would otherwise be orphaned on a line of its own.
-  return `**${label}** [${answer.sourceNumber}]\n\n${answer.leadText}`;
+  return `**${label}** [${answer.sourceNumber}]\n\n${answer.leadText}${extra}`;
 }
 
 export function renderExtractive(question, hits) {

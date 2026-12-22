@@ -199,6 +199,7 @@ export function chunkMarkdown(body, pageTitle) {
   let heading = pageTitle;
   let anchor = "";
   let level = 1;
+  let parent = "";
   let buffer = [];
 
   const flush = () => {
@@ -206,7 +207,7 @@ export function chunkMarkdown(body, pageTitle) {
     buffer = [];
     if (text.length < MIN_CHUNK_CHARS) return;
     for (const part of splitLongText(text)) {
-      chunks.push({ heading, level, anchor, text: part.trim() });
+      chunks.push({ heading, level, anchor, text: part.trim(), ...(level === 3 && parent ? { parent } : {}) });
     }
   };
 
@@ -263,6 +264,7 @@ export function chunkMarkdown(body, pageTitle) {
           anchor = `#${count === 0 ? base : `${base}-${count}`}`;
           heading = text;
           level = depth;
+          if (depth === 2) parent = text;
         } else {
           anchor = "";
           heading = text || pageTitle;
@@ -318,6 +320,7 @@ export function buildIndex({ docsDir = DEFAULT_DOCS_DIR, site = "https://docs.ac
         heading: chunk.heading,
         anchor: chunk.anchor,
         level: chunk.level,
+        ...(chunk.parent ? { parent: chunk.parent } : {}),
         text: chunk.text
       });
     });
