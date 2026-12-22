@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-22T13:07:01.286Z",
+  "generatedAt": "2026-12-22T15:50:52.752Z",
   "site": "https://docs.ace-base.cc",
   "pages": [
     {
@@ -371,6 +371,17 @@
     {
       "id": "/#0",
       "path": "/",
+      "url": "https://docs.ace-base.cc/#what-is-ace-id-and-what-can-i-do-with-it",
+      "title": "The Ace Base Documentation",
+      "description": "Clear guides to The Ace Base, its projects, and the tools behind them.",
+      "heading": "What is Ace ID, and what can I do with it?",
+      "anchor": "#what-is-ace-id-and-what-can-i-do-with-it",
+      "level": 2,
+      "text": "Ace ID is The Ace Base's identity service: the thing that signs people in. It is an\nOpenID Connect provider, so an app asks Ace ID who the person is and gets back a\nsession, an ID token and a profile — the app never stores a password.\n\nWhat you can do with it\n\n- Sign people in with email and password, configured social providers, or\npasskeys, on web, server, Android and iOS.\n- Keep sessions safe with short-lived access tokens, refresh tokens, trusted\ndevices, session revocation and per-app sign-out.\n- Recover accounts through self-service flows for forgotten passwords, lost\npasskeys and lost authenticator devices.\n- Add a second factor with authenticator codes, and manage connected apps the\nperson has granted access to.\n- Register your own apps in AIDC, the developer console, to get a client ID,\nredirect URIs and credentials for each environment.\n\nWhat it is not\n\n- Not a font service (that is Typace) and not a deployment platform.\n- Not a drop-in replacement for a framework's own session cookie: the SDKs hand you\ntokens, and your app decides how to keep them.\n\nWhere to start\n\n| If you want to | Go to |\n| --- | --- |\n| Understand the identity model | Ace ID |\n| Register an app and get credentials | AIDC |\n| Add sign-in to a web app | Ace ID SDK for React |\n| Add sign-in on a phone | Android · iOS |\n| Sign in from a terminal | Ace ID CLI |\n| Verify tokens on your server | Server SDK |"
+    },
+    {
+      "id": "/#1",
+      "path": "/",
       "url": "https://docs.ace-base.cc/#welcome-and-wherefore-begin",
       "title": "The Ace Base Documentation",
       "description": "Clear guides to The Ace Base, its projects, and the tools behind them.",
@@ -380,7 +391,7 @@
       "text": "This is the home of The Ace Base guides. Here you can learn what each project does, how to use it, and where to find the details that matter.\n\nYou will find Ace ID for identity and sign-in, AIDC for managing connected apps, Ace ID SDK for adding sign-in to your own app, Typace for web fonts, and Ace ID CLI for working from your terminal."
     },
     {
-      "id": "/#1",
+      "id": "/#2",
       "path": "/",
       "url": "https://docs.ace-base.cc/#what-is-within-these-pages",
       "title": "The Ace Base Documentation",
@@ -391,7 +402,7 @@
       "text": "- Ace ID: IDs, sign-in, OpenID Connect, passkeys, MFA, sessions, and ID settings.\n- AIDC: app setup, OAuth and OIDC clients, redirect addresses, credentials, and activity.\n- Ace ID SDK: guides for JavaScript, TypeScript, React, servers, Android, and iOS.\n- Typace: font search, the CDN, API guides, and examples.\n- Ace ID CLI: installation, sign-in, app management, and terminal commands.\n- About: who we are, what we build, and the principles behind the work."
     },
     {
-      "id": "/#2",
+      "id": "/#3",
       "path": "/",
       "url": "https://docs.ace-base.cc/#choose-thy-starting-point",
       "title": "The Ace Base Documentation",
