@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-22T15:50:52.752Z",
+  "generatedAt": "2026-12-22T15:59:35.631Z",
   "site": "https://docs.ace-base.cc",
   "pages": [
     {
@@ -157,6 +157,7 @@
       "heading": "Yash Gupta (Ace Yash)",
       "anchor": "#yash-gupta-ace-yash",
       "level": 3,
+      "parent": "The team",
       "text": "Founder & CEO · @aceyash-dev\n\nYash Gupta, known publicly as Ace Yash, founded The Ace Base and leads the direction, products, and engineering work of the company."
     },
     {
@@ -168,6 +169,7 @@
       "heading": "Swastik Gupta (acetheticsx)",
       "anchor": "#swastik-gupta-acetheticsx",
       "level": 3,
+      "parent": "The team",
       "text": "CCO & Technology · @acetheticsx\n\nSwastik Gupta works across communications and technical development, helping bring the team's products and systems together.\n\nWe are a small team by choice. Product, design, engineering, and day-to-day decisions stay close to the people doing the work."
     },
     {
@@ -179,6 +181,7 @@
       "heading": "Build for a real purpose",
       "anchor": "#build-for-a-real-purpose",
       "level": 3,
+      "parent": "How we work",
       "text": "Start with a problem worth solving. A new feature should make the product better, not merely make it bigger."
     },
     {
@@ -190,6 +193,7 @@
       "heading": "Keep things clear",
       "anchor": "#keep-things-clear",
       "level": 3,
+      "parent": "How we work",
       "text": "Use simple interfaces and systems people can understand. Add complexity only when it earns its place."
     },
     {
@@ -201,6 +205,7 @@
       "heading": "Make good design part of the work",
       "anchor": "#make-good-design-part-of-the-work",
       "level": 3,
+      "parent": "How we work",
       "text": "Accessibility, speed, responsive layouts, and careful details matter from the beginning."
     },
     {
@@ -212,6 +217,7 @@
       "heading": "Tell the truth",
       "anchor": "#tell-the-truth",
       "level": 3,
+      "parent": "How we work",
       "text": "Our guides should say what works today, what is only an example, and what is still being built. When source code or a live service can answer a question, we point thee to it."
     },
     {
@@ -245,6 +251,7 @@
       "heading": "What is The Ace Base?",
       "anchor": "#what-is-the-ace-base",
       "level": 3,
+      "parent": "A few common questions",
       "text": "An independent technology group building software, identity and app infrastructure, developer tools, typography products, and web experiences."
     },
     {
@@ -256,6 +263,7 @@
       "heading": "Where can I find current technical details?",
       "anchor": "#where-can-i-find-current-technical-details",
       "level": 3,
+      "parent": "A few common questions",
       "text": "Start with the guide for the project in question. Check its source code or live API when you need to confirm the latest behaviour."
     },
     {
@@ -267,6 +275,7 @@
       "heading": "Is every project ready for production?",
       "anchor": "#is-every-project-ready-for-production",
       "level": 3,
+      "parent": "A few common questions",
       "text": "No. Each project has its own level of maturity. Check its guide, releases, and deployment before relying on it for important work.\n\nAnd that is the tale so far. The work continues.\n\nSome interface pieces on this site — the voice orb and the code blocks — are components from Rare UI."
     },
     {
@@ -311,6 +320,7 @@
       "heading": "Tools",
       "anchor": "#tools",
       "level": 3,
+      "parent": "MCP server",
       "text": "| Tool | Input | Returns |\n| --- | --- | --- |\n| list_docs | none | Every page: title, path, URL, description |\n| get_doc | path, such as projects/aidc, a path ending in .md, or a full docs URL | The raw Markdown of one page |\n| search_docs | query, optional limit (1–20, default 5) | The best matches, with URL and a snippet |"
     },
     {
@@ -322,6 +332,7 @@
       "heading": "Run it locally (stdio)",
       "anchor": "#run-it-locally-stdio",
       "level": 3,
+      "parent": "MCP server",
       "text": "Clone the repository, then run:\n\n```bash\ncd mcp/ace-docs-mcp\nnpm ci\nnpm start\n```\n\nAdd it to a client that uses stdio. For Claude Code, put this in the project's .mcp.json:\n\n```json\n{\n  \"mcpServers\": {\n    \"ace-docs\": {\n      \"command\": \"node\",\n      \"args\": [\"mcp/ace-docs-mcp/src/index.js\"]\n    }\n  }\n}\n```"
     },
     {
@@ -333,6 +344,7 @@
       "heading": "Run it over HTTP",
       "anchor": "#run-it-over-http",
       "level": 3,
+      "parent": "MCP server",
       "text": "The hosted MCP server is at https://docs.ace-base.cc/mcp (Streamable HTTP, stateless, no authentication, because the content is public). The same endpoint runs locally with start:http.\n\n```bash\ncd mcp/ace-docs-mcp\nnpm ci\nnpm run start:http\n```\n\n- Default address: http://0.0.0.0:3000/mcp. Set PORT and HOST to change it.\n- Health check: GET /healthz returns the number of pages loaded.\n- Requests are limited to 1 MB.\n- Set ACE_DOCS_DIR to read a different copy of the docs.\n\nPoint an HTTP-capable client at your server's URL:\n\n```json\n{\n  \"mcpServers\": {\n    \"ace-docs\": {\n      \"type\": \"http\",\n      \"url\": \"https://docs.ace-base.cc/mcp\"\n    }\n  }\n}\n```\n\nThe docs are loaded once at startup, so restart the server after the docs change."
     },
     {
@@ -344,6 +356,7 @@
       "heading": "What is the URL of the ace-docs MCP server?",
       "anchor": "#what-is-the-url-of-the-ace-docs-mcp-server",
       "level": 3,
+      "parent": "Frequently asked questions",
       "text": "It is https://docs.ace-base.cc/mcp. The endpoint uses Streamable HTTP, requires no authentication, and exposes three read-only tools: list_docs, get_doc and search_docs."
     },
     {
@@ -355,6 +368,7 @@
       "heading": "Does the MCP server need an API key?",
       "anchor": "#does-the-mcp-server-need-an-api-key",
       "level": 3,
+      "parent": "Frequently asked questions",
       "text": "No. The documentation is public, so the MCP server is open. Run it locally with npm run start:http if you want a copy on your own machine."
     },
     {
@@ -366,6 +380,7 @@
       "heading": "Where can AI assistants read the whole documentation?",
       "anchor": "#where-can-ai-assistants-read-the-whole-documentation",
       "level": 3,
+      "parent": "Frequently asked questions",
       "text": "Use llms-full.txt for the complete documentation as one Markdown file, or llms.txt for a short linked index. Every page is also available as Markdown by adding .md to its URL."
     },
     {
@@ -432,6 +447,7 @@
       "heading": "Your ID, your sign-in",
       "anchor": "#your-id-your-sign-in",
       "level": 3,
+      "parent": "Ace ID",
       "text": "Ace ID is the identity service behind sign-in for connected apps. It supports email/password and configured social sign-in, OpenID Connect, passkeys, authenticator codes, trusted devices, sessions, ID recovery, connected-app permissions, and self-service ID controls.\n\n- Guide: /projects/ace-id\n- Custom provider guide: /projects/ace-id-clerk\n- Service: https://identity.ace-base.cc\n- Implementation: Private\n- State: Active. The guide describes user-facing capabilities and notes where deployment configuration is required."
     },
     {
@@ -443,6 +459,7 @@
       "heading": "Manage apps that use Ace ID",
       "anchor": "#manage-apps-that-use-ace-id",
       "level": 3,
+      "parent": "AIDC",
       "text": "AIDC is the web console for apps connected to Ace ID. Use it to set up OAuth and OpenID Connect clients, redirect URLs, credentials, app branding, and activity.\n\n- Guide: /projects/aidc\n- Console: https://console.ace-base.cc\n- State: Active"
     },
     {
@@ -454,6 +471,7 @@
       "heading": "Fonts for the web",
       "anchor": "#fonts-for-the-web",
       "level": 3,
+      "parent": "Typace",
       "text": "Typace helps you find fonts and use them in websites and apps through the Typace CDN.\n\n- Guide: /projects/typace\n- Website: https://typace.ace-base.cc\n- Source: GitHub (application code is MIT; the font files are not open source and keep their own licenses)\n- State: Active"
     },
     {
@@ -465,6 +483,7 @@
       "heading": "Add sign-in to your app",
       "anchor": "#add-sign-in-to-your-app",
       "level": 3,
+      "parent": "Ace ID SDK",
       "text": "The Ace ID SDK gives apps a ready path to sign in with Ace ID. Guides cover JavaScript, TypeScript, React, server-side apps, Android, iOS, Python, Go, and Rust.\n\n- Guide: /projects/ace-id-sdk\n- Source: GitHub\n- Package: npm\n- State: Active development"
     },
     {
@@ -476,6 +495,7 @@
       "heading": "Work with Ace ID from a terminal",
       "anchor": "#work-with-ace-id-from-a-terminal",
       "level": 3,
+      "parent": "Ace ID CLI",
       "text": "The Ace ID CLI lets you sign in, manage apps and OAuth clients, and connect a local project from the command line. It is built with Rust and has ready-made downloads for Windows, macOS, Linux, and Android through Termux.\n\n- Guide: /projects/aid-cli\n- Source: GitHub\n- Downloads: Version 2.1.0\n- State: Version 2.1.0 released"
     },
     {
@@ -531,6 +551,7 @@
       "heading": "1. Create an OAuth/OIDC client in AIDC",
       "anchor": "#_1-create-an-oauth-oidc-client-in-aidc",
       "level": 3,
+      "parent": "Connect Ace ID to Clerk",
       "text": "1. Open the AIDC console and sign in with your Ace ID.\n2. Create or select the application that will represent your Clerk integration.\n3. Open its OAuth/OIDC client settings and create a client.\n4. Copy the Client ID and Client Secret. Keep the secret private; do not put it in browser code or a public repository.\n\nYou will add Clerk's callback URL to this client's allowed redirect URIs in a later step. A redirect URI must match exactly, including the scheme, host, path, and any trailing slash."
     },
     {
@@ -542,6 +563,7 @@
       "heading": "2. Add Ace ID as a custom social connection in Clerk",
       "anchor": "#_2-add-ace-id-as-a-custom-social-connection-in-clerk",
       "level": 3,
+      "parent": "Connect Ace ID to Clerk",
       "text": "1. Open the Clerk Dashboard and select your application.\n2. Go to SSO connections.\n3. Select Add connection, then choose For all users.\n4. Open the Custom provider tab.\n5. Enter these values:\n\n| Clerk field | Value |\n| --- | --- |\n| Name | Ace ID |\n| Key | aceid (or another unique key; Clerk does not let you change it later) |\n| Discovery Endpoint | https://identity.ace-base.cc/.well-known/openid-configuration |\n| Client ID | The value copied from AIDC |\n| Client Secret | The value copied from AIDC |\n\n6. If Clerk offers Use PKCE, enable it. Use the Authorization Code flow and PKCE with S256 where configurable.\n7. Select Add connection. Clerk creates the connection and displays its Authorized redirect URLs."
     },
     {
@@ -553,6 +575,7 @@
       "heading": "3. Register Clerk's callback URL in AIDC",
       "anchor": "#_3-register-clerk-s-callback-url-in-aidc",
       "level": 3,
+      "parent": "Connect Ace ID to Clerk",
       "text": "1. Copy the Authorized redirect URL shown by Clerk. Do not construct or edit it yourself.\n2. Return to the matching application/client in AIDC.\n3. Add the exact URL to the client's allowed Redirect URIs and save the client.\n4. Return to Clerk and save the connection if the dashboard asks you to.\n\nThe redirect URL registered in Ace ID must be the same URL Clerk sends in its authorization request. A mismatch is rejected by Ace ID."
     },
     {
@@ -564,6 +587,7 @@
       "heading": "4. Check attribute mapping and enable the connection",
       "anchor": "#_4-check-attribute-mapping-and-enable-the-connection",
       "level": 3,
+      "parent": "Connect Ace ID to Clerk",
       "text": "Ace ID returns standard OIDC identity claims. In Clerk's Attribute mapping section, check that the provider claims map to the expected user fields:\n\n| User field | OIDC claim |\n| --- | --- |\n| User ID | sub |\n| Email address | email |\n| Email address verified | email_verified |\n| First / display name | name |\n| Username | preferred_username |\n| Profile image | picture |\n\nAce ID returns email_verified as a boolean. Map that claim instead of marking every email as verified by default. Only use a trusted provider's verified-email signal when deciding whether an ID email is verified.\n\nWhen the mapping is correct, enable the connection in Clerk."
     },
     {
@@ -575,6 +599,7 @@
       "heading": "5. Test sign-in",
       "anchor": "#_5-test-sign-in",
       "level": 3,
+      "parent": "Connect Ace ID to Clerk",
       "text": "1. Open your Clerk application's sign-in page.\n2. Choose Ace ID from the available sign-in methods.\n3. Sign in with an Ace ID and review the consent screen.\n4. Confirm Clerk returns to your application and creates or signs in the expected user.\n5. Check Clerk's application logs if the callback fails."
     },
     {
@@ -1477,6 +1502,7 @@
       "heading": "Passkeys",
       "anchor": "#passkeys",
       "level": 3,
+      "parent": "Sign-in protection",
       "text": "Ace ID supports WebAuthn passkeys for passwordless sign-in. Passkeys can use a device's built-in authenticator, a synced passkey provider, or a compatible hardware security key. You can add, view, rename, and remove registered passkeys."
     },
     {
@@ -1488,6 +1514,7 @@
       "heading": "Authenticator and recovery codes",
       "anchor": "#authenticator-and-recovery-codes",
       "level": 3,
+      "parent": "Sign-in protection",
       "text": "You can configure a TOTP-compatible authenticator app. The setup flow provides a QR code and manual setup key, then asks you to confirm a current code.\n\nOne-time recovery codes provide a fallback when the authenticator is unavailable. You can regenerate them and copy or download the new set. Treat recovery codes like passwords; each code is intended for one use."
     },
     {
@@ -1499,6 +1526,7 @@
       "heading": "New-device approval",
       "anchor": "#new-device-approval",
       "level": 3,
+      "parent": "Sign-in protection",
       "text": "Sign-in approval can require confirmation from a device that is already trusted. The approval flow supports QR scanning and matching-number confirmation, so you can check that the sign-in request on the new device matches the request shown on the trusted device."
     },
     {
@@ -1510,6 +1538,7 @@
       "heading": "Trusted devices and sessions",
       "anchor": "#trusted-devices-and-sessions",
       "level": 3,
+      "parent": "Sign-in protection",
       "text": "The Devices area shows active sessions and device information. You can trust or revoke devices, sign out an individual session, and sign out other sessions. Sensitive actions may require you to verify your identity again.\n\nChanging important authentication factors can revoke existing trusted-device status so an old trust decision does not bypass the updated security setup."
     },
     {
@@ -1785,6 +1814,7 @@
       "heading": "npm (any platform with Node.js)",
       "anchor": "#npm-any-platform-with-node-js",
       "level": 3,
+      "parent": "Install",
       "text": "```bash\nnpm install -g @tab-gl/aid-cli\naid --version             # ace-id 2.1.0\n```"
     },
     {
@@ -1796,6 +1826,7 @@
       "heading": "Cargo (Rust 1.88 or newer)",
       "anchor": "#cargo-rust-1-88-or-newer",
       "level": 3,
+      "parent": "Install",
       "text": "```bash\ncargo install aid-cli --locked\n```"
     },
     {
@@ -1807,6 +1838,7 @@
       "heading": "Homebrew (macOS)",
       "anchor": "#homebrew-macos",
       "level": 3,
+      "parent": "Install",
       "text": "The formula lives in tab-gl/homebrew-tap. It is macOS only, and the tap currently publishes v2.0.0, so use npm, Cargo or the standalone binary when you need 2.1.0.\n\n```bash\nbrew tap tab-gl/tap\nbrew install aid\nbrew upgrade aid          # later updates\n```"
     },
     {
@@ -1818,6 +1850,7 @@
       "heading": "Scoop (Windows)",
       "anchor": "#scoop-windows",
       "level": 3,
+      "parent": "Install",
       "text": "```powershell\nscoop bucket add tab-gl https://github.com/tab-gl/scoop-bucket\nscoop install aid\nscoop update aid          # later updates\n```"
     },
     {
@@ -1829,6 +1862,7 @@
       "heading": "Standalone binary",
       "anchor": "#standalone-binary",
       "level": 3,
+      "parent": "Install",
       "text": "Download the file for your platform from the v2.1.0 release, then verify it against SHA256SUMS before you run it.\n\n| Platform | Architecture | Asset name |\n| --- | --- | --- |\n| Linux (glibc) | x86_64 | aid-x86_64-unknown-linux-gnu |\n| Linux (glibc) | ARM64 | aid-aarch64-unknown-linux-gnu |\n| macOS | Apple Silicon | aid-aarch64-apple-darwin |\n| macOS | Intel | aid-x86_64-apple-darwin |\n| Windows | x86_64 | aid-x86_64-pc-windows-msvc.exe |\n| Windows | ARM64 | aid-aarch64-pc-windows-msvc.exe |\n| Android (Termux) | ARM64 | aid-aarch64-linux-android |\n| Android (Termux) | ARMv7 | aid-armv7-linux-androideabi |\n| Android (Termux) | x86_64 | aid-x86_64-linux-android |\n\nLinux example:\n\n```bash\nASSET=aid-x86_64-unknown-linux-gnu\ncurl -fLO \"https://github.com/tab-gl/aid-cli/releases/download/v2.1.0/${ASSET}\"\ncurl -fLO \"https://github.com/tab-gl/aid-cli/releases/download/v2.1.0/SHA256SUMS\"\ngrep \"  ${ASSET}$\" SHA256SUMS | sha256sum -c -\nchmod +x \"${ASSET}\"\nsudo mv \"${ASSET}\" /usr/local/bin/aid\naid --version\n```\n\nOn macOS, use shasum -a 256 -c - in place of sha256sum -c -.\n\nAndroid (Termux): these are command-line programs for Termux, not APK apps.\n\n```bash\npkg update && pkg install curl coreutils\ncurl -fL https://github.com/tab-gl/aid-cli/releases/download/v2.1.0/aid-aarch64-linux-android -o \"$PREFIX/bin/aid\"\nchmod +x \"$PREFIX/bin/aid\"\naid --version\n```\n\nUse the ARMv7 or x86_64 asset for other Android devices."
     },
     {
@@ -1840,6 +1874,7 @@
       "heading": "Shell completions",
       "anchor": "#shell-completions",
       "level": 3,
+      "parent": "Install",
       "text": "```bash\naid completions bash > ~/.local/share/bash-completion/completions/aid\naid completions zsh > ~/.zfunc/_aid\naid completions fish > ~/.config/fish/completions/aid.fish\naid completions powershell | Out-String | Invoke-Expression\n```"
     },
     {
@@ -1961,6 +1996,7 @@
       "heading": "What is AIDC?",
       "anchor": "#what-is-aidc",
       "level": 3,
+      "parent": "Frequently asked questions",
       "text": "AIDC is the Ace Identity Developer Console. It is the web interface developers use to manage applications and their Ace ID OAuth/OIDC configuration."
     },
     {
@@ -1972,6 +2008,7 @@
       "heading": "Is AIDC an identity provider or an SDK?",
       "anchor": "#is-aidc-an-identity-provider-or-an-sdk",
       "level": 3,
+      "parent": "Frequently asked questions",
       "text": "No. AIDC is the management console. The identity service handles identity operations, while the Ace ID SDK provides libraries for integrating sign-in into applications."
     },
     {
@@ -1983,6 +2020,7 @@
       "heading": "Where can I configure OAuth redirect URIs?",
       "anchor": "#where-can-i-configure-oauth-redirect-uris",
       "level": 3,
+      "parent": "Frequently asked questions",
       "text": "Sign in to the AIDC console and open the relevant application configuration."
     },
     {
@@ -1994,6 +2032,7 @@
       "heading": "Where should I start when integrating Ace ID into an application?",
       "anchor": "#where-should-i-start-when-integrating-ace-id-into-an-application",
       "level": 3,
+      "parent": "Frequently asked questions",
       "text": "Start with the Ace ID SDK documentation and choose the integration guide for your runtime."
     },
     {
@@ -2005,6 +2044,7 @@
       "heading": "Does the console handle identity operations?",
       "anchor": "#does-the-console-handle-identity-operations",
       "level": 3,
+      "parent": "Frequently asked questions",
       "text": "No. The identity service handles identity operations, while the console provides application-management controls. The API and identity-sensitive backend are maintained and deployed separately."
     },
     {
@@ -2049,6 +2089,7 @@
       "heading": "Font record",
       "anchor": "#font-record",
       "level": 3,
+      "parent": "List fonts",
       "text": "| Field | Type | Meaning |\n| --- | --- | --- |\n| name | string | Display name derived from the asset filename |\n| file | string | Repository-relative asset path |\n| type | string | File extension: ttf, otf, or woff2 |\n| format | string | CSS format label: truetype, opentype, or woff2 |\n| category | string | serif, sans-serif, or unknown |\n| url | string | Relative URL for the published asset |\n| sizeBytes | number or null | Published asset size in bytes |\n| createdAt | string or null | Source creation timestamp from the generated Git-history manifest, when available |\n| updatedAt | string or null | Source update timestamp from the generated Git-history manifest, when available |\n| isNew | boolean | True for assets added in a recent catalog batch |\n\ncreatedAt and updatedAt are populated from the generated Git-history manifest when source timestamps are available. They may be null for assets without reliable history. Use these timestamps for newest-first sorting, and handle null values explicitly. sizeBytes reports the published file size and may be null when it cannot be read. isNew marks assets from a recent catalog batch and should not be read as a popularity or quality signal."
     },
     {
@@ -2060,6 +2101,7 @@
       "heading": "Example",
       "anchor": "#example",
       "level": 3,
+      "parent": "List fonts",
       "text": "```js\nconst response = await fetch(\"https://typace.ace-base.cc/api/fonts\");\n\nif (!response.ok) {\n  throw new Error(`Typace returned HTTP ${response.status}`);\n}\n\nconst fonts = await response.json();\nconsole.log(fonts);\n```"
     },
     {
@@ -2291,6 +2333,7 @@
       "heading": "The font is not loading",
       "anchor": "#the-font-is-not-loading",
       "level": 3,
+      "parent": "Troubleshooting",
       "text": "1. Confirm the asset appears in the live catalog.\n2. Copy the exact url value from its record.\n3. Check the browser Network panel for HTTP status and CORS errors.\n4. Verify the URL uses HTTPS and the format label matches the file.\n5. Confirm your Content Security Policy permits the Typace origin under font-src."
     },
     {
@@ -2302,6 +2345,7 @@
       "heading": "The wrong weight or style appears",
       "anchor": "#the-wrong-weight-or-style-appears",
       "level": 3,
+      "parent": "Troubleshooting",
       "text": "Declare only weights and styles that the actual font file supports. Separate files usually need separate @font-face declarations; do not label a regular font as bold just because the CSS requests font-weight: 700."
     },
     {
@@ -2313,6 +2357,7 @@
       "heading": "A font is missing from the catalog",
       "anchor": "#a-font-is-missing-from-the-catalog",
       "level": 3,
+      "parent": "Troubleshooting",
       "text": "The catalog reflects assets in the current deployment. A repository change or pull request does not guarantee that an asset is present in production until the relevant deployment has completed."
     },
     {
