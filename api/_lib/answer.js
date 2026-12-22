@@ -114,11 +114,15 @@ export function extractiveAnswer(question, hits) {
       .map((block) => ({ block, value: score(block, terms, weights) }))
       .sort((a, b) => b.value - a.value)[0];
 
-    if (best && best.value > 0) {
+    // A section whose body is only links or a table still answers: score the whole
+    // chunk as well, so "where do I start with X" returns the pointers instead of
+    // claiming the docs do not cover it.
+    const chunkCoverage = score(hit.chunk.text, terms, weights);
+    if (best && (best.value > 0 || chunkCoverage > 0)) {
       return {
         leadText: excerpt(best.block, MAX_LEAD) || best.block.slice(0, MAX_LEAD).trim(),
         sourceNumber: position + 1,
-        coverage: best.value,
+        coverage: Math.max(best.value, chunkCoverage),
         unknown,
         title: hit.chunk.title || "",
         heading: hit.chunk.heading || ""

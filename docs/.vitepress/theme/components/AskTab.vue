@@ -728,6 +728,7 @@ const orbLevel = ref(0);
 // Rare UI's Fluid Orb, mounted through the React island. Its colour comes from the
 // theme token so it follows light and dark.
 const loadOrb = () => import("../rareui/fluid-orb.tsx");
+const loadDeleteButton = () => import("../rareui/delete-button.tsx");
 const orbColor = ref("#e66f20");
 const orbProps = computed(() => ({ size: 172, color: orbColor.value }));
 let levelTarget = 0;
@@ -1063,15 +1064,13 @@ refreshSuggestions();
             >
               <p class="ask-tab__role">
                 {{ message.role === "user" ? "You" : "Ask TAB" }}
-                <button
-                  type="button"
-                  class="ask-tab__delete"
-                  :aria-label="message.role === 'user' ? 'Delete your question' : 'Delete this answer'"
-                  :title="message.role === 'user' ? 'Delete your question' : 'Delete this answer'"
-                  @click="removeMessage(position)"
-                >
-                  <SolarIcon name="trash" :size="13" />
-                </button>
+                <span class="ask-tab__delete">
+                  <AstryxIsland
+                    :load="loadDeleteButton"
+                    export-name="DeleteButton"
+                    :props="{ onConfirm: () => removeMessage(position) }"
+                  />
+                </span>
               </p>
 
               <template v-if="message.role === 'assistant'">

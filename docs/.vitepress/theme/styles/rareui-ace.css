@@ -29,3 +29,55 @@
   background: none;
   overflow: visible;
 }
+
+/* Aside: the Rare UI rail replaces VitePress's own outline list. */
+.VPDocAsideOutline .content {
+  display: none;
+}
+
+.rare-rail-toc {
+  max-width: 100%;
+  margin-block-end: 16px;
+}
+
+.rare-rail-toc nav {
+  position: static;
+  width: 100%;
+  max-width: 230px;
+}
+
+.rare-rail-toc li,
+.rare-rail-toc li > * {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* FAQ: their bubble is accent-on-white text; pin the accent and the ink so the
+   answer stays readable against the site's tokens. */
+.faq-astryx {
+  --faq-accent: var(--ace-orange);
+  margin-block: 8px 4px;
+}
+
+.faq-astryx [data-slot="faq"] {
+  max-width: none;
+}
+
+/* Their answer bubble is accent-coloured with white text; the Markdown we inject
+   brings the page's own ink and link colours, so pin them to white inside it. */
+.faq-astryx .faq-answer,
+.faq-astryx .faq-answer * {
+  color: var(--ace-white-pure);
+}
+
+.faq-astryx .faq-answer a {
+  color: var(--ace-white-pure);
+  text-decoration: underline;
+}
+
+.faq-astryx .faq-answer code {
+  background: color-mix(in srgb, var(--ace-white-pure) 22%, transparent);
+  color: var(--ace-white-pure);
+}

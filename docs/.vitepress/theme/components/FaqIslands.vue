@@ -72,7 +72,10 @@ function collect() {
       return {
         id: item.id || `faq-${index}`,
         question: item.question,
-        answer: createElement("div", { dangerouslySetInnerHTML: { __html: body.innerHTML } })
+        answer: createElement("div", {
+          className: "faq-answer",
+          dangerouslySetInnerHTML: { __html: body.innerHTML }
+        })
       };
     });
 

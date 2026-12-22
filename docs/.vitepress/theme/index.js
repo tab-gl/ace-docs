@@ -6,6 +6,8 @@ import CopyMarkdownButton from "./components/CopyMarkdownButton.vue";
 import AskTab from "./components/AskTab.vue";
 import RareScrollProgress from "./components/RareScrollProgress.vue";
 import CodeBlockIslands from "./components/CodeBlockIslands.vue";
+import RareRailToc from "./components/RareRailToc.vue";
+import FaqIslands from "./components/FaqIslands.vue";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/layout.css";
@@ -28,8 +30,9 @@ import "./styles/rareui-ace.css";
 const Layout = () => h(DefaultTheme.Layout, null, {
   "sidebar-nav-before": () => h(BranchedMenu),
   "home-hero-before": () => h(HomeSlats),
+  "aside-outline-before": () => h(RareRailToc),
   "aside-outline-after": () => [h(CopyMarkdownButton), h(CopyMarkdownButton, { mobile: true })],
-  "layout-top": () => [h(CodeBlockIslands)],
+  "layout-top": () => [h(CodeBlockIslands), h(FaqIslands)],
   "layout-bottom": () => [h(RareScrollProgress), h(AskTab)]
 });
 

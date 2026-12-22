@@ -564,12 +564,10 @@ test("the site chrome is Rare UI components, mounted as React islands", async ()
   assert.ok(progress.includes('import("../rareui/scroll-progress.tsx")'));
   assert.ok(code.includes('import("../rareui/code-block.tsx")'));
 
-  // Vendored and prepared, but not mounted: their theming is not finished, so they
-  // are kept out of the page rather than shipped half-styled.
+  // Their styling is pinned by the containment CSS rather than by editing the files.
   assert.ok(rail.includes('import("../rareui/rail-toc.tsx")'));
   assert.ok(faq.includes('import("../rareui/faq.tsx")'));
-  assert.equal(index.includes("RareRailToc"), false);
-  assert.equal(index.includes("FaqIslands"), false);
+  assert.ok(index.includes("RareRailToc") && index.includes("FaqIslands"), "both are mounted");
   await assert.rejects(readFile(path.join(root, "theme/components/ScrollProgress.vue")));
   await assert.rejects(readFile(path.join(root, "theme/components/FaqAccordion.vue")));
 

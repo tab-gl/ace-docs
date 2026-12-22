@@ -426,37 +426,21 @@
   color: var(--ace-ink-muted);
 }
 
-/* Delete one message: quiet until the row is hovered or focused. */
+/* Delete control: Rare UI's DeleteButton, mounted in the row header. */
 .ask-tab__delete {
-  display: grid;
-  width: 24px;
-  height: 24px;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ask-tab__delete [data-slot="delete-button"],
+.ask-tab__delete button {
+  width: auto;
+  height: auto;
   padding: 0;
-  border: 1px solid transparent;
-  border-radius: 7px;
+  border: 0;
   background: none;
   color: var(--ace-ink-muted);
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity var(--ace-transition), color var(--ace-transition),
-    border-color var(--ace-transition), background var(--ace-transition);
-}
-
-.ask-tab__message:hover .ask-tab__delete,
-.ask-tab__delete:focus-visible {
-  opacity: 1;
-}
-
-.ask-tab__delete:hover {
-  border-color: var(--ace-line);
-  background: var(--ace-milk);
-  color: var(--ace-danger-text, var(--ace-ink));
-}
-
-.ask-tab__delete:focus-visible {
-  outline: 2px solid var(--ace-link);
-  outline-offset: 2px;
 }
 
 /* Streaming caret: shows where the answer is still being written. */
