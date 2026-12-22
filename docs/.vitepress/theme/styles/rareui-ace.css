@@ -82,3 +82,66 @@
 .VPDocAsideOutline .content {
   display: none;
 }
+
+/* Mobile: the rail replaces VitePress's own "On this page" dropdown. */
+@media (max-width: 959px) {
+  .VPLocalNavOutlineDropdown {
+    display: none;
+  }
+}
+
+.rare-mobile-toc {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  .rare-mobile-toc {
+    display: block;
+    margin: 0;
+    border-block-end: 1px solid var(--ace-line);
+    background: var(--ace-milk);
+  }
+
+  .rare-mobile-toc summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    color: var(--ace-ink-soft);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .rare-mobile-toc summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .rare-mobile-toc summary::after {
+    content: "";
+    inline-size: 8px;
+    block-size: 8px;
+    border-inline-end: 2px solid currentColor;
+    border-block-end: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+  }
+
+  .rare-mobile-toc[open] summary::after {
+    transform: rotate(-135deg) translateY(-2px);
+  }
+
+  .rare-mobile-toc__panel {
+    max-block-size: 60vh;
+    padding: 4px 18px 14px;
+    overflow-y: auto;
+    border-block-start: 1px solid var(--ace-line-soft);
+    background: var(--ace-white);
+  }
+
+  .rare-mobile-toc__panel .rare-rail-toc nav {
+    max-width: none;
+  }
+}

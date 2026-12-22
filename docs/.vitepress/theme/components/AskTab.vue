@@ -729,6 +729,7 @@ const orbLevel = ref(0);
 // Rare UI's Fluid Orb, mounted through the React island. Its colour comes from the
 // theme token so it follows light and dark.
 const loadOrb = () => import("../rareui/fluid-orb.tsx");
+const loadDeleteButton = () => import("../rareui/delete-button.tsx");
 const orbColor = ref("#e66f20");
 const orbProps = computed(() => ({ size: 172, color: orbColor.value }));
 let levelTarget = 0;
@@ -900,6 +901,18 @@ function finishVoice() {
 
 /** Sends whatever was heard so far. */
 /** Removes one message from the transcript (and its rendered HTML). */
+/**
+ * Rare UI's DeleteButton confirms with a drag onto its bin. A drag is awkward in a
+ * message row, so a second tap on the opened tile confirms the delete instead.
+ */
+function onDeleteTap(index, event) {
+  const tile = event.target.closest?.('[data-slot="delete-button"]');
+  if (!tile || tile.dataset.state !== "open") return;
+  event.preventDefault();
+  event.stopPropagation();
+  removeMessage(index);
+}
+
 function removeMessage(index) {
   if (!messages.value[index]) return;
   messages.value = removeExchange(messages.value, index);
@@ -1064,15 +1077,13 @@ refreshSuggestions();
             >
               <p class="ask-tab__role">
                 {{ message.role === "user" ? "You" : "Ask TAB" }}
-                <button
-                  type="button"
-                  class="ask-tab__delete"
-                  :aria-label="message.role === 'user' ? 'Delete this question and its answer' : 'Delete this answer and its question'"
-                  :title="message.role === 'user' ? 'Delete this question and its answer' : 'Delete this answer and its question'"
-                  @click="removeMessage(position)"
-                >
-                  <SolarIcon name="trash" :size="13" />
-                </button>
+                <span v-if="message.role === 'user'" class="ask-tab__delete" @click.capture="onDeleteTap(position, $event)">
+                  <AstryxIsland
+                    :load="loadDeleteButton"
+                    export-name="DeleteButton"
+                    :props="{ onConfirm: () => removeMessage(position) }"
+                  />
+                </span>
               </p>
 
               <template v-if="message.role === 'assistant'">

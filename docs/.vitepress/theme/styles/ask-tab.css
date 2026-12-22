@@ -426,39 +426,42 @@
   color: var(--ace-ink-muted);
 }
 
-/* Delete one exchange: quiet until the row is hovered or focused, always visible
-   on touch. One tap removes the question and its answer. */
+/* Delete: Rare UI's DeleteButton, only on the prompt row. It confirms the whole
+   exchange (question + answer) through removeExchange. */
 .ask-tab__delete {
-  display: inline-grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  padding: 0;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: none;
-  color: var(--ace-ink-muted);
-  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   opacity: 0;
-  transition: opacity var(--ace-transition), color var(--ace-transition),
-    border-color var(--ace-transition);
+  transition: opacity var(--ace-transition);
 }
 
 .ask-tab__message:hover .ask-tab__delete,
-.ask-tab__message:focus-within .ask-tab__delete,
-.ask-tab__delete:focus-visible {
+.ask-tab__message:focus-within .ask-tab__delete {
   opacity: 1;
-}
-
-.ask-tab__delete:hover {
-  border-color: var(--ace-line);
-  color: var(--ace-link);
 }
 
 @media (hover: none) {
   .ask-tab__delete {
     opacity: 1;
   }
+}
+
+/* Their tile is 48px; the row needs 30px. */
+.ask-tab__delete [data-slot="delete-button"] {
+  height: 30px;
+  border-radius: 9px;
+}
+
+.ask-tab__delete [data-slot="delete-button"] button {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+}
+
+.ask-tab__delete [data-slot="delete-button"] svg {
+  width: 14px;
+  height: 14px;
 }
 
 /* Streaming caret: shows where the answer is still being written. */

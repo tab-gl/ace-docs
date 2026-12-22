@@ -6,6 +6,7 @@ import AskTab from "./components/AskTab.vue";
 import RareScrollProgress from "./components/RareScrollProgress.vue";
 import CodeBlockIslands from "./components/CodeBlockIslands.vue";
 import RareRailToc from "./components/RareRailToc.vue";
+import RareMobileToc from "./components/RareMobileToc.vue";
 import FaqIslands from "./components/FaqIslands.vue";
 import "./styles/tokens.css";
 import "./styles/base.css";
@@ -31,6 +32,7 @@ const Layout = () => h(DefaultTheme.Layout, null, {
   "home-hero-before": () => h(HomeSlats),
   "aside-outline-before": () => h(RareRailToc),
   "layout-top": () => [h(CodeBlockIslands), h(FaqIslands)],
+  "doc-top": () => h(RareMobileToc),
   "layout-bottom": () => [h(RareScrollProgress), h(AskTab)]
 });
 

@@ -570,9 +570,7 @@ test("the site chrome is Rare UI components, mounted as React islands", async ()
   assert.ok(rail.includes('import("../rareui/rail-toc.tsx")'));
   assert.ok(faq.includes('import("../rareui/faq.tsx")'));
   assert.ok(faq.includes("ask-tab.png"), "the FAQ avatar is the Ask TAB logo");
-  // Rare UI's DeleteButton is vendored but not mounted: its confirm is a drag
-  // gesture that does not fit a 26px row control.
-  assert.ok(index.includes("delete-button") === false);
+
   assert.ok(index.includes('"aside-outline-before": () => h(RareRailToc)'), "the rail lives in the aside");
   assert.equal(/CopyMarkdownButton/.test(index), false, "no Copy Markdown control in the aside");
   assert.ok(index.includes("FaqIslands"), "the FAQ is mounted");
