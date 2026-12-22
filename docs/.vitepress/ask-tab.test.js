@@ -530,8 +530,9 @@ test("voice input measures the microphone and sends on its own", async () => {
   // Per-message delete and the streaming caret.
   assert.ok(component.includes("function removeMessage"));
   assert.ok(component.includes("ask-tab__delete"));
-  assert.ok(component.includes("isLiveAnswer"), "the live answer is rendered by Rare UI");
-  assert.ok(component.includes('import("../rareui/streaming-response.tsx")'));
+  // The live answer is rendered by our own Markdown pass: Rare UI's StreamingResponse
+  // restarts its reveal on every text update, so it cannot consume a live stream.
+  assert.ok(component.includes("is-streaming"));
 });
 
 test("the site chrome is Rare UI components, mounted as React islands", async () => {

@@ -729,22 +729,6 @@ const orbLevel = ref(0);
 // Rare UI's Fluid Orb, mounted through the React island. Its colour comes from the
 // theme token so it follows light and dark.
 const loadOrb = () => import("../rareui/fluid-orb.tsx");
-const loadStreamingResponse = () => import("../rareui/streaming-response.tsx");
-
-/** True while this message is the one being written. */
-function isLiveAnswer(position) {
-  return streaming.value && position === messages.value.length - 1 && Boolean(streamText.value);
-}
-
-const streamingProps = computed(() => ({
-  text: streamText.value,
-  status: "streaming",
-  // Their default reveal (8) is slower than the network, so the card sat almost
-  // empty and then jumped to the finished text. Match the arrival rate instead.
-  speed: 60,
-  actions: false,
-  ink: "#a33f02"
-}));
 const orbColor = ref("#e66f20");
 const orbProps = computed(() => ({ size: 172, color: orbColor.value }));
 let levelTarget = 0;
@@ -1102,18 +1086,9 @@ refreshSuggestions();
                     <span /><span /><span />
                   </div>
                   <div
-                    v-else-if="isLiveAnswer(position)"
-                    class="ask-tab__stream"
-                  >
-                    <AstryxIsland
-                      :load="loadStreamingResponse"
-                      export-name="StreamingResponse"
-                      :props="streamingProps"
-                    />
-                  </div>
-                  <div
                     v-else
                     class="ask-tab__body"
+                    :class="{ 'is-streaming': streaming && position === messages.length - 1 }"
                     v-html="rendered[position] || ''"
                   />
 
