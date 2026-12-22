@@ -2,7 +2,6 @@ import { h } from "vue";
 import DefaultTheme from "vitepress/theme-without-fonts";
 import BranchedMenu from "./components/BranchedMenu.vue";
 import HomeSlats from "./components/HomeSlats.vue";
-import CopyMarkdownButton from "./components/CopyMarkdownButton.vue";
 import AskTab from "./components/AskTab.vue";
 import RareScrollProgress from "./components/RareScrollProgress.vue";
 import CodeBlockIslands from "./components/CodeBlockIslands.vue";
@@ -28,9 +27,9 @@ import "./styles/tailwind.css";
 import "./styles/rareui-ace.css";
 
 const Layout = () => h(DefaultTheme.Layout, null, {
-  "sidebar-nav-before": () => [h(BranchedMenu), h(RareRailToc)],
+  "sidebar-nav-before": () => h(BranchedMenu),
   "home-hero-before": () => h(HomeSlats),
-  "aside-outline-after": () => [h(CopyMarkdownButton), h(CopyMarkdownButton, { mobile: true })],
+  "aside-outline-before": () => h(RareRailToc),
   "layout-top": () => [h(CodeBlockIslands), h(FaqIslands)],
   "layout-bottom": () => [h(RareScrollProgress), h(AskTab)]
 });
