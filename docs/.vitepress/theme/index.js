@@ -28,9 +28,8 @@ import "./styles/tailwind.css";
 import "./styles/rareui-ace.css";
 
 const Layout = () => h(DefaultTheme.Layout, null, {
-  "sidebar-nav-before": () => h(BranchedMenu),
+  "sidebar-nav-before": () => [h(BranchedMenu), h(RareRailToc)],
   "home-hero-before": () => h(HomeSlats),
-  "aside-outline-before": () => h(RareRailToc),
   "aside-outline-after": () => [h(CopyMarkdownButton), h(CopyMarkdownButton, { mobile: true })],
   "layout-top": () => [h(CodeBlockIslands), h(FaqIslands)],
   "layout-bottom": () => [h(RareScrollProgress), h(AskTab)]

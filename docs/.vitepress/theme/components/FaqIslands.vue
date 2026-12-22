@@ -8,7 +8,7 @@
  * portalled in its place, one root for every question on the page.
  */
 import { onBeforeUnmount, onMounted, watch } from "vue";
-import { useRoute } from "vitepress";
+import { useRoute, withBase } from "vitepress";
 import { createElement } from "react";
 import { createIslandRoot } from "../lib/react-islands.js";
 
@@ -83,7 +83,14 @@ function collect() {
       node: mount,
       element: createElement(Faq, {
         items: faqItems,
-        defaultValue: faqItems[0]?.id ?? null
+        defaultValue: faqItems[0]?.id ?? null,
+        // The answer avatar is Ask TAB's own logo, not Rare UI's mark.
+        avatar: createElement("img", {
+          src: withBase("/ask-tab.png"),
+          alt: "",
+          width: 24,
+          height: 24
+        })
       })
     });
   });

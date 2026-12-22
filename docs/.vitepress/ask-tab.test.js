@@ -568,7 +568,9 @@ test("the site chrome is Rare UI components, mounted as React islands", async ()
   // Their styling is pinned by the containment CSS rather than by editing the files.
   assert.ok(rail.includes('import("../rareui/rail-toc.tsx")'));
   assert.ok(faq.includes('import("../rareui/faq.tsx")'));
-  assert.ok(index.includes("RareRailToc") && index.includes("FaqIslands"), "both are mounted");
+  assert.ok(faq.includes("ask-tab.png"), "the FAQ avatar is the Ask TAB logo");
+  assert.ok(index.includes('"sidebar-nav-before": () => [h(BranchedMenu), h(RareRailToc)]'), "the rail lives in the sidebar");
+  assert.ok(index.includes("FaqIslands"), "the FAQ is mounted");
   await assert.rejects(readFile(path.join(root, "theme/components/ScrollProgress.vue")));
   await assert.rejects(readFile(path.join(root, "theme/components/FaqAccordion.vue")));
 
