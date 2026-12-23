@@ -142,6 +142,11 @@
     background: var(--ace-white);
   }
 
+  /* The bar already says "On this page"; drop the rail's empty title row. */
+  .rare-mobile-toc__panel [data-slot="rail-toc-title"] {
+    display: none;
+  }
+
   .rare-mobile-toc__panel .rare-rail-toc nav {
     max-width: none;
   }

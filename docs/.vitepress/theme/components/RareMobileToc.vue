@@ -76,7 +76,7 @@ onMounted(() => {
 watch(() => route.path, () => (open.value = false));
 watch(() => route.path, () => nextTick(() => setTimeout(readHeadings, 120)));
 
-const islandProps = computed(() => ({ items: items.value, title: "", offset: 96, indent: 14 }));
+const islandProps = computed(() => ({ items: items.value, title: "", offset: 144, indent: 14 }));
 </script>
 
 <template>
@@ -84,7 +84,8 @@ const islandProps = computed(() => ({ items: items.value, title: "", offset: 96,
     <details v-if="items.length" class="rare-mobile-toc" :open="open" @toggle="open = $event.target.open">
       <summary>On this page</summary>
       <div class="rare-mobile-toc__panel" @click="closeOnLink">
-        <AstryxIsland :load="loadRailToc" export-name="RailToc" :props="islandProps" />
+        <!-- Mounted on open, so the rail measures a visible list and starts at the current heading. -->
+        <AstryxIsland v-if="open" :load="loadRailToc" export-name="RailToc" :props="islandProps" />
       </div>
     </details>
   </Teleport>
