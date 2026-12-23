@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-22T15:59:35.631Z",
+  "generatedAt": "2026-12-23T01:47:27.723Z",
   "site": "https://docs.ace-base.cc",
   "pages": [
     {
@@ -484,7 +484,7 @@
       "anchor": "#add-sign-in-to-your-app",
       "level": 3,
       "parent": "Ace ID SDK",
-      "text": "The Ace ID SDK gives apps a ready path to sign in with Ace ID. Guides cover JavaScript, TypeScript, React, server-side apps, Android, iOS, Python, Go, and Rust.\n\n- Guide: /projects/ace-id-sdk\n- Source: GitHub\n- Package: npm\n- State: Active development"
+      "text": "The Ace ID SDK gives apps a ready path to sign in with Ace ID. Guides cover JavaScript, TypeScript, React, server-side apps, Android, iOS, Python, Go, and Rust.\n\n- Guide: /projects/ace-id-sdk\n- Source: GitHub\n- Packages: npm · Swift Package Manager (iOS)\n- State: Active development"
     },
     {
       "id": "/projects#5",
