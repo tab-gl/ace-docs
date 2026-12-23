@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T01:47:27.723Z",
+  "generatedAt": "2026-12-23T01:57:38.279Z",
   "site": "https://docs.ace-base.cc",
   "pages": [
     {
@@ -484,7 +484,7 @@
       "anchor": "#add-sign-in-to-your-app",
       "level": 3,
       "parent": "Ace ID SDK",
-      "text": "The Ace ID SDK gives apps a ready path to sign in with Ace ID. Guides cover JavaScript, TypeScript, React, server-side apps, Android, iOS, Python, Go, and Rust.\n\n- Guide: /projects/ace-id-sdk\n- Source: GitHub\n- Packages: npm · Swift Package Manager (iOS)\n- State: Active development"
+      "text": "The Ace ID SDK gives apps a ready path to sign in with Ace ID. Guides cover JavaScript, TypeScript, React, server-side apps, Android, iOS, Python, Go, and Rust.\n\n- Guide: /projects/ace-id-sdk\n- Source: GitHub\n- Packages: npm · Swift Package Manager (iOS) · Swift Package Index\n- State: Active development"
     },
     {
       "id": "/projects#5",
@@ -930,7 +930,7 @@
       "heading": "Ace ID SDK for iOS",
       "anchor": "",
       "level": 1,
-      "text": "The iOS SDK is the AceID Swift package. It targets iOS 15 and newer, uses AppAuth-iOS\nfor the browser step, and authenticates users with Ace ID through OpenID Connect\nAuthorization Code with PKCE (S256).\n\n- Package: AceID (Swift Package)\n- Source: Sources/AceID in tab-gl/aid-sdk\n- Version: 0.2.6 (a source tag and archive; there is no binary framework)\n- Identity provider: identity.ace-base.cc"
+      "text": "The iOS SDK is the AceID Swift package. It targets iOS 15 and newer, uses AppAuth-iOS\nfor the browser step, and authenticates users with Ace ID through OpenID Connect\nAuthorization Code with PKCE (S256).\n\n- Package: AceID (Swift Package)\n- Source: Sources/AceID in tab-gl/aid-sdk\n- Version: 0.2.6 (a source tag and archive; there is no binary framework)\n- Swift Package Index: swiftpackageindex.com/tab-gl/aid-sdk\n- Identity provider: identity.ace-base.cc"
     },
     {
       "id": "/projects/ace-id-sdk-ios#1",
@@ -1381,7 +1381,7 @@
       "heading": "Release status",
       "anchor": "#release-status",
       "level": 2,
-      "text": "| Platform | Version | Distribution |\n| --- | --- | --- |\n| JavaScript / TypeScript | 0.2.6 | npm (ace-id) |\n| Python 3.10+ | 0.2.6 | python/ in the repository (pip install ace-id) |\n| Go 1.22+ | 0.2.6 | go/ (github.com/tab-gl/aid-sdk/go) |\n| Rust 1.75+ | 0.2.6 | rust/ (crate ace-id) |\n| Android | 0.2.6 | Maven Central (cc.ace-base:ace-id-android) |\n| iOS (Swift Package) | 0.2.6 | Source distribution from the GitHub repository |\n\nThe npm package was previously published as ace-id-sdk; it is now ace-id. The repository README is the source of truth for release status.\n\nBefore upgrading, read the migration guide."
+      "text": "| Platform | Version | Distribution |\n| --- | --- | --- |\n| JavaScript / TypeScript | 0.2.6 | npm (ace-id) |\n| Python 3.10+ | 0.2.6 | python/ in the repository (pip install ace-id) |\n| Go 1.22+ | 0.2.6 | go/ (github.com/tab-gl/aid-sdk/go) |\n| Rust 1.75+ | 0.2.6 | rust/ (crate ace-id) |\n| Android | 0.2.6 | Maven Central (cc.ace-base:ace-id-android) |\n| iOS (Swift Package) | 0.2.6 | Source distribution from the GitHub repository; listed on Swift Package Index |\n\nThe npm package was previously published as ace-id-sdk; it is now ace-id. The repository README is the source of truth for release status.\n\nBefore upgrading, read the migration guide."
     },
     {
       "id": "/projects/ace-id-sdk#2",

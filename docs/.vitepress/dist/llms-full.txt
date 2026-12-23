@@ -323,7 +323,7 @@ The Ace ID SDK gives apps a ready path to sign in with Ace ID. Guides cover Java
 
 - **Guide:** [/projects/ace-id-sdk](/projects/ace-id-sdk)
 - **Source:** [GitHub](https://github.com/tab-gl/aid-sdk)
-- **Packages:** [npm](https://www.npmjs.com/package/ace-id) · [Swift Package Manager (iOS)](/projects/ace-id-sdk-ios#add-the-package)
+- **Packages:** [npm](https://www.npmjs.com/package/ace-id) · [Swift Package Manager (iOS)](/projects/ace-id-sdk-ios#add-the-package) · [Swift Package Index](https://swiftpackageindex.com/tab-gl/aid-sdk)
 - **State:** Active development
 
 ## Ace ID CLI
@@ -879,6 +879,7 @@ Authorization Code with PKCE (`S256`).
 - **Package:** `AceID` (Swift Package)
 - **Source:** [`Sources/AceID`](https://github.com/tab-gl/aid-sdk/tree/main/Sources/AceID) in `tab-gl/aid-sdk`
 - **Version:** `0.2.6` (a source tag and archive; there is no binary framework)
+- **Swift Package Index:** [swiftpackageindex.com/tab-gl/aid-sdk](https://swiftpackageindex.com/tab-gl/aid-sdk)
 - **Identity provider:** [identity.ace-base.cc](https://identity.ace-base.cc)
 
 ## Add the package
@@ -1496,7 +1497,7 @@ Use the SDK that matches your app. The libraries handle the sign-in flow and ses
 | Go 1.22+ | `0.2.6` | [`go/`](https://github.com/tab-gl/aid-sdk/tree/main/go) (`github.com/tab-gl/aid-sdk/go`) |
 | Rust 1.75+ | `0.2.6` | [`rust/`](https://github.com/tab-gl/aid-sdk/tree/main/rust) (crate `ace-id`) |
 | Android | `0.2.6` | [Maven Central](https://central.sonatype.com/artifact/cc.ace-base/ace-id-android) (`cc.ace-base:ace-id-android`) |
-| iOS (Swift Package) | `0.2.6` | Source distribution from the GitHub repository |
+| iOS (Swift Package) | `0.2.6` | Source distribution from the GitHub repository; listed on [Swift Package Index](https://swiftpackageindex.com/tab-gl/aid-sdk) |
 
 The npm package was previously published as `ace-id-sdk`; it is now `ace-id`. The repository README is the source of truth for release status.
 
