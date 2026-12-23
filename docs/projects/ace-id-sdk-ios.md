@@ -12,6 +12,7 @@ Authorization Code with PKCE (`S256`).
 - **Package:** `AceID` (Swift Package)
 - **Source:** [`Sources/AceID`](https://github.com/tab-gl/aid-sdk/tree/main/Sources/AceID) in `tab-gl/aid-sdk`
 - **Version:** `0.2.6` (a source tag and archive; there is no binary framework)
+- **Swift Package Index:** [swiftpackageindex.com/tab-gl/aid-sdk](https://swiftpackageindex.com/tab-gl/aid-sdk)
 - **Identity provider:** [identity.ace-base.cc](https://identity.ace-base.cc)
 
 ## Add the package

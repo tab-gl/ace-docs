@@ -23,7 +23,7 @@ Use the SDK that matches your app. The libraries handle the sign-in flow and ses
 | Go 1.22+ | `0.2.6` | [`go/`](https://github.com/tab-gl/aid-sdk/tree/main/go) (`github.com/tab-gl/aid-sdk/go`) |
 | Rust 1.75+ | `0.2.6` | [`rust/`](https://github.com/tab-gl/aid-sdk/tree/main/rust) (crate `ace-id`) |
 | Android | `0.2.6` | [Maven Central](https://central.sonatype.com/artifact/cc.ace-base/ace-id-android) (`cc.ace-base:ace-id-android`) |
-| iOS (Swift Package) | `0.2.6` | Source distribution from the GitHub repository |
+| iOS (Swift Package) | `0.2.6` | Source distribution from the GitHub repository; listed on [Swift Package Index](https://swiftpackageindex.com/tab-gl/aid-sdk) |
 
 The npm package was previously published as `ace-id-sdk`; it is now `ace-id`. The repository README is the source of truth for release status.
 

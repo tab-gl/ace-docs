@@ -48,7 +48,7 @@ The Ace ID SDK gives apps a ready path to sign in with Ace ID. Guides cover Java
 
 - **Guide:** [/projects/ace-id-sdk](/projects/ace-id-sdk)
 - **Source:** [GitHub](https://github.com/tab-gl/aid-sdk)
-- **Packages:** [npm](https://www.npmjs.com/package/ace-id) · [Swift Package Manager (iOS)](/projects/ace-id-sdk-ios#add-the-package)
+- **Packages:** [npm](https://www.npmjs.com/package/ace-id) · [Swift Package Manager (iOS)](/projects/ace-id-sdk-ios#add-the-package) · [Swift Package Index](https://swiftpackageindex.com/tab-gl/aid-sdk)
 - **State:** Active development
 
 ## Ace ID CLI
