@@ -19,7 +19,7 @@ backend that holds a client secret.
 
 ## Before you start
 
-1. Create an application in the [AIDC console](https://console.ace-base.cc) and copy its
+1. Create an application in the [AIDC](https://console.ace-base.cc) and copy its
    **client id**.
 2. Add the redirect URI the callback will arrive on, for example
    `https://app.example.com/auth/callback`. It must match exactly, including the path.

@@ -11,7 +11,7 @@ Use the SDK that matches your app. The libraries handle the sign-in flow and ses
 
 ## Get started
 
-1. **Create an application** in the [AIDC console](https://console.ace-base.cc) and copy its **client id**. Add the redirect URI your app will use — it must match exactly.
+1. **Create an application** in the [AIDC](https://console.ace-base.cc) and copy its **client id**. Add the redirect URI your app will use — it must match exactly.
 2. **Pick your platform** from the list below.
 3. **Install the package** and follow its page to the first sign-in.
 

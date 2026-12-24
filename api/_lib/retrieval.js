@@ -10,6 +10,14 @@
 const K1 = 1.5;
 const B = 0.75;
 
+const TITLE_BOOST = 0.9;
+
+// Naming the platform in a question ("the PHP SDK", "for Flutter") should land
+// on that platform's page even when a generic word in another page's body
+// matches better. A word that appears in only one page title identifies that
+// page; a word every SDK page shares ("sdk", "ace") identifies nothing.
+const TITLE_IDENTITY_WEIGHT = 3;
+
 const STOPWORDS = new Set([
   "a", "an", "and", "are", "as", "at", "be", "but", "by", "can", "do", "does",
   "for", "from", "has", "have", "how", "i", "if", "in", "into", "is", "it",
@@ -37,10 +45,22 @@ const SIDE_INTENT = /upgrad|migrat|older|legacy|related/i;
 
 const LOGIN_COMMAND = /^\s*(aid|ace-id) login\b/m;
 
+// The CLI's own login command is strong evidence for "how do I sign in" only
+// when the question is about the CLI. Without this, a question about the
+// Flutter SDK ranks the CLI page first because the word "login" is in it.
+const CLI_INTENT = /\b(cli|command[\s-]?line|terminal|shell)\b/i;
+
+// Everyday words for the same product. "console" is what most people call
+// AIDC, and the docs spell the product AIDC.
+const ALIASES = [
+  [/\b(console|dashboard|dev(eloper)? (console|dashboard))\b/i, "aidc"]
+];
+
 /** Query terms, plus the command name behind the everyday phrase for it. */
 export function queryTerms(query) {
   const terms = indexTerms(query);
   if (/\b(sign|log)(ing)?[\s-]?in\b/i.test(query)) terms.push("login");
+  for (const [pattern, term] of ALIASES) if (pattern.test(query)) terms.push(term);
   return [...new Set(terms)];
 }
 
@@ -55,7 +75,13 @@ export function createSearchIndex(chunks) {
     const titleTerms = indexTerms(`${chunk.title} ${chunk.parent || ""} ${chunk.heading}`);
     const counts = new Map();
     for (const term of bodyTerms) counts.set(term, (counts.get(term) || 0) + 1);
-    return { chunk, counts, titleTerms: new Set(titleTerms), length: bodyTerms.length };
+    return {
+      chunk,
+      counts,
+      titleTerms: new Set(titleTerms),
+      titleOnly: new Set(indexTerms(chunk.title)),
+      length: bodyTerms.length
+    };
   });
 
   const df = new Map();
@@ -63,10 +89,23 @@ export function createSearchIndex(chunks) {
     for (const term of document.counts.keys()) df.set(term, (df.get(term) || 0) + 1);
   }
 
+  // How many pages have a term in their title. Used to tell a word that names
+  // one page from a word that every SDK page shares.
+  const titleDf = new Map();
+  const seenPages = new Set();
+  for (const document of documents) {
+    if (seenPages.has(document.chunk.path)) continue;
+    seenPages.add(document.chunk.path);
+    for (const term of document.titleOnly) titleDf.set(term, (titleDf.get(term) || 0) + 1);
+  }
+
   const averageLength =
     documents.reduce((sum, document) => sum + document.length, 0) / (documents.length || 1);
 
-  return { documents, df, averageLength, size: documents.length };
+  return {
+    documents, df, averageLength, size: documents.length,
+    titleDf, pageCount: seenPages.size
+  };
 }
 
 function idf(index, term) {
@@ -88,6 +127,7 @@ export function search(index, query, options = {}) {
   if (!terms.length) return [];
 
   const normalizedQuery = String(query).toLowerCase().replace(/\s+/g, " ").trim();
+  const cliQuestion = CLI_INTENT.test(query);
   const scored = [];
 
   for (const document of index.documents) {
@@ -98,7 +138,12 @@ export function search(index, query, options = {}) {
       const denominator =
         tf + K1 * (1 - B + (B * document.length) / (index.averageLength || 1));
       score += idf(index, term) * ((tf * (K1 + 1)) / denominator);
-      if (document.titleTerms.has(term)) score += 0.9;
+      if (document.titleTerms.has(term)) score += TITLE_BOOST;
+    }
+    for (const term of terms) {
+      if (!document.titleOnly.has(term)) continue;
+      const pages = index.titleDf?.get(term) || 1;
+      score += TITLE_IDENTITY_WEIGHT * Math.log(1 + (index.pageCount || 1) / pages);
     }
     if (!score) continue;
 
@@ -108,8 +153,8 @@ export function search(index, query, options = {}) {
     if (normalizedQuery.length > 3 && haystack.includes(normalizedQuery)) score += 2.5;
     if (page && document.chunk.path === page) score += 1.2;
 
-    // A sign-in question wants the section that shows the command.
-    if (terms.includes("login") && LOGIN_COMMAND.test(document.chunk.text)) score += 3;
+    // A sign-in question about the CLI wants the section that shows the command.
+    if (cliQuestion && terms.includes("login") && LOGIN_COMMAND.test(document.chunk.text)) score += 3;
 
     if (SIDE_HEADING.test(document.chunk.heading) && !SIDE_INTENT.test(query)) score *= 0.5;
 
@@ -130,7 +175,7 @@ export function search(index, query, options = {}) {
     if (picked.length >= limit) break;
   }
   // The per-page cap must not drop the only section that shows the command.
-  if (terms.includes("login") && picked.length && !picked.some((hit) => LOGIN_COMMAND.test(hit.chunk.text))) {
+  if (cliQuestion && terms.includes("login") && picked.length && !picked.some((hit) => LOGIN_COMMAND.test(hit.chunk.text))) {
     const command = scored.find((hit) => LOGIN_COMMAND.test(hit.chunk.text));
     if (command) picked.splice(Math.min(picked.length, limit - 1), 1, command);
   }

@@ -25,7 +25,7 @@ browser's existing sign-in would not be available (RFC 8252, section 8.12).
 
 ## Before you start
 
-1. Create an application in the [AIDC console](https://console.ace-base.cc) and copy its
+1. Create an application in the [AIDC](https://console.ace-base.cc) and copy its
    **client id**. A mobile app is a **public** client; no secret is used.
 2. Add a redirect URI with a reverse-domain scheme, in the form
    `com.example.app:/callback`. Use your own app's identifier in place of `com.example.app`.

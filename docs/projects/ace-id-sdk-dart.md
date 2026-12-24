@@ -20,7 +20,7 @@ system browser and secure storage on top of this package.
 
 ## Before you start
 
-1. Create an application in the [AIDC console](https://console.ace-base.cc) and copy its
+1. Create an application in the [AIDC](https://console.ace-base.cc) and copy its
    **client id**. A CLI, desktop app or native app is a **public** client; no secret is used.
 2. Add the redirect URI the app will listen on. A loopback address such as
    `http://127.0.0.1:8080/callback` is the usual choice for a CLI or desktop app. It must

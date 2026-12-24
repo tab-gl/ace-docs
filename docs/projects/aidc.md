@@ -50,7 +50,7 @@ No. AIDC is the management console. The identity service handles identity operat
 
 ### Where can I configure OAuth redirect URIs?
 
-Sign in to the [AIDC console](https://console.ace-base.cc/) and open the relevant application configuration.
+Sign in to the [AIDC](https://console.ace-base.cc/) and open the relevant application configuration.
 
 ### Where should I start when integrating Ace ID into an application?
 
