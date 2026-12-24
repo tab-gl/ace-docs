@@ -26,6 +26,9 @@ export const DOCS_PATHS = Object.freeze({
   aceIdSdkPython: "/projects/ace-id-sdk-python",
   aceIdSdkGo: "/projects/ace-id-sdk-go",
   aceIdSdkRust: "/projects/ace-id-sdk-rust",
+  aceIdSdkDart: "/projects/ace-id-sdk-dart",
+  aceIdSdkFlutter: "/projects/ace-id-sdk-flutter",
+  aceIdSdkPhp: "/projects/ace-id-sdk-php",
   aceIdSdkIos: "/projects/ace-id-sdk-ios",
   aidCli: "/projects/aid-cli",
   aidCliCommands: "/projects/aid-cli-commands"
@@ -57,6 +60,9 @@ export const PROJECTS = Object.freeze([
       { text: "Python", link: DOCS_PATHS.aceIdSdkPython },
       { text: "Go", link: DOCS_PATHS.aceIdSdkGo },
       { text: "Rust", link: DOCS_PATHS.aceIdSdkRust },
+      { text: "Dart", link: DOCS_PATHS.aceIdSdkDart },
+      { text: "Flutter", link: DOCS_PATHS.aceIdSdkFlutter },
+      { text: "PHP", link: DOCS_PATHS.aceIdSdkPhp },
       { text: "Errors", link: DOCS_PATHS.aceIdSdkErrors },
       { text: "Migration", link: DOCS_PATHS.aceIdSdkMigration },
       { text: "Examples", link: DOCS_PATHS.aceIdSdkExamples }

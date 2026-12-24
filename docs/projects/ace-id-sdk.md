@@ -5,7 +5,7 @@ description: "Developer guide for the Ace ID SDK: JavaScript/TypeScript, React, 
 
 # Ace ID SDK
 
-Ace ID SDK is a collection of libraries that helps your application sign users in with **Ace ID**. It supports JavaScript and TypeScript, React, server-side applications, Python, Go, Rust, Android, and iOS.
+Ace ID SDK is a collection of libraries that helps your application sign users in with **Ace ID**. It supports JavaScript and TypeScript, React, server-side applications, Python, Go, Rust, Dart, Flutter, PHP, Android, and iOS.
 
 Use the SDK that matches your app. The libraries handle the sign-in flow and session work so you can focus on building your product.
 
@@ -18,12 +18,15 @@ Use the SDK that matches your app. The libraries handle the sign-in flow and ses
 
 | Platform | Version | Distribution |
 | --- | --- | --- |
-| JavaScript / TypeScript | `0.2.6` | [npm](https://www.npmjs.com/package/ace-id) (`ace-id`) |
-| Python 3.10+ | `0.2.6` | [`python/`](https://github.com/tab-gl/aid-sdk/tree/main/python) in the repository (`pip install ace-id`) |
-| Go 1.22+ | `0.2.6` | [`go/`](https://github.com/tab-gl/aid-sdk/tree/main/go) (`github.com/tab-gl/aid-sdk/go`) |
-| Rust 1.75+ | `0.2.6` | [`rust/`](https://github.com/tab-gl/aid-sdk/tree/main/rust) (crate `ace-id`) |
-| Android | `0.2.6` | [Maven Central](https://central.sonatype.com/artifact/cc.ace-base/ace-id-android) (`cc.ace-base:ace-id-android`) |
-| iOS (Swift Package) | `0.2.6` | Source distribution from the GitHub repository; listed on [Swift Package Index](https://swiftpackageindex.com/tab-gl/aid-sdk) |
+| JavaScript / TypeScript | `0.2.7` | [npm](https://www.npmjs.com/package/ace-id) (`ace-id`) |
+| Python 3.10+ | `0.2.7` | [`python/`](https://github.com/tab-gl/aid-sdk/tree/main/python) in the repository (`pip install ace-id`) |
+| Go 1.22+ | `0.2.7` | [`go/`](https://github.com/tab-gl/aid-sdk/tree/main/go) (`github.com/tab-gl/aid-sdk/go`) |
+| Rust 1.75+ | `0.2.7` | [`rust/`](https://github.com/tab-gl/aid-sdk/tree/main/rust) (crate `ace-id`) |
+| Dart 3.4+ | `0.2.7` | [pub.dev](https://pub.dev/packages/ace_id) (`ace_id`) |
+| Flutter 3.22+ | `0.2.7` | [pub.dev](https://pub.dev/packages/ace_id_flutter) (`ace_id_flutter`) |
+| PHP 8.2+ | `0.2.7` | [Packagist](https://packagist.org/packages/tab-gl/ace-id) (`tab-gl/ace-id`) |
+| Android | `0.2.7` | [Maven Central](https://central.sonatype.com/artifact/cc.ace-base/ace-id-android) (`cc.ace-base:ace-id-android`) |
+| iOS (Swift Package) | `0.2.7` | Source distribution from the GitHub repository; listed on [Swift Package Index](https://swiftpackageindex.com/tab-gl/aid-sdk) |
 
 The npm package was previously published as `ace-id-sdk`; it is now `ace-id`. The repository README is the source of truth for release status.
 
@@ -38,6 +41,9 @@ Before upgrading, read the [migration guide](/projects/ace-id-sdk-migration).
 - [Python](/projects/ace-id-sdk-python): `ace-id` for Python 3.10+, including the server client.
 - [Go](/projects/ace-id-sdk-go): the zero-dependency Go module.
 - [Rust](/projects/ace-id-sdk-rust): the async `ace-id` crate.
+- [Dart](/projects/ace-id-sdk-dart): `ace_id` for Dart 3.4+, including the server client.
+- [Flutter](/projects/ace-id-sdk-flutter): `ace_id_flutter` for Android and iOS, with the system browser and secure storage.
+- [PHP](/projects/ace-id-sdk-php): `tab-gl/ace-id` for PHP 8.2+, including the confidential server client.
 - [Errors and troubleshooting](/projects/ace-id-sdk-errors)
 - [Examples](/projects/ace-id-sdk-examples)
 
@@ -47,13 +53,18 @@ Before upgrading, read the [migration guide](/projects/ace-id-sdk-migration).
 npm install ace-id
 ```
 
+```bash
+dart pub add ace_id          # Flutter: flutter pub add ace_id_flutter
+composer require tab-gl/ace-id
+```
+
 ```kotlin
 dependencies {
-    implementation("cc.ace-base:ace-id-android:0.2.6")
+    implementation("cc.ace-base:ace-id-android:0.2.7")
 }
 ```
 
-For iOS, add `https://github.com/tab-gl/aid-sdk` as a Swift Package dependency and select version `0.2.6`. The `AceID` package targets iOS 15 and newer and depends on AppAuth-iOS; see [Ace ID SDK for iOS](/projects/ace-id-sdk-ios).
+For iOS, add `https://github.com/tab-gl/aid-sdk` as a Swift Package dependency and select version `0.2.7`. The `AceID` package targets iOS 15 and newer and depends on AppAuth-iOS; see [Ace ID SDK for iOS](/projects/ace-id-sdk-ios).
 
 ## Quick start
 

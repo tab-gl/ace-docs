@@ -11,14 +11,14 @@ Code with PKCE (`S256`).
 
 - **Crate:** `ace-id`
 - **Source:** [`rust/`](https://github.com/tab-gl/aid-sdk/tree/main/rust) in `tab-gl/aid-sdk`
-- **Version:** `0.2.6`
+- **Version:** `0.2.7`
 - **Identity provider:** [identity.ace-base.cc](https://identity.ace-base.cc)
 
 ## Install
 
 ```toml
 [dependencies]
-ace-id = "0.2.6"
+ace-id = "0.2.7"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 

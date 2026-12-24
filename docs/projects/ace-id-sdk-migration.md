@@ -5,6 +5,12 @@ description: "Upgrade notes for Ace ID SDK 0.2.6: stricter security defaults, ne
 
 # Migrating to Ace ID SDK 0.2.6
 
+> **Upgrading to 0.2.7?** It is a drop-in upgrade from 0.2.6: no public API of an existing
+> SDK was removed or changed, stored sessions stay valid, and the 0.2.6 behaviour below still
+> applies. 0.2.7 adds the PHP (`tab-gl/ace-id`), Dart (`ace_id`) and Flutter (`ace_id_flutter`)
+> SDKs and a Java API for the Android SDK. If your manifest or lockfile pins an exact version
+> (Gradle, or `=0.2.6` in Cargo), change that pin yourself — nothing upgrades automatically.
+
 The npm package is now `ace-id` (previously `ace-id-sdk`). Update imports and `package.json` when you upgrade; subpaths are `ace-id/react`, `ace-id/server`, `ace-id/ui`, `ace-id/testing` and `ace-id/diagnostics`.
 
 `ace-id` `v0.2.6` is designed as a **drop-in upgrade** from `v0.2.5` for standard OIDC configurations, while closing security, concurrency, and cross-language parity gaps audited directly from the source code.
