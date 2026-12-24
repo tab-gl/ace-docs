@@ -1,18 +1,29 @@
 ---
 title: "Ace ID SDK for PHP"
-description: "Sign users in with Ace ID from PHP 8.2+ using the tab-gl/ace-id package: public and confidential OpenID Connect clients, sealed session cookies and error handling."
+description: "Add Ace ID sign-in to a PHP 8.2+ app: install tab-gl/ace-id, sign a user in from a web backend, store the session per user, and use the confidential server client."
 ---
 
 # Ace ID SDK for PHP
 
-The PHP SDK is the `tab-gl/ace-id` package. It authenticates users with Ace ID through
-OpenID Connect Authorization Code with PKCE (`S256`), needs PHP 8.2 or newer, and ships both
-a public client for browser-facing backends and a confidential server client.
+`tab-gl/ace-id` signs users in with Ace ID from PHP 8.2 or newer. It has a public client
+for a web backend that runs the browser flow, and a confidential server client for a
+backend that holds a client secret.
 
-- **Package:** `tab-gl/ace-id` ([Packagist](https://packagist.org/packages/tab-gl/ace-id))
-- **Source:** [`php/`](https://github.com/tab-gl/aid-sdk/tree/main/php) in `tab-gl/aid-sdk`
-- **Version:** `0.2.7`
-- **Identity provider:** [identity.ace-base.cc](https://identity.ace-base.cc)
+| | |
+| --- | --- |
+| **Package** | `tab-gl/ace-id` on [Packagist](https://packagist.org/packages/tab-gl/ace-id) |
+| **Version** | `0.2.7` |
+| **Requires** | PHP 8.2+, `ext-curl`, `ext-json`, `ext-openssl` |
+| **Source** | [`php/`](https://github.com/tab-gl/aid-sdk/tree/main/php) |
+| **Issuer** | `https://identity.ace-base.cc` |
+
+## Before you start
+
+1. Create an application in the [AIDC console](https://console.ace-base.cc) and copy its
+   **client id**.
+2. Add the redirect URI the callback will arrive on, for example
+   `https://app.example.com/auth/callback`. It must match exactly, including the path.
+3. For a local test, `http://127.0.0.1:8080/callback` is accepted as a loopback address.
 
 ## Install
 
@@ -20,12 +31,10 @@ a public client for browser-facing backends and a confidential server client.
 composer require tab-gl/ace-id
 ```
 
-The SDK needs `ext-curl`, `ext-json` and `ext-openssl`. Its one Composer dependency is
-`phpseclib/phpseclib` (MIT), which verifies ID-token signatures: `openssl_verify()` cannot
-verify `PS256/384/512`, and Ed25519 would otherwise need `ext-sodium`. Installing `ext-gmp`
-and `ext-sodium` is optional and makes verification faster.
+The one Composer dependency is `phpseclib/phpseclib`, which verifies ID-token signatures.
+Installing `ext-gmp` and `ext-sodium` is optional and makes verification faster.
 
-## Public client
+## Sign a user in
 
 ```php
 use AceId\AidClient;
@@ -36,18 +45,31 @@ use AceId\Types\AidConfig;
 $client = new AidClient(new AidConfig(
     issuer: 'https://identity.ace-base.cc',
     clientId: 'your-public-client-id',
-    redirectUri: 'http://127.0.0.1:8080/callback',
+    redirectUri: 'https://app.example.com/auth/callback',
     storage: new FileStorage(getenv('HOME') . '/.config/myapp/ace-id.json'),
 ));
 
+// 1. Redirect the user to Ace ID.
 $request = $client->createAuthorizationRequest(
-    new AidAuthorizationOptions(maxAge: 300, returnTo: '/dashboard'),
+    new AidAuthorizationOptions(returnTo: '/dashboard'),
 );
-// Open $request->authorizationUrl, then pass back the URL the browser returns to:
+header('Location: ' . $request->authorizationUrl);
+
+// 2. On the callback route, hand the callback URL back to the client.
 $result = $client->handleCallback($callbackUrl);
 echo $result->user->sub;
+```
 
-// Attaches the token only to an allowed origin, and retries once on 401:
+`handleCallback` checks `state` and `nonce`, exchanges the code, verifies the ID token, and
+stores the session. A complete program is in
+[`examples/php-cli/login.php`](https://github.com/tab-gl/aid-sdk/blob/main/examples/php-cli/login.php).
+
+## Call your API
+
+`authorizedRequest` attaches the access token, but only to origins you list, and refreshes
+it when needed:
+
+```php
 $response = $client->authorizedRequest(
     'GET',
     'https://api.example.com/me',
@@ -55,19 +77,15 @@ $response = $client->authorizedRequest(
 );
 ```
 
-A complete program is in
-[`examples/php-cli/login.php`](https://github.com/tab-gl/aid-sdk/blob/main/examples/php-cli/login.php).
+## Choose a storage for a web app
 
-### Storage in web applications
+The default `MemoryStorage` ends with the process. In a web app the callback is a separate
+request, so pass a storage that persists **and belongs to one user**, for example one
+backed by `$_SESSION`.
 
-`MemoryStorage` is the default and ends with the process. In a web application the callback
-is a separate request, so pass a storage that persists **and belongs to one user**, for
-example one backed by `$_SESSION`. A `FileStorage` file holds a single session and must
-never be shared between users.
-
-PHP processes share no memory. If one user can cause parallel requests, implement
-`LockingStorageInterface` (as `FileStorage` does) so they share one token refresh instead of
-replaying a rotated refresh token.
+A `FileStorage` file holds a single session and must never be shared between users. If one
+user can cause parallel requests, implement `LockingStorageInterface` (as `FileStorage`
+does) so they share one token refresh instead of replaying a rotated refresh token.
 
 ## Confidential server client
 
@@ -107,7 +125,8 @@ services in different languages can read each other's cookies when they share th
 ## Errors
 
 Every failure is an `AceId\Errors\AidError` with `code()`, `category()`, `recovery()` and
-`isRetryable()`. Messages have tokens, codes and credentials removed.
+`isRetryable()`. Messages have tokens, codes and credentials removed. See
+[Errors and troubleshooting](/projects/ace-id-sdk-errors) for the shared codes.
 
 ## Security
 
@@ -115,11 +134,10 @@ Every failure is an `AceId\Errors\AidError` with `code()`, `category()`, `recove
 - Asymmetric-only ID-token verification (`RS256/384/512`, `PS256/384/512`, `ES256/384/512`, `EdDSA`); `none` and `HS*` are always rejected.
 - `PS*` signatures must use a salt as long as the hash, as RFC 7518 requires.
 - JWKS caching with a 5-second rotation cooldown.
-- Strict callback URL validation: origin, path, duplicate-parameter rejection, constant-time `state` and `nonce` checks, optional `iss`.
+- Strict callback URL validation: origin, path, duplicate-parameter rejection, constant-time `state` and `nonce` checks.
 
-## Related resources
+## Related
 
-- [Ace ID SDK overview](/projects/ace-id-sdk)
-- [Dart](/projects/ace-id-sdk-dart), [Python](/projects/ace-id-sdk-python), [Go](/projects/ace-id-sdk-go), [Rust](/projects/ace-id-sdk-rust)
+- [Ace ID SDK overview](/projects/ace-id-sdk) · [Dart](/projects/ace-id-sdk-dart) · [Python](/projects/ace-id-sdk-python) · [Go](/projects/ace-id-sdk-go) · [Rust](/projects/ace-id-sdk-rust)
 - [Errors and troubleshooting](/projects/ace-id-sdk-errors)
 - [`php/README.md`](https://github.com/tab-gl/aid-sdk/blob/main/php/README.md)

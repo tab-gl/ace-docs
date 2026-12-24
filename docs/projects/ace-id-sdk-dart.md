@@ -1,20 +1,31 @@
 ---
 title: "Ace ID SDK for Dart"
-description: "Sign users in with Ace ID from Dart 3.4+ using the ace_id package: OpenID Connect Authorization Code with PKCE, public and confidential clients."
+description: "Add Ace ID sign-in to a Dart app: install the ace_id package, sign a user in with PKCE, call your API with the session, and use the confidential server client."
 ---
 
 # Ace ID SDK for Dart
 
-The Dart SDK is the `ace_id` package. It authenticates users with Ace ID through OpenID
-Connect Authorization Code with PKCE (`S256`), needs Dart 3.4 or newer, and runs wherever
-`dart:io` exists: servers, command-line tools, desktop, Android and iOS. It does not
-support the web; browser applications use the TypeScript SDK.
+The `ace_id` package signs users in with Ace ID from Dart. It runs on Dart 3.4 or
+newer, anywhere `dart:io` exists: servers, command-line tools, desktop apps, Android and
+iOS. For Flutter, use [`ace_id_flutter`](/projects/ace-id-sdk-flutter), which adds the
+system browser and secure storage on top of this package.
 
-- **Package:** `ace_id` (pub.dev)
-- **Source:** [`dart/`](https://github.com/tab-gl/aid-sdk/tree/main/dart) in `tab-gl/aid-sdk`
-- **Version:** `0.2.7`
-- **Identity provider:** [identity.ace-base.cc](https://identity.ace-base.cc)
-- **Flutter:** use [`ace_id_flutter`](/projects/ace-id-sdk-flutter), which adds the system browser and secure storage
+| | |
+| --- | --- |
+| **Package** | `ace_id` on [pub.dev](https://pub.dev/packages/ace_id) |
+| **Version** | `0.2.7` |
+| **Requires** | Dart 3.4+ (not web) |
+| **Source** | [`dart/`](https://github.com/tab-gl/aid-sdk/tree/main/dart) |
+| **Issuer** | `https://identity.ace-base.cc` |
+
+## Before you start
+
+1. Create an application in the [AIDC console](https://console.ace-base.cc) and copy its
+   **client id**. A CLI, desktop app or native app is a **public** client; no secret is used.
+2. Add the redirect URI the app will listen on. A loopback address such as
+   `http://127.0.0.1:8080/callback` is the usual choice for a CLI or desktop app. It must
+   match exactly, including the path.
+3. Put the client id and that URI in the configuration below.
 
 ## Install
 
@@ -22,13 +33,7 @@ support the web; browser applications use the TypeScript SDK.
 dart pub add ace_id
 ```
 
-Two pure Dart packages do the cryptography: `pointycastle` (MIT) verifies `RS*`, `PS*`
-and `ES*` signatures, and `cryptography` (Apache-2.0) verifies `EdDSA` and encrypts sealed
-payloads.
-
-## Public client
-
-Use a public client for a CLI, a desktop app, or a native app that opens a browser.
+## Sign a user in
 
 ```dart
 import 'package:ace_id/ace_id.dart';
@@ -40,14 +45,27 @@ final client = AidClient(AidConfig(
   storage: FileStorage('/home/me/.config/myapp/ace-id.json'),
 ));
 
+// 1. Send the user to Ace ID.
 final request = await client.createAuthorizationRequest(
-  const AidAuthorizationOptions(maxAge: 300, returnTo: '/dashboard'),
+  const AidAuthorizationOptions(returnTo: '/dashboard'),
 );
-// Open request.authorizationUrl in the browser, then pass back the URL it returns to:
-final result = await client.handleCallback(callbackUrl);
-print(result.user.sub);
+print('Open in a browser: ${request.authorizationUrl}');
 
-// Attaches the token only to an allowed origin, and retries once on 401:
+// 2. When the browser returns to your redirect URI, hand the whole URL back.
+final result = await client.handleCallback(callbackUrl);
+print('Signed in as ${result.user.sub}');
+```
+
+`handleCallback` checks `state` and `nonce`, exchanges the code, verifies the ID token
+against the issuer's keys, and stores the session in `storage`. You never handle tokens
+yourself.
+
+## Call your API
+
+`authorizedRequest` attaches the access token, but only to origins you list, and refreshes
+it when needed:
+
+```dart
 final response = await client.authorizedRequest(
   'GET',
   'https://api.example.com/me',
@@ -55,17 +73,31 @@ final response = await client.authorizedRequest(
 );
 ```
 
-Call `recoverSession()` at startup to restore a stored session, and `getValidAccessToken()`
-whenever you need a token: it refreshes an expiring one, and concurrent calls share one
-refresh. Keep one client per user session, because that sharing works inside one instance.
+To get a bare token for a client you already have, use `getValidAccessToken()`. It
+refreshes an expiring token, and concurrent calls share one refresh — so keep one
+`AidClient` per signed-in user.
 
-### Redirect URIs
+## Keep the user signed in
 
-`redirectUri` is HTTPS, HTTP on a loopback host, or a reverse-domain scheme of a native app
-in the form `com.example.app:/callback` (RFC 8252). Other custom schemes, such as
-`myapp:/callback` or `com.example.app://callback`, are rejected.
+Call `recoverSession()` when the app starts. It restores the stored session and refreshes
+it if it is close to expiry:
+
+```dart
+final session = await client.recoverSession();
+```
+
+## Sign out
+
+```dart
+await client.signOut();
+```
+
+This clears the stored session and revokes the refresh token when the provider supports it.
 
 ## Confidential server client
+
+Use `AidServerClient` when the code exchange happens on a server that can keep a secret.
+Never put a client secret in a desktop or mobile app.
 
 ```dart
 final server = AidServerClient(AidServerConfig(
@@ -80,6 +112,7 @@ final url = await server.authorizationUrl(
   nonce: nonce,
   codeChallenge: createCodeChallenge(verifier),
 );
+
 final tokens = await server.exchangeCode(
   code: code,
   redirectUri: redirectUri,
@@ -90,17 +123,21 @@ final tokens = await server.exchangeCode(
 Keep `state`, `nonce` and the verifier in the user's own session. `createCodeVerifier()`,
 `createCodeChallenge()` and `randomString()` are exported for that.
 
+## Which redirect URIs are accepted
+
+`redirectUri` must be HTTPS, HTTP on a loopback host, or a reverse-domain scheme of a
+native app in the form `com.example.app:/callback` (RFC 8252). Other custom schemes, such
+as `myapp:/callback` or `com.example.app://callback`, are rejected.
+
 ## Security
 
 - PKCE `S256` only, with strict callback URL validation and constant-time `state` and `nonce` checks.
-- Asymmetric-only JWKS and ID-token verification (`RS*`, `PS*`, `ES*`, `EdDSA`); `none` and `HS*` are rejected.
+- Asymmetric-only ID-token verification (`RS*`, `PS*`, `ES*`, `EdDSA`); `none` and `HS*` are rejected.
 - `PS*` signatures must use a salt as long as the hash.
-- Single-flight token refresh and UserInfo fetching.
-- Redacted errors and logs.
+- Single-flight token refresh and profile fetching; errors and logs are redacted.
 
-## Related resources
+## Related
 
-- [Ace ID SDK overview](/projects/ace-id-sdk)
-- [Flutter](/projects/ace-id-sdk-flutter), [PHP](/projects/ace-id-sdk-php), [Go](/projects/ace-id-sdk-go), [Rust](/projects/ace-id-sdk-rust)
+- [Ace ID SDK overview](/projects/ace-id-sdk) · [Flutter](/projects/ace-id-sdk-flutter) · [PHP](/projects/ace-id-sdk-php)
 - [Errors and troubleshooting](/projects/ace-id-sdk-errors)
 - [`dart/README.md`](https://github.com/tab-gl/aid-sdk/blob/main/dart/README.md)
