@@ -1,11 +1,11 @@
 ---
 title: "Ace ID CLI command reference"
-description: "Every Ace ID CLI (aid) command and global flag for v2.1.0: authentication, projects, SDK management, OAuth clients, configuration, diagnostics and JSON output."
+description: "Every Ace ID CLI (aid) command and global flag for v2.2.2: authentication, projects, SDK management, OAuth clients, configuration, diagnostics and JSON output."
 ---
 
 # Ace ID CLI command reference
 
-Complete reference for `aid` v2.1.0. The canonical binary is `aid`; `ace-id` and `aidc`
+Complete reference for `aid` v2.2.2. The canonical binary is `aid`; `ace-id` and `aidc`
 run the same program. Every command and subcommand accepts `--help` / `-h`.
 
 For installation, profiles and troubleshooting, start with the [Ace ID CLI guide](/projects/aid-cli).
@@ -20,7 +20,7 @@ For installation, profiles and troubleshooting, start with the [Ace ID CLI guide
 | `--ascii` | Use ASCII-only status indicators and table borders |
 | `--screen-reader` | Plain, unstyled, screen-reader-friendly output (implies `--ascii`) |
 | `--profile <name>` | Override the active configuration profile for one invocation |
-| `-v, --version` | Print `ace-id 2.1.0` |
+| `-v, --version` | Print `ace-id 2.2.2` |
 | `-h, --help` | Print command help |
 
 Pass `--` to stop global flag parsing for the remaining positional arguments.

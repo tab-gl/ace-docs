@@ -1,25 +1,25 @@
 ---
 title: "Ace ID CLI"
-description: "Install and use the Ace ID CLI (aid, v2.1.0) to sign in, set up projects, manage apps and OAuth clients, and troubleshoot from your terminal."
+description: "Install and use the Ace ID CLI (aid, v2.2.2) to sign in, set up projects, manage apps and OAuth clients, and troubleshoot from your terminal."
 ---
 
 # Ace ID CLI
 
-**Version 2.1.0.** The CLI manages your Ace Identity apps and projects from the terminal. It is written in Rust, has no Node.js runtime dependency, and is MIT licensed.
+**Version 2.2.2.** The CLI manages your Ace Identity apps and projects from the terminal. It ships as a single static binary — a Zig shell over the Rust `aid-core` library — has no Node.js runtime dependency, and is MIT licensed.
 
 The installed command is `aid`. The aliases `ace-id` and `aidc` run the same program.
 
 - **Source:** [github.com/tab-gl/aid-cli](https://github.com/tab-gl/aid-cli)
 - **Release notes:** [CHANGELOG.md](https://github.com/tab-gl/aid-cli/blob/master/CHANGELOG.md)
-- **Downloads:** [v2.1.0 release](https://github.com/tab-gl/aid-cli/releases/tag/v2.1.0), with a `SHA256SUMS` file
-- **npm:** [@tab-gl/aid-cli](https://www.npmjs.com/package/@tab-gl/aid-cli)
-- **crates.io:** [aid-cli](https://crates.io/crates/aid-cli)
+- **Downloads:** [v2.2.2 release](https://github.com/tab-gl/aid-cli/releases/tag/v2.2.2), with a `SHA256SUMS` file
+- **Download host:** [dl.ace-base.cc/aid](https://dl.ace-base.cc/aid/install.sh)
+
+npm and crates.io distribution were removed in 2.2.0; the old npm package is no longer the way to install the CLI.
 
 ## What you need
 
 - An Ace Identity account. Sign-in uses browser OAuth 2.0 with PKCE, so the CLI never asks for your password.
 - One of the supported platforms listed in [Install](#install).
-- Rust 1.88 or newer, only if you install with Cargo.
 
 ## Quick start
 
@@ -47,30 +47,36 @@ Run `aid` with no arguments in an interactive terminal to open the status dashbo
 
 Pick one method. Every method installs the `aid` command.
 
-### npm (any platform with Node.js)
+### curl installer (Linux, macOS)
 
 ```bash
-npm install -g @tab-gl/aid-cli
-aid --version             # ace-id 2.1.0
+curl -fsSL https://dl.ace-base.cc/aid/install.sh | sh
 ```
 
-### Cargo (Rust 1.88 or newer)
+Installs to `~/.local/bin`. Add `--system` (or run as root) to install to `/usr/local/bin`, and `--version <x.y.z>` to pin a version:
 
 ```bash
-cargo install aid-cli --locked
+curl -fsSL https://dl.ace-base.cc/aid/install.sh | sh -s -- --version 2.2.2
 ```
 
-### Homebrew (macOS)
-
-The formula lives in [`tab-gl/homebrew-tap`](https://github.com/tab-gl/homebrew-tap). It is macOS only, and the tap currently publishes v2.0.0, so use npm, Cargo or the standalone binary when you need 2.1.0.
+### apt (Debian, Ubuntu)
 
 ```bash
-brew tap tab-gl/tap
-brew install aid
+curl -fsSL https://dl.ace-base.cc/apt/ace-base.gpg | sudo tee /etc/apt/keyrings/ace-base.gpg >/dev/null
+echo "deb [signed-by=/etc/apt/keyrings/ace-base.gpg] https://dl.ace-base.cc/apt stable main" | sudo tee /etc/apt/sources.list.d/aid.list
+sudo apt update && sudo apt install aid
+```
+
+The repository carries `amd64`, `arm64` and `armhf` packages and is signed with the `ace-base.gpg` key.
+
+### Homebrew (macOS, Linux)
+
+```bash
+brew install tab-gl/tap/aid
 brew upgrade aid          # later updates
 ```
 
-### Scoop (Windows)
+### Scoop (Windows x86_64)
 
 ```powershell
 scoop bucket add tab-gl https://github.com/tab-gl/scoop-bucket
@@ -80,26 +86,28 @@ scoop update aid          # later updates
 
 ### Standalone binary
 
-Download the file for your platform from the [v2.1.0 release](https://github.com/tab-gl/aid-cli/releases/tag/v2.1.0), then verify it against `SHA256SUMS` before you run it.
+Download the file for your platform from the [v2.2.2 release](https://github.com/tab-gl/aid-cli/releases/tag/v2.2.2), then verify it against `SHA256SUMS` before you run it. The same files are served from `https://dl.ace-base.cc/aid/v2.2.2/`.
 
 | Platform | Architecture | Asset name |
 | --- | --- | --- |
 | Linux (glibc) | x86_64 | `aid-x86_64-unknown-linux-gnu` |
 | Linux (glibc) | ARM64 | `aid-aarch64-unknown-linux-gnu` |
+| Linux (glibc) | ARMv7 | `aid-armv7-unknown-linux-gnueabihf` |
 | macOS | Apple Silicon | `aid-aarch64-apple-darwin` |
 | macOS | Intel | `aid-x86_64-apple-darwin` |
 | Windows | x86_64 | `aid-x86_64-pc-windows-msvc.exe` |
-| Windows | ARM64 | `aid-aarch64-pc-windows-msvc.exe` |
 | Android (Termux) | ARM64 | `aid-aarch64-linux-android` |
 | Android (Termux) | ARMv7 | `aid-armv7-linux-androideabi` |
 | Android (Termux) | x86_64 | `aid-x86_64-linux-android` |
+
+Windows ARM64 is not built yet.
 
 **Linux example:**
 
 ```bash
 ASSET=aid-x86_64-unknown-linux-gnu
-curl -fLO "https://github.com/tab-gl/aid-cli/releases/download/v2.1.0/${ASSET}"
-curl -fLO "https://github.com/tab-gl/aid-cli/releases/download/v2.1.0/SHA256SUMS"
+curl -fLO "https://dl.ace-base.cc/aid/v2.2.2/${ASSET}"
+curl -fLO "https://dl.ace-base.cc/aid/v2.2.2/SHA256SUMS"
 grep "  ${ASSET}$" SHA256SUMS | sha256sum -c -
 chmod +x "${ASSET}"
 sudo mv "${ASSET}" /usr/local/bin/aid
@@ -112,12 +120,12 @@ On macOS, use `shasum -a 256 -c -` in place of `sha256sum -c -`.
 
 ```bash
 pkg update && pkg install curl coreutils
-curl -fL https://github.com/tab-gl/aid-cli/releases/download/v2.1.0/aid-aarch64-linux-android -o "$PREFIX/bin/aid"
+curl -fL https://dl.ace-base.cc/aid/v2.2.2/aid-aarch64-linux-android -o "$PREFIX/bin/aid"
 chmod +x "$PREFIX/bin/aid"
 aid --version
 ```
 
-Use the ARMv7 or x86_64 asset for other Android devices.
+Use the ARMv7 or x86_64 asset for other Android devices. A Termux package (`pkg install aid`) is in review; until it lands, use the command above.
 
 ### Shell completions
 
@@ -178,15 +186,15 @@ aid doctor --fix --dry-run
 aid doctor --fix          # asks for confirmation in a terminal
 ```
 
-`doctor --fix` only changes file permissions, removes leftover `*.tmp` files and deletes a corrupt `update-check.json`. It never deletes `tokens.json`.
+`doctor --fix` only changes file permissions, removes leftover `*.tmp` files and deletes a corrupt `update-check.json`. It never deletes `tokens.json`. On Windows the POSIX permission repairs report that they are not applicable.
 
 | Error code | What to do |
 | --- | --- |
-| `AUTH_REQUIRED` / `SESSION_EXPIRED` | Run `aid login`. Check the active profile with `aid config profile current`. |
-| `NETWORK_ERROR` / `NETWORK_TIMEOUT` | Run `aid network diagnose --timeout 10000`. Proxy passwords are redacted automatically. |
-| `CONFIG_INVALID` / `INVALID_JSON` | Run `aid config validate --json` to check environment variables, `profiles.json`, proxy URLs and `.aid.json`. |
+| `AUTH_NOT_SIGNED_IN` / `AUTH_SESSION_EXPIRED` | Run `aid login`. Check the active profile with `aid config profile current`. |
+| `NET_REQUEST_FAILED` / `NET_TIMEOUT` | Run `aid network diagnose --timeout 10000`. Proxy passwords are redacted automatically. |
+| `CFG_INVALID` / `CFG_INVALID_JSON` | Run `aid config validate --json` to check environment variables, `profiles.json`, proxy URLs and `.aid.json`. |
 | `SDK_ERROR` | Run `aid sdk status`. If `sdk_pin` blocks the change, run `aid sdk unpin`, or `aid sdk upgrade --force`. Reinstall with `aid sdk repair`. |
-| `CHECKSUM_MISMATCH` | The downloaded binary or `.aar` did not match its SHA-256. Your existing install was not changed. Download again on a trusted network. |
+| `UPG_CHECKSUM_MISMATCH` | The downloaded binary or `.aar` did not match its SHA-256. Your existing install was not changed. Download again on a trusted network. |
 | `CLI_UNKNOWN_COMMAND` | Run `aid --help`, `aid search <keyword>` or `aid menu`. |
 
 **Corporate networks:** `aid` checks TLS against bundled root certificates. A proxy that re-signs HTTPS traffic with a private certificate authority will fail these checks.
@@ -197,7 +205,7 @@ The Node.js v1 CLI (`ace-id-cli`) is discontinued. Your sign-in carries over, be
 
 ```bash
 npm uninstall -g ace-id-cli
-npm install -g @tab-gl/aid-cli
+curl -fsSL https://dl.ace-base.cc/aid/install.sh | sh
 aid migrate status
 aid migrate apply --dry-run
 aid migrate apply
