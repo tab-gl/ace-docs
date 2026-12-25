@@ -11,21 +11,21 @@ Authorization Code with PKCE (`S256`).
 
 - **Package:** `AceID` (Swift Package)
 - **Source:** [`Sources/AceID`](https://github.com/tab-gl/aid-sdk/tree/main/Sources/AceID) in `tab-gl/aid-sdk`
-- **Version:** `0.2.6` (a source tag and archive; there is no binary framework)
+- **Version:** `0.2.7` (a source tag and archive; there is no binary framework)
 - **Swift Package Index:** [swiftpackageindex.com/tab-gl/aid-sdk](https://swiftpackageindex.com/tab-gl/aid-sdk)
 - **Identity provider:** [identity.ace-base.cc](https://identity.ace-base.cc)
 
 ## Add the package
 
 In Xcode, choose **File → Add Package Dependencies**, enter
-`https://github.com/tab-gl/aid-sdk`, and select version `0.2.6`. Add the `AceID` library
+`https://github.com/tab-gl/aid-sdk`, and select version `0.2.7`. Add the `AceID` library
 to your app target.
 
 In a `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/tab-gl/aid-sdk", from: "0.2.6")
+    .package(url: "https://github.com/tab-gl/aid-sdk", from: "0.2.7")
 ],
 targets: [
     .target(name: "YourApp", dependencies: [.product(name: "AceID", package: "AceID")])

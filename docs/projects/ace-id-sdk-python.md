@@ -9,7 +9,7 @@ The Python SDK is the `ace-id` package. It authenticates users with Ace ID throu
 OpenID Connect Authorization Code with PKCE (`S256`) and needs Python 3.10 or newer.
 
 - **Source:** [`python/`](https://github.com/tab-gl/aid-sdk/tree/main/python) in `tab-gl/aid-sdk`
-- **Version:** `0.2.6`
+- **Version:** `0.2.7`
 - **Identity provider:** [identity.ace-base.cc](https://identity.ace-base.cc)
 
 ## Install

@@ -144,6 +144,20 @@ test("retrieval ranks the matching section first and spreads across pages", () =
   assert.ok(sources[0].url.startsWith("https://x/"));
 });
 
+test("a question that names a platform lands on that platform's page", async () => {
+  const { buildIndex } = await import("../../scripts/build-ask-tab-index.mjs");
+  const index = createSearchIndex(buildIndex().chunks);
+  assert.equal(search(index, "how do I install the PHP SDK", { limit: 4 })[0].chunk.path, "/projects/ace-id-sdk-php");
+  assert.equal(search(index, "how do I sign in from Flutter", { limit: 4 })[0].chunk.path, "/projects/ace-id-sdk-flutter");
+  assert.equal(search(index, "how do I use the Dart SDK on a server", { limit: 4 })[0].chunk.path, "/projects/ace-id-sdk-dart");
+});
+
+test("everyday words for a product find it: console is AIDC", async () => {
+  const { buildIndex } = await import("../../scripts/build-ask-tab-index.mjs");
+  const index = createSearchIndex(buildIndex().chunks);
+  assert.equal(search(index, "how do I open the developer console", { limit: 3 })[0].chunk.path, "/projects/aidc");
+});
+
 test("tokenizer drops stopwords and keeps identifiers searchable", () => {
   assert.deepEqual(tokenize("How do I use ACE-ID?"), ["how", "do", "i", "use", "ace", "id"]);
   assert.equal(search(createSearchIndex([]), "anything").length, 0);

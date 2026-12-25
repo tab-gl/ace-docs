@@ -11,13 +11,13 @@ external dependencies: it is built on `crypto/*` and `net/http` alone.
 
 - **Module:** `github.com/tab-gl/aid-sdk/go`
 - **Source:** [`go/`](https://github.com/tab-gl/aid-sdk/tree/main/go) in `tab-gl/aid-sdk`
-- **Version:** `0.2.6`
+- **Version:** `0.2.7`
 - **Identity provider:** [identity.ace-base.cc](https://identity.ace-base.cc)
 
 ## Install
 
 ```bash
-go get github.com/tab-gl/aid-sdk/go@v0.2.6
+go get github.com/tab-gl/aid-sdk/go@v0.2.7
 ```
 
 ## Public client
