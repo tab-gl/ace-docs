@@ -652,6 +652,6 @@ test("install-and-sign-in answers with both steps, not the upgrade note", async 
   const { createSearchIndex, search } = await import("../../api/_lib/retrieval.js");
   const hits = search(createSearchIndex(buildIndex().chunks), "How do I install the Ace ID CLI and sign in?", { page: "/projects" });
   const answer = renderExtractive("How do I install the Ace ID CLI and sign in?", hits);
-  assert.match(answer, /npm install -g @tab-gl\/aid-cli/);
+  assert.match(answer, /curl -fsSL https:\/\/dl\.ace-base\.cc\/aid\/install\.sh/);
   assert.match(answer, /aid login/);
 });
