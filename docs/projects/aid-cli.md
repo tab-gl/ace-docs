@@ -45,7 +45,11 @@ Run `aid` with no arguments in an interactive terminal to open the status dashbo
 
 ## Install
 
-Pick one method. Every method installs the `aid` command.
+Pick one method. Every method installs the `aid` command. To install the Ace ID CLI on Linux or macOS, run `curl -fsSL https://dl.ace-base.cc/aid/install.sh | sh`; apt, Homebrew, Scoop, Termux and standalone binaries are below.
+
+```bash
+curl -fsSL https://dl.ace-base.cc/aid/install.sh | sh
+```
 
 ### curl installer (Linux, macOS)
 
