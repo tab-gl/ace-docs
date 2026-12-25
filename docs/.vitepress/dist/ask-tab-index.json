@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T01:57:38.279Z",
+  "generatedAt": "2026-12-25T02:32:46.614Z",
   "site": "https://docs.ace-base.cc",
   "pages": [
     {
@@ -34,6 +34,11 @@
       "description": "Install and use the Ace ID Android SDK: sign-in, session state, network policy, optional biometric unlock and Java interoperability."
     },
     {
+      "path": "/projects/ace-id-sdk-dart",
+      "title": "Ace ID SDK for Dart",
+      "description": "Add Ace ID sign-in to a Dart app: install the ace_id package, sign a user in with PKCE, call your API with the session, and use the confidential server client."
+    },
+    {
       "path": "/projects/ace-id-sdk-errors",
       "title": "Ace ID SDK Errors and Troubleshooting",
       "description": "Error codes, retry behavior and troubleshooting steps for the Ace ID SDK."
@@ -42,6 +47,11 @@
       "path": "/projects/ace-id-sdk-examples",
       "title": "Ace ID SDK Examples",
       "description": "Runnable-shaped examples for browser TypeScript, React, Next.js, Android Kotlin and Android Java."
+    },
+    {
+      "path": "/projects/ace-id-sdk-flutter",
+      "title": "Ace ID SDK for Flutter",
+      "description": "Add Ace ID sign-in to a Flutter app on Android and iOS: install ace_id_flutter, sign a user in with the system browser, keep the session, and configure both platforms."
     },
     {
       "path": "/projects/ace-id-sdk-go",
@@ -57,6 +67,11 @@
       "path": "/projects/ace-id-sdk-migration",
       "title": "Ace ID SDK 0.2.6 migration",
       "description": "Upgrade notes for Ace ID SDK 0.2.6: stricter security defaults, new APIs and what to re-test."
+    },
+    {
+      "path": "/projects/ace-id-sdk-php",
+      "title": "Ace ID SDK for PHP",
+      "description": "Add Ace ID sign-in to a PHP 8.2+ app: install tab-gl/ace-id, sign a user in from a web backend, store the session per user, and use the confidential server client."
     },
     {
       "path": "/projects/ace-id-sdk-python",
@@ -81,7 +96,7 @@
     {
       "path": "/projects/ace-id-sdk",
       "title": "Ace ID SDK",
-      "description": "Developer guide for the Ace ID SDK: JavaScript/TypeScript, React, server, Android and iOS libraries for OpenID Connect Authorization Code with PKCE."
+      "description": "Add Ace ID sign-in to your app: SDKs for JavaScript/TypeScript, React, server, Python, Go, Rust, Dart, Flutter, PHP, Android and iOS using OpenID Connect Authorization Code with PKCE."
     },
     {
       "path": "/projects/ace-id",
@@ -484,7 +499,7 @@
       "anchor": "#add-sign-in-to-your-app",
       "level": 3,
       "parent": "Ace ID SDK",
-      "text": "The Ace ID SDK gives apps a ready path to sign in with Ace ID. Guides cover JavaScript, TypeScript, React, server-side apps, Android, iOS, Python, Go, and Rust.\n\n- Guide: /projects/ace-id-sdk\n- Source: GitHub\n- Packages: npm · Swift Package Manager (iOS) · Swift Package Index\n- State: Active development"
+      "text": "The Ace ID SDK gives apps a ready path to sign in with Ace ID. Guides cover JavaScript, TypeScript, React, server-side apps, Android, iOS, Python, Go, Rust, Dart, Flutter, and PHP.\n\n- Guide: /projects/ace-id-sdk\n- Source: GitHub\n- Packages: npm · pub.dev (Dart) · pub.dev (Flutter) · Packagist (PHP) · Swift Package Manager (iOS) · Swift Package Index\n- State: Active development"
     },
     {
       "id": "/projects#5",
@@ -540,7 +555,7 @@
       "heading": "Before you begin",
       "anchor": "#before-you-begin",
       "level": 2,
-      "text": "- An Ace ID with access to the AIDC console.\n- A Clerk application, or an account on another platform that supports custom OIDC providers.\n- Access to both dashboards so you can copy the client credentials and callback URL."
+      "text": "- An Ace ID with access to the AIDC.\n- A Clerk application, or an account on another platform that supports custom OIDC providers.\n- Access to both dashboards so you can copy the client credentials and callback URL."
     },
     {
       "id": "/projects/ace-id-clerk#3",
@@ -552,7 +567,7 @@
       "anchor": "#_1-create-an-oauth-oidc-client-in-aidc",
       "level": 3,
       "parent": "Connect Ace ID to Clerk",
-      "text": "1. Open the AIDC console and sign in with your Ace ID.\n2. Create or select the application that will represent your Clerk integration.\n3. Open its OAuth/OIDC client settings and create a client.\n4. Copy the Client ID and Client Secret. Keep the secret private; do not put it in browser code or a public repository.\n\nYou will add Clerk's callback URL to this client's allowed redirect URIs in a later step. A redirect URI must match exactly, including the scheme, host, path, and any trailing slash."
+      "text": "1. Open the AIDC and sign in with your Ace ID.\n2. Create or select the application that will represent your Clerk integration.\n3. Open its OAuth/OIDC client settings and create a client.\n4. Copy the Client ID and Client Secret. Keep the secret private; do not put it in browser code or a public repository.\n\nYou will add Clerk's callback URL to this client's allowed redirect URIs in a later step. A redirect URI must match exactly, including the scheme, host, path, and any trailing slash."
     },
     {
       "id": "/projects/ace-id-clerk#4",
@@ -644,7 +659,7 @@
       "heading": "References",
       "anchor": "#references",
       "level": 2,
-      "text": "- Clerk: Add a custom OAuth provider as a social connection\n- Clerk: Add a custom OIDC provider as an enterprise connection\n- Ace ID service\n- AIDC console"
+      "text": "- Clerk: Add a custom OAuth provider as a social connection\n- Clerk: Add a custom OIDC provider as an enterprise connection\n- Ace ID service\n- AIDC"
     },
     {
       "id": "/projects/ace-id-sdk-android#0",
@@ -779,6 +794,116 @@
       "text": "- Ace ID SDK overview\n- Source on GitHub\n- ace-id on npm"
     },
     {
+      "id": "/projects/ace-id-sdk-dart#0",
+      "path": "/projects/ace-id-sdk-dart",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-dart",
+      "title": "Ace ID SDK for Dart",
+      "description": "Add Ace ID sign-in to a Dart app: install the ace_id package, sign a user in with PKCE, call your API with the session, and use the confidential server client.",
+      "heading": "Ace ID SDK for Dart",
+      "anchor": "",
+      "level": 1,
+      "text": "The ace_id package signs users in with Ace ID from Dart. It runs on Dart 3.4 or\nnewer, anywhere dart:io exists: servers, command-line tools, desktop apps, Android and\niOS. For Flutter, use ace_id_flutter, which adds the\nsystem browser and secure storage on top of this package.\n\n| | |\n| --- | --- |\n| Package | ace_id on pub.dev |\n| Version | 0.2.7 |\n| Requires | Dart 3.4+ (not web) |\n| Source | dart/ |\n| Issuer | https://identity.ace-base.cc |"
+    },
+    {
+      "id": "/projects/ace-id-sdk-dart#1",
+      "path": "/projects/ace-id-sdk-dart",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-dart#before-you-start",
+      "title": "Ace ID SDK for Dart",
+      "description": "Add Ace ID sign-in to a Dart app: install the ace_id package, sign a user in with PKCE, call your API with the session, and use the confidential server client.",
+      "heading": "Before you start",
+      "anchor": "#before-you-start",
+      "level": 2,
+      "text": "1. Create an application in the AIDC and copy its\nclient id. A CLI, desktop app or native app is a public client; no secret is used.\n2. Add the redirect URI the app will listen on. A loopback address such as\nhttp://127.0.0.1:8080/callback is the usual choice for a CLI or desktop app. It must\nmatch exactly, including the path.\n3. Put the client id and that URI in the configuration below."
+    },
+    {
+      "id": "/projects/ace-id-sdk-dart#2",
+      "path": "/projects/ace-id-sdk-dart",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-dart#sign-a-user-in",
+      "title": "Ace ID SDK for Dart",
+      "description": "Add Ace ID sign-in to a Dart app: install the ace_id package, sign a user in with PKCE, call your API with the session, and use the confidential server client.",
+      "heading": "Sign a user in",
+      "anchor": "#sign-a-user-in",
+      "level": 2,
+      "text": "```dart\nimport 'package:ace_id/ace_id.dart';\n\nfinal client = AidClient(AidConfig(\n  issuer: 'https://identity.ace-base.cc',\n  clientId: 'your-public-client-id',\n  redirectUri: 'http://127.0.0.1:8080/callback',\n  storage: FileStorage('/home/me/.config/myapp/ace-id.json'),\n));\n\n// 1. Send the user to Ace ID.\nfinal request = await client.createAuthorizationRequest(\n  const AidAuthorizationOptions(returnTo: '/dashboard'),\n);\nprint('Open in a browser: ${request.authorizationUrl}');\n\n// 2. When the browser returns to your redirect URI, hand the whole URL back.\nfinal result = await client.handleCallback(callbackUrl);\nprint('Signed in as ${result.user.sub}');\n```\n\nhandleCallback checks state and nonce, exchanges the code, verifies the ID token\nagainst the issuer's keys, and stores the session in storage. You never handle tokens\nyourself."
+    },
+    {
+      "id": "/projects/ace-id-sdk-dart#3",
+      "path": "/projects/ace-id-sdk-dart",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-dart#call-your-api",
+      "title": "Ace ID SDK for Dart",
+      "description": "Add Ace ID sign-in to a Dart app: install the ace_id package, sign a user in with PKCE, call your API with the session, and use the confidential server client.",
+      "heading": "Call your API",
+      "anchor": "#call-your-api",
+      "level": 2,
+      "text": "authorizedRequest attaches the access token, but only to origins you list, and refreshes\nit when needed:\n\n```dart\nfinal response = await client.authorizedRequest(\n  'GET',\n  'https://api.example.com/me',\n  allowedOrigins: ['https://api.example.com'],\n);\n```\n\nTo get a bare token for a client you already have, use getValidAccessToken(). It\nrefreshes an expiring token, and concurrent calls share one refresh — so keep one\nAidClient per signed-in user."
+    },
+    {
+      "id": "/projects/ace-id-sdk-dart#4",
+      "path": "/projects/ace-id-sdk-dart",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-dart#keep-the-user-signed-in",
+      "title": "Ace ID SDK for Dart",
+      "description": "Add Ace ID sign-in to a Dart app: install the ace_id package, sign a user in with PKCE, call your API with the session, and use the confidential server client.",
+      "heading": "Keep the user signed in",
+      "anchor": "#keep-the-user-signed-in",
+      "level": 2,
+      "text": "Call recoverSession() when the app starts. It restores the stored session and refreshes\nit if it is close to expiry:\n\n```dart\nfinal session = await client.recoverSession();\n```"
+    },
+    {
+      "id": "/projects/ace-id-sdk-dart#5",
+      "path": "/projects/ace-id-sdk-dart",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-dart#sign-out",
+      "title": "Ace ID SDK for Dart",
+      "description": "Add Ace ID sign-in to a Dart app: install the ace_id package, sign a user in with PKCE, call your API with the session, and use the confidential server client.",
+      "heading": "Sign out",
+      "anchor": "#sign-out",
+      "level": 2,
+      "text": "```dart\nawait client.signOut();\n```\n\nThis clears the stored session and revokes the refresh token when the provider supports it."
+    },
+    {
+      "id": "/projects/ace-id-sdk-dart#6",
+      "path": "/projects/ace-id-sdk-dart",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-dart#confidential-server-client",
+      "title": "Ace ID SDK for Dart",
+      "description": "Add Ace ID sign-in to a Dart app: install the ace_id package, sign a user in with PKCE, call your API with the session, and use the confidential server client.",
+      "heading": "Confidential server client",
+      "anchor": "#confidential-server-client",
+      "level": 2,
+      "text": "Use AidServerClient when the code exchange happens on a server that can keep a secret.\nNever put a client secret in a desktop or mobile app.\n\n```dart\nfinal server = AidServerClient(AidServerConfig(\n  issuer: 'https://identity.ace-base.cc',\n  clientId: 'your-confidential-client-id',\n  clientSecret: Platform.environment['AID_CLIENT_SECRET']!,\n));\n\nfinal url = await server.authorizationUrl(\n  redirectUri: redirectUri,\n  state: state,\n  nonce: nonce,\n  codeChallenge: createCodeChallenge(verifier),\n);\n\nfinal tokens = await server.exchangeCode(\n  code: code,\n  redirectUri: redirectUri,\n  codeVerifier: verifier,\n);\n```\n\nKeep state, nonce and the verifier in the user's own session. createCodeVerifier(),\ncreateCodeChallenge() and randomString() are exported for that."
+    },
+    {
+      "id": "/projects/ace-id-sdk-dart#7",
+      "path": "/projects/ace-id-sdk-dart",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-dart#which-redirect-uris-are-accepted",
+      "title": "Ace ID SDK for Dart",
+      "description": "Add Ace ID sign-in to a Dart app: install the ace_id package, sign a user in with PKCE, call your API with the session, and use the confidential server client.",
+      "heading": "Which redirect URIs are accepted",
+      "anchor": "#which-redirect-uris-are-accepted",
+      "level": 2,
+      "text": "redirectUri must be HTTPS, HTTP on a loopback host, or a reverse-domain scheme of a\nnative app in the form com.example.app:/callback (RFC 8252). Other custom schemes, such\nas myapp:/callback or com.example.app://callback, are rejected."
+    },
+    {
+      "id": "/projects/ace-id-sdk-dart#8",
+      "path": "/projects/ace-id-sdk-dart",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-dart#security",
+      "title": "Ace ID SDK for Dart",
+      "description": "Add Ace ID sign-in to a Dart app: install the ace_id package, sign a user in with PKCE, call your API with the session, and use the confidential server client.",
+      "heading": "Security",
+      "anchor": "#security",
+      "level": 2,
+      "text": "- PKCE S256 only, with strict callback URL validation and constant-time state and nonce checks.\n- Asymmetric-only ID-token verification (RS*, PS*, ES*, EdDSA); none and HS* are rejected.\n- PS* signatures must use a salt as long as the hash.\n- Single-flight token refresh and profile fetching; errors and logs are redacted."
+    },
+    {
+      "id": "/projects/ace-id-sdk-dart#9",
+      "path": "/projects/ace-id-sdk-dart",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-dart#related",
+      "title": "Ace ID SDK for Dart",
+      "description": "Add Ace ID sign-in to a Dart app: install the ace_id package, sign a user in with PKCE, call your API with the session, and use the confidential server client.",
+      "heading": "Related",
+      "anchor": "#related",
+      "level": 2,
+      "text": "- Ace ID SDK overview · Flutter · PHP\n- Errors and troubleshooting\n- dart/README.md"
+    },
+    {
       "id": "/projects/ace-id-sdk-errors#0",
       "path": "/projects/ace-id-sdk-errors",
       "url": "https://docs.ace-base.cc/projects/ace-id-sdk-errors",
@@ -856,6 +981,127 @@
       "text": "- Ace ID SDK overview\n- Source on GitHub\n- ace-id on npm"
     },
     {
+      "id": "/projects/ace-id-sdk-flutter#0",
+      "path": "/projects/ace-id-sdk-flutter",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-flutter",
+      "title": "Ace ID SDK for Flutter",
+      "description": "Add Ace ID sign-in to a Flutter app on Android and iOS: install ace_id_flutter, sign a user in with the system browser, keep the session, and configure both platforms.",
+      "heading": "Ace ID SDK for Flutter",
+      "anchor": "",
+      "level": 1,
+      "text": "ace_id_flutter signs users in with Ace ID on Android and iOS. It opens the system\nbrowser, stores the session in the Keychain or the Android Keystore, and exposes the\nsession as a listenable state. The OpenID Connect work is done by\nace_id, which it depends on.\n\n| | |\n| --- | --- |\n| Package | ace_id_flutter on pub.dev |\n| Version | 0.2.7 |\n| Requires | Flutter 3.22+, Android minSdk 24 / compileSdk 36, iOS 12+ |\n| Platforms | Android and iOS (not web, not desktop) |\n| Source | flutter/ |\n| Issuer | https://identity.ace-base.cc |\n\nThe user signs in through ASWebAuthenticationSession on iOS and a Custom Tab on Android.\nThe SDK never uses an embedded WebView: there the app could read the password, and the\nbrowser's existing sign-in would not be available (RFC 8252, section 8.12)."
+    },
+    {
+      "id": "/projects/ace-id-sdk-flutter#1",
+      "path": "/projects/ace-id-sdk-flutter",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-flutter#before-you-start",
+      "title": "Ace ID SDK for Flutter",
+      "description": "Add Ace ID sign-in to a Flutter app on Android and iOS: install ace_id_flutter, sign a user in with the system browser, keep the session, and configure both platforms.",
+      "heading": "Before you start",
+      "anchor": "#before-you-start",
+      "level": 2,
+      "text": "1. Create an application in the AIDC and copy its\nclient id. A mobile app is a public client; no secret is used.\n2. Add a redirect URI with a reverse-domain scheme, in the form\ncom.example.app:/callback. Use your own app's identifier in place of com.example.app.\n3. Add that scheme to the Android manifest and the iOS Info.plist, as shown below."
+    },
+    {
+      "id": "/projects/ace-id-sdk-flutter#2",
+      "path": "/projects/ace-id-sdk-flutter",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-flutter#install",
+      "title": "Ace ID SDK for Flutter",
+      "description": "Add Ace ID sign-in to a Flutter app on Android and iOS: install ace_id_flutter, sign a user in with the system browser, keep the session, and configure both platforms.",
+      "heading": "Install",
+      "anchor": "#install",
+      "level": 2,
+      "text": "```yaml\ndependencies:\n  ace_id_flutter: ^0.2.7\n```"
+    },
+    {
+      "id": "/projects/ace-id-sdk-flutter#3",
+      "path": "/projects/ace-id-sdk-flutter",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-flutter#sign-a-user-in",
+      "title": "Ace ID SDK for Flutter",
+      "description": "Add Ace ID sign-in to a Flutter app on Android and iOS: install ace_id_flutter, sign a user in with the system browser, keep the session, and configure both platforms.",
+      "heading": "Sign a user in",
+      "anchor": "#sign-a-user-in",
+      "level": 2,
+      "text": "Create one instance for the lifetime of the app and restore the session when it starts:\n\n```dart\nimport 'package:ace_id_flutter/ace_id_flutter.dart';\n\nfinal aceId = AceIdFlutter(const AidConfig(\n  issuer: 'https://identity.ace-base.cc',\n  clientId: 'your-public-client-id',\n  redirectUri: 'com.example.app:/callback',\n));\n\nawait aceId.restoreSession();\n```\n\nThen sign in from a button, and read the session from aceId.state:\n\n```dart\nFuture<void> onSignInPressed() async {\n  try {\n    await aceId.signIn();\n  } on AidSignInCancelledError {\n    // The user closed the browser.\n  } on AidError catch (error) {\n    showMessage(error.message);\n  }\n}\n\nValueListenableBuilder(\n  valueListenable: aceId.state,\n  builder: (context, state, _) => state.session == null\n      ? const SignInButton()\n      : Text(state.session!.user.email ?? state.session!.user.sub),\n);\n```"
+    },
+    {
+      "id": "/projects/ace-id-sdk-flutter#4",
+      "path": "/projects/ace-id-sdk-flutter",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-flutter#call-your-api",
+      "title": "Ace ID SDK for Flutter",
+      "description": "Add Ace ID sign-in to a Flutter app on Android and iOS: install ace_id_flutter, sign a user in with the system browser, keep the session, and configure both platforms.",
+      "heading": "Call your API",
+      "anchor": "#call-your-api",
+      "level": 2,
+      "text": "withAccessToken gives your callback a token that is refreshed when needed:\n\n```dart\nfinal profile = await aceId.withAccessToken((token) => api.profile(token));\n```"
+    },
+    {
+      "id": "/projects/ace-id-sdk-flutter#5",
+      "path": "/projects/ace-id-sdk-flutter",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-flutter#sign-out",
+      "title": "Ace ID SDK for Flutter",
+      "description": "Add Ace ID sign-in to a Flutter app on Android and iOS: install ace_id_flutter, sign a user in with the system browser, keep the session, and configure both platforms.",
+      "heading": "Sign out",
+      "anchor": "#sign-out",
+      "level": 2,
+      "text": "```dart\nawait aceId.signOut();\n```\n\nThis clears the stored session, revokes the refresh token when the provider supports it,\nand returns the provider's logout page. The browser keeps its own session until that page\nis opened."
+    },
+    {
+      "id": "/projects/ace-id-sdk-flutter#6",
+      "path": "/projects/ace-id-sdk-flutter",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-flutter#android-setup",
+      "title": "Ace ID SDK for Flutter",
+      "description": "Add Ace ID sign-in to a Flutter app on Android and iOS: install ace_id_flutter, sign a user in with the system browser, keep the session, and configure both platforms.",
+      "heading": "Android setup",
+      "anchor": "#android-setup",
+      "level": 2,
+      "text": "Add the internet permission above in\nandroid/app/src/main/AndroidManifest.xml:\n\n```xml\n<uses-permission android:name=\"android.permission.INTERNET\" />\n```\n\nMake MainActivity single-task, turn off Flutter's own deep-link handling, and register\nthe redirect scheme:\n\n```xml\n<activity\n    android:name=\".MainActivity\"\n    android:launchMode=\"singleTask\">\n    <meta-data\n        android:name=\"flutter_deeplinking_enabled\"\n        android:value=\"false\" />\n    <intent-filter>\n        <action android:name=\"android.intent.action.VIEW\" />\n        <category android:name=\"android.intent.category.DEFAULT\" />\n        <category android:name=\"android.intent.category.BROWSABLE\" />\n        <data android:scheme=\"com.example.app\" />\n    </intent-filter>\n</activity>\n```\n\nAlso set android:allowBackup=\"false\" on , because the key that encrypts\nthe tokens is not part of a backup.\n\nThree things that catch people out:\n\n- Do not add the CallbackActivity that flutter_web_auth_2 documents. This package does\nnot use it, and it would keep the callback from the SDK.\n- With singleTask, opening the app from its launcher icon during a sign-in closes the\nbrowser page and signIn() reports a cancellation. The user has to come back through\nthe recent-apps list.\n- Android needs Android Gradle Plugin 8.9.1 and Gradle 8.11.1 or newer. A project created\nwith an older Flutter has to raise them."
+    },
+    {
+      "id": "/projects/ace-id-sdk-flutter#7",
+      "path": "/projects/ace-id-sdk-flutter",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-flutter#ios-setup",
+      "title": "Ace ID SDK for Flutter",
+      "description": "Add Ace ID sign-in to a Flutter app on Android and iOS: install ace_id_flutter, sign a user in with the system browser, keep the session, and configure both platforms.",
+      "heading": "iOS setup",
+      "anchor": "#ios-setup",
+      "level": 2,
+      "text": "Add the redirect scheme to CFBundleURLTypes in ios/Runner/Info.plist. No other setup is\nneeded for a custom scheme; an https redirect needs iOS 17.4 or newer and an Associated\nDomains entry."
+    },
+    {
+      "id": "/projects/ace-id-sdk-flutter#8",
+      "path": "/projects/ace-id-sdk-flutter",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-flutter#if-the-app-is-closed-during-a-sign-in",
+      "title": "Ace ID SDK for Flutter",
+      "description": "Add Ace ID sign-in to a Flutter app on Android and iOS: install ace_id_flutter, sign a user in with the system browser, keep the session, and configure both platforms.",
+      "heading": "If the app is closed during a sign-in",
+      "anchor": "#if-the-app-is-closed-during-a-sign-in",
+      "level": 2,
+      "text": "The pending sign-in, with its PKCE verifier, is kept in secure storage. On Android the\ncallback is a link, so restoreSession() completes the sign-in when the app starts again.\nOn iOS the browser page closes with the app, so the user has to sign in again.\nhasPendingAuthorization() tells you whether a sign-in is unfinished and\ncancelPendingAuthorization() forgets it."
+    },
+    {
+      "id": "/projects/ace-id-sdk-flutter#9",
+      "path": "/projects/ace-id-sdk-flutter",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-flutter#security",
+      "title": "Ace ID SDK for Flutter",
+      "description": "Add Ace ID sign-in to a Flutter app on Android and iOS: install ace_id_flutter, sign a user in with the system browser, keep the session, and configure both platforms.",
+      "heading": "Security",
+      "anchor": "#security",
+      "level": 2,
+      "text": "- PKCE S256, with state, nonce and ID-token verification from the Dart SDK.\n- http redirect URIs are rejected; a callback link is accepted only when it matches the\nredirect URI and belongs to the pending sign-in.\n- Tokens are stored in the Android Keystore and the iOS Keychain through\nflutter_secure_storage.\n- Asymmetric-only ID-token verification (RS*, PS*, ES*, EdDSA); none and HS*\nare rejected."
+    },
+    {
+      "id": "/projects/ace-id-sdk-flutter#10",
+      "path": "/projects/ace-id-sdk-flutter",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-flutter#related",
+      "title": "Ace ID SDK for Flutter",
+      "description": "Add Ace ID sign-in to a Flutter app on Android and iOS: install ace_id_flutter, sign a user in with the system browser, keep the session, and configure both platforms.",
+      "heading": "Related",
+      "anchor": "#related",
+      "level": 2,
+      "text": "- Ace ID SDK overview · Dart · Android · iOS\n- Errors and troubleshooting\n- flutter/README.md"
+    },
+    {
       "id": "/projects/ace-id-sdk-go#0",
       "path": "/projects/ace-id-sdk-go",
       "url": "https://docs.ace-base.cc/projects/ace-id-sdk-go",
@@ -864,7 +1110,7 @@
       "heading": "Ace ID SDK for Go",
       "anchor": "",
       "level": 1,
-      "text": "The Go SDK is github.com/tab-gl/aid-sdk/go. It authenticates users with Ace ID through\nOpenID Connect Authorization Code with PKCE (S256), needs Go 1.22 or newer, and has no\nexternal dependencies: it is built on crypto/* and net/http alone.\n\n- Module: github.com/tab-gl/aid-sdk/go\n- Source: go/ in tab-gl/aid-sdk\n- Version: 0.2.6\n- Identity provider: identity.ace-base.cc"
+      "text": "The Go SDK is github.com/tab-gl/aid-sdk/go. It authenticates users with Ace ID through\nOpenID Connect Authorization Code with PKCE (S256), needs Go 1.22 or newer, and has no\nexternal dependencies: it is built on crypto/* and net/http alone.\n\n- Module: github.com/tab-gl/aid-sdk/go\n- Source: go/ in tab-gl/aid-sdk\n- Version: 0.2.7\n- Identity provider: identity.ace-base.cc"
     },
     {
       "id": "/projects/ace-id-sdk-go#1",
@@ -875,7 +1121,7 @@
       "heading": "Install",
       "anchor": "#install",
       "level": 2,
-      "text": "```bash\ngo get github.com/tab-gl/aid-sdk/go@v0.2.6\n```"
+      "text": "```bash\ngo get github.com/tab-gl/aid-sdk/go@v0.2.7\n```"
     },
     {
       "id": "/projects/ace-id-sdk-go#2",
@@ -930,7 +1176,7 @@
       "heading": "Ace ID SDK for iOS",
       "anchor": "",
       "level": 1,
-      "text": "The iOS SDK is the AceID Swift package. It targets iOS 15 and newer, uses AppAuth-iOS\nfor the browser step, and authenticates users with Ace ID through OpenID Connect\nAuthorization Code with PKCE (S256).\n\n- Package: AceID (Swift Package)\n- Source: Sources/AceID in tab-gl/aid-sdk\n- Version: 0.2.6 (a source tag and archive; there is no binary framework)\n- Swift Package Index: swiftpackageindex.com/tab-gl/aid-sdk\n- Identity provider: identity.ace-base.cc"
+      "text": "The iOS SDK is the AceID Swift package. It targets iOS 15 and newer, uses AppAuth-iOS\nfor the browser step, and authenticates users with Ace ID through OpenID Connect\nAuthorization Code with PKCE (S256).\n\n- Package: AceID (Swift Package)\n- Source: Sources/AceID in tab-gl/aid-sdk\n- Version: 0.2.7 (a source tag and archive; there is no binary framework)\n- Swift Package Index: swiftpackageindex.com/tab-gl/aid-sdk\n- Identity provider: identity.ace-base.cc"
     },
     {
       "id": "/projects/ace-id-sdk-ios#1",
@@ -941,7 +1187,7 @@
       "heading": "Add the package",
       "anchor": "#add-the-package",
       "level": 2,
-      "text": "In Xcode, choose File → Add Package Dependencies, enter\nhttps://github.com/tab-gl/aid-sdk, and select version 0.2.6. Add the AceID library\nto your app target.\n\nIn a Package.swift:\n\n```swift\ndependencies: [\n    .package(url: \"https://github.com/tab-gl/aid-sdk\", from: \"0.2.6\")\n],\ntargets: [\n    .target(name: \"YourApp\", dependencies: [.product(name: \"AceID\", package: \"AceID\")])\n]\n```\n\nThe package declares iOS 15 as its minimum and depends on\nAppAuth-iOS 1.7.6 or newer."
+      "text": "In Xcode, choose File → Add Package Dependencies, enter\nhttps://github.com/tab-gl/aid-sdk, and select version 0.2.7. Add the AceID library\nto your app target.\n\nIn a Package.swift:\n\n```swift\ndependencies: [\n    .package(url: \"https://github.com/tab-gl/aid-sdk\", from: \"0.2.7\")\n],\ntargets: [\n    .target(name: \"YourApp\", dependencies: [.product(name: \"AceID\", package: \"AceID\")])\n]\n```\n\nThe package declares iOS 15 as its minimum and depends on\nAppAuth-iOS 1.7.6 or newer."
     },
     {
       "id": "/projects/ace-id-sdk-ios#2",
@@ -1007,7 +1253,7 @@
       "heading": "Migrating to Ace ID SDK 0.2.6",
       "anchor": "",
       "level": 1,
-      "text": "The npm package is now ace-id (previously ace-id-sdk). Update imports and package.json when you upgrade; subpaths are ace-id/react, ace-id/server, ace-id/ui, ace-id/testing and ace-id/diagnostics.\n\nace-id v0.2.6 is designed as a drop-in upgrade from v0.2.5 for standard OIDC configurations, while closing security, concurrency, and cross-language parity gaps audited directly from the source code."
+      "text": "Upgrading to 0.2.7? It is a drop-in upgrade from 0.2.6: no public API of an existing\nSDK was removed or changed, stored sessions stay valid, and the 0.2.6 behaviour below still\napplies. 0.2.7 adds the PHP (tab-gl/ace-id), Dart (ace_id) and Flutter (ace_id_flutter)\nSDKs and a Java API for the Android SDK. If your manifest or lockfile pins an exact version\n(Gradle, or =0.2.6 in Cargo), change that pin yourself — nothing upgrades automatically.\n\nThe npm package is now ace-id (previously ace-id-sdk). Update imports and package.json when you upgrade; subpaths are ace-id/react, ace-id/server, ace-id/ui, ace-id/testing and ace-id/diagnostics.\n\nace-id v0.2.6 is designed as a drop-in upgrade from v0.2.5 for standard OIDC configurations, while closing security, concurrency, and cross-language parity gaps audited directly from the source code."
     },
     {
       "id": "/projects/ace-id-sdk-migration#1",
@@ -1054,6 +1300,116 @@
       "text": "- Request cancellation (AbortSignal): aid.refresh(), aid.getValidAccessToken(leeway, ), aid.recoverSession(), aid.fetchUserProfile(), and aid.validateConfiguration(). Calling aid.destroy() also aborts all in-flight operations and removes visibilitychange, focus, and online listeners.\n- Cross-tab refresh coordination: Automatic exclusive locking via Web Locks (navigator.locks) plus invalid_grant concurrent-rotation recovery and stale-tab overwrite protection.\n- HTTP Cache-Control & bounded discovery cache: DiscoveryCache honors no-store/no-cache, clamps TTL to max-age, and bounds memory (maxEntries: 64).\n- Session introspection, events, hooks & multi-provider: introspectSession(), on/once/onSessionExpiring/onSessionExpired, recoverSession(), createAuthorizedFetch(), AIDMultiProvider, and React hooks (useAuth, useAccessToken, useUser).\n- Official Python, Go, and Rust SDKs sharing the 98-vector OIDC conformance suite (conformance/oidc-vectors.json) and automated API-surface parity report (docs/API-PARITY.md).\n- Diagnostics & benchmarks: npm run diagnose (secret-safe CLI) and npm run benchmark."
     },
     {
+      "id": "/projects/ace-id-sdk-php#0",
+      "path": "/projects/ace-id-sdk-php",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-php",
+      "title": "Ace ID SDK for PHP",
+      "description": "Add Ace ID sign-in to a PHP 8.2+ app: install tab-gl/ace-id, sign a user in from a web backend, store the session per user, and use the confidential server client.",
+      "heading": "Ace ID SDK for PHP",
+      "anchor": "",
+      "level": 1,
+      "text": "tab-gl/ace-id signs users in with Ace ID from PHP 8.2 or newer. It has a public client\nfor a web backend that runs the browser flow, and a confidential server client for a\nbackend that holds a client secret.\n\n| | |\n| --- | --- |\n| Package | tab-gl/ace-id on Packagist |\n| Version | 0.2.7 |\n| Requires | PHP 8.2+, ext-curl, ext-json, ext-openssl |\n| Source | php/ |\n| Issuer | https://identity.ace-base.cc |"
+    },
+    {
+      "id": "/projects/ace-id-sdk-php#1",
+      "path": "/projects/ace-id-sdk-php",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-php#before-you-start",
+      "title": "Ace ID SDK for PHP",
+      "description": "Add Ace ID sign-in to a PHP 8.2+ app: install tab-gl/ace-id, sign a user in from a web backend, store the session per user, and use the confidential server client.",
+      "heading": "Before you start",
+      "anchor": "#before-you-start",
+      "level": 2,
+      "text": "1. Create an application in the AIDC and copy its\nclient id.\n2. Add the redirect URI the callback will arrive on, for example\nhttps://app.example.com/auth/callback. It must match exactly, including the path.\n3. For a local test, http://127.0.0.1:8080/callback is accepted as a loopback address."
+    },
+    {
+      "id": "/projects/ace-id-sdk-php#2",
+      "path": "/projects/ace-id-sdk-php",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-php#install",
+      "title": "Ace ID SDK for PHP",
+      "description": "Add Ace ID sign-in to a PHP 8.2+ app: install tab-gl/ace-id, sign a user in from a web backend, store the session per user, and use the confidential server client.",
+      "heading": "Install",
+      "anchor": "#install",
+      "level": 2,
+      "text": "```bash\ncomposer require tab-gl/ace-id\n```\n\nThe one Composer dependency is phpseclib/phpseclib, which verifies ID-token signatures.\nInstalling ext-gmp and ext-sodium is optional and makes verification faster."
+    },
+    {
+      "id": "/projects/ace-id-sdk-php#3",
+      "path": "/projects/ace-id-sdk-php",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-php#sign-a-user-in",
+      "title": "Ace ID SDK for PHP",
+      "description": "Add Ace ID sign-in to a PHP 8.2+ app: install tab-gl/ace-id, sign a user in from a web backend, store the session per user, and use the confidential server client.",
+      "heading": "Sign a user in",
+      "anchor": "#sign-a-user-in",
+      "level": 2,
+      "text": "```php\nuse AceId\\AidClient;\nuse AceId\\Storage\\FileStorage;\nuse AceId\\Types\\AidAuthorizationOptions;\nuse AceId\\Types\\AidConfig;\n\n$client = new AidClient(new AidConfig(\n    issuer: 'https://identity.ace-base.cc',\n    clientId: 'your-public-client-id',\n    redirectUri: 'https://app.example.com/auth/callback',\n    storage: new FileStorage(getenv('HOME') . '/.config/myapp/ace-id.json'),\n));\n\n// 1. Redirect the user to Ace ID.\n$request = $client->createAuthorizationRequest(\n    new AidAuthorizationOptions(returnTo: '/dashboard'),\n);\nheader('Location: ' . $request->authorizationUrl);\n\n// 2. On the callback route, hand the callback URL back to the client.\n$result = $client->handleCallback($callbackUrl);\necho $result->user->sub;\n```\n\nhandleCallback checks state and nonce, exchanges the code, verifies the ID token, and\nstores the session. A complete program is in\nexamples/php-cli/login.php."
+    },
+    {
+      "id": "/projects/ace-id-sdk-php#4",
+      "path": "/projects/ace-id-sdk-php",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-php#call-your-api",
+      "title": "Ace ID SDK for PHP",
+      "description": "Add Ace ID sign-in to a PHP 8.2+ app: install tab-gl/ace-id, sign a user in from a web backend, store the session per user, and use the confidential server client.",
+      "heading": "Call your API",
+      "anchor": "#call-your-api",
+      "level": 2,
+      "text": "authorizedRequest attaches the access token, but only to origins you list, and refreshes\nit when needed:\n\n```php\n$response = $client->authorizedRequest(\n    'GET',\n    'https://api.example.com/me',\n    allowedOrigins: ['https://api.example.com'],\n);\n```"
+    },
+    {
+      "id": "/projects/ace-id-sdk-php#5",
+      "path": "/projects/ace-id-sdk-php",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-php#choose-a-storage-for-a-web-app",
+      "title": "Ace ID SDK for PHP",
+      "description": "Add Ace ID sign-in to a PHP 8.2+ app: install tab-gl/ace-id, sign a user in from a web backend, store the session per user, and use the confidential server client.",
+      "heading": "Choose a storage for a web app",
+      "anchor": "#choose-a-storage-for-a-web-app",
+      "level": 2,
+      "text": "The default MemoryStorage ends with the process. In a web app the callback is a separate\nrequest, so pass a storage that persists and belongs to one user, for example one\nbacked by $_SESSION.\n\nA FileStorage file holds a single session and must never be shared between users. If one\nuser can cause parallel requests, implement LockingStorageInterface (as FileStorage\ndoes) so they share one token refresh instead of replaying a rotated refresh token."
+    },
+    {
+      "id": "/projects/ace-id-sdk-php#6",
+      "path": "/projects/ace-id-sdk-php",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-php#confidential-server-client",
+      "title": "Ace ID SDK for PHP",
+      "description": "Add Ace ID sign-in to a PHP 8.2+ app: install tab-gl/ace-id, sign a user in from a web backend, store the session per user, and use the confidential server client.",
+      "heading": "Confidential server client",
+      "anchor": "#confidential-server-client",
+      "level": 2,
+      "text": "```php\nuse AceId\\AidServerClient;\nuse AceId\\Pkce;\nuse AceId\\Session;\nuse AceId\\Types\\AidServerConfig;\n\n$server = new AidServerClient(new AidServerConfig(\n    issuer: 'https://identity.ace-base.cc',\n    clientId: 'your-confidential-client-id',\n    clientSecret: getenv('AID_CLIENT_SECRET'),\n));\n\n$_SESSION['oidc'] = [\n    'state' => Pkce::randomString(),\n    'nonce' => Pkce::randomString(),\n    'verifier' => Pkce::createCodeVerifier(),\n];\nheader('Location: ' . $server->authorizationUrl(\n    $redirectUri,\n    $_SESSION['oidc']['state'],\n    $_SESSION['oidc']['nonce'],\n    Pkce::createCodeChallenge($_SESSION['oidc']['verifier']),\n));\n\n// In the callback, after checking the state with hash_equals():\n$tokens = $server->exchangeCode($code, $redirectUri, $pending['verifier']);\n$user = $server->verifyIdToken($tokens->idToken, $pending['nonce']);\n$cookie = Session::sealPayload($sessionSecret, ['sub' => $user->sub]);\n```\n\nSession::sealPayload() uses the same AES-256-GCM envelope as the other Ace ID SDKs, so\nservices in different languages can read each other's cookies when they share the secret."
+    },
+    {
+      "id": "/projects/ace-id-sdk-php#7",
+      "path": "/projects/ace-id-sdk-php",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-php#errors",
+      "title": "Ace ID SDK for PHP",
+      "description": "Add Ace ID sign-in to a PHP 8.2+ app: install tab-gl/ace-id, sign a user in from a web backend, store the session per user, and use the confidential server client.",
+      "heading": "Errors",
+      "anchor": "#errors",
+      "level": 2,
+      "text": "Every failure is an AceId\\Errors\\AidError with code(), category(), recovery() and\nisRetryable(). Messages have tokens, codes and credentials removed. See\nErrors and troubleshooting for the shared codes."
+    },
+    {
+      "id": "/projects/ace-id-sdk-php#8",
+      "path": "/projects/ace-id-sdk-php",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-php#security",
+      "title": "Ace ID SDK for PHP",
+      "description": "Add Ace ID sign-in to a PHP 8.2+ app: install tab-gl/ace-id, sign a user in from a web backend, store the session per user, and use the confidential server client.",
+      "heading": "Security",
+      "anchor": "#security",
+      "level": 2,
+      "text": "- PKCE S256 only, with a 43–128 character verifier from random_bytes().\n- Asymmetric-only ID-token verification (RS256/384/512, PS256/384/512, ES256/384/512, EdDSA); none and HS* are always rejected.\n- PS* signatures must use a salt as long as the hash, as RFC 7518 requires.\n- JWKS caching with a 5-second rotation cooldown.\n- Strict callback URL validation: origin, path, duplicate-parameter rejection, constant-time state and nonce checks."
+    },
+    {
+      "id": "/projects/ace-id-sdk-php#9",
+      "path": "/projects/ace-id-sdk-php",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk-php#related",
+      "title": "Ace ID SDK for PHP",
+      "description": "Add Ace ID sign-in to a PHP 8.2+ app: install tab-gl/ace-id, sign a user in from a web backend, store the session per user, and use the confidential server client.",
+      "heading": "Related",
+      "anchor": "#related",
+      "level": 2,
+      "text": "- Ace ID SDK overview · Dart · Python · Go · Rust\n- Errors and troubleshooting\n- php/README.md"
+    },
+    {
       "id": "/projects/ace-id-sdk-python#0",
       "path": "/projects/ace-id-sdk-python",
       "url": "https://docs.ace-base.cc/projects/ace-id-sdk-python",
@@ -1062,7 +1418,7 @@
       "heading": "Ace ID SDK for Python",
       "anchor": "",
       "level": 1,
-      "text": "The Python SDK is the ace-id package. It authenticates users with Ace ID through\nOpenID Connect Authorization Code with PKCE (S256) and needs Python 3.10 or newer.\n\n- Source: python/ in tab-gl/aid-sdk\n- Version: 0.2.6\n- Identity provider: identity.ace-base.cc"
+      "text": "The Python SDK is the ace-id package. It authenticates users with Ace ID through\nOpenID Connect Authorization Code with PKCE (S256) and needs Python 3.10 or newer.\n\n- Source: python/ in tab-gl/aid-sdk\n- Version: 0.2.7\n- Identity provider: identity.ace-base.cc"
     },
     {
       "id": "/projects/ace-id-sdk-python#1",
@@ -1205,7 +1561,7 @@
       "heading": "Ace ID SDK for Rust",
       "anchor": "",
       "level": 1,
-      "text": "The Rust SDK is the ace-id crate. It is async, built on rustls and Tokio, needs Rust\n1.75 or newer, and authenticates users with Ace ID through OpenID Connect Authorization\nCode with PKCE (S256).\n\n- Crate: ace-id\n- Source: rust/ in tab-gl/aid-sdk\n- Version: 0.2.6\n- Identity provider: identity.ace-base.cc"
+      "text": "The Rust SDK is the ace-id crate. It is async, built on rustls and Tokio, needs Rust\n1.75 or newer, and authenticates users with Ace ID through OpenID Connect Authorization\nCode with PKCE (S256).\n\n- Crate: ace-id\n- Source: rust/ in tab-gl/aid-sdk\n- Version: 0.2.7\n- Identity provider: identity.ace-base.cc"
     },
     {
       "id": "/projects/ace-id-sdk-rust#1",
@@ -1216,7 +1572,7 @@
       "heading": "Install",
       "anchor": "#install",
       "level": 2,
-      "text": "```toml\n[dependencies]\nace-id = \"0.2.6\"\ntokio = { version = \"1\", features = [\"macros\", \"rt-multi-thread\"] }\n```"
+      "text": "```toml\n[dependencies]\nace-id = \"0.2.7\"\ntokio = { version = \"1\", features = [\"macros\", \"rt-multi-thread\"] }\n```"
     },
     {
       "id": "/projects/ace-id-sdk-rust#2",
@@ -1366,73 +1722,84 @@
       "path": "/projects/ace-id-sdk",
       "url": "https://docs.ace-base.cc/projects/ace-id-sdk",
       "title": "Ace ID SDK",
-      "description": "Developer guide for the Ace ID SDK: JavaScript/TypeScript, React, server, Android and iOS libraries for OpenID Connect Authorization Code with PKCE.",
+      "description": "Add Ace ID sign-in to your app: SDKs for JavaScript/TypeScript, React, server, Python, Go, Rust, Dart, Flutter, PHP, Android and iOS using OpenID Connect Authorization Code with PKCE.",
       "heading": "Ace ID SDK",
       "anchor": "",
       "level": 1,
-      "text": "Ace ID SDK is a collection of libraries that helps your application sign users in with Ace ID. It supports JavaScript and TypeScript, React, server-side applications, Python, Go, Rust, Android, and iOS.\n\nUse the SDK that matches your app. The libraries handle the sign-in flow and session work so you can focus on building your product.\n\nSource: tab-gl/aid-sdk\nnpm package: ace-id\nMaven Central: cc.ace-base:ace-id-android\nIdentity provider: identity.ace-base.cc"
+      "text": "Ace ID SDK is a collection of libraries that helps your application sign users in with Ace ID. It supports JavaScript and TypeScript, React, server-side applications, Python, Go, Rust, Dart, Flutter, PHP, Android, and iOS.\n\nUse the SDK that matches your app. The libraries handle the sign-in flow and session work so you can focus on building your product."
     },
     {
       "id": "/projects/ace-id-sdk#1",
       "path": "/projects/ace-id-sdk",
-      "url": "https://docs.ace-base.cc/projects/ace-id-sdk#release-status",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk#get-started",
       "title": "Ace ID SDK",
-      "description": "Developer guide for the Ace ID SDK: JavaScript/TypeScript, React, server, Android and iOS libraries for OpenID Connect Authorization Code with PKCE.",
-      "heading": "Release status",
-      "anchor": "#release-status",
+      "description": "Add Ace ID sign-in to your app: SDKs for JavaScript/TypeScript, React, server, Python, Go, Rust, Dart, Flutter, PHP, Android and iOS using OpenID Connect Authorization Code with PKCE.",
+      "heading": "Get started",
+      "anchor": "#get-started",
       "level": 2,
-      "text": "| Platform | Version | Distribution |\n| --- | --- | --- |\n| JavaScript / TypeScript | 0.2.6 | npm (ace-id) |\n| Python 3.10+ | 0.2.6 | python/ in the repository (pip install ace-id) |\n| Go 1.22+ | 0.2.6 | go/ (github.com/tab-gl/aid-sdk/go) |\n| Rust 1.75+ | 0.2.6 | rust/ (crate ace-id) |\n| Android | 0.2.6 | Maven Central (cc.ace-base:ace-id-android) |\n| iOS (Swift Package) | 0.2.6 | Source distribution from the GitHub repository; listed on Swift Package Index |\n\nThe npm package was previously published as ace-id-sdk; it is now ace-id. The repository README is the source of truth for release status.\n\nBefore upgrading, read the migration guide."
+      "text": "1. Create an application in the AIDC and copy its client id. Add the redirect URI your app will use — it must match exactly.\n2. Pick your platform from the list below.\n3. Install the package and follow its page to the first sign-in.\n\nEvery SDK uses Authorization Code with PKCE (S256) and the same issuer, https://identity.ace-base.cc. A public client (CLI, desktop, mobile, browser) has no secret; a confidential client keeps its secret on your server.\n\nSource: tab-gl/aid-sdk\nnpm package: ace-id\nMaven Central: cc.ace-base:ace-id-android\nIdentity provider: identity.ace-base.cc"
     },
     {
       "id": "/projects/ace-id-sdk#2",
       "path": "/projects/ace-id-sdk",
-      "url": "https://docs.ace-base.cc/projects/ace-id-sdk#choose-your-platform",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk#release-status",
       "title": "Ace ID SDK",
-      "description": "Developer guide for the Ace ID SDK: JavaScript/TypeScript, React, server, Android and iOS libraries for OpenID Connect Authorization Code with PKCE.",
-      "heading": "Choose your platform",
-      "anchor": "#choose-your-platform",
+      "description": "Add Ace ID sign-in to your app: SDKs for JavaScript/TypeScript, React, server, Python, Go, Rust, Dart, Flutter, PHP, Android and iOS using OpenID Connect Authorization Code with PKCE.",
+      "heading": "Release status",
+      "anchor": "#release-status",
       "level": 2,
-      "text": "- React: provider, hooks, and protected routes.\n- Server and SSR: session handling for trusted server runtimes.\n- Android: Kotlin and Java integration.\n- iOS: Swift package, sign-in, callback handling and sign-out.\n- Python: ace-id for Python 3.10+, including the server client.\n- Go: the zero-dependency Go module.\n- Rust: the async ace-id crate.\n- Errors and troubleshooting\n- Examples"
+      "text": "| Platform | Version | Distribution |\n| --- | --- | --- |\n| JavaScript / TypeScript | 0.2.7 | npm (ace-id) |\n| Python 3.10+ | 0.2.7 | python/ in the repository (pip install ace-id) |\n| Go 1.22+ | 0.2.7 | go/ (github.com/tab-gl/aid-sdk/go) |\n| Rust 1.75+ | 0.2.7 | rust/ (crate ace-id) |\n| Dart 3.4+ | 0.2.7 | pub.dev (ace_id) |\n| Flutter 3.22+ | 0.2.7 | pub.dev (ace_id_flutter) |\n| PHP 8.2+ | 0.2.7 | Packagist (tab-gl/ace-id) |\n| Android | 0.2.7 | Maven Central (cc.ace-base:ace-id-android) |\n| iOS (Swift Package) | 0.2.7 | Source distribution from the GitHub repository; listed on Swift Package Index |\n\nThe JavaScript package was previously published as ace-id-sdk; it is now ace-id.\n\nBefore upgrading, read the migration guide."
     },
     {
       "id": "/projects/ace-id-sdk#3",
       "path": "/projects/ace-id-sdk",
-      "url": "https://docs.ace-base.cc/projects/ace-id-sdk#install",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk#choose-your-platform",
       "title": "Ace ID SDK",
-      "description": "Developer guide for the Ace ID SDK: JavaScript/TypeScript, React, server, Android and iOS libraries for OpenID Connect Authorization Code with PKCE.",
-      "heading": "Install",
-      "anchor": "#install",
+      "description": "Add Ace ID sign-in to your app: SDKs for JavaScript/TypeScript, React, server, Python, Go, Rust, Dart, Flutter, PHP, Android and iOS using OpenID Connect Authorization Code with PKCE.",
+      "heading": "Choose your platform",
+      "anchor": "#choose-your-platform",
       "level": 2,
-      "text": "```bash\nnpm install ace-id\n```\n\n```kotlin\ndependencies {\n    implementation(\"cc.ace-base:ace-id-android:0.2.6\")\n}\n```\n\nFor iOS, add https://github.com/tab-gl/aid-sdk as a Swift Package dependency and select version 0.2.6. The AceID package targets iOS 15 and newer and depends on AppAuth-iOS; see Ace ID SDK for iOS."
+      "text": "- React: provider, hooks, and protected routes.\n- Server and SSR: session handling for trusted server runtimes.\n- Android: Kotlin and Java integration.\n- iOS: Swift package, sign-in, callback handling and sign-out.\n- Python: ace-id for Python 3.10+, including the server client.\n- Go: the zero-dependency Go module.\n- Rust: the async ace-id crate.\n- Dart: ace_id for Dart 3.4+, including the server client.\n- Flutter: ace_id_flutter for Android and iOS, with the system browser and secure storage.\n- PHP: tab-gl/ace-id for PHP 8.2+, including the confidential server client.\n- Errors and troubleshooting\n- Examples"
     },
     {
       "id": "/projects/ace-id-sdk#4",
       "path": "/projects/ace-id-sdk",
+      "url": "https://docs.ace-base.cc/projects/ace-id-sdk#install",
+      "title": "Ace ID SDK",
+      "description": "Add Ace ID sign-in to your app: SDKs for JavaScript/TypeScript, React, server, Python, Go, Rust, Dart, Flutter, PHP, Android and iOS using OpenID Connect Authorization Code with PKCE.",
+      "heading": "Install",
+      "anchor": "#install",
+      "level": 2,
+      "text": "```bash\nnpm install ace-id\n```\n\n```bash\ndart pub add ace_id          # Flutter: flutter pub add ace_id_flutter\ncomposer require tab-gl/ace-id\n```\n\n```kotlin\ndependencies {\n    implementation(\"cc.ace-base:ace-id-android:0.2.7\")\n}\n```\n\nFor iOS, add https://github.com/tab-gl/aid-sdk as a Swift Package dependency and select version 0.2.7. The AceID package targets iOS 15 and newer and depends on AppAuth-iOS; see Ace ID SDK for iOS."
+    },
+    {
+      "id": "/projects/ace-id-sdk#5",
+      "path": "/projects/ace-id-sdk",
       "url": "https://docs.ace-base.cc/projects/ace-id-sdk#quick-start",
       "title": "Ace ID SDK",
-      "description": "Developer guide for the Ace ID SDK: JavaScript/TypeScript, React, server, Android and iOS libraries for OpenID Connect Authorization Code with PKCE.",
+      "description": "Add Ace ID sign-in to your app: SDKs for JavaScript/TypeScript, React, server, Python, Go, Rust, Dart, Flutter, PHP, Android and iOS using OpenID Connect Authorization Code with PKCE.",
       "heading": "Quick start",
       "anchor": "#quick-start",
       "level": 2,
       "text": "```ts\nimport { AID } from \"ace-id\";\n\nconst aid = new AID({\n  issuer: \"https://identity.ace-base.cc\",\n  clientId: \"your-public-client-id\",\n  redirectUri: \"https://app.example.com/callback\",\n});\n\nawait aid.signIn();\n\n// On the registered callback route:\nconst session = await aid.handleCallback();\nconsole.log(session.user);\n```\n\nRegister the redirect URI with the identity provider exactly as configured, including its path."
     },
     {
-      "id": "/projects/ace-id-sdk#5",
+      "id": "/projects/ace-id-sdk#6",
       "path": "/projects/ace-id-sdk",
       "url": "https://docs.ace-base.cc/projects/ace-id-sdk#security",
       "title": "Ace ID SDK",
-      "description": "Developer guide for the Ace ID SDK: JavaScript/TypeScript, React, server, Android and iOS libraries for OpenID Connect Authorization Code with PKCE.",
+      "description": "Add Ace ID sign-in to your app: SDKs for JavaScript/TypeScript, React, server, Python, Go, Rust, Dart, Flutter, PHP, Android and iOS using OpenID Connect Authorization Code with PKCE.",
       "heading": "Security",
       "anchor": "#security",
       "level": 2,
       "text": "The SDK uses Authorization Code with PKCE (S256) and validates the sign-in transaction. Keep confidential credentials and server-side session operations inside trusted server runtimes. Never expose a client secret in browser or mobile bundles.\n\nAuthentication is not authorization. Enforce permissions and sensitive actions on your server."
     },
     {
-      "id": "/projects/ace-id-sdk#6",
+      "id": "/projects/ace-id-sdk#7",
       "path": "/projects/ace-id-sdk",
       "url": "https://docs.ace-base.cc/projects/ace-id-sdk#related-resources",
       "title": "Ace ID SDK",
-      "description": "Developer guide for the Ace ID SDK: JavaScript/TypeScript, React, server, Android and iOS libraries for OpenID Connect Authorization Code with PKCE.",
+      "description": "Add Ace ID sign-in to your app: SDKs for JavaScript/TypeScript, React, server, Python, Go, Rust, Dart, Flutter, PHP, Android and iOS using OpenID Connect Authorization Code with PKCE.",
       "heading": "Related resources",
       "anchor": "#related-resources",
       "level": 2,
@@ -2021,7 +2388,7 @@
       "anchor": "#where-can-i-configure-oauth-redirect-uris",
       "level": 3,
       "parent": "Frequently asked questions",
-      "text": "Sign in to the AIDC console and open the relevant application configuration."
+      "text": "Sign in to the AIDC and open the relevant application configuration."
     },
     {
       "id": "/projects/aidc#7",

@@ -2,7 +2,7 @@
 
 > Technical documentation for The Ace Base, an independent organization that builds Ace ID (identity and sign-in), its developer console (AIDC), the Ace ID SDKs and CLI, and Typace (web font delivery).
 
-Last reviewed: 2026-12-07.
+Last reviewed: 2026-12-24.
 
 - Complete documentation in one file: https://docs.ace-base.cc/llms-full.txt
 - Any page as Markdown: append `.md` to its URL (for example, https://docs.ace-base.cc/projects/aidc.md)
@@ -28,16 +28,19 @@ Last reviewed: 2026-12-07.
 
 ## Ace ID SDK
 
-Current version: 0.2.4 for JavaScript/TypeScript, Android, and iOS. All platforms use OpenID Connect Authorization Code with PKCE (S256).
+Current version: 0.2.7 for JavaScript/TypeScript, Python, Go, Rust, Dart, Flutter, PHP, Android, and iOS. All platforms use OpenID Connect Authorization Code with PKCE (S256).
 
 - [SDK overview](https://docs.ace-base.cc/projects/ace-id-sdk): Choose a platform and install.
 - [React](https://docs.ace-base.cc/projects/ace-id-sdk-react): Provider, state, actions, callback route, and route guards.
 - [Server and SSR](https://docs.ace-base.cc/projects/ace-id-sdk-server): Sealed session cookies, auth handlers, and Next.js App Router.
 - [Android](https://docs.ace-base.cc/projects/ace-id-sdk-android): Kotlin and Java sign-in, session state, network policy, and optional biometric unlock.
 - [Errors](https://docs.ace-base.cc/projects/ace-id-sdk-errors): Error codes, retry behavior, and fixes.
-- [Migration](https://docs.ace-base.cc/projects/ace-id-sdk-migration): Upgrade notes for 0.2.4.
+- [Dart](https://docs.ace-base.cc/projects/ace-id-sdk-dart): `ace_id` for Dart 3.4+, including the server client.
+- [Flutter](https://docs.ace-base.cc/projects/ace-id-sdk-flutter): `ace_id_flutter` for Android and iOS, with the system browser and secure storage.
+- [PHP](https://docs.ace-base.cc/projects/ace-id-sdk-php): `tab-gl/ace-id` for PHP 8.2+, including the confidential server client.
+- [Migration](https://docs.ace-base.cc/projects/ace-id-sdk-migration): Upgrade notes for 0.2.6 (0.2.7 has no breaking changes).
 - [Examples](https://docs.ace-base.cc/projects/ace-id-sdk-examples): Browser TypeScript, React, Next.js, Android Kotlin, and Android Java.
-- Source: https://github.com/tab-gl/aid-sdk · npm: `ace-id-sdk` · Maven Central: `cc.ace-base:ace-id-android`
+- Source: https://github.com/tab-gl/aid-sdk · npm: `ace-id` · pub.dev: `ace_id`, `ace_id_flutter` · Packagist: `tab-gl/ace-id` · Maven Central: `cc.ace-base:ace-id-android`
 
 ## Ace ID CLI
 
