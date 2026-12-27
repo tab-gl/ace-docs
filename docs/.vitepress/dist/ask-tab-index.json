@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T06:39:04.711Z",
+  "generatedAt": "2026-12-27T06:55:51.542Z",
   "site": "https://docs.ace-base.cc",
   "pages": [
     {
@@ -19,9 +19,14 @@
       "description": "Clear guides to The Ace Base, its projects, and the tools behind them."
     },
     {
+      "path": "/news",
+      "title": "News",
+      "description": "Announcements from The Ace Base: product updates, documentation changes and notices."
+    },
+    {
       "path": "/projects",
       "title": "Projects",
-      "description": "Explore Ace ID, AIDC, Typace, and developer tools from The Ace Base. Compare their features, integrations, and guides."
+      "description": "Explore Ace ID, AIDC, and developer tools from The Ace Base. Compare their features, integrations, and guides."
     },
     {
       "path": "/projects/ace-id-clerk",
@@ -117,16 +122,6 @@
       "path": "/projects/aidc",
       "title": "AIDC | Ace Identity Developer Console",
       "description": "AIDC is the Ace Identity Developer Console for managing Ace ID apps, OAuth/OIDC clients, redirect URIs, credentials, branding, activity, and health."
-    },
-    {
-      "path": "/projects/typace-api",
-      "title": "Typace API Reference",
-      "description": "Reference for the Typace API: font catalog, search, individual font metadata, CSS generation, commit metadata, health, pages, sitemap and image endpoints."
-    },
-    {
-      "path": "/projects/typace",
-      "title": "Typace",
-      "description": "Developer guide for Typace, a font discovery library and web font delivery service with a live catalog API."
     }
   ],
   "chunks": [
@@ -407,7 +402,7 @@
       "heading": "What is Ace ID, and what can I do with it?",
       "anchor": "#what-is-ace-id-and-what-can-i-do-with-it",
       "level": 2,
-      "text": "Ace ID is The Ace Base's identity service: the thing that signs people in. It is an\nOpenID Connect provider, so an app asks Ace ID who the person is and gets back a\nsession, an ID token and a profile — the app never stores a password.\n\nWhat you can do with it\n\n- Sign people in with email and password, configured social providers, or\npasskeys, on web, server, Android and iOS.\n- Keep sessions safe with short-lived access tokens, refresh tokens, trusted\ndevices, session revocation and per-app sign-out.\n- Recover accounts through self-service flows for forgotten passwords, lost\npasskeys and lost authenticator devices.\n- Add a second factor with authenticator codes, and manage connected apps the\nperson has granted access to.\n- Register your own apps in AIDC, the developer console, to get a client ID,\nredirect URIs and credentials for each environment.\n\nWhat it is not\n\n- Not a font service (that is Typace) and not a deployment platform.\n- Not a drop-in replacement for a framework's own session cookie: the SDKs hand you\ntokens, and your app decides how to keep them.\n\nWhere to start\n\n| If you want to | Go to |\n| --- | --- |\n| Understand the identity model | Ace ID |\n| Register an app and get credentials | AIDC |\n| Add sign-in to a web app | Ace ID SDK for React |\n| Add sign-in on a phone | Android · iOS |\n| Sign in from a terminal | Ace ID CLI |\n| Verify tokens on your server | Server SDK |"
+      "text": "Ace ID is The Ace Base's identity service: the thing that signs people in. It is an\nOpenID Connect provider, so an app asks Ace ID who the person is and gets back a\nsession, an ID token and a profile — the app never stores a password.\n\nWhat you can do with it\n\n- Sign people in with email and password, configured social providers, or\npasskeys, on web, server, Android and iOS.\n- Keep sessions safe with short-lived access tokens, refresh tokens, trusted\ndevices, session revocation and per-app sign-out.\n- Recover accounts through self-service flows for forgotten passwords, lost\npasskeys and lost authenticator devices.\n- Add a second factor with authenticator codes, and manage connected apps the\nperson has granted access to.\n- Register your own apps in AIDC, the developer console, to get a client ID,\nredirect URIs and credentials for each environment.\n\nWhat it is not\n\n- Not a font service and not a deployment platform.\n- Not a drop-in replacement for a framework's own session cookie: the SDKs hand you\ntokens, and your app decides how to keep them.\n\nWhere to start\n\n| If you want to | Go to |\n| --- | --- |\n| Understand the identity model | Ace ID |\n| Register an app and get credentials | AIDC |\n| Add sign-in to a web app | Ace ID SDK for React |\n| Add sign-in on a phone | Android · iOS |\n| Sign in from a terminal | Ace ID CLI |\n| Verify tokens on your server | Server SDK |"
     },
     {
       "id": "/#1",
@@ -418,7 +413,7 @@
       "heading": "Welcome, and wherefore begin?",
       "anchor": "#welcome-and-wherefore-begin",
       "level": 2,
-      "text": "This is the home of The Ace Base guides. Here you can learn what each project does, how to use it, and where to find the details that matter.\n\nYou will find Ace ID for identity and sign-in, AIDC for managing connected apps, Ace ID SDK for adding sign-in to your own app, Typace for web fonts, and Ace ID CLI for working from your terminal."
+      "text": "This is the home of The Ace Base guides. Here you can learn what each project does, how to use it, and where to find the details that matter.\n\nYou will find Ace ID for identity and sign-in, AIDC for managing connected apps, Ace ID SDK for adding sign-in to your own app, and Ace ID CLI for working from your terminal."
     },
     {
       "id": "/#2",
@@ -429,7 +424,7 @@
       "heading": "What is within these pages?",
       "anchor": "#what-is-within-these-pages",
       "level": 2,
-      "text": "- Ace ID: IDs, sign-in, OpenID Connect, passkeys, MFA, sessions, and ID settings.\n- AIDC: app setup, OAuth and OIDC clients, redirect addresses, credentials, and activity.\n- Ace ID SDK: guides for JavaScript, TypeScript, React, servers, Android, and iOS.\n- Typace: font search, the CDN, API guides, and examples.\n- Ace ID CLI: installation, sign-in, app management, and terminal commands.\n- About: who we are, what we build, and the principles behind the work."
+      "text": "- Ace ID: IDs, sign-in, OpenID Connect, passkeys, MFA, sessions, and ID settings.\n- AIDC: app setup, OAuth and OIDC clients, redirect addresses, credentials, and activity.\n- Ace ID SDK: guides for JavaScript, TypeScript, React, servers, Android, and iOS.\n- Ace ID CLI: installation, sign-in, app management, and terminal commands.\n- About: who we are, what we build, and the principles behind the work."
     },
     {
       "id": "/#3",
@@ -440,14 +435,36 @@
       "heading": "Choose thy starting point",
       "anchor": "#choose-thy-starting-point",
       "level": 2,
-      "text": "New to Ace ID? Begin with the identity guide. Setting up an app? Visit AIDC, then choose the right SDK guide. Looking for fonts? Typace is your path.\n\nFear not if a page feels technical: examples are marked as examples, and each guide aims to explain the steps in plain words. When a public service or package can give a better answer, we point thee there."
+      "text": "New to Ace ID? Begin with the identity guide. Setting up an app? Visit AIDC, then choose the right SDK guide.\n\nFear not if a page feels technical: examples are marked as examples, and each guide aims to explain the steps in plain words. When a public service or package can give a better answer, we point thee there."
+    },
+    {
+      "id": "/news#0",
+      "path": "/news",
+      "url": "https://docs.ace-base.cc/news",
+      "title": "News",
+      "description": "Announcements from The Ace Base: product updates, documentation changes and notices.",
+      "heading": "News",
+      "anchor": "",
+      "level": 1,
+      "text": "Announcements from The Ace Base — product updates, new documentation and notices."
+    },
+    {
+      "id": "/news#1",
+      "path": "/news",
+      "url": "https://docs.ace-base.cc/news#follow-the-feed",
+      "title": "News",
+      "description": "Announcements from The Ace Base: product updates, documentation changes and notices.",
+      "heading": "Follow the feed",
+      "anchor": "#follow-the-feed",
+      "level": 2,
+      "text": "The announcements are published through a small public JSON endpoint, so a reader or a script can follow them without opening this page:\n\n```http\nGET https://docs.ace-base.cc/api/news\n```\n\nThe response is { \"items\": [ ] }, with pinned announcements first and then the newest. The same list is available in llms.txt for AI assistants."
     },
     {
       "id": "/projects#0",
       "path": "/projects",
       "url": "https://docs.ace-base.cc/projects",
       "title": "Projects",
-      "description": "Explore Ace ID, AIDC, Typace, and developer tools from The Ace Base. Compare their features, integrations, and guides.",
+      "description": "Explore Ace ID, AIDC, and developer tools from The Ace Base. Compare their features, integrations, and guides.",
       "heading": "Our projects",
       "anchor": "",
       "level": 1,
@@ -458,7 +475,7 @@
       "path": "/projects",
       "url": "https://docs.ace-base.cc/projects#your-id-your-sign-in",
       "title": "Projects",
-      "description": "Explore Ace ID, AIDC, Typace, and developer tools from The Ace Base. Compare their features, integrations, and guides.",
+      "description": "Explore Ace ID, AIDC, and developer tools from The Ace Base. Compare their features, integrations, and guides.",
       "heading": "Your ID, your sign-in",
       "anchor": "#your-id-your-sign-in",
       "level": 3,
@@ -470,7 +487,7 @@
       "path": "/projects",
       "url": "https://docs.ace-base.cc/projects#manage-apps-that-use-ace-id",
       "title": "Projects",
-      "description": "Explore Ace ID, AIDC, Typace, and developer tools from The Ace Base. Compare their features, integrations, and guides.",
+      "description": "Explore Ace ID, AIDC, and developer tools from The Ace Base. Compare their features, integrations, and guides.",
       "heading": "Manage apps that use Ace ID",
       "anchor": "#manage-apps-that-use-ace-id",
       "level": 3,
@@ -480,21 +497,9 @@
     {
       "id": "/projects#3",
       "path": "/projects",
-      "url": "https://docs.ace-base.cc/projects#fonts-for-the-web",
-      "title": "Projects",
-      "description": "Explore Ace ID, AIDC, Typace, and developer tools from The Ace Base. Compare their features, integrations, and guides.",
-      "heading": "Fonts for the web",
-      "anchor": "#fonts-for-the-web",
-      "level": 3,
-      "parent": "Typace",
-      "text": "Typace helps you find fonts and use them in websites and apps through the Typace CDN.\n\n- Guide: /projects/typace\n- Website: https://typace.ace-base.cc\n- Source: GitHub (application code is MIT; the font files are not open source and keep their own licenses)\n- State: Active"
-    },
-    {
-      "id": "/projects#4",
-      "path": "/projects",
       "url": "https://docs.ace-base.cc/projects#add-sign-in-to-your-app",
       "title": "Projects",
-      "description": "Explore Ace ID, AIDC, Typace, and developer tools from The Ace Base. Compare their features, integrations, and guides.",
+      "description": "Explore Ace ID, AIDC, and developer tools from The Ace Base. Compare their features, integrations, and guides.",
       "heading": "Add sign-in to your app",
       "anchor": "#add-sign-in-to-your-app",
       "level": 3,
@@ -502,11 +507,11 @@
       "text": "The Ace ID SDK gives apps a ready path to sign in with Ace ID. Guides cover JavaScript, TypeScript, React, server-side apps, Android, iOS, Python, Go, Rust, Dart, Flutter, and PHP.\n\n- Guide: /projects/ace-id-sdk\n- Source: GitHub\n- Packages: npm · pub.dev (Dart) · pub.dev (Flutter) · Packagist (PHP) · Swift Package Manager (iOS) · Swift Package Index\n- State: Active development"
     },
     {
-      "id": "/projects#5",
+      "id": "/projects#4",
       "path": "/projects",
       "url": "https://docs.ace-base.cc/projects#work-with-ace-id-from-a-terminal",
       "title": "Projects",
-      "description": "Explore Ace ID, AIDC, Typace, and developer tools from The Ace Base. Compare their features, integrations, and guides.",
+      "description": "Explore Ace ID, AIDC, and developer tools from The Ace Base. Compare their features, integrations, and guides.",
       "heading": "Work with Ace ID from a terminal",
       "anchor": "#work-with-ace-id-from-a-terminal",
       "level": 3,
@@ -514,11 +519,11 @@
       "text": "The Ace ID CLI lets you sign in, manage apps and OAuth clients, and connect a local project from the command line. It ships as a single static binary with ready-made downloads for Linux, macOS, Windows x64, and Android through Termux.\n\n- Guide: /projects/aid-cli\n- Source: GitHub\n- Downloads: Version 2.2.2\n- State: Version 2.2.2 released"
     },
     {
-      "id": "/projects#6",
+      "id": "/projects#5",
       "path": "/projects",
       "url": "https://docs.ace-base.cc/projects#a-final-word",
       "title": "Projects",
-      "description": "Explore Ace ID, AIDC, Typace, and developer tools from The Ace Base. Compare their features, integrations, and guides.",
+      "description": "Explore Ace ID, AIDC, and developer tools from The Ace Base. Compare their features, integrations, and guides.",
       "heading": "A final word",
       "anchor": "#a-final-word",
       "level": 2,
@@ -2458,341 +2463,6 @@
       "level": 3,
       "parent": "Frequently asked questions",
       "text": "No. The identity service handles identity operations, while the console provides application-management controls. The API and identity-sensitive backend are maintained and deployed separately."
-    },
-    {
-      "id": "/projects/typace-api#0",
-      "path": "/projects/typace-api",
-      "url": "https://docs.ace-base.cc/projects/typace-api",
-      "title": "Typace API Reference",
-      "description": "Reference for the Typace API: font catalog, search, individual font metadata, CSS generation, commit metadata, health, pages, sitemap and image endpoints.",
-      "heading": "Typace API Reference",
-      "anchor": "",
-      "level": 1,
-      "text": "Typace provides a public API for discovering published font assets, searching the catalog, retrieving a single font record, generating CSS, inspecting the deployed source revision, and checking service health.\n\nBase URL: https://typace.ace-base.cc\n\nThe catalog is derived from the font assets published by the deployment. Use the live response as the source of truth; do not hardcode an inventory or assume every family has every format."
-    },
-    {
-      "id": "/projects/typace-api#1",
-      "path": "/projects/typace-api",
-      "url": "https://docs.ace-base.cc/projects/typace-api#endpoints",
-      "title": "Typace API Reference",
-      "description": "Reference for the Typace API: font catalog, search, individual font metadata, CSS generation, commit metadata, health, pages, sitemap and image endpoints.",
-      "heading": "Endpoints",
-      "anchor": "#endpoints",
-      "level": 2,
-      "text": "| Method | Endpoint | Purpose |\n| --- | --- | --- |\n| GET | /api/fonts | List the current catalog |\n| GET | /api/search?q= | Search the catalog |\n| GET | /api/fonts/ | Retrieve one font record |\n| GET | /api/css/ | Generate a CSS @font-face rule |\n| GET | /api/commit | Read current source revision metadata |\n| GET | /api/health | Service and catalog health |\n| GET | /api/pages?page= | Server-rendered page HTML |\n| GET | /api/sitemap | XML sitemap of pages and fonts |\n| GET | /api/image | Same-origin proxy for specimen images |\n| GET | /api/openapi.json | Read the OpenAPI contract |\n| POST | /mcp | Model Context Protocol endpoint (JSON-RPC 2.0) |\n\nAll documented endpoints other than the MCP endpoint respond to GET, HEAD, and OPTIONS for cross-origin preflight. HEAD returns the same headers with no body. Unsupported methods return 405 Method Not Allowed with an Allow header and a machine-readable error where the response is JSON. API endpoints are limited to 60 requests per minute per client IP by default; set the TYPACE_RATE_LIMIT environment variable to change it. Excess requests receive 429 Too Many Requests, Retry-After, RateLimit-Limit, RateLimit-Remaining, and RateLimit-Reset headers, plus a JSON error with code RATE_LIMIT_EXCEEDED. CORS preflight requests are not counted. The limiter is in-memory per serverless runtime, so this is best-effort across multiple Vercel instances rather than a globally coordinated quota; /api/health reports whether a shared limiter is configured."
-    },
-    {
-      "id": "/projects/typace-api#2",
-      "path": "/projects/typace-api",
-      "url": "https://docs.ace-base.cc/projects/typace-api#list-fonts",
-      "title": "Typace API Reference",
-      "description": "Reference for the Typace API: font catalog, search, individual font metadata, CSS generation, commit metadata, health, pages, sitemap and image endpoints.",
-      "heading": "List fonts",
-      "anchor": "#list-fonts",
-      "level": 2,
-      "text": "```http\nGET https://typace.ace-base.cc/api/fonts\n```\n\nReturns a JSON array of published font records. The response is filterable and pageable, and carries a weak ETag.\n\n| Query parameter | Meaning |\n| --- | --- |\n| format | Filter by file format: ttf, otf, or woff2 |\n| limit | Maximum records to return (1-500) |\n| offset | Number of records to skip |\n| fields | Comma-separated subset of record fields. Unknown names return 400 with INVALID_FIELDS |\n| slugs | Comma-separated batch lookup (max 25), returned in request order with null for misses. Takes precedence over format, limit, and offset |\n| weight | light, regular, medium, bold, or black. Other values return 400 |\n| width | condensed, normal, or expanded. Other values return 400 |\n| italic, monospace, caps | true or false. Other values return 400 |\n\nEvery response includes an X-Total-Count header with the number of fonts matching the filters, so limit/offset can drive pagination without a second request. When If-None-Match matches the current ETag, the endpoint returns 304 Not Modified with no body, so repeat clients revalidate the catalog for the cost of a header exchange.\n\n```js\n// WOFF2 files only, second page of 50\nconst response = await fetch(\n  \"https://typace.ace-base.cc/api/fonts?format=woff2&limit=50&offset=50\"\n);\nconst total = Number(response.headers.get(\"X-Total-Count\"));\n```"
-    },
-    {
-      "id": "/projects/typace-api#3",
-      "path": "/projects/typace-api",
-      "url": "https://docs.ace-base.cc/projects/typace-api#font-record",
-      "title": "Typace API Reference",
-      "description": "Reference for the Typace API: font catalog, search, individual font metadata, CSS generation, commit metadata, health, pages, sitemap and image endpoints.",
-      "heading": "Font record",
-      "anchor": "#font-record",
-      "level": 3,
-      "parent": "List fonts",
-      "text": "| Field | Type | Meaning |\n| --- | --- | --- |\n| name | string | Display name derived from the asset filename |\n| file | string | Repository-relative asset path |\n| type | string | File extension: ttf, otf, or woff2 |\n| format | string | CSS format label: truetype, opentype, or woff2 |\n| style | object or null | Measurable attributes read from the font binary; null when the container could not be parsed (WOFF2) |\n| url | string | Relative URL for the published asset |\n| sizeBytes | number or null | Published asset size in bytes |\n| createdAt | string or null | Source creation timestamp from the generated Git-history manifest, when available |\n| updatedAt | string or null | Source update timestamp from the generated Git-history manifest, when available |\n| isNew | boolean | True for assets added in a recent catalog batch |\n\nThe style object has weight and width (numeric classes), weightClass (light, regular, medium, bold, black), widthClass (condensed, normal, expanded), italic, bold, monospace, allCaps, and glyphs (glyph count). Records do not carry a category: Typace publishes no category, designer, or foundry metadata and does not guess one from the filename.\n\ncreatedAt and updatedAt are populated from the generated Git-history manifest when source timestamps are available. They may be null for assets without reliable history. Use these timestamps for newest-first sorting, and handle null values explicitly. sizeBytes reports the published file size and may be null when it cannot be read. isNew marks assets from a recent catalog batch and should not be read as a popularity or quality signal."
-    },
-    {
-      "id": "/projects/typace-api#4",
-      "path": "/projects/typace-api",
-      "url": "https://docs.ace-base.cc/projects/typace-api#example",
-      "title": "Typace API Reference",
-      "description": "Reference for the Typace API: font catalog, search, individual font metadata, CSS generation, commit metadata, health, pages, sitemap and image endpoints.",
-      "heading": "Example",
-      "anchor": "#example",
-      "level": 3,
-      "parent": "List fonts",
-      "text": "```js\nconst response = await fetch(\"https://typace.ace-base.cc/api/fonts\");\n\nif (!response.ok) {\n  throw new Error(`Typace returned HTTP ${response.status}`);\n}\n\nconst fonts = await response.json();\nconsole.log(fonts);\n```"
-    },
-    {
-      "id": "/projects/typace-api#5",
-      "path": "/projects/typace-api",
-      "url": "https://docs.ace-base.cc/projects/typace-api#search-fonts",
-      "title": "Typace API Reference",
-      "description": "Reference for the Typace API: font catalog, search, individual font metadata, CSS generation, commit metadata, health, pages, sitemap and image endpoints.",
-      "heading": "Search fonts",
-      "anchor": "#search-fonts",
-      "level": 2,
-      "text": "```http\nGET https://typace.ace-base.cc/api/search?q=Spectral\n```\n\nThe q parameter is optional and limited to 200 characters. Search normalizes terms and matches each term against token prefixes from the font name, file path, type, and format. For example, Ace matches Ace Script without matching Space Grotesk merely because space contains those letters. When q is omitted or empty, the endpoint returns the current catalog.\n\n```js\nconst query = new URLSearchParams({ q: \"Spectral\" });\nconst response = await fetch(\n  `https://typace.ace-base.cc/api/search?${query}`\n);\n\nif (!response.ok) {\n  throw new Error(`Typace search failed: ${response.status}`);\n}\n\nconst matches = await response.json();\n```"
-    },
-    {
-      "id": "/projects/typace-api#6",
-      "path": "/projects/typace-api",
-      "url": "https://docs.ace-base.cc/projects/typace-api#get-one-font",
-      "title": "Typace API Reference",
-      "description": "Reference for the Typace API: font catalog, search, individual font metadata, CSS generation, commit metadata, health, pages, sitemap and image endpoints.",
-      "heading": "Get one font",
-      "anchor": "#get-one-font",
-      "level": 2,
-      "text": "```http\nGET https://typace.ace-base.cc/api/fonts/{slug}\n```\n\nThe slug can be a normalized font name or filename. Encode spaces and other reserved characters when constructing the URL. Malformed percent-encoding is rejected as a not-found result rather than causing an unhandled error.\n\nExample:\n\n```js\nconst slug = encodeURIComponent(\"Spectral\");\nconst response = await fetch(\n  `https://typace.ace-base.cc/api/fonts/${slug}`\n);\n\nif (response.status === 404) {\n  throw new Error(\"Font not found in the current catalog\");\n}\nif (!response.ok) {\n  throw new Error(`Typace returned HTTP ${response.status}`);\n}\n\nconst font = await response.json();\n```"
-    },
-    {
-      "id": "/projects/typace-api#7",
-      "path": "/projects/typace-api",
-      "url": "https://docs.ace-base.cc/projects/typace-api#generate-css",
-      "title": "Typace API Reference",
-      "description": "Reference for the Typace API: font catalog, search, individual font metadata, CSS generation, commit metadata, health, pages, sitemap and image endpoints.",
-      "heading": "Generate CSS",
-      "anchor": "#generate-css",
-      "level": 2,
-      "text": "```http\nGET https://typace.ace-base.cc/api/css/{slug}\n```\n\nReturns a CSS @font-face declaration with the resolved asset URL and its actual format. The src URL is absolute, so the rule can be pasted into any stylesheet. The generated declaration uses font-display: swap; applications should still define appropriate weight, style, and fallback families based on the actual font file. The response also sends Link: ; rel=preload; as=font; crossorigin — an early hint that lets the browser begin fetching the font before it parses the CSS. It is cacheable for an hour at the edge (s-maxage=3600) with stale-while-revalidate and stale-if-error, so a temporary origin error keeps serving the last good rule.\n\n```js\nconst response = await fetch(\n  \"https://typace.ace-base.cc/api/css/Spectral\"\n);\n\nif (!response.ok) {\n  throw new Error(`Could not generate font CSS: ${response.status}`);\n}\n\nconst css = await response.text();\n```\n\nDo not assume that an example family or filename exists. Resolve it through the live catalog first."
-    },
-    {
-      "id": "/projects/typace-api#8",
-      "path": "/projects/typace-api",
-      "url": "https://docs.ace-base.cc/projects/typace-api#current-commit-metadata",
-      "title": "Typace API Reference",
-      "description": "Reference for the Typace API: font catalog, search, individual font metadata, CSS generation, commit metadata, health, pages, sitemap and image endpoints.",
-      "heading": "Current commit metadata",
-      "anchor": "#current-commit-metadata",
-      "level": 2,
-      "text": "```http\nGET https://typace.ace-base.cc/api/commit\n```\n\nReturns metadata for the current Vercel deployment commit when deployment Git metadata is available. If deployment metadata is absent, the API attempts to resolve the latest commit on the repository's main branch.\n\nExample response:\n\n```json\n{\n  \"sha\": \"0123456789abcdef0123456789abcdef01234567\",\n  \"shortSha\": \"0123456\",\n  \"message\": \"Improve font catalog metadata\",\n  \"date\": \"2026-10-09T12:00:00Z\",\n  \"source\": \"deployment\"\n}\n```\n\nThe SHA and message identify the revision. date is an ISO 8601 timestamp or null if a reliable timestamp cannot be resolved. source is deployment or github. The response intentionally omits repository URLs. A client can calculate relative time from date, while keeping the absolute timestamp available as a tooltip or accessible label.\n\nWhen the Vercel deployment does not supply a valid VERCEL_GIT_COMMIT_AUTHOR_DATE, the deployment looks up commit dates from GitHub and can use an optional server-side GITHUB_TOKEN or GITHUB_PAT with read-only repository access. Never expose that token to browser code. If timestamp lookup is unavailable, date correctly remains null and the About UI must not invent relative timing. The endpoint caches successful results briefly and does not return credentials."
-    },
-    {
-      "id": "/projects/typace-api#9",
-      "path": "/projects/typace-api",
-      "url": "https://docs.ace-base.cc/projects/typace-api#health",
-      "title": "Typace API Reference",
-      "description": "Reference for the Typace API: font catalog, search, individual font metadata, CSS generation, commit metadata, health, pages, sitemap and image endpoints.",
-      "heading": "Health",
-      "anchor": "#health",
-      "level": 2,
-      "text": "GET https://typace.ace-base.cc/api/health reports whether the deployment and its\ncatalog are healthy, and how the rate limiter is wired:\n\n```json\n{\n  \"status\": \"ok\",\n  \"service\": \"typace-api\",\n  \"apiVersion\": \"…\",\n  \"checkedAt\": \"2026-12-21T09:00:00.000Z\",\n  \"catalog\": { \"status\": \"ok\", \"count\": 0, \"ageSeconds\": 12, \"stale\": false, \"issue\": null },\n  \"rateLimit\": { \"mode\": \"shared\", \"note\": \"One global quota across instances.\" },\n  \"image\": { \"providers\": [\"…\"] },\n  \"links\": { \"catalog\": \"/api/fonts\", \"search\": \"/api/search\", \"openapi\": \"/api/openapi.json\" }\n}\n```\n\nstatus is degraded when the catalog cannot be read, and catalog.issue then says\nwhy. rateLimit.mode is shared only when Redis credentials are configured; the\nper-request RateLimit-* headers alone cannot tell you which limiter is active.\nThe response is cached for 10 seconds."
-    },
-    {
-      "id": "/projects/typace-api#10",
-      "path": "/projects/typace-api",
-      "url": "https://docs.ace-base.cc/projects/typace-api#pages-sitemap-and-images",
-      "title": "Typace API Reference",
-      "description": "Reference for the Typace API: font catalog, search, individual font metadata, CSS generation, commit metadata, health, pages, sitemap and image endpoints.",
-      "heading": "Pages, sitemap, and images",
-      "anchor": "#pages-sitemap-and-images",
-      "level": 2,
-      "text": "- GET /api/pages?page= returns the server-rendered HTML for a page (faq,\nformats, and the other static routes). An unknown slug returns the 404 page\nrather than an error, and the slug is matched against a fixed route table.\n- GET /api/sitemap returns the XML sitemap: the static pages plus one entry per\ncatalog font. It still lists the static pages when the catalog is unavailable.\n- GET /api/image proxies a specimen image from the same origin, which is what\nlets the client-side palette extractor read canvas pixels. Responses are cached\nfor a day in the browser and much longer at the edge, with a per-provider timeout\nand an overall budget so one dead source cannot stall the request."
-    },
-    {
-      "id": "/projects/typace-api#11",
-      "path": "/projects/typace-api",
-      "url": "https://docs.ace-base.cc/projects/typace-api#mcp-endpoint",
-      "title": "Typace API Reference",
-      "description": "Reference for the Typace API: font catalog, search, individual font metadata, CSS generation, commit metadata, health, pages, sitemap and image endpoints.",
-      "heading": "MCP endpoint",
-      "anchor": "#mcp-endpoint",
-      "level": 2,
-      "text": "POST https://typace.ace-base.cc/mcp accepts JSON-RPC 2.0 requests for the Model Context Protocol. It is stateless: no session ID is issued, and batches are capped at 25 messages.\n\n- Supported protocol versions: 2025-06-18 (latest) and 2025-03-26. An unsupported MCP-Protocol-Version header returns an error that lists the supported versions.\n- Tools: search_fonts, list_fonts, get_font, get_font_css, list_formats, catalog_health.\n- Resources: typace://catalog, typace://formats, typace://fonts/ and typace://font/.css.\n- Prompt: pick-a-font, which takes a design brief.\n- Rate limit: 120 requests per minute per IP by default (TYPACE_MCP_RATE_LIMIT).\n\nAny other method returns 405 Method Not Allowed with an Allow header and a JSON body that names the tools. For the full agent-facing description, see https://typace.ace-base.cc/llms-full.txt."
-    },
-    {
-      "id": "/projects/typace-api#12",
-      "path": "/projects/typace-api",
-      "url": "https://docs.ace-base.cc/projects/typace-api#openapi",
-      "title": "Typace API Reference",
-      "description": "Reference for the Typace API: font catalog, search, individual font metadata, CSS generation, commit metadata, health, pages, sitemap and image endpoints.",
-      "heading": "OpenAPI",
-      "anchor": "#openapi",
-      "level": 2,
-      "text": "Clients should respect Retry-After and avoid retrying before the specified delay expires.\n\nThe machine-readable contract is available at:\n\n```text\nhttps://typace.ace-base.cc/api/openapi.json\n```\n\nUse this document for client generation and schema-aware integrations. If this human reference and the live OpenAPI contract ever differ, check the currently deployed version before relying on either."
-    },
-    {
-      "id": "/projects/typace-api#13",
-      "path": "/projects/typace-api",
-      "url": "https://docs.ace-base.cc/projects/typace-api#cors-caching-and-errors",
-      "title": "Typace API Reference",
-      "description": "Reference for the Typace API: font catalog, search, individual font metadata, CSS generation, commit metadata, health, pages, sitemap and image endpoints.",
-      "heading": "CORS, caching, and errors",
-      "anchor": "#cors-caching-and-errors",
-      "level": 2,
-      "text": "- Public read endpoints allow cross-origin requests. Font files under /fonts/ send Access-Control-Allow-Origin: * and Cross-Origin-Resource-Policy: cross-origin so they can be embedded from any origin.\n- Successful catalog and search responses send a weak ETag and return 304 when If-None-Match matches.\n- Successful responses use a short browser max-age with longer s-maxage, stale-while-revalidate, and stale-if-error directives, plus a CDN-Cache-Control header that sets the edge cache lifetime independently of the browser.\n- Published font files are content-stable and served with Cache-Control: public, max-age=31536000, immutable and explicit font/ttf, font/otf, or font/woff2 content types.\n- CORS preflight responses are cached for 86400 seconds via Access-Control-Max-Age.\n- Unsupported methods return 405 and an Allow header.\n- Font lookup returns 404 when the requested font is not in the current catalog.\n- Unexpected catalog/search errors return JSON with a stable code field.\n- Commit metadata failures return 502 with a machine-readable error code.\n- Do not assume the API provides authentication, rate-limit guarantees, or a permanent availability SLA unless those are explicitly published by the service."
-    },
-    {
-      "id": "/projects/typace-api#14",
-      "path": "/projects/typace-api",
-      "url": "https://docs.ace-base.cc/projects/typace-api#licensing",
-      "title": "Typace API Reference",
-      "description": "Reference for the Typace API: font catalog, search, individual font metadata, CSS generation, commit metadata, health, pages, sitemap and image endpoints.",
-      "heading": "Licensing",
-      "anchor": "#licensing",
-      "level": 2,
-      "text": "The Typace application code is open source under the MIT license, which covers the software only. The font files are not distributed under an open-source license. Typace is font delivery infrastructure; it does not make every font's licensing terms identical, and each font keeps its own license and attribution requirements. Verify the license attached to each typeface before embedding, redistributing, modifying, or bundling it in an application."
-    },
-    {
-      "id": "/projects/typace-api#15",
-      "path": "/projects/typace-api",
-      "url": "https://docs.ace-base.cc/projects/typace-api#related-resources",
-      "title": "Typace API Reference",
-      "description": "Reference for the Typace API: font catalog, search, individual font metadata, CSS generation, commit metadata, health, pages, sitemap and image endpoints.",
-      "heading": "Related resources",
-      "anchor": "#related-resources",
-      "level": 2,
-      "text": "- Typace project guide\n- Live font catalog\n- Live search API\n- Current commit metadata\n- OpenAPI specification\n- LLM-oriented documentation"
-    },
-    {
-      "id": "/projects/typace#0",
-      "path": "/projects/typace",
-      "url": "https://docs.ace-base.cc/projects/typace",
-      "title": "Typace",
-      "description": "Developer guide for Typace, a font discovery library and web font delivery service with a live catalog API.",
-      "heading": "Typace",
-      "anchor": "",
-      "level": 1,
-      "text": "Typace is a font library and font delivery service from The Ace Base. It helps developers discover published font assets and load them over HTTPS without copying the font files into their own application.\n\nWebsite: typace.ace-base.cc\nLive catalog: GET /api/fonts\nAPI reference: Typace API\nOpenAPI: /api/openapi.json"
-    },
-    {
-      "id": "/projects/typace#1",
-      "path": "/projects/typace",
-      "url": "https://docs.ace-base.cc/projects/typace#how-it-works",
-      "title": "Typace",
-      "description": "Developer guide for Typace, a font discovery library and web font delivery service with a live catalog API.",
-      "heading": "How it works",
-      "anchor": "#how-it-works",
-      "level": 2,
-      "text": "1. Query the live catalog to find a published font.\n2. Use the asset url and format returned by the catalog.\n3. Define the font in CSS with @font-face.\n4. Choose only the weights and styles your application uses.\n5. Keep a system fallback so text remains readable if the asset cannot load.\n\nThe catalog is dynamic. A filename shown in an example is illustrative unless it appears in the current API response."
-    },
-    {
-      "id": "/projects/typace#2",
-      "path": "/projects/typace",
-      "url": "https://docs.ace-base.cc/projects/typace#discovery-and-specimen-pages",
-      "title": "Typace",
-      "description": "Developer guide for Typace, a font discovery library and web font delivery service with a live catalog API.",
-      "heading": "Discovery and specimen pages",
-      "anchor": "#discovery-and-specimen-pages",
-      "level": 2,
-      "text": "Typace publishes server-rendered pages for every format and for each individual font, so the content is readable without JavaScript:\n\n- All fonts (interactive): typace.ace-base.cc/browse\n- Fonts by format: typace.ace-base.cc/formats — /formats/woff2, /formats/ttf, /formats/otf\n- Font page (per font): https://typace.ace-base.cc/font/\n- Interactive specimen: https://typace.ace-base.cc/browse/font/\n- FAQ (answers): typace.ace-base.cc/faq\n\nEach /font/ page is server-rendered HTML with a facts list, a ready-to-use @font-face rule, and an FAQ. The interactive specimen opens the live preview, where the CSS can be copied as an @font-face rule, an @import, a tag, or the plain asset URL."
-    },
-    {
-      "id": "/projects/typace#3",
-      "path": "/projects/typace",
-      "url": "https://docs.ace-base.cc/projects/typace#find-an-available-font",
-      "title": "Typace",
-      "description": "Developer guide for Typace, a font discovery library and web font delivery service with a live catalog API.",
-      "heading": "Find an available font",
-      "anchor": "#find-an-available-font",
-      "level": 2,
-      "text": "```js\nconst response = await fetch(\"https://typace.ace-base.cc/api/fonts\");\n\nif (!response.ok) {\n  throw new Error(`Typace catalog request failed: ${response.status}`);\n}\n\nconst fonts = await response.json();\nconsole.table(fonts.map(({ name, type, format, url }) => ({\n  name, type, format, url\n})));\n```\n\nTo search, use GET https://typace.ace-base.cc/api/search?q=QUERY. Search uses normalized token-prefix matching to avoid arbitrary substring false positives. See the API reference for endpoint parameters, error responses, and the current commit endpoint."
-    },
-    {
-      "id": "/projects/typace#4",
-      "path": "/projects/typace",
-      "url": "https://docs.ace-base.cc/projects/typace#use-a-font-in-css",
-      "title": "Typace",
-      "description": "Developer guide for Typace, a font discovery library and web font delivery service with a live catalog API.",
-      "heading": "Use a font in CSS",
-      "anchor": "#use-a-font-in-css",
-      "level": 2,
-      "text": "Use the exact asset path and format reported by the API. For example, after selecting a record:\n\n```js\nconst font = fonts[0];\n\nconst style = document.createElement(\"style\");\nstyle.textContent = `\n  @font-face {\n    font-family: ${JSON.stringify(font.name)};\n    src: url(${JSON.stringify(new URL(font.url, \"https://typace.ace-base.cc\").href)})\n      format(${JSON.stringify(font.format)});\n    font-display: swap;\n  }\n`;\n\ndocument.head.append(style);\n```\n\nFor a fixed production stylesheet, copy the verified asset URL and format from the catalog response:\n\n```css\n@font-face {\n  font-family: \"Your Font\";\n  src: url(\"https://typace.ace-base.cc/fonts/REPLACE-WITH-ACTUAL-FILE.woff2\")\n    format(\"woff2\");\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n\nbody {\n  font-family: \"Your Font\", system-ui, sans-serif;\n}\n```\n\nReplace the example URL and format with a real catalog record. Do not assume every family has WOFF2, a regular weight, an italic style, or a complete set of weights."
-    },
-    {
-      "id": "/projects/typace#5",
-      "path": "/projects/typace",
-      "url": "https://docs.ace-base.cc/projects/typace#generate-css-through-the-api",
-      "title": "Typace",
-      "description": "Developer guide for Typace, a font discovery library and web font delivery service with a live catalog API.",
-      "heading": "Generate CSS through the API",
-      "anchor": "#generate-css-through-the-api",
-      "level": 2,
-      "text": "The CSS endpoint resolves a catalog entry and returns a generated @font-face rule:\n\n```js\nconst response = await fetch(\n  \"https://typace.ace-base.cc/api/css/\" + encodeURIComponent(font.name)\n);\n\nif (!response.ok) {\n  throw new Error(`Typace CSS request failed: ${response.status}`);\n}\n\nconst css = await response.text();\n```\n\nThis can be useful for tooling, previews, or applications that generate styles dynamically. For ordinary websites, a static CSS declaration is often simpler."
-    },
-    {
-      "id": "/projects/typace#6",
-      "path": "/projects/typace",
-      "url": "https://docs.ace-base.cc/projects/typace#frameworks",
-      "title": "Typace",
-      "description": "Developer guide for Typace, a font discovery library and web font delivery service with a live catalog API.",
-      "heading": "Frameworks",
-      "anchor": "#frameworks",
-      "level": 2,
-      "text": "Typace uses standard web font loading, so no framework-specific package is required.\n\n- React / Vue / Svelte: put the verified @font-face declaration in the application's stylesheet.\n- Next.js / Nuxt / Astro / Vite: use the same CSS integration and verify the final asset URL after deployment.\n- Design tools: use a compatible downloadable asset only when its license permits that use.\n\nIf your framework provides a first-party font optimization system, compare its self-hosting behavior with CDN loading before choosing an integration."
-    },
-    {
-      "id": "/projects/typace#7",
-      "path": "/projects/typace",
-      "url": "https://docs.ace-base.cc/projects/typace#metadata-accuracy",
-      "title": "Typace",
-      "description": "Developer guide for Typace, a font discovery library and web font delivery service with a live catalog API.",
-      "heading": "Metadata accuracy",
-      "anchor": "#metadata-accuracy",
-      "level": 2,
-      "text": "Catalog records expose the asset's name, path, file type, CSS format, URL, size, source dates where reliable data is available, a isNew batch flag, and a style object. style is read from the font's own tables — weight class, width class, italic, bold, fixed-pitch, all-caps and the glyph count — and is null when the file's container could not be read. WOFF2 files are Brotli-compressed with per-table transforms, so they are not parsed and keep a null style.\n\n- Typace does not publish designer, foundry, or category metadata. A category is not guessed from the filename or from PANOSE.\n- createdAt and updatedAt come from the generated Git-history manifest. They may be null for assets without reliable history, so handle null values explicitly when sorting newest-first.\n- Typace does not infer licensing, variable axes, or glyph coverage beyond what the tables above report.\n\nTreat the API response as authoritative for published assets, but check the applicable license separately before redistribution or commercial use."
-    },
-    {
-      "id": "/projects/typace#8",
-      "path": "/projects/typace",
-      "url": "https://docs.ace-base.cc/projects/typace#performance-and-caching",
-      "title": "Typace",
-      "description": "Developer guide for Typace, a font discovery library and web font delivery service with a live catalog API.",
-      "heading": "Performance and caching",
-      "anchor": "#performance-and-caching",
-      "level": 2,
-      "text": "- Prefer WOFF2 when the live catalog offers it and it meets your browser support requirements.\n- Load only the weights and styles the interface actually uses.\n- Use font-display: swap for a readable fallback during font loading.\n- Include a system fallback in every font stack.\n- Avoid requesting the same font file through multiple URLs.\n- Typace serves published font files with Cache-Control: public, max-age=31536000, immutable and explicit font/ttf, font/otf, or font/woff2 content types, so a font URL can be cached permanently. Prefer the /api/css/ endpoint or the /font/ page — both send a Link: rel=preload; as=font early hint so the browser starts the fetch before it parses the CSS or HTML.\n- API responses send a weak ETag and support If-None-Match (304), plus s-maxage, stale-while-revalidate, and stale-if-error. Let the service's response headers govern cache behavior rather than hardcoding your own lifetimes."
-    },
-    {
-      "id": "/projects/typace#9",
-      "path": "/projects/typace",
-      "url": "https://docs.ace-base.cc/projects/typace#the-font-is-not-loading",
-      "title": "Typace",
-      "description": "Developer guide for Typace, a font discovery library and web font delivery service with a live catalog API.",
-      "heading": "The font is not loading",
-      "anchor": "#the-font-is-not-loading",
-      "level": 3,
-      "parent": "Troubleshooting",
-      "text": "1. Confirm the asset appears in the live catalog.\n2. Copy the exact url value from its record.\n3. Check the browser Network panel for HTTP status and CORS errors.\n4. Verify the URL uses HTTPS and the format label matches the file.\n5. Confirm your Content Security Policy permits the Typace origin under font-src."
-    },
-    {
-      "id": "/projects/typace#10",
-      "path": "/projects/typace",
-      "url": "https://docs.ace-base.cc/projects/typace#the-wrong-weight-or-style-appears",
-      "title": "Typace",
-      "description": "Developer guide for Typace, a font discovery library and web font delivery service with a live catalog API.",
-      "heading": "The wrong weight or style appears",
-      "anchor": "#the-wrong-weight-or-style-appears",
-      "level": 3,
-      "parent": "Troubleshooting",
-      "text": "Declare only weights and styles that the actual font file supports. Separate files usually need separate @font-face declarations; do not label a regular font as bold just because the CSS requests font-weight: 700."
-    },
-    {
-      "id": "/projects/typace#11",
-      "path": "/projects/typace",
-      "url": "https://docs.ace-base.cc/projects/typace#a-font-is-missing-from-the-catalog",
-      "title": "Typace",
-      "description": "Developer guide for Typace, a font discovery library and web font delivery service with a live catalog API.",
-      "heading": "A font is missing from the catalog",
-      "anchor": "#a-font-is-missing-from-the-catalog",
-      "level": 3,
-      "parent": "Troubleshooting",
-      "text": "The catalog reflects assets in the current deployment. A repository change or pull request does not guarantee that an asset is present in production until the relevant deployment has completed."
-    },
-    {
-      "id": "/projects/typace#12",
-      "path": "/projects/typace",
-      "url": "https://docs.ace-base.cc/projects/typace#licensing",
-      "title": "Typace",
-      "description": "Developer guide for Typace, a font discovery library and web font delivery service with a live catalog API.",
-      "heading": "Licensing",
-      "anchor": "#licensing",
-      "level": 2,
-      "text": "Software. The Typace application code is open source under the MIT license. That license covers the software only.\n\nFonts. The font files are not distributed under an open-source license. Each font keeps its own license, copyright, and attribution requirements, and the MIT license grants no rights to them. Do not assume a font can be freely redistributed or used commercially. Check the applicable license before embedding, modifying, redistributing, self-hosting, or bundling an asset. Access through a CDN does not change the font's underlying license."
-    },
-    {
-      "id": "/projects/typace#13",
-      "path": "/projects/typace",
-      "url": "https://docs.ace-base.cc/projects/typace#related-resources",
-      "title": "Typace",
-      "description": "Developer guide for Typace, a font discovery library and web font delivery service with a live catalog API.",
-      "heading": "Related resources",
-      "anchor": "#related-resources",
-      "level": 2,
-      "text": "- Typace API reference\n- Live catalog\n- Search API\n- Commit metadata\n- OpenAPI specification\n- LLM documentation\n- Typace repository (application code, MIT)"
     }
   ]
 }
