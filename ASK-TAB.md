@@ -1,7 +1,7 @@
 # Ask TAB
 
 A documentation assistant built into this VitePress site. It answers questions
-about Typace, Ace ID SDK, Ace ID CLI and The Ace Base from the Markdown in
+about Ace ID, AIDC, Ace ID SDK, Ace ID CLI and The Ace Base from the Markdown in
 `docs/`, and every answer links back to the page it came from.
 
 It is part of the documentation infrastructure, not a third-party chat widget:
@@ -249,10 +249,17 @@ cites each supported claim inline (`[1]`, `[1][2]`). It never ends with a
 and it says what the docs do not specify instead of filling the gap with
 general knowledge.
 
-Retrieval is sized for synthesis: a model answer gets up to 8 sections with up
-to 3 from the same page, so one task (install, configure, then sign in) arrives
-whole. Docs-only mode keeps the leaner 6-section, 2-per-page shape because it
-quotes a single passage.
+Retrieval is sized for synthesis: an answer gets up to 8 sections with up to 3
+from the same page, so one task (install, configure, then sign in) arrives
+whole. Both modes use the same shape — docs-only mode still has to find the
+section that answers the question before it quotes it.
+
+Words are stemmed on both sides (configure / configured / configuration,
+verify / verifying, install / installing / installed), so a question does not
+have to use the exact wording of the page. The docs-only gate that refuses a
+question the docs cannot answer looks the question's terms up in the whole
+corpus vocabulary: a word that exists on another page is a retrieval miss, not
+a missing topic.
 
 Short follow-up questions such as "What about Windows?" include the previous
 user question in the retrieval query so BM25 can resolve the missing topic.
@@ -465,8 +472,8 @@ Resolved in the last content pass, and worth keeping in check:
   release workflow builds x86_64 and ARM64 only);
 - the language SDKs the repository documents (Python, Go, Rust, iOS) now have
   pages, and the CLI has a command reference;
-- `about.md` and `typace.md` link to `aceyash-dev/Typace`, which is where that
-  repository actually lives; every other project links to `tab-gl`.
+- the SDK and CLI pages link to their repositories under `tab-gl`; `about.md`
+  links to the organization's `aceyash-dev` profile.
 
 ## Cost and performance notes
 

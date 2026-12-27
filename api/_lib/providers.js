@@ -306,7 +306,7 @@ async function openChatStream(config, { system, messages, signal }) {
   throw lastError;
 }
 
-async function* streamOpenAI(config, { system, messages, signal, hits, question = "" }) {
+async function* streamOpenAI(config, { system, messages, signal, hits, question = "", vocabulary }) {
   const response = await openChatStream(config, { system, messages, signal });
   const strip = stripThinking();
   let emitted = false;
@@ -327,7 +327,7 @@ async function* streamOpenAI(config, { system, messages, signal, hits, question 
   // model spends its whole token budget thinking). Answer from the retrieved
   // sections rather than leaving the reader with an empty reply.
   if (!emitted && hits?.length) {
-    yield* streamExtractive(config, { hits, question });
+    yield* streamExtractive(config, { hits, question, vocabulary });
   }
 }
 
@@ -335,9 +335,9 @@ async function* streamOpenAI(config, { system, messages, signal, hits, question 
  * Documentation-only mode. Deterministic, free and impossible to hallucinate
  * with: it quotes the best retrieved sections and links every one of them.
  */
-async function* streamExtractive(_config, { hits, question = "" }) {
-  const text = renderExtractive(question, hits);
-  yield text || "I could not find anything in the ACE-DOCS pages that answers this. Try rephrasing with a product or API name (Typace, Ace ID SDK, Ace ID CLI).";
+async function* streamExtractive(_config, { hits, question = "", vocabulary }) {
+  const text = renderExtractive(question, hits, { vocabulary });
+  yield text || "I could not find anything in the ACE-DOCS pages that answers this. Try rephrasing with a product or API name (Ace ID, AIDC, Ace ID SDK, Ace ID CLI).";
 }
 
 async function httpError(scope, response) {

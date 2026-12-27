@@ -6,14 +6,12 @@ const trimTrailingSlashes = (value) => String(value || "").replace(/\/+$/, "");
 export const SITE = trimTrailingSlashes(process.env.VITEPRESS_SITE || vercelPreview || PRODUCTION_SITE);
 export const ORG = trimTrailingSlashes(process.env.VITEPRESS_ORG || "https://ace-base.cc");
 export const BLUESKY = process.env.VITEPRESS_BLUESKY || "https://bsky.app/profile/ace-base.cc";
-export const TYPOGRAPHY_URL = trimTrailingSlashes(process.env.VITEPRESS_TYPACE_URL || "https://typace.ace-base.cc") + "/";
 export const AERO_DOCK_URL = process.env.VITEPRESS_AERO_DOCK_URL || "https://intridium.com/d/tabgl";
 export const LANGUAGE = "en-US";
 export const ROBOTS = "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1";
 export const SITE_ICON = `${SITE}/icon.png`;
 export const DOCS_PATHS = Object.freeze({
-  home: "/", about: "/about", projects: "/projects",
-  typace: "/projects/typace", typaceApi: "/projects/typace-api",
+  home: "/", about: "/about", projects: "/projects", news: "/news",
   aidc: "/projects/aidc",
   aceId: "/projects/ace-id",
   aceIdSdk: "/projects/ace-id-sdk",
@@ -37,13 +35,6 @@ export const PROJECTS = Object.freeze([
   {
     name: "Ace ID", url: "https://identity.ace-base.cc/", overviewPath: DOCS_PATHS.aceId,
     items: [{ text: "Overview", link: DOCS_PATHS.aceId }]
-  },
-  {
-    name: "Typace", url: TYPOGRAPHY_URL, overviewPath: DOCS_PATHS.typace,
-    items: [
-      { text: "Overview", link: DOCS_PATHS.typace },
-      { text: "API", link: DOCS_PATHS.typaceApi }
-    ]
   },
   {
     name: "AIDC", url: "https://console.ace-base.cc/", overviewPath: DOCS_PATHS.aidc,

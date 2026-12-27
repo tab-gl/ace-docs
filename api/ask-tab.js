@@ -75,7 +75,10 @@ async function loadIndex(req) {
       if (!raw || !Array.isArray(raw.chunks) || !raw.chunks.length) {
         throw new Error("assistant index is empty");
       }
-      return { raw, search: createSearchIndex(raw.chunks) };
+      const search = createSearchIndex(raw.chunks);
+      // Every word the docs use anywhere, so a term that exists in another page
+      // is not mistaken for a question the docs cannot answer.
+      return { raw, search, vocabulary: new Set(search.df.keys()) };
     })().catch((error) => {
       indexPromise = null;
       throw error;
@@ -258,12 +261,12 @@ export default async function handler(req, res) {
     return;
   }
 
-  // A model needs enough evidence to answer a task, not one section per page;
-  // docs-only mode only quotes the single best passage, so it stays lean.
+  // Both modes take the same evidence: a model needs enough to answer a task,
+  // and the docs-only quote should still find the section that answers it.
   const provider = createProvider(process.env);
   const docHits = search(loaded.search, retrievalQuery, {
-    limit: provider.mode === "model" ? 8 : 6,
-    perPage: provider.mode === "model" ? 3 : 2,
+    limit: 8,
+    perPage: 3,
     page
   });
   const web = await webHitsFor(retrievalQuery, body.webSources);
@@ -305,7 +308,7 @@ export default async function handler(req, res) {
   try {
     if (!hits.length) {
       send(res, "delta", {
-        text: "I could not find a section in ACE-DOCS that matches that. Try naming the product or API — Typace, Ace ID SDK, Ace ID CLI — or ask about a page from the sidebar."
+        text: "I could not find a section in ACE-DOCS that matches that. Try naming the product or API — Ace ID, AIDC, Ace ID SDK, Ace ID CLI — or ask about a page from the sidebar."
       });
     } else {
       const system = buildSystemPrompt(buildContext(hits), page);
@@ -317,6 +320,7 @@ export default async function handler(req, res) {
         messages,
         hits,
         question,
+        vocabulary: loaded.vocabulary,
         signal: controller.signal
       })) {
         if (controller.signal.aborted) break;

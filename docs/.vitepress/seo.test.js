@@ -23,11 +23,11 @@ test("home page uses a website Open Graph type and canonical URL", () => {
 });
 
 test("project metadata is data-driven and JSON-LD is safe to embed", () => {
-  const head = transformHead({ page: "projects/typace.md", title: "Typace </script><script>", description: "Fonts & docs" });
+  const head = transformHead({ page: "projects/aidc.md", title: "AIDC </script><script>", description: "Console & docs" });
   const jsonLd = head.find(([tag, attrs]) => tag === "script" && attrs.type === "application/ld+json")[2];
   assert.ok(jsonLd.includes("\\u003c/script\\u003e"));
   const parsed = JSON.parse(jsonLd);
-  assert.ok(parsed["@graph"].some((item) => item["@type"] === "SoftwareApplication" && item.name === "Typace"));
+  assert.ok(parsed["@graph"].some((item) => item["@type"] === "SoftwareApplication" && item.name === "AIDC"));
   assert.ok(parsed["@graph"].some((item) => item["@type"] === "BreadcrumbList"));
 });
 
@@ -62,7 +62,7 @@ test("pages with a FAQ section emit FAQPage structured data with plain-text answ
   const parsed = JSON.parse(head.find(([tag, attrs]) => tag === "script" && attrs.type === "application/ld+json")[2]);
   const faq = parsed["@graph"].find((item) => item["@type"] === "FAQPage");
   assert.ok(faq && faq.mainEntity.length >= 2);
-  const plainHead = transformHead({ page: "projects/typace.md", title: "Typace", description: "d" });
+  const plainHead = transformHead({ page: "projects/ace-id.md", title: "Ace ID", description: "d" });
   const plain = JSON.parse(plainHead.find(([tag, attrs]) => tag === "script" && attrs.type === "application/ld+json")[2]);
   assert.equal(plain["@graph"].some((item) => item["@type"] === "FAQPage"), false);
 });

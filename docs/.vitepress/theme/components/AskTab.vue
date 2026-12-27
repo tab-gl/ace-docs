@@ -335,7 +335,7 @@ const suggestions = computed(() => pageSuggestions.value);
 const emptyIntro = computed(() =>
   pageTitle.value
     ? `Ask about ${pageTitle.value}, or anything else in these docs.`
-    : "Ask about Typace, Ace ID SDK, Ace ID CLI or these documentation pages."
+    : "Ask about Ace ID, AIDC, Ace ID SDK, Ace ID CLI or these documentation pages."
 );
 
 const composerPlaceholder = computed(() =>

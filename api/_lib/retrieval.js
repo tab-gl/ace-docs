@@ -23,7 +23,8 @@ const STOPWORDS = new Set([
   "for", "from", "has", "have", "how", "i", "if", "in", "into", "is", "it",
   "its", "me", "my", "of", "on", "or", "our", "so", "that", "the", "their",
   "then", "there", "these", "this", "to", "was", "we", "were", "what", "when",
-  "where", "which", "who", "why", "will", "with", "you", "your"
+  "where", "which", "who", "why", "will", "with", "you", "your",
+  "use", "used", "using", "any", "can", "how"
 ]);
 
 /** Lowercase alphanumeric tokenizer that keeps identifiers usable. */
@@ -34,8 +35,40 @@ export function tokenize(text) {
     .match(/[\p{L}\p{N}]+/gu) || [];
 }
 
-function indexTerms(text) {
-  return tokenize(text).filter((term) => term.length > 1 && !STOPWORDS.has(term));
+/**
+ * Light suffix stripping so a question matches the wording of the docs:
+ * configure / configured / configuration, verify / verifying, install /
+ * installing / installed, token / tokens, entry / entries. Deliberately small:
+ * it only removes endings that change nothing about what the word means.
+ */
+export function stem(term) {
+  let t = String(term || "");
+  if (t.length > 3 && t.endsWith("ies")) {
+    t = `${t.slice(0, -3)}y`;
+  } else if (t.length > 4 && t.endsWith("ing")) {
+    t = t.slice(0, -3);
+    if (/([bcdfghjkmnpqrtvwxy])\1$/.test(t)) t = t.slice(0, -1);
+    if (t.length > 4 && t.endsWith("i")) t = `${t.slice(0, -1)}y`;
+  } else if (t.length > 3 && t.endsWith("ed")) {
+    t = t.slice(0, -2);
+    if (/([bcdfghjkmnpqrtvwxy])\1$/.test(t)) t = t.slice(0, -1);
+  } else if (t.length > 4 && t.endsWith("s") && !/(ss|us|is)$/.test(t)) {
+    t = t.slice(0, -1);
+  }
+  if (t.length > 4 && t.endsWith("e")) t = t.slice(0, -1);
+  if (t.length > 4 && t.endsWith("ation")) t = t.slice(0, -3);
+  if (t.length > 5 && t.endsWith("at")) t = t.slice(0, -2);
+  return t;
+}
+
+/**
+ * Index terms: tokenized, stopword-filtered and stemmed. The document and the
+ * query go through the same function, so both sides agree on the root.
+ */
+export function indexTerms(text) {
+  return tokenize(text)
+    .filter((term) => term.length > 1 && !STOPWORDS.has(term))
+    .map(stem);
 }
 
 // Sections about leaving an old version or pointing elsewhere rarely answer a
@@ -194,12 +227,23 @@ export function toSources(hits) {
   }));
 }
 
-/** Numbered context block handed to the model. */
+/**
+ * Numbered context block handed to the model. A sub-heading carries its parent
+ * heading too, so "[3] Ace ID SDK > Server and SSR > Cookie options" says where
+ * the excerpt sits without spending another excerpt on the parent section.
+ */
 export function buildContext(hits) {
+  const described = new Set();
   return hits
     .map((hit, position) => {
       const { chunk } = hit;
-      return `[${position + 1}] ${chunk.title} > ${chunk.heading}\nURL: ${chunk.url}\n\n${chunk.text}`;
+      const trail = [chunk.title, chunk.parent, chunk.heading].filter(Boolean).join(" › ");
+      // One line of orientation per page: what the product is, in the page's own
+      // words. The same page does not repeat it on every excerpt.
+      const description = chunk.description && !described.has(chunk.path) ? chunk.description : "";
+      if (description) described.add(chunk.path);
+      const pageLine = description ? `Page: ${description}\n` : "";
+      return `[${position + 1}] ${trail}\nURL: ${chunk.url}\n${pageLine}\n${chunk.text}`;
     })
     .join("\n\n---\n\n");
 }

@@ -1,0 +1,98 @@
+/* News page: a plain chronological feed of announcements.
+   Colours come from the ACE tokens so light and dark both work. */
+
+.news-feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ace-space-5, 24px);
+}
+
+.news-feed__status {
+  margin: 0;
+  color: var(--ace-ink-muted);
+}
+
+.news-feed__list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-item {
+  border: 1px solid var(--ace-line);
+  border-radius: 14px;
+  background: var(--ace-white);
+  padding: 20px 22px;
+}
+
+.news-item__head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.news-item__title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--ace-ink);
+}
+
+.news-item__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--ace-ink-muted);
+}
+
+.news-item__pinned {
+  border: 1px solid var(--ace-line);
+  border-radius: 999px;
+  padding: 1px 9px;
+  font-size: 12px;
+  color: var(--ace-link);
+  background: var(--ace-link-bg);
+}
+
+.news-item__body {
+  color: var(--ace-ink-soft);
+  line-height: 1.65;
+}
+
+.news-item__body > :first-child {
+  margin-top: 0;
+}
+
+.news-item__body > :last-child {
+  margin-bottom: 0;
+}
+
+.news-item__body a {
+  color: var(--ace-link);
+}
+
+.news-item__link {
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+
+.news-item__link a {
+  color: var(--ace-link);
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .news-item {
+    padding: 16px;
+  }
+
+  .news-item__title {
+    font-size: 19px;
+  }
+}

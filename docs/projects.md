@@ -1,6 +1,6 @@
 ---
 title: "Projects"
-description: "Explore Ace ID, AIDC, Typace, and developer tools from The Ace Base. Compare their features, integrations, and guides."
+description: "Explore Ace ID, AIDC, and developer tools from The Ace Base. Compare their features, integrations, and guides."
 ---
 
 # Our projects
@@ -27,17 +27,6 @@ AIDC is the web console for apps connected to Ace ID. Use it to set up OAuth and
 
 - **Guide:** [/projects/aidc](/projects/aidc)
 - **Console:** https://console.ace-base.cc
-- **State:** Active
-
-## Typace
-
-### Fonts for the web
-
-Typace helps you find fonts and use them in websites and apps through the Typace CDN.
-
-- **Guide:** [/projects/typace](/projects/typace)
-- **Website:** https://typace.ace-base.cc
-- **Source:** [GitHub](https://github.com/aceyash-dev/Typace) (application code is MIT; the font files are not open source and keep their own licenses)
 - **State:** Active
 
 ## Ace ID SDK

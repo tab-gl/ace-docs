@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
 
 import { buildIndex, chunkMarkdown, routeForFile, slugify } from "../../scripts/build-ask-tab-index.mjs";
-import { tokenize, createSearchIndex, search, toSources } from "../../api/_lib/retrieval.js";
+import { tokenize, stem, buildContext, createSearchIndex, search, toSources } from "../../api/_lib/retrieval.js";
 import { resolveProviderConfig, createProvider } from "../../api/_lib/providers.js";
 import {
   normalizeHistory,
@@ -25,7 +25,7 @@ import {
 import { createSseParser } from "./theme/lib/sse.js";
 import { renderMarkdown } from "./theme/lib/markdown.js";
 import { answerFromIndex, isEventStreamResponse, isMissingEndpointResponse, streamFromIndex } from "./theme/lib/local-fallback.js";
-import { renderExtractive } from "../../api/_lib/answer.js";
+import { NOT_FOUND, renderExtractive } from "../../api/_lib/answer.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const docsDir = path.resolve(root, "..");
@@ -161,6 +161,50 @@ test("everyday words for a product find it: console is AIDC", async () => {
 test("tokenizer drops stopwords and keeps identifiers searchable", () => {
   assert.deepEqual(tokenize("How do I use ACE-ID?"), ["how", "do", "i", "use", "ace", "id"]);
   assert.equal(search(createSearchIndex([]), "anything").length, 0);
+});
+
+test("stemming lets a question match the wording of the docs", () => {
+  assert.equal(stem("configure"), "configur");
+  assert.equal(stem("configured"), "configur");
+  assert.equal(stem("configuration"), "configur");
+  assert.equal(stem("verifying"), "verify");
+  assert.equal(stem("installed"), "install");
+  assert.equal(stem("installing"), "install");
+  assert.equal(stem("install"), "install");
+  assert.equal(stem("tokens"), "token");
+  assert.equal(stem("entries"), "entry");
+});
+
+test("a question about a documented feature is answered, not refused", async () => {
+  const { buildIndex } = await import("../../scripts/build-ask-tab-index.mjs");
+  const index = createSearchIndex(buildIndex().chunks);
+  const vocabulary = new Set(index.df.keys());
+
+  const hits = search(index, "does the android sdk support java", { limit: 8, perPage: 3 });
+  const answer = renderExtractive("does the android sdk support java", hits, { vocabulary });
+  assert.notEqual(answer, NOT_FOUND, "the Java interop section answers it");
+  assert.match(answer, /Java/);
+
+  // A topic the docs never mention is still refused.
+  const missing = search(index, "how do I deploy to kubernetes", { limit: 8, perPage: 3 });
+  assert.equal(renderExtractive("how do I deploy to kubernetes", missing, { vocabulary }), NOT_FOUND);
+});
+
+test("the model context names the section trail and the page once", () => {
+  const chunk = {
+    title: "Ace ID SDK Server and SSR",
+    parent: "Server and SSR",
+    heading: "Cookie options",
+    url: "https://docs.ace-base.cc/projects/ace-id-sdk-server#cookie-options",
+    description: "Session handling for trusted server runtimes.",
+    text: "cookieName defaults to ace_id_session."
+  };
+  const context = buildContext([
+    { chunk },
+    { chunk: { ...chunk, heading: "Security notes", text: "Keep the client secret server-side." } }
+  ]);
+  assert.ok(context.includes("[1] Ace ID SDK Server and SSR › Server and SSR › Cookie options"));
+  assert.equal(context.split("Page: Session handling for trusted server runtimes.").length - 1, 1, "the page description appears once");
 });
 
 test("provider resolution is free-first and never throws without configuration", () => {
@@ -438,7 +482,7 @@ test("the built index covers every documentation page", () => {
   const index = buildIndex({ docsDir });
   assert.ok(index.pages.length >= 13);
   const paths = index.pages.map((page) => page.path);
-  for (const expected of ["/", "/about", "/projects", "/projects/typace", "/projects/ace-id-sdk-react", "/projects/aid-cli"]) {
+  for (const expected of ["/", "/about", "/projects", "/projects/aidc", "/projects/ace-id-sdk-react", "/projects/aid-cli"]) {
     assert.ok(paths.includes(expected), `missing ${expected}`);
   }
   assert.ok(index.chunks.length > index.pages.length);

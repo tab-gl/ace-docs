@@ -106,6 +106,7 @@ export default defineConfig({
     logo: SITE_ICON,
     nav: [
       { text: "Home", link: DOCS_PATHS.home },
+      { text: "News", link: DOCS_PATHS.news },
       { text: "About", link: DOCS_PATHS.about },
       { text: "Projects", link: DOCS_PATHS.projects },
       { text: "Intridium Dock", link: AERO_DOCK_URL, target: "_blank", rel: "noreferrer" }
@@ -116,6 +117,7 @@ export default defineConfig({
         items: [
           { text: "About The Ace Base", link: DOCS_PATHS.about },
           { text: "Projects Overview", link: DOCS_PATHS.projects },
+          { text: "News", link: DOCS_PATHS.news },
           { text: "Tools for AI assistants", link: "/for-ai-tools" }
         ]
       },
@@ -127,13 +129,6 @@ export default defineConfig({
         ]
       },
       { text: "AIDC", link: DOCS_PATHS.aidc },
-      {
-        text: "Typace",
-        items: [
-          { text: "Overview", docFooterText: "Typace Overview", link: DOCS_PATHS.typace },
-          { text: "API", docFooterText: "Typace API", link: DOCS_PATHS.typaceApi }
-        ]
-      },
       {
         text: "Ace ID SDK",
         items: [

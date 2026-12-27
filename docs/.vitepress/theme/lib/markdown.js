@@ -41,8 +41,11 @@ function unresolvedCitation(number) {
 // no sources at all it stays a plain chip. Only prose is touched: code blocks
 // and inline code go through different rules and are left alone.
 md.renderer.rules.text = (tokens, index, options, env) => {
+  const escaped = md.utils.escapeHtml(tokens[index].content);
+  // News and other plain Markdown keep square brackets as written.
+  if (env?.citations === false) return escaped;
   const sources = Array.isArray(env?.sources) ? env.sources : [];
-  return md.utils.escapeHtml(tokens[index].content).replace(CITATION, (match, list, offset, whole) => {
+  return escaped.replace(CITATION, (match, list, offset, whole) => {
     // `items[0]` is code-like prose, not a citation: leave it exactly as written.
     if (/[\p{L}\p{N}_]/u.test(whole[offset - 1] || "")) return match;
     const parts = list.split(/\s*[,;，、]\s*/).map((number) => {
@@ -80,4 +83,9 @@ md.renderer.rules.link_open = (tokens, index, options, env, self) => {
  */
 export function renderMarkdown(text, sources = []) {
   return md.render(String(text || ""), { sources });
+}
+
+/** Markdown without the Ask TAB citation chips (announcements, notes). */
+export function renderPlainMarkdown(text) {
+  return md.render(String(text || ""), { citations: false });
 }

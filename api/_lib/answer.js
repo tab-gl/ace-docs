@@ -1,5 +1,5 @@
 import { excerpt } from "./excerpt.js";
-import { tokenize } from "./retrieval.js";
+import { tokenize, stem } from "./retrieval.js";
 
 const MAX_LEAD = 900;
 
@@ -13,11 +13,11 @@ const MIN_COVERAGE = 0.28;
 const STRONG_COVERAGE = 0.5;
 
 export const NOT_FOUND =
-  "I could not find this in ACE-DOCS. Try naming the product or API — Typace, Ace ID SDK, Ace ID CLI — or ask about a page from the sidebar.";
+  "I could not find this in ACE-DOCS. Try naming the product or API — Ace ID, AIDC, Ace ID SDK, Ace ID CLI — or ask about a page from the sidebar.";
 
-// Question words that carry no meaning for block selection. "How do I install
-// it on Windows" must rank the Windows install paragraph, not every paragraph
-// that happens to contain "the" and "how".
+// Question words and generic verbs that carry no meaning for block selection.
+// "How do I install it on Windows" must rank the Windows install paragraph,
+// not every paragraph that happens to contain "the" and "how".
 const STOPWORDS = new Set([
   "the", "and", "for", "how", "what", "when", "where", "which", "who", "why",
   "does", "did", "can", "could", "should", "would", "with", "from", "into", "this",
@@ -25,8 +25,21 @@ const STOPWORDS = new Set([
   "had", "not", "but", "its", "our", "them", "they", "there", "here", "use", "using",
   "need", "needs", "want", "wants", "get", "gets", "please", "tell", "explain", "show",
   "give", "about", "after", "before", "between", "also", "just", "much", "many", "more",
-  "most", "some", "any", "all", "one", "two", "like", "work", "works", "make", "made"
+  "most", "some", "any", "all", "one", "two", "like", "work", "works", "make", "made",
+  "support", "supports", "supported", "allow", "allows", "available", "possible", "include",
+  "includes", "included", "require", "requires", "required", "provide", "provides", "help",
+  "handle", "handles", "enable", "enabled", "disable", "disabled", "able", "whether", "there"
 ]);
+
+/** Stemmed token set: the same normalisation the index uses. */
+function tokenSet(text) {
+  return new Set(tokenize(text).map(stem));
+}
+
+/** Everything a chunk says about itself: its title, parent heading, heading and body. */
+function chunkText(chunk) {
+  return [chunk.title, chunk.parent, chunk.heading, chunk.text].filter(Boolean).join("\n");
+}
 
 function blocksOf(text) {
   const out = [];
@@ -47,7 +60,7 @@ function blocksOf(text) {
 
 function score(block, terms, weights) {
   if (!terms.size) return 0;
-  const words = new Set(tokenize(block));
+  const words = tokenSet(block);
   let hit = 0;
   let total = 0;
   for (const term of terms) {
@@ -65,36 +78,46 @@ function score(block, terms, weights) {
  */
 function termWeights(terms, top) {
   const weights = new Map();
+  const seen = top.map((hit) => tokenSet(hit.chunk.text));
   for (const term of terms) {
     let df = 0;
-    for (const hit of top) {
-      if (tokenize(hit.chunk.text).includes(term)) df++;
-    }
+    for (const words of seen) if (words.has(term)) df++;
     weights.set(term, Math.log(1 + top.length / (1 + df)) + 0.2);
   }
   return weights;
 }
 
-/** Question terms that appear in none of the retrieved chunks. */
-function unknownTerms(terms, top) {
+/**
+ * Question terms the retrieved chunks do not mention (heading included).
+ *
+ * With the corpus vocabulary, a term that exists on another page is not
+ * "unknown": retrieval simply did not surface that page. Only a word the docs
+ * never use at all ("fedora", "funding") is a real signal that the docs cannot
+ * answer the question.
+ */
+function unknownTerms(terms, top, vocabulary) {
   const unknown = [];
+  const seen = top.map((hit) => tokenSet(chunkText(hit.chunk)));
   for (const term of terms) {
-    const seen = top.some((hit) => tokenize(hit.chunk.text).includes(term));
-    if (!seen) unknown.push(term);
+    if (seen.some((words) => words.has(term))) continue;
+    if (vocabulary && vocabulary.has(term)) continue;
+    unknown.push(term);
   }
   return unknown;
 }
 
 /** Selects the single most relevant documentation block when no model is
  * configured. This is deliberately an excerpt fallback, not fake synthesis. */
-export function extractiveAnswer(question, hits) {
-  const top = (hits || []).slice(0, 6);
+export function extractiveAnswer(question, hits, { vocabulary } = {}) {
+  const top = (hits || []).slice(0, 8);
   if (!top.length) return null;
   const terms = new Set(
-    tokenize(question).filter((term) => term.length > 2 && !STOPWORDS.has(term))
+    tokenize(question)
+      .filter((term) => term.length > 2 && !STOPWORDS.has(term))
+      .map(stem)
   );
   const weights = termWeights(terms, top);
-  const unknown = unknownTerms(terms, top);
+  const unknown = unknownTerms(terms, top, vocabulary);
 
   // Walk the retrieved chunks in rank order and quote the best block from the
   // first one that actually covers the question. Retrieval already decided which
@@ -117,7 +140,7 @@ export function extractiveAnswer(question, hits) {
     // A section whose body is only links or a table still answers: score the whole
     // chunk as well, so "where do I start with X" returns the pointers instead of
     // claiming the docs do not cover it.
-    const chunkCoverage = score(hit.chunk.text, terms, weights);
+    const chunkCoverage = score(chunkText(hit.chunk), terms, weights);
     if (best && (best.value > 0 || chunkCoverage > 0)) {
       return {
         signIn: signInStep(question, top, position),
@@ -203,8 +226,8 @@ export function formatExtractive(answer) {
   return `**${label}** [${answer.sourceNumber}]\n\n${answer.leadText}${extra}`;
 }
 
-export function renderExtractive(question, hits) {
-  const answer = extractiveAnswer(question, hits);
+export function renderExtractive(question, hits, options) {
+  const answer = extractiveAnswer(question, hits, options);
   if (!answersQuestion(answer)) return NOT_FOUND;
   return formatExtractive(answer);
 }
