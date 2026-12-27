@@ -1,6 +1,6 @@
 ---
 title: "Ace ID SDK Examples"
-description: "Runnable-shaped examples for browser TypeScript, React, Next.js, Android Kotlin and Android Java."
+description: "Runnable-shaped examples for browser TypeScript, React, Vite + React, Next.js, popup sign-in, PHP CLI, Android Kotlin and Android Java."
 ---
 
 # Ace ID SDK Examples
@@ -12,9 +12,12 @@ copy-pasteable rather than a demo application.
 | --- | --- |
 | [`browser-typescript`](https://github.com/tab-gl/aid-sdk/blob/main/examples/browser-typescript/index.ts) | Plain browser flow: sign in, session state, profile, diagnostics. |
 | [`react-app`](https://github.com/tab-gl/aid-sdk/blob/main/examples/react-app/App.tsx) | Provider, hooks, callback route and a protected route. |
+| [`vite-react`](https://github.com/tab-gl/aid-sdk/blob/main/examples/vite-react/main.tsx) | Vite + React app: cross-tab sync, session health, authorised fetch and silent recovery. |
 | [`nextjs`](https://github.com/tab-gl/aid-sdk/tree/main/examples/nextjs) | App Router handlers with a sealed server session and an SSR page. |
+| [`popup`](https://github.com/tab-gl/aid-sdk/tree/main/examples/popup) | Popup sign-in with a separate popup callback route and a redirect fallback. |
 | [`android-kotlin`](https://github.com/tab-gl/aid-sdk/blob/main/examples/android-kotlin/LoginActivity.kt) | Compose UI, lifecycle-aware login, session state, biometric unlock. |
 | [`android-java`](https://github.com/tab-gl/aid-sdk/blob/main/examples/android-java/LoginActivity.java) | Callback-based login from Java. |
+| [`php-cli`](https://github.com/tab-gl/aid-sdk/blob/main/examples/php-cli/login.php) | PHP command-line sign-in with a loopback redirect URI. |
 
 Each example assumes an Ace ID project with:
 

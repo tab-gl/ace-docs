@@ -2,7 +2,7 @@
 
 > Technical documentation for The Ace Base, an independent organization that builds Ace ID (identity and sign-in), its developer console (AIDC), the Ace ID SDKs and CLI, and Typace (web font delivery).
 
-Last reviewed: 2026-12-24.
+Last reviewed: 2026-12-27.
 
 - Complete documentation in one file: https://docs.ace-base.cc/llms-full.txt
 - Any page as Markdown: append `.md` to its URL (for example, https://docs.ace-base.cc/projects/aidc.md)
@@ -16,7 +16,7 @@ Last reviewed: 2026-12-24.
 
 ## Ace ID
 
-- [Ace ID](https://docs.ace-base.cc/projects/ace-id): Features of the Ace ID identity service: email/password and GitHub, Microsoft, or Discord sign-in, OpenID Connect, profiles, passkeys, authenticator and recovery codes, trusted devices, sessions, connected apps, activity export, and ID lifecycle controls.
+- [Ace ID](https://docs.ace-base.cc/projects/ace-id): Features of the Ace ID identity service: email/password, magic-link and GitHub, Microsoft, or Discord sign-in, OpenID Connect, profiles, public profiles, passkeys, authenticator and recovery codes, trusted browsers, sessions, webhooks, connected apps, activity export, and ID lifecycle controls.
 - [Ace ID with Clerk and custom OAuth providers](https://docs.ace-base.cc/projects/ace-id-clerk): Add Ace ID as a custom OpenID Connect provider in Clerk or another platform.
 - Identity service: https://identity.ace-base.cc/
 - Source: https://github.com/aceyash-dev/ace-id
@@ -34,6 +34,10 @@ Current version: 0.2.7 for JavaScript/TypeScript, Python, Go, Rust, Dart, Flutte
 - [React](https://docs.ace-base.cc/projects/ace-id-sdk-react): Provider, state, actions, callback route, and route guards.
 - [Server and SSR](https://docs.ace-base.cc/projects/ace-id-sdk-server): Sealed session cookies, auth handlers, and Next.js App Router.
 - [Android](https://docs.ace-base.cc/projects/ace-id-sdk-android): Kotlin and Java sign-in, session state, network policy, and optional biometric unlock.
+- [iOS](https://docs.ace-base.cc/projects/ace-id-sdk-ios): Swift package, sign-in, callback handling, and sign-out.
+- [Python](https://docs.ace-base.cc/projects/ace-id-sdk-python): `ace-id` for Python 3.10+, including the server client.
+- [Go](https://docs.ace-base.cc/projects/ace-id-sdk-go): the zero-dependency Go module.
+- [Rust](https://docs.ace-base.cc/projects/ace-id-sdk-rust): the async `ace-id` crate.
 - [Errors](https://docs.ace-base.cc/projects/ace-id-sdk-errors): Error codes, retry behavior, and fixes.
 - [Dart](https://docs.ace-base.cc/projects/ace-id-sdk-dart): `ace_id` for Dart 3.4+, including the server client.
 - [Flutter](https://docs.ace-base.cc/projects/ace-id-sdk-flutter): `ace_id_flutter` for Android and iOS, with the system browser and secure storage.
@@ -45,8 +49,9 @@ Current version: 0.2.7 for JavaScript/TypeScript, Python, Go, Rust, Dart, Flutte
 ## Ace ID CLI
 
 - [Ace ID CLI](https://docs.ace-base.cc/projects/aid-cli): Install and manage Ace ID apps from Windows, macOS, Linux, and Android Termux.
-- Version 2.0.0 is a native Rust binary. It does not need Node.js or Rust at runtime.
-- Releases: https://github.com/tab-gl/aid-cli/releases/tag/v2.0.0 · Source (v2 branch): https://github.com/tab-gl/aid-cli/tree/v2-rust
+- [Command reference](https://docs.ace-base.cc/projects/aid-cli-commands): Every command and global flag for `aid`.
+- Version 2.2.2 is a single static binary (a Zig shell over the Rust `aid-core` library). It does not need Node.js or Rust at runtime.
+- Releases: https://github.com/tab-gl/aid-cli/releases/tag/v2.2.2 · Source: https://github.com/tab-gl/aid-cli
 
 ## Typace
 

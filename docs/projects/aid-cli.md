@@ -73,6 +73,14 @@ sudo apt update && sudo apt install aid
 
 The repository carries `amd64`, `arm64` and `armhf` packages and is signed with the `ace-base.gpg` key.
 
+### Termux (Android)
+
+```bash
+pkg install aid
+```
+
+The Termux package installs the same `aid` binary as the standalone Android assets below.
+
 ### Homebrew (macOS, Linux)
 
 ```bash
@@ -120,7 +128,7 @@ aid --version
 
 On macOS, use `shasum -a 256 -c -` in place of `sha256sum -c -`.
 
-**Android (Termux):** these are command-line programs for Termux, not APK apps.
+**Android (Termux):** these are command-line programs for Termux, not APK apps. You can install the Termux package with `pkg install aid`, or download the binary directly:
 
 ```bash
 pkg update && pkg install curl coreutils
@@ -129,7 +137,7 @@ chmod +x "$PREFIX/bin/aid"
 aid --version
 ```
 
-Use the ARMv7 or x86_64 asset for other Android devices. A Termux package (`pkg install aid`) is in review; until it lands, use the command above.
+Use the ARMv7 or x86_64 asset for other Android devices.
 
 ### Shell completions
 

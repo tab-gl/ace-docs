@@ -44,8 +44,8 @@ if (!response.ok) {
 }
 
 const fonts = await response.json();
-console.table(fonts.map(({ name, type, format, category, url }) => ({
-  name, type, format, category, url
+console.table(fonts.map(({ name, type, format, url }) => ({
+  name, type, format, url
 })));
 ```
 
@@ -120,12 +120,11 @@ If your framework provides a first-party font optimization system, compare its s
 
 ## Metadata accuracy
 
-Catalog records expose the asset's name, path, file type, CSS format, category, URL, size, source dates where reliable data is available, and a `isNew` batch flag.
+Catalog records expose the asset's name, path, file type, CSS format, URL, size, source dates where reliable data is available, a `isNew` batch flag, and a `style` object. `style` is read from the font's own tables — weight class, width class, italic, bold, fixed-pitch, all-caps and the glyph count — and is `null` when the file's container could not be read. WOFF2 files are Brotli-compressed with per-table transforms, so they are not parsed and keep a `null` style.
 
-- Categories are read from supported embedded font metadata. They are not guessed from filenames.
-- `unknown` means there is not enough reliable metadata to classify the font.
-- In the current implementation, `createdAt` and `updatedAt` are `null`; reliable per-asset timestamps are not wired into the catalog yet. Do not use these fields for newest-first sorting until this changes.
-- Typace does not infer licensing, foundry, designer, variable axes, weight, style, or glyph coverage unless those details are explicitly provided by a reliable source.
+- Typace does not publish designer, foundry, or category metadata. A category is not guessed from the filename or from PANOSE.
+- `createdAt` and `updatedAt` come from the generated Git-history manifest. They may be `null` for assets without reliable history, so handle null values explicitly when sorting newest-first.
+- Typace does not infer licensing, variable axes, or glyph coverage beyond what the tables above report.
 
 Treat the API response as authoritative for published assets, but check the applicable license separately before redistribution or commercial use.
 
