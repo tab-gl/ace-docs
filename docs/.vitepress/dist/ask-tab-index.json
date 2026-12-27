@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T13:49:24.007Z",
+  "generatedAt": "2026-12-27T06:20:28.755Z",
   "site": "https://docs.ace-base.cc",
   "pages": [
     {
@@ -46,7 +46,7 @@
     {
       "path": "/projects/ace-id-sdk-examples",
       "title": "Ace ID SDK Examples",
-      "description": "Runnable-shaped examples for browser TypeScript, React, Next.js, Android Kotlin and Android Java."
+      "description": "Runnable-shaped examples for browser TypeScript, React, Vite + React, Next.js, popup sign-in, PHP CLI, Android Kotlin and Android Java."
     },
     {
       "path": "/projects/ace-id-sdk-flutter",
@@ -463,7 +463,7 @@
       "anchor": "#your-id-your-sign-in",
       "level": 3,
       "parent": "Ace ID",
-      "text": "Ace ID is the identity service behind sign-in for connected apps. It supports email/password and configured social sign-in, OpenID Connect, passkeys, authenticator codes, trusted devices, sessions, ID recovery, connected-app permissions, and self-service ID controls.\n\n- Guide: /projects/ace-id\n- Custom provider guide: /projects/ace-id-clerk\n- Service: https://identity.ace-base.cc\n- Implementation: Private\n- State: Active. The guide describes user-facing capabilities and notes where deployment configuration is required."
+      "text": "Ace ID is the identity service behind sign-in for connected apps. It supports email/password, magic-link and configured social sign-in, OpenID Connect, passkeys, authenticator codes, trusted browsers, sessions, public profiles, webhooks, ID recovery, connected-app permissions, and self-service ID controls.\n\n- Guide: /projects/ace-id\n- Custom provider guide: /projects/ace-id-clerk\n- Service: https://identity.ace-base.cc\n- Implementation: Private\n- State: Active. The guide describes user-facing capabilities and notes where deployment configuration is required."
     },
     {
       "id": "/projects#2",
@@ -769,7 +769,7 @@
       "heading": "Java interop",
       "anchor": "#java-interop",
       "level": 2,
-      "text": "The facade is Java-friendly: AceID uses @JvmOverloads, models are immutable\ndata classes with getters, and AidNetworkPolicy.standard() is @JvmStatic (it is not called default(), which is a Java keyword).\n\n```java\nAceID client = new AceID(issuer, clientId, redirectUri);\nAidUser user = client.getUser(context);\n```\n\nSuspend functions are Kotlin-only; from Java use the synchronous methods or\nAidAsync from a coroutine bridge."
+      "text": "The facade is Java-friendly: AceID uses @JvmOverloads, models are immutable\ndata classes with getters, and AidNetworkPolicy.standard() is @JvmStatic (it is not called default(), which is a Java keyword).\n\nEvery suspend function has a Java form that takes a callback, delivered on the\nmain thread, and a ...Future form that returns a CompletableFuture (API 24+).\nAceID.Builder replaces named arguments, String overloads accept a callback\nURL, and observeSession() / observeAccount() replace StateFlow with an\nAidSessionStatus callback:\n\n```java\nAceID aceID = new AceID.Builder(\n        \"https://identity.ace-base.cc\",\n        \"your-public-client-id\",\n        \"com.example.app:/oauth/callback\")\n        .build();\n\naceID.handleCallback(this, callbackUrl, new AidResultCallback<AidSession>() {\n    @Override\n    public void onSuccess(@NonNull AidSession session) {\n        showDashboard(session.getUser());\n    }\n\n    @Override\n    public void onError(@NonNull Throwable error) {\n        showRetry(error);\n    }\n});\n```\n\nThe complete example is\nexamples/android-java/LoginActivity.java.\nExisting Kotlin and Java code compiles unchanged."
     },
     {
       "id": "/projects/ace-id-sdk-android#10",
@@ -963,18 +963,18 @@
       "path": "/projects/ace-id-sdk-examples",
       "url": "https://docs.ace-base.cc/projects/ace-id-sdk-examples",
       "title": "Ace ID SDK Examples",
-      "description": "Runnable-shaped examples for browser TypeScript, React, Next.js, Android Kotlin and Android Java.",
+      "description": "Runnable-shaped examples for browser TypeScript, React, Vite + React, Next.js, popup sign-in, PHP CLI, Android Kotlin and Android Java.",
       "heading": "Ace ID SDK Examples",
       "anchor": "",
       "level": 1,
-      "text": "Runnable-shaped integrations, one per platform. They are intentionally small and\ncopy-pasteable rather than a demo application.\n\n| Directory | Shows |\n| --- | --- |\n| browser-typescript | Plain browser flow: sign in, session state, profile, diagnostics. |\n| react-app | Provider, hooks, callback route and a protected route. |\n| nextjs | App Router handlers with a sealed server session and an SSR page. |\n| android-kotlin | Compose UI, lifecycle-aware login, session state, biometric unlock. |\n| android-java | Callback-based login from Java. |\n\nEach example assumes an Ace ID project with:\n\n- an issuer URL such as https://identity.ace-base.cc;\n- a public client ID for the browser and Android apps;\n- a confidential client (with secret) for server-side flows;\n- the redirect URIs registered: http://localhost:3000/callback.html,\nhttp://localhost:5173/auth/callback, https://app.example.com/api/auth/callback\nand com.example.app:/oauth/callback.\n\nReplace the placeholders before running anything.\n\nRelated guides: React,\nServer, Android,\nErrors, Migration."
+      "text": "Runnable-shaped integrations, one per platform. They are intentionally small and\ncopy-pasteable rather than a demo application.\n\n| Directory | Shows |\n| --- | --- |\n| browser-typescript | Plain browser flow: sign in, session state, profile, diagnostics. |\n| react-app | Provider, hooks, callback route and a protected route. |\n| vite-react | Vite + React app: cross-tab sync, session health, authorised fetch and silent recovery. |\n| nextjs | App Router handlers with a sealed server session and an SSR page. |\n| popup | Popup sign-in with a separate popup callback route and a redirect fallback. |\n| android-kotlin | Compose UI, lifecycle-aware login, session state, biometric unlock. |\n| android-java | Callback-based login from Java. |\n| php-cli | PHP command-line sign-in with a loopback redirect URI. |\n\nEach example assumes an Ace ID project with:\n\n- an issuer URL such as https://identity.ace-base.cc;\n- a public client ID for the browser and Android apps;\n- a confidential client (with secret) for server-side flows;\n- the redirect URIs registered: http://localhost:3000/callback.html,\nhttp://localhost:5173/auth/callback, https://app.example.com/api/auth/callback\nand com.example.app:/oauth/callback.\n\nReplace the placeholders before running anything.\n\nRelated guides: React,\nServer, Android,\nErrors, Migration."
     },
     {
       "id": "/projects/ace-id-sdk-examples#1",
       "path": "/projects/ace-id-sdk-examples",
       "url": "https://docs.ace-base.cc/projects/ace-id-sdk-examples#related-resources",
       "title": "Ace ID SDK Examples",
-      "description": "Runnable-shaped examples for browser TypeScript, React, Next.js, Android Kotlin and Android Java.",
+      "description": "Runnable-shaped examples for browser TypeScript, React, Vite + React, Next.js, popup sign-in, PHP CLI, Android Kotlin and Android Java.",
       "heading": "Related resources",
       "anchor": "#related-resources",
       "level": 2,
@@ -1814,7 +1814,7 @@
       "heading": "Ace ID",
       "anchor": "",
       "level": 1,
-      "text": "Ace ID is The Ace Base identity service. It gives people one identity for signing in to connected applications and lets those applications use Ace ID through OpenID Connect (OIDC).\n\n- Service: identity.ace-base.cc\n- App management: AIDC\n- Developer integration: Ace ID SDK\n- Custom OIDC provider setup: Ace ID with Clerk\n\nThe implementation repository is private and is intentionally not linked from this public-facing product guide. This page describes the implementation reviewed on 6 December 2026. Some integrations require deployment credentials or configuration, so code support does not guarantee that every option is enabled in every environment."
+      "text": "Ace ID is The Ace Base identity service. It gives people one identity for signing in to connected applications and lets those applications use Ace ID through OpenID Connect (OIDC).\n\n- Service: identity.ace-base.cc\n- App management: AIDC\n- Developer integration: Ace ID SDK\n- Custom OIDC provider setup: Ace ID with Clerk\n\nThe implementation repository is private and is intentionally not linked from this public-facing product guide. This page describes the implementation reviewed on 27 December 2026. Some integrations require deployment credentials or configuration, so code support does not guarantee that every option is enabled in every environment."
     },
     {
       "id": "/projects/ace-id#1",
@@ -1825,10 +1825,21 @@
       "heading": "Feature overview",
       "anchor": "#feature-overview",
       "level": 2,
-      "text": "| Area | Available capabilities |\n| --- | --- |\n| Sign-in | Email and password, GitHub, Microsoft, and Discord |\n| Standards | OAuth 2.0, OpenID Connect, discovery, scopes, consent, and Authorization Code with PKCE-compatible clients |\n| Profile | Email, username, display name, profile picture, birthday, birth year, gender, and timezone |\n| Profile pictures | Upload, URL, Gravatar, and generated DiceBear avatar options |\n| Password and email | Email verification, password changes, password reset, and recovery |\n| Multi-factor security | TOTP authenticator, WebAuthn passkeys, and one-time recovery codes |\n| Sign-in approval | Trusted devices, QR approval, and matching-number confirmation |\n| Sessions | Active-device and session visibility, individual revocation, and sign-out controls |\n| Connected identities | ID Binds for connecting and disconnecting supported social sign-in providers |\n| Connected apps | Review OIDC grants and revoke an application's access |\n| Security | Security checkup, sign-in anomaly alerts, recovery contact, and security activity |\n| Activity | Search and filter sign-in/security history; export audit history as JSON or CSV |\n| ID lifecycle | Switch IDs, freeze and restore an ID, and permanently delete an ID |\n| Preferences | Light/dark theme, language, and haptic feedback, saved per device |\n| Email notices | Optional welcome, birthday, and new-sign-in notices, plus essential security and recovery messages |\n| Privacy | Privacy policy, terms, and self-service ID deletion |"
+      "text": "| Area | Available capabilities |\n| --- | --- |\n| Sign-in | Email and password, magic link (email link or six-digit code), GitHub, Microsoft, Discord, passkeys, and authenticator codes |\n| Standards | OAuth 2.0, OpenID Connect, discovery, scopes, consent, Back-Channel Logout, and Authorization Code with PKCE for public clients |\n| Profile | Email, username, display name, profile picture, birthday, birth year, gender, and timezone |\n| Public profile | Optional read-only public profile at /profile/ with a QR code and shareable link, theme presets, custom CSS, a Markdown signature, social badges, and up to three featured links |\n| Profile pictures | Upload, URL, Gravatar, and generated DiceBear avatar options |\n| Password and email | Email verification, password changes, password reset, recovery, alternate bound email addresses, and a backup recovery email |\n| Multi-factor security | TOTP authenticator, WebAuthn passkeys, and one-time recovery codes |\n| Sign-in approval | Trusted browsers, QR approval, and matching-number confirmation |\n| Sessions | Active-device and session visibility, individual revocation, and sign-out controls |\n| Connected identities | ID Binds for connecting and disconnecting supported social sign-in providers |\n| Connected apps | Review OIDC grants and revoke an application's access |\n| Security | Security checkup with a protection score, sign-in anomaly alerts, recovery contacts, password breach check, and security activity |\n| Activity | Search and filter sign-in, security, account and notification history; export the audit log as JSON or CSV |\n| Webhooks | Signed real-time alerts about your ID, delivered to a standard JSON, Discord, or Slack endpoint |"
     },
     {
       "id": "/projects/ace-id#2",
+      "path": "/projects/ace-id",
+      "url": "https://docs.ace-base.cc/projects/ace-id#feature-overview",
+      "title": "Ace ID",
+      "description": "Complete guide to Ace ID identity, sign-in, OpenID Connect, passkeys, MFA, devices, connected apps, recovery, privacy, and ID controls.",
+      "heading": "Feature overview",
+      "anchor": "#feature-overview",
+      "level": 2,
+      "text": "| ID lifecycle | Switch IDs, freeze and restore an ID, name a memorialisation nominee, and permanently delete an ID |\n| Preferences | Light/dark theme and haptic feedback, saved per device |\n| Email notices | Optional welcome, birthday, and new-sign-in notices, plus essential security and recovery messages |\n| Privacy | Privacy policy, terms, and self-service ID deletion |"
+    },
+    {
+      "id": "/projects/ace-id#3",
       "path": "/projects/ace-id",
       "url": "https://docs.ace-base.cc/projects/ace-id#create-an-id-and-sign-in",
       "title": "Ace ID",
@@ -1836,10 +1847,10 @@
       "heading": "Create an ID and sign in",
       "anchor": "#create-an-id-and-sign-in",
       "level": 2,
-      "text": "Create an Ace ID with an email address and password. Registration includes date-of-birth and age checks, and may require a Cloudflare Turnstile challenge when enabled by the deployment.\n\nEmail verification confirms control of the address. Verification links are designed so that opening a link for preview does not consume it; the user confirms the action on the page.\n\nYou can sign in with:\n\n- Email address and password\n- GitHub\n- Microsoft\n- Discord\n- A registered passkey\n- An authenticator code when multi-factor authentication is enabled\n\nVercel and X are retired sign-in providers. They are not presented as current sign-in options.\n\nIf you forget your password, use the password-reset flow. A frozen ID has a separate email-based restore flow. Restoring a frozen ID does not silently sign it in; sign in normally afterward and complete any required security checks."
+      "text": "Create an Ace ID with an email address and password. Registration includes date-of-birth and age checks, and may require a Cloudflare Turnstile challenge when enabled by the deployment.\n\nEmail verification confirms control of the address. Verification links are designed so that opening a link for preview does not consume it; the user confirms the action on the page.\n\nYou can sign in with:\n\n- Email address and password\n- A magic link emailed to your address, or the six-digit code in the same message\n- GitHub\n- Microsoft\n- Discord\n- A registered passkey\n- An authenticator code when multi-factor authentication is enabled\n- A trusted browser that is allowed to sign in without a password\n- A temporary guest session\n\nFederated OpenID Connect providers appear on the sign-in page only when the deployment has configured them. Vercel and X are retired sign-in providers. They are not presented as current sign-in options.\n\nIf you forget your password, use the password-reset flow. A frozen ID has a separate email-based restore flow. Restoring a frozen ID does not silently sign it in; sign in normally afterward and complete any required security checks."
     },
     {
-      "id": "/projects/ace-id#3",
+      "id": "/projects/ace-id#4",
       "path": "/projects/ace-id",
       "url": "https://docs.ace-base.cc/projects/ace-id#openid-connect-and-connected-applications",
       "title": "Ace ID",
@@ -1847,10 +1858,10 @@
       "heading": "OpenID Connect and connected applications",
       "anchor": "#openid-connect-and-connected-applications",
       "level": 2,
-      "text": "Ace ID is an OpenID Connect identity provider built around OAuth 2.0. Applications can use the standard discovery document to find the authorization, token, UserInfo, and signing-key endpoints.\n\n- Issuer: https://identity.ace-base.cc\n- Discovery: OpenID configuration\n- Common scopes: openid, profile, and email\n- Flow: Authorization Code; use PKCE with S256 where supported by the client.\n\nWhen an application requests access, review its consent request and the identity scopes it asks for. Connected applications can be reviewed later, and an individual grant can be revoked.\n\nUse AIDC to create and manage applications and their OAuth/OIDC clients, credentials, branding, and redirect URIs. Use the Ace ID SDK for supported web, server, and mobile integrations."
+      "text": "Ace ID is an OpenID Connect identity provider built around OAuth 2.0. Applications can use the standard discovery document to find the authorization, token, UserInfo, and signing-key endpoints.\n\n- Issuer: https://identity.ace-base.cc\n- Discovery: OpenID configuration\n- Common scopes: openid, profile, and email\n- Flow: Authorization Code only. The provider does not offer implicit or hybrid response types, public clients must use PKCE with S256, and ID tokens are signed with RS256.\n- Logout: Back-Channel Logout for clients that register a backchannel_logout_uri.\n\nWhen an application requests access, review its consent request and the identity scopes it asks for. Connected applications can be reviewed later, and an individual grant can be revoked.\n\nUse AIDC to create and manage applications and their OAuth/OIDC clients, credentials, branding, and redirect URIs. Use the Ace ID SDK for supported web, server, and mobile integrations."
     },
     {
-      "id": "/projects/ace-id#4",
+      "id": "/projects/ace-id#5",
       "path": "/projects/ace-id",
       "url": "https://docs.ace-base.cc/projects/ace-id#profile-and-profile-pictures",
       "title": "Ace ID",
@@ -1861,7 +1872,18 @@
       "text": "The Profile area lets you manage:\n\n- Username and display name\n- Email address and verification status\n- Birthday and birth year\n- Gender and timezone\n- Profile picture\n\nProfile pictures can be selected from a device, supplied as a URL, generated with DiceBear, or loaded through Gravatar. Upload support accepts PNG, JPEG, WebP, and GIF images, subject to deployment storage configuration and upload limits."
     },
     {
-      "id": "/projects/ace-id#5",
+      "id": "/projects/ace-id#6",
+      "path": "/projects/ace-id",
+      "url": "https://docs.ace-base.cc/projects/ace-id#public-profile",
+      "title": "Ace ID",
+      "description": "Complete guide to Ace ID identity, sign-in, OpenID Connect, passkeys, MFA, devices, connected apps, recovery, privacy, and ID controls.",
+      "heading": "Public profile",
+      "anchor": "#public-profile",
+      "level": 2,
+      "text": "Ace ID can publish a read-only public profile for an ID at https://identity.ace-base.cc/profile/. The profile is on by default and can be hidden from Privacy → Public profile settings; showing your Ace ID number on the card is a separate switch that is off by default.\n\n- Content: a signature (Markdown, up to 200 words), up to 10 social badges, and up to three featured links. Ace ID fetches each link's Open Graph title, description, and preview image.\n- Themes: server-owned presets — Ace (default), Midnight, Paper, Forest, Sunset, Ocean, Mono, and a seasonal Christmas preset that is available until 31 December 2026, 23:59 UTC. Every preset has a light and a dark palette, and both keep WCAG contrast.\n- Custom CSS: up to 1 KB, validated on save. @import and url() must use an HTTPS stylesheet on cdn.jsdelivr.net, unpkg.com, or cdnjs.cloudflare.com; the profile page's CSP adds only the CDN origins that the CSS actually uses.\n- Sharing: the Share button shows a QR code and profile link. You can also create temporary share links, which expire on the database clock and can be revoked at any time."
+    },
+    {
+      "id": "/projects/ace-id#7",
       "path": "/projects/ace-id",
       "url": "https://docs.ace-base.cc/projects/ace-id#passkeys",
       "title": "Ace ID",
@@ -1873,7 +1895,7 @@
       "text": "Ace ID supports WebAuthn passkeys for passwordless sign-in. Passkeys can use a device's built-in authenticator, a synced passkey provider, or a compatible hardware security key. You can add, view, rename, and remove registered passkeys."
     },
     {
-      "id": "/projects/ace-id#6",
+      "id": "/projects/ace-id#8",
       "path": "/projects/ace-id",
       "url": "https://docs.ace-base.cc/projects/ace-id#authenticator-and-recovery-codes",
       "title": "Ace ID",
@@ -1885,7 +1907,7 @@
       "text": "You can configure a TOTP-compatible authenticator app. The setup flow provides a QR code and manual setup key, then asks you to confirm a current code.\n\nOne-time recovery codes provide a fallback when the authenticator is unavailable. You can regenerate them and copy or download the new set. Treat recovery codes like passwords; each code is intended for one use."
     },
     {
-      "id": "/projects/ace-id#7",
+      "id": "/projects/ace-id#9",
       "path": "/projects/ace-id",
       "url": "https://docs.ace-base.cc/projects/ace-id#new-device-approval",
       "title": "Ace ID",
@@ -1897,19 +1919,19 @@
       "text": "Sign-in approval can require confirmation from a device that is already trusted. The approval flow supports QR scanning and matching-number confirmation, so you can check that the sign-in request on the new device matches the request shown on the trusted device."
     },
     {
-      "id": "/projects/ace-id#8",
+      "id": "/projects/ace-id#10",
       "path": "/projects/ace-id",
-      "url": "https://docs.ace-base.cc/projects/ace-id#trusted-devices-and-sessions",
+      "url": "https://docs.ace-base.cc/projects/ace-id#trusted-browsers-and-sessions",
       "title": "Ace ID",
       "description": "Complete guide to Ace ID identity, sign-in, OpenID Connect, passkeys, MFA, devices, connected apps, recovery, privacy, and ID controls.",
-      "heading": "Trusted devices and sessions",
-      "anchor": "#trusted-devices-and-sessions",
+      "heading": "Trusted browsers and sessions",
+      "anchor": "#trusted-browsers-and-sessions",
       "level": 3,
       "parent": "Sign-in protection",
-      "text": "The Devices area shows active sessions and device information. You can trust or revoke devices, sign out an individual session, and sign out other sessions. Sensitive actions may require you to verify your identity again.\n\nChanging important authentication factors can revoke existing trusted-device status so an old trust decision does not bypass the updated security setup."
+      "text": "Trusted browsers lists the browsers that can sign in to your ID without a password, and removing trust requires your current password. Removing trust does not sign the browser out; use Devices to end a session. Devices shows active sessions and device information, marks your current session, and lets you sign out an individual session or all other devices. Sensitive actions may require you to verify your identity again.\n\nChanging important authentication factors can revoke existing trusted-device status so an old trust decision does not bypass the updated security setup."
     },
     {
-      "id": "/projects/ace-id#9",
+      "id": "/projects/ace-id#11",
       "path": "/projects/ace-id",
       "url": "https://docs.ace-base.cc/projects/ace-id#security-checkup-and-recovery-contact",
       "title": "Ace ID",
@@ -1917,10 +1939,10 @@
       "heading": "Security checkup and recovery contact",
       "anchor": "#security-checkup-and-recovery-contact",
       "level": 2,
-      "text": "The Security Checkup brings important security signals together, including:\n\n- Whether the email address is verified\n- Whether a passkey is configured\n- Whether an authenticator is enabled\n- Whether new-device approval is enabled\n- Whether a backup recovery contact is configured\n- The number of active sessions and remaining recovery codes\n\nAce ID can also flag sign-in anomalies based on recent security events and session activity. You can set a separate recovery email address from the primary Ace ID email address.\n\nThese checks help you review your setup; they are not a guarantee that an ID or device is risk-free."
+      "text": "The Security Checkup brings important security signals together as a protection score (points out of 100), built from five weighted checks:\n\n- Whether the email address is verified\n- Whether a passkey or security key is configured for phishing-resistant sign-in\n- Whether an authenticator is enabled\n- Whether new-device login approval is enabled\n- Whether a backup recovery contact is configured — a recovery email or a verified recovery contact\n\nThe page also shows the number of active sessions and the remaining recovery codes, and a failed checkup says why and offers Try again. Ace ID can also flag sign-in anomalies — an unusual sign-in location or environment, an automated block on repeated failed sign-ins, or a password found in a public breach. You can set a separate recovery email address from the primary Ace ID email address, and add recovery contacts that must confirm a recovery request.\n\nThese checks help you review your setup; they are not a guarantee that an ID or device is risk-free."
     },
     {
-      "id": "/projects/ace-id#10",
+      "id": "/projects/ace-id#12",
       "path": "/projects/ace-id",
       "url": "https://docs.ace-base.cc/projects/ace-id#id-binds",
       "title": "Ace ID",
@@ -1928,10 +1950,10 @@
       "heading": "ID Binds",
       "anchor": "#id-binds",
       "level": 2,
-      "text": "ID Binds lets you connect another supported social sign-in identity while already signed in to Ace ID. You can review connected providers and disconnect one when it is no longer needed.\n\nA provider identity is linked to the current ID rather than silently replacing the current session. Ace ID prevents removal of the last usable sign-in method, and sensitive linking or unlinking actions are subject to re-authentication and request checks.\n\nCurrent supported social providers are GitHub, Microsoft, and Discord."
+      "text": "ID Binds lets you connect another supported social sign-in identity while already signed in to Ace ID. You can review connected providers and disconnect one when it is no longer needed.\n\nA provider identity is linked to the current ID rather than silently replacing the current session. Ace ID prevents removal of the last usable sign-in method, and sensitive linking or unlinking actions are subject to re-authentication and request checks.\n\nCurrent supported social providers are GitHub, Microsoft, and Discord. The same page manages bound email accounts, lets you make a bound address primary, and holds the backup recovery email."
     },
     {
-      "id": "/projects/ace-id#11",
+      "id": "/projects/ace-id#13",
       "path": "/projects/ace-id",
       "url": "https://docs.ace-base.cc/projects/ace-id#activity-and-audit-export",
       "title": "Ace ID",
@@ -1939,10 +1961,21 @@
       "heading": "Activity and audit export",
       "anchor": "#activity-and-audit-export",
       "level": 2,
-      "text": "The Activity area provides a chronological view of sign-in and security events. You can search and filter the history, then export the audit log as JSON or CSV.\n\nThe export is intended to help you review activity associated with your ID. Keep downloaded exports private because they may contain device and security-event information."
+      "text": "The Activity area provides a chronological view of sign-in and security events. You can search and filter the history (all, login, security, account, apps, ID, and notifications), then export the audit log as JSON or CSV.\n\nNotifications live in Activity: the bell in the account header carries an unread badge, and the Notifications filter lists the same items. Activity older than the retention window is moved to an archive table.\n\nThe export is intended to help you review activity associated with your ID. Keep downloaded exports private because they may contain device and security-event information."
     },
     {
-      "id": "/projects/ace-id#12",
+      "id": "/projects/ace-id#14",
+      "path": "/projects/ace-id",
+      "url": "https://docs.ace-base.cc/projects/ace-id#webhooks",
+      "title": "Ace ID",
+      "description": "Complete guide to Ace ID identity, sign-in, OpenID Connect, passkeys, MFA, devices, connected apps, recovery, privacy, and ID controls.",
+      "heading": "Webhooks",
+      "anchor": "#webhooks",
+      "level": 2,
+      "text": "Webhooks let you receive signed real-time alerts about your ID without opening the site. Add up to five HTTPS endpoints under Privacy → Webhooks, choose the events each one receives, and pick a payload format: standard JSON signed with HMAC-SHA256 in the X-AceID-Signature header, Discord incoming webhook, or Slack incoming webhook. The signing secret is shown once and can be rotated; each webhook can send a test event and keeps a delivery log. Endpoints pause automatically after 10 consecutive failed deliveries, and localhost, private addresses, and redirect hops are blocked."
+    },
+    {
+      "id": "/projects/ace-id#15",
       "path": "/projects/ace-id",
       "url": "https://docs.ace-base.cc/projects/ace-id#id-settings-and-preferences",
       "title": "Ace ID",
@@ -1950,10 +1983,10 @@
       "heading": "ID settings and preferences",
       "anchor": "#id-settings-and-preferences",
       "level": 2,
-      "text": "The ID area includes Profile, Security, Configs, Devices, Connected Services, and Danger sections.\n\n- Configs: choose light or dark appearance, set language, toggle haptic feedback, and manage optional email notifications.\n- Language: English, Mandarin, and Hindi are supported; device-language matching is available. Untranslated content can remain in English.\n- Haptics: optional feedback for supported interactions. It respects the device's reduced-motion preference.\n- Email notifications: manage optional notices for welcome, birthday, and new sign-in events.\n- ID switching: switch between IDs available in the current browser.\n- Desktop keyboard navigation: use 1–3, g navigation chords (g p, g s, g c, g a, g d, g v), arrow keys on the tab bar, and ? to open the shortcuts overlay.\n- Freeze and restore: freeze an ID to stop new sign-ins and remove active devices, then restore it through the email recovery flow.\n- Delete ID: start deletion from the Danger area or use the standalone Delete My ID page.\n\nTheme, language, and haptic preferences are stored per device. Changing them does not change the security policy applied to the ID."
+      "text": "The account area is organised into three tabs: Me, Security, and Configs.\n\n- Me: your profile card (display name, username, email and status, birthday, gender, Ace ID), the Share and Edit profile buttons, then Privacy (Public profile settings and Webhooks) and ID Management (memorialisation, freeze, delete).\n- Security: Sign-in & credentials, ID Binds & recovery email, Authenticator & recovery, Connected Services, Devices, and Trusted browsers.\n- Configs: Theme, Haptics, and Email notifications, plus support links for the Ace ID app and help.\n- Theme: choose light or dark appearance.\n- Haptics: optional feedback for supported interactions. It respects the device's reduced-motion preference.\n- Email notifications: manage optional notices for welcome, birthday, and new sign-in events.\n- ID switching: switch between IDs already signed in in the current browser, or add another ID.\n- Desktop keyboard navigation: use 1–3, g navigation chords (g p, g s, g c, g a, g d, g v), arrow keys on the tab bar, and ? to open the shortcuts overlay.\n- Freeze and restore: freeze an ID to stop new sign-ins and remove active devices, then restore it through the email recovery flow.\n- Memorialisation: name a trusted nominee who can ask Ace ID support to memorialise your ID (read-only) or close it. The nominee never receives your password, active sessions, or private data, and support verifies each request before acting on it.\n- Delete ID: start deletion from ID Management or use the standalone Delete My ID page.\n\nThe Ace ID interface is in English. Theme and haptic preferences are stored per device, and changing them does not change the security policy applied to the ID."
     },
     {
-      "id": "/projects/ace-id#13",
+      "id": "/projects/ace-id#16",
       "path": "/projects/ace-id",
       "url": "https://docs.ace-base.cc/projects/ace-id#email-and-birthday-messages",
       "title": "Ace ID",
@@ -1964,7 +1997,7 @@
       "text": "Ace ID sends essential messages for tasks such as email verification, password reset, ID recovery, security changes, and sign-in alerts. These essential messages are separate from optional email notifications.\n\nOptional notifications include welcome, birthday, and new-device sign-in messages. Birthday greetings require a saved birthday, a verified email address, enabled optional notifications, and an ID that is not frozen.\n\nUnsubscribing from optional notices does not disable verification, password reset, recovery, or important security messages."
     },
     {
-      "id": "/projects/ace-id#14",
+      "id": "/projects/ace-id#17",
       "path": "/projects/ace-id",
       "url": "https://docs.ace-base.cc/projects/ace-id#freeze-restore-and-delete-an-id",
       "title": "Ace ID",
@@ -1972,10 +2005,10 @@
       "heading": "Freeze, restore, and delete an ID",
       "anchor": "#freeze-restore-and-delete-an-id",
       "level": 2,
-      "text": "Freezing an ID is reversible. It blocks new sign-ins and removes active device sessions. Use the email restore flow to unfreeze it, then sign in again.\n\nPermanent deletion is different: it cannot be undone. The self-service deletion flow is available in the Danger section and through the standalone Delete My ID route.\n\nDeletion removes the ID's profile data, authentication credentials, passkeys, authenticator secrets, recovery codes, sessions, trusted devices, linked social sign-in identities, connected-app grants, email preferences, and pending verification or reset tokens. Uploaded profile imagery associated with the ID is also removed. Read the on-screen confirmation carefully before proceeding.\n\nYou can also read the Privacy Policy and Terms."
+      "text": "Freezing an ID is reversible. It blocks new sign-ins and removes active device sessions. Use the email restore flow to unfreeze it, then sign in again.\n\nPermanent deletion is different: it cannot be undone. The self-service deletion flow is available in ID Management and through the standalone Delete My ID route.\n\nDeletion removes the ID's profile data, authentication credentials, passkeys, authenticator secrets, recovery codes, sessions, trusted devices, linked social sign-in identities, bound emails, webhooks, connected-app grants, email preferences, and pending verification or reset tokens. Uploaded profile imagery associated with the ID is also removed. Read the on-screen confirmation carefully before proceeding.\n\nAn ID can also be memorialised instead of deleted: the nominee you named in ID Management can ask support to turn the ID into a read-only memorial.\n\nYou can also read the Privacy Policy and Terms."
     },
     {
-      "id": "/projects/ace-id#15",
+      "id": "/projects/ace-id#18",
       "path": "/projects/ace-id",
       "url": "https://docs.ace-base.cc/projects/ace-id#service-health",
       "title": "Ace ID",
@@ -1983,10 +2016,10 @@
       "heading": "Service health",
       "anchor": "#service-health",
       "level": 2,
-      "text": "These public health routes are intended for service monitoring, not user sign-in:\n\n- GET /health/live — process liveness.\n- GET /health/ready — service readiness.\n- GET /api/health — application health response."
+      "text": "These public health routes are intended for service monitoring, not user sign-in:\n\n- GET /health/live — process liveness.\n- GET /health/ready — service readiness.\n- GET /api/health — application health response.\n- GET /metrics — runtime metrics: event-loop delay and utilization, heap and external memory, and CPU."
     },
     {
-      "id": "/projects/ace-id#16",
+      "id": "/projects/ace-id#19",
       "path": "/projects/ace-id",
       "url": "https://docs.ace-base.cc/projects/ace-id#availability-notes",
       "title": "Ace ID",
@@ -1997,7 +2030,7 @@
       "text": "Some capabilities depend on deployment settings and external credentials. In particular, social sign-in providers, email delivery, Turnstile, and profile-picture storage may not be enabled in every environment.\n\nThe product guide describes user-facing capabilities. It does not publish private implementation files, internal infrastructure configuration, secrets, or deployment-only endpoints."
     },
     {
-      "id": "/projects/ace-id#17",
+      "id": "/projects/ace-id#20",
       "path": "/projects/ace-id",
       "url": "https://docs.ace-base.cc/projects/ace-id#related-guides",
       "title": "Ace ID",
@@ -2199,6 +2232,18 @@
     {
       "id": "/projects/aid-cli#6",
       "path": "/projects/aid-cli",
+      "url": "https://docs.ace-base.cc/projects/aid-cli#termux-android",
+      "title": "Ace ID CLI",
+      "description": "Install and use the Ace ID CLI (aid, v2.2.2) to sign in, set up projects, manage apps and OAuth clients, and troubleshoot from your terminal.",
+      "heading": "Termux (Android)",
+      "anchor": "#termux-android",
+      "level": 3,
+      "parent": "Install",
+      "text": "```bash\npkg install aid\n```\n\nThe Termux package installs the same aid binary as the standalone Android assets below."
+    },
+    {
+      "id": "/projects/aid-cli#7",
+      "path": "/projects/aid-cli",
       "url": "https://docs.ace-base.cc/projects/aid-cli#homebrew-macos-linux",
       "title": "Ace ID CLI",
       "description": "Install and use the Ace ID CLI (aid, v2.2.2) to sign in, set up projects, manage apps and OAuth clients, and troubleshoot from your terminal.",
@@ -2209,7 +2254,7 @@
       "text": "```bash\nbrew install tab-gl/tap/aid\nbrew upgrade aid          # later updates\n```"
     },
     {
-      "id": "/projects/aid-cli#7",
+      "id": "/projects/aid-cli#8",
       "path": "/projects/aid-cli",
       "url": "https://docs.ace-base.cc/projects/aid-cli#scoop-windows-x86-64",
       "title": "Ace ID CLI",
@@ -2221,7 +2266,7 @@
       "text": "```powershell\nscoop bucket add tab-gl https://github.com/tab-gl/scoop-bucket\nscoop install aid\nscoop update aid          # later updates\n```"
     },
     {
-      "id": "/projects/aid-cli#8",
+      "id": "/projects/aid-cli#9",
       "path": "/projects/aid-cli",
       "url": "https://docs.ace-base.cc/projects/aid-cli#standalone-binary",
       "title": "Ace ID CLI",
@@ -2230,10 +2275,10 @@
       "anchor": "#standalone-binary",
       "level": 3,
       "parent": "Install",
-      "text": "Download the file for your platform from the v2.2.2 release, then verify it against SHA256SUMS before you run it. The same files are served from https://dl.ace-base.cc/aid/v2.2.2/.\n\n| Platform | Architecture | Asset name |\n| --- | --- | --- |\n| Linux (glibc) | x86_64 | aid-x86_64-unknown-linux-gnu |\n| Linux (glibc) | ARM64 | aid-aarch64-unknown-linux-gnu |\n| Linux (glibc) | ARMv7 | aid-armv7-unknown-linux-gnueabihf |\n| macOS | Apple Silicon | aid-aarch64-apple-darwin |\n| macOS | Intel | aid-x86_64-apple-darwin |\n| Windows | x86_64 | aid-x86_64-pc-windows-msvc.exe |\n| Android (Termux) | ARM64 | aid-aarch64-linux-android |\n| Android (Termux) | ARMv7 | aid-armv7-linux-androideabi |\n| Android (Termux) | x86_64 | aid-x86_64-linux-android |\n\nWindows ARM64 is not built yet.\n\nLinux example:\n\n```bash\nASSET=aid-x86_64-unknown-linux-gnu\ncurl -fLO \"https://dl.ace-base.cc/aid/v2.2.2/${ASSET}\"\ncurl -fLO \"https://dl.ace-base.cc/aid/v2.2.2/SHA256SUMS\"\ngrep \"  ${ASSET}$\" SHA256SUMS | sha256sum -c -\nchmod +x \"${ASSET}\"\nsudo mv \"${ASSET}\" /usr/local/bin/aid\naid --version\n```\n\nOn macOS, use shasum -a 256 -c - in place of sha256sum -c -.\n\nAndroid (Termux): these are command-line programs for Termux, not APK apps.\n\n```bash\npkg update && pkg install curl coreutils\ncurl -fL https://dl.ace-base.cc/aid/v2.2.2/aid-aarch64-linux-android -o \"$PREFIX/bin/aid\"\nchmod +x \"$PREFIX/bin/aid\"\naid --version\n```\n\nUse the ARMv7 or x86_64 asset for other Android devices. A Termux package (pkg install aid) is in review; until it lands, use the command above."
+      "text": "Download the file for your platform from the v2.2.2 release, then verify it against SHA256SUMS before you run it. The same files are served from https://dl.ace-base.cc/aid/v2.2.2/.\n\n| Platform | Architecture | Asset name |\n| --- | --- | --- |\n| Linux (glibc) | x86_64 | aid-x86_64-unknown-linux-gnu |\n| Linux (glibc) | ARM64 | aid-aarch64-unknown-linux-gnu |\n| Linux (glibc) | ARMv7 | aid-armv7-unknown-linux-gnueabihf |\n| macOS | Apple Silicon | aid-aarch64-apple-darwin |\n| macOS | Intel | aid-x86_64-apple-darwin |\n| Windows | x86_64 | aid-x86_64-pc-windows-msvc.exe |\n| Android (Termux) | ARM64 | aid-aarch64-linux-android |\n| Android (Termux) | ARMv7 | aid-armv7-linux-androideabi |\n| Android (Termux) | x86_64 | aid-x86_64-linux-android |\n\nWindows ARM64 is not built yet.\n\nLinux example:\n\n```bash\nASSET=aid-x86_64-unknown-linux-gnu\ncurl -fLO \"https://dl.ace-base.cc/aid/v2.2.2/${ASSET}\"\ncurl -fLO \"https://dl.ace-base.cc/aid/v2.2.2/SHA256SUMS\"\ngrep \"  ${ASSET}$\" SHA256SUMS | sha256sum -c -\nchmod +x \"${ASSET}\"\nsudo mv \"${ASSET}\" /usr/local/bin/aid\naid --version\n```\n\nOn macOS, use shasum -a 256 -c - in place of sha256sum -c -.\n\nAndroid (Termux): these are command-line programs for Termux, not APK apps. You can install the Termux package with pkg install aid, or download the binary directly:\n\n```bash\npkg update && pkg install curl coreutils\ncurl -fL https://dl.ace-base.cc/aid/v2.2.2/aid-aarch64-linux-android -o \"$PREFIX/bin/aid\"\nchmod +x \"$PREFIX/bin/aid\"\naid --version\n```\n\nUse the ARMv7 or x86_64 asset for other Android devices."
     },
     {
-      "id": "/projects/aid-cli#9",
+      "id": "/projects/aid-cli#10",
       "path": "/projects/aid-cli",
       "url": "https://docs.ace-base.cc/projects/aid-cli#shell-completions",
       "title": "Ace ID CLI",
@@ -2245,7 +2290,7 @@
       "text": "```bash\naid completions bash > ~/.local/share/bash-completion/completions/aid\naid completions zsh > ~/.zfunc/_aid\naid completions fish > ~/.config/fish/completions/aid.fish\naid completions powershell | Out-String | Invoke-Expression\n```"
     },
     {
-      "id": "/projects/aid-cli#10",
+      "id": "/projects/aid-cli#11",
       "path": "/projects/aid-cli",
       "url": "https://docs.ace-base.cc/projects/aid-cli#commands-you-will-use-most",
       "title": "Ace ID CLI",
@@ -2256,7 +2301,7 @@
       "text": "| Command | What it does |\n| --- | --- |\n| aid login / aid logout | Sign in or out |\n| aid whoami | Show the signed-in account |\n| aid setup --interactive | Guided project setup (back and cancel work at every prompt) |\n| aid setup --name ... --redirect ... --scope ... | Non-interactive setup for CI and scripts |\n| aid link | Attach the current project to an existing app |\n| aid sync --dry-run | Preview config changes, then run aid sync to apply |\n| aid apps list / aid apps create --name \"My App\" | Manage applications |\n| aid clients list | List OAuth clients |\n| aid sdk status | Show the declared, installed and pinned ace-id SDK versions |\n| aid project list / aid project switch | Work across linked projects |\n| aid config profile list | List named profiles |\n| aid doctor | Read-only diagnostics |\n| aid search | Find commands by keyword |\n| aid help | Show help for any command |\n\nSee Getting Started, the command reference on this site, and the full reference in the repository for every flag."
     },
     {
-      "id": "/projects/aid-cli#11",
+      "id": "/projects/aid-cli#12",
       "path": "/projects/aid-cli",
       "url": "https://docs.ace-base.cc/projects/aid-cli#profiles-and-projects",
       "title": "Ace ID CLI",
@@ -2267,7 +2312,7 @@
       "text": "- Profiles keep credentials and settings separate, for example one for development and one for production. Use aid config profile create, aid config profile use , or set AIDC_PROFILE= for a single command.\n- Projects are local folders linked to an app. aid setup and aid link register them automatically. aid project switch moves between them, and aid project prune --dry-run previews removing broken links.\n\nSettings are applied in this order, highest first: explicit environment variables, the active profile, then defaults."
     },
     {
-      "id": "/projects/aid-cli#12",
+      "id": "/projects/aid-cli#13",
       "path": "/projects/aid-cli",
       "url": "https://docs.ace-base.cc/projects/aid-cli#where-files-are-stored",
       "title": "Ace ID CLI",
@@ -2278,7 +2323,7 @@
       "text": "- Tokens are saved with owner-only permissions (0600 on Unix) in your platform configuration directory. Run aid config path to see it.\n- The CLI never prints access tokens, refresh tokens or client secrets.\n- Keep the token files private. Do not commit them to a repository."
     },
     {
-      "id": "/projects/aid-cli#13",
+      "id": "/projects/aid-cli#14",
       "path": "/projects/aid-cli",
       "url": "https://docs.ace-base.cc/projects/aid-cli#troubleshooting",
       "title": "Ace ID CLI",
@@ -2289,7 +2334,7 @@
       "text": "Start with a read-only snapshot:\n\n```bash\naid doctor --verbose\naid doctor --report       # secret-safe Markdown to paste into an issue\n```\n\nPreview repairs before applying them:\n\n```bash\naid doctor --fix --dry-run\naid doctor --fix          # asks for confirmation in a terminal\n```\n\ndoctor --fix only changes file permissions, removes leftover *.tmp files and deletes a corrupt update-check.json. It never deletes tokens.json. On Windows the POSIX permission repairs report that they are not applicable.\n\n| Error code | What to do |\n| --- | --- |\n| AUTH_NOT_SIGNED_IN / AUTH_SESSION_EXPIRED | Run aid login. Check the active profile with aid config profile current. |\n| NET_REQUEST_FAILED / NET_TIMEOUT | Run aid network diagnose --timeout 10000. Proxy passwords are redacted automatically. |\n| CFG_INVALID / CFG_INVALID_JSON | Run aid config validate --json to check environment variables, profiles.json, proxy URLs and .aid.json. |\n| SDK_ERROR | Run aid sdk status. If sdk_pin blocks the change, run aid sdk unpin, or aid sdk upgrade --force. Reinstall with aid sdk repair. |\n| UPG_CHECKSUM_MISMATCH | The downloaded binary or .aar did not match its SHA-256. Your existing install was not changed. Download again on a trusted network. |\n| CLI_UNKNOWN_COMMAND | Run aid --help, aid search or aid menu. |\n\nCorporate networks: aid checks TLS against bundled root certificates. A proxy that re-signs HTTPS traffic with a private certificate authority will fail these checks."
     },
     {
-      "id": "/projects/aid-cli#14",
+      "id": "/projects/aid-cli#15",
       "path": "/projects/aid-cli",
       "url": "https://docs.ace-base.cc/projects/aid-cli#upgrading-from-the-older-cli",
       "title": "Ace ID CLI",
@@ -2300,7 +2345,7 @@
       "text": "The Node.js v1 CLI (ace-id-cli) is discontinued. Your sign-in carries over, because v1 and v2 use the same token location.\n\n```bash\nnpm uninstall -g ace-id-cli\ncurl -fsSL https://dl.ace-base.cc/aid/install.sh | sh\naid migrate status\naid migrate apply --dry-run\naid migrate apply\n```\n\naid migrate never overwrites an existing tokens.json, refuses symlinks, and copies (does not delete) old config directories. To undo a CLI upgrade, use aid upgrade --rollback."
     },
     {
-      "id": "/projects/aid-cli#15",
+      "id": "/projects/aid-cli#16",
       "path": "/projects/aid-cli",
       "url": "https://docs.ace-base.cc/projects/aid-cli#related",
       "title": "Ace ID CLI",
@@ -2434,7 +2479,7 @@
       "heading": "Endpoints",
       "anchor": "#endpoints",
       "level": 2,
-      "text": "| Method | Endpoint | Purpose |\n| --- | --- | --- |\n| GET | /api/fonts | List the current catalog |\n| GET | /api/search?q= | Search the catalog |\n| GET | /api/fonts/ | Retrieve one font record |\n| GET | /api/css/ | Generate a CSS @font-face rule |\n| GET | /api/commit | Read current source revision metadata |\n| GET | /api/health | Service and catalog health |\n| GET | /api/pages?page= | Server-rendered page HTML |\n| GET | /api/sitemap | XML sitemap of pages and fonts |\n| GET | /api/image | Same-origin proxy for specimen images |\n| GET | /api/openapi.json | Read the OpenAPI contract |\n| POST | /mcp | Model Context Protocol endpoint (JSON-RPC 2.0) |\n\nAll documented endpoints respond to GET, HEAD, and OPTIONS for cross-origin preflight. HEAD returns the same headers with no body. Unsupported methods return 405 Method Not Allowed with an Allow header and a machine-readable error where the response is JSON. API endpoints are limited to 60 requests per minute per client IP by default; set the TYPACE_RATE_LIMIT environment variable to change it. Excess requests receive 429 Too Many Requests, Retry-After, RateLimit-Limit, RateLimit-Remaining, and RateLimit-Reset headers, plus a JSON error with code RATE_LIMIT_EXCEEDED. CORS preflight requests are not counted. The limiter is in-memory per serverless runtime, so this is best-effort across multiple Vercel instances rather than a globally coordinated quota."
+      "text": "| Method | Endpoint | Purpose |\n| --- | --- | --- |\n| GET | /api/fonts | List the current catalog |\n| GET | /api/search?q= | Search the catalog |\n| GET | /api/fonts/ | Retrieve one font record |\n| GET | /api/css/ | Generate a CSS @font-face rule |\n| GET | /api/commit | Read current source revision metadata |\n| GET | /api/health | Service and catalog health |\n| GET | /api/pages?page= | Server-rendered page HTML |\n| GET | /api/sitemap | XML sitemap of pages and fonts |\n| GET | /api/image | Same-origin proxy for specimen images |\n| GET | /api/openapi.json | Read the OpenAPI contract |\n| POST | /mcp | Model Context Protocol endpoint (JSON-RPC 2.0) |\n\nAll documented endpoints other than the MCP endpoint respond to GET, HEAD, and OPTIONS for cross-origin preflight. HEAD returns the same headers with no body. Unsupported methods return 405 Method Not Allowed with an Allow header and a machine-readable error where the response is JSON. API endpoints are limited to 60 requests per minute per client IP by default; set the TYPACE_RATE_LIMIT environment variable to change it. Excess requests receive 429 Too Many Requests, Retry-After, RateLimit-Limit, RateLimit-Remaining, and RateLimit-Reset headers, plus a JSON error with code RATE_LIMIT_EXCEEDED. CORS preflight requests are not counted. The limiter is in-memory per serverless runtime, so this is best-effort across multiple Vercel instances rather than a globally coordinated quota; /api/health reports whether a shared limiter is configured."
     },
     {
       "id": "/projects/typace-api#2",
@@ -2457,7 +2502,7 @@
       "anchor": "#font-record",
       "level": 3,
       "parent": "List fonts",
-      "text": "| Field | Type | Meaning |\n| --- | --- | --- |\n| name | string | Display name derived from the asset filename |\n| file | string | Repository-relative asset path |\n| type | string | File extension: ttf, otf, or woff2 |\n| format | string | CSS format label: truetype, opentype, or woff2 |\n| category | string | serif, sans-serif, or unknown |\n| url | string | Relative URL for the published asset |\n| sizeBytes | number or null | Published asset size in bytes |\n| createdAt | string or null | Source creation timestamp from the generated Git-history manifest, when available |\n| updatedAt | string or null | Source update timestamp from the generated Git-history manifest, when available |\n| isNew | boolean | True for assets added in a recent catalog batch |\n\ncreatedAt and updatedAt are populated from the generated Git-history manifest when source timestamps are available. They may be null for assets without reliable history. Use these timestamps for newest-first sorting, and handle null values explicitly. sizeBytes reports the published file size and may be null when it cannot be read. isNew marks assets from a recent catalog batch and should not be read as a popularity or quality signal."
+      "text": "| Field | Type | Meaning |\n| --- | --- | --- |\n| name | string | Display name derived from the asset filename |\n| file | string | Repository-relative asset path |\n| type | string | File extension: ttf, otf, or woff2 |\n| format | string | CSS format label: truetype, opentype, or woff2 |\n| style | object or null | Measurable attributes read from the font binary; null when the container could not be parsed (WOFF2) |\n| url | string | Relative URL for the published asset |\n| sizeBytes | number or null | Published asset size in bytes |\n| createdAt | string or null | Source creation timestamp from the generated Git-history manifest, when available |\n| updatedAt | string or null | Source update timestamp from the generated Git-history manifest, when available |\n| isNew | boolean | True for assets added in a recent catalog batch |\n\nThe style object has weight and width (numeric classes), weightClass (light, regular, medium, bold, black), widthClass (condensed, normal, expanded), italic, bold, monospace, allCaps, and glyphs (glyph count). Records do not carry a category: Typace publishes no category, designer, or foundry metadata and does not guess one from the filename.\n\ncreatedAt and updatedAt are populated from the generated Git-history manifest when source timestamps are available. They may be null for assets without reliable history. Use these timestamps for newest-first sorting, and handle null values explicitly. sizeBytes reports the published file size and may be null when it cannot be read. isNew marks assets from a recent catalog batch and should not be read as a popularity or quality signal."
     },
     {
       "id": "/projects/typace-api#4",
@@ -2546,7 +2591,7 @@
       "heading": "MCP endpoint",
       "anchor": "#mcp-endpoint",
       "level": 2,
-      "text": "POST https://typace.ace-base.cc/mcp accepts JSON-RPC 2.0 requests for the Model Context Protocol. It is stateless: no session ID is issued.\n\n- Supported protocol versions: 2025-06-18 (latest) and 2025-03-26. An unsupported MCP-Protocol-Version header returns an error that lists the supported versions.\n- Tools: search_fonts, list_fonts, get_font, get_font_css, list_formats, catalog_health.\n\nOther methods return 405 Method Not Allowed. For the full agent-facing description, see https://typace.ace-base.cc/llms-full.txt."
+      "text": "POST https://typace.ace-base.cc/mcp accepts JSON-RPC 2.0 requests for the Model Context Protocol. It is stateless: no session ID is issued, and batches are capped at 25 messages.\n\n- Supported protocol versions: 2025-06-18 (latest) and 2025-03-26. An unsupported MCP-Protocol-Version header returns an error that lists the supported versions.\n- Tools: search_fonts, list_fonts, get_font, get_font_css, list_formats, catalog_health.\n- Resources: typace://catalog, typace://formats, typace://fonts/ and typace://font/.css.\n- Prompt: pick-a-font, which takes a design brief.\n- Rate limit: 120 requests per minute per IP by default (TYPACE_MCP_RATE_LIMIT).\n\nAny other method returns 405 Method Not Allowed with an Allow header and a JSON body that names the tools. For the full agent-facing description, see https://typace.ace-base.cc/llms-full.txt."
     },
     {
       "id": "/projects/typace-api#12",
@@ -2634,7 +2679,7 @@
       "heading": "Find an available font",
       "anchor": "#find-an-available-font",
       "level": 2,
-      "text": "```js\nconst response = await fetch(\"https://typace.ace-base.cc/api/fonts\");\n\nif (!response.ok) {\n  throw new Error(`Typace catalog request failed: ${response.status}`);\n}\n\nconst fonts = await response.json();\nconsole.table(fonts.map(({ name, type, format, category, url }) => ({\n  name, type, format, category, url\n})));\n```\n\nTo search, use GET https://typace.ace-base.cc/api/search?q=QUERY. Search uses normalized token-prefix matching to avoid arbitrary substring false positives. See the API reference for endpoint parameters, error responses, and the current commit endpoint."
+      "text": "```js\nconst response = await fetch(\"https://typace.ace-base.cc/api/fonts\");\n\nif (!response.ok) {\n  throw new Error(`Typace catalog request failed: ${response.status}`);\n}\n\nconst fonts = await response.json();\nconsole.table(fonts.map(({ name, type, format, url }) => ({\n  name, type, format, url\n})));\n```\n\nTo search, use GET https://typace.ace-base.cc/api/search?q=QUERY. Search uses normalized token-prefix matching to avoid arbitrary substring false positives. See the API reference for endpoint parameters, error responses, and the current commit endpoint."
     },
     {
       "id": "/projects/typace#4",
@@ -2678,7 +2723,7 @@
       "heading": "Metadata accuracy",
       "anchor": "#metadata-accuracy",
       "level": 2,
-      "text": "Catalog records expose the asset's name, path, file type, CSS format, category, URL, size, source dates where reliable data is available, and a isNew batch flag.\n\n- Categories are read from supported embedded font metadata. They are not guessed from filenames.\n- unknown means there is not enough reliable metadata to classify the font.\n- In the current implementation, createdAt and updatedAt are null; reliable per-asset timestamps are not wired into the catalog yet. Do not use these fields for newest-first sorting until this changes.\n- Typace does not infer licensing, foundry, designer, variable axes, weight, style, or glyph coverage unless those details are explicitly provided by a reliable source.\n\nTreat the API response as authoritative for published assets, but check the applicable license separately before redistribution or commercial use."
+      "text": "Catalog records expose the asset's name, path, file type, CSS format, URL, size, source dates where reliable data is available, a isNew batch flag, and a style object. style is read from the font's own tables — weight class, width class, italic, bold, fixed-pitch, all-caps and the glyph count — and is null when the file's container could not be read. WOFF2 files are Brotli-compressed with per-table transforms, so they are not parsed and keep a null style.\n\n- Typace does not publish designer, foundry, or category metadata. A category is not guessed from the filename or from PANOSE.\n- createdAt and updatedAt come from the generated Git-history manifest. They may be null for assets without reliable history, so handle null values explicitly when sorting newest-first.\n- Typace does not infer licensing, variable axes, or glyph coverage beyond what the tables above report.\n\nTreat the API response as authoritative for published assets, but check the applicable license separately before redistribution or commercial use."
     },
     {
       "id": "/projects/typace#8",

@@ -286,7 +286,7 @@ A small map of what The Ace Base builds. Each project has its own job; choose th
 
 ### Your ID, your sign-in
 
-Ace ID is the identity service behind sign-in for connected apps. It supports email/password and configured social sign-in, OpenID Connect, passkeys, authenticator codes, trusted devices, sessions, ID recovery, connected-app permissions, and self-service ID controls.
+Ace ID is the identity service behind sign-in for connected apps. It supports email/password, magic-link and configured social sign-in, OpenID Connect, passkeys, authenticator codes, trusted browsers, sessions, public profiles, webhooks, ID recovery, connected-app permissions, and self-service ID controls.
 
 - **Guide:** [/projects/ace-id](/projects/ace-id)
 - **Custom provider guide:** [/projects/ace-id-clerk](/projects/ace-id-clerk)
@@ -631,13 +631,35 @@ with an AES-256-GCM key in the Android Keystore, scoped per issuer and client ID
 The facade is Java-friendly: `AceID` uses `@JvmOverloads`, models are immutable
 data classes with getters, and `AidNetworkPolicy.standard()` is `@JvmStatic` (it is not called `default()`, which is a Java keyword).
 
+Every suspend function has a Java form that takes a callback, delivered on the
+main thread, and a `...Future` form that returns a `CompletableFuture` (API 24+).
+`AceID.Builder` replaces named arguments, `String` overloads accept a callback
+URL, and `observeSession()` / `observeAccount()` replace `StateFlow` with an
+`AidSessionStatus` callback:
+
 ```java
-AceID client = new AceID(issuer, clientId, redirectUri);
-AidUser user = client.getUser(context);
+AceID aceID = new AceID.Builder(
+        "https://identity.ace-base.cc",
+        "your-public-client-id",
+        "com.example.app:/oauth/callback")
+        .build();
+
+aceID.handleCallback(this, callbackUrl, new AidResultCallback<AidSession>() {
+    @Override
+    public void onSuccess(@NonNull AidSession session) {
+        showDashboard(session.getUser());
+    }
+
+    @Override
+    public void onError(@NonNull Throwable error) {
+        showRetry(error);
+    }
+});
 ```
 
-Suspend functions are Kotlin-only; from Java use the synchronous methods or
-`AidAsync` from a coroutine bridge.
+The complete example is
+[`examples/android-java/LoginActivity.java`](https://github.com/tab-gl/aid-sdk/blob/main/examples/android-java/LoginActivity.java).
+Existing Kotlin and Java code compiles unchanged.
 
 ## Threading
 
@@ -887,9 +909,12 @@ copy-pasteable rather than a demo application.
 | --- | --- |
 | [`browser-typescript`](https://github.com/tab-gl/aid-sdk/blob/main/examples/browser-typescript/index.ts) | Plain browser flow: sign in, session state, profile, diagnostics. |
 | [`react-app`](https://github.com/tab-gl/aid-sdk/blob/main/examples/react-app/App.tsx) | Provider, hooks, callback route and a protected route. |
+| [`vite-react`](https://github.com/tab-gl/aid-sdk/blob/main/examples/vite-react/main.tsx) | Vite + React app: cross-tab sync, session health, authorised fetch and silent recovery. |
 | [`nextjs`](https://github.com/tab-gl/aid-sdk/tree/main/examples/nextjs) | App Router handlers with a sealed server session and an SSR page. |
+| [`popup`](https://github.com/tab-gl/aid-sdk/tree/main/examples/popup) | Popup sign-in with a separate popup callback route and a redirect fallback. |
 | [`android-kotlin`](https://github.com/tab-gl/aid-sdk/blob/main/examples/android-kotlin/LoginActivity.kt) | Compose UI, lifecycle-aware login, session state, biometric unlock. |
 | [`android-java`](https://github.com/tab-gl/aid-sdk/blob/main/examples/android-java/LoginActivity.java) | Callback-based login from Java. |
+| [`php-cli`](https://github.com/tab-gl/aid-sdk/blob/main/examples/php-cli/login.php) | PHP command-line sign-in with a loopback redirect URI. |
 
 Each example assumes an Ace ID project with:
 
@@ -2059,26 +2084,28 @@ Ace ID is The Ace Base identity service. It gives people one identity for signin
 - **Developer integration:** [Ace ID SDK](/projects/ace-id-sdk)
 - **Custom OIDC provider setup:** [Ace ID with Clerk](/projects/ace-id-clerk)
 
-The implementation repository is private and is intentionally not linked from this public-facing product guide. This page describes the implementation reviewed on **6 December 2026**. Some integrations require deployment credentials or configuration, so code support does not guarantee that every option is enabled in every environment.
+The implementation repository is private and is intentionally not linked from this public-facing product guide. This page describes the implementation reviewed on **27 December 2026**. Some integrations require deployment credentials or configuration, so code support does not guarantee that every option is enabled in every environment.
 
 ## Feature overview
 
 | Area | Available capabilities |
 | --- | --- |
-| Sign-in | Email and password, GitHub, Microsoft, and Discord |
-| Standards | OAuth 2.0, OpenID Connect, discovery, scopes, consent, and Authorization Code with PKCE-compatible clients |
+| Sign-in | Email and password, magic link (email link or six-digit code), GitHub, Microsoft, Discord, passkeys, and authenticator codes |
+| Standards | OAuth 2.0, OpenID Connect, discovery, scopes, consent, Back-Channel Logout, and Authorization Code with PKCE for public clients |
 | Profile | Email, username, display name, profile picture, birthday, birth year, gender, and timezone |
+| Public profile | Optional read-only public profile at `/profile/{username}` with a QR code and shareable link, theme presets, custom CSS, a Markdown signature, social badges, and up to three featured links |
 | Profile pictures | Upload, URL, Gravatar, and generated DiceBear avatar options |
-| Password and email | Email verification, password changes, password reset, and recovery |
+| Password and email | Email verification, password changes, password reset, recovery, alternate bound email addresses, and a backup recovery email |
 | Multi-factor security | TOTP authenticator, WebAuthn passkeys, and one-time recovery codes |
-| Sign-in approval | Trusted devices, QR approval, and matching-number confirmation |
+| Sign-in approval | Trusted browsers, QR approval, and matching-number confirmation |
 | Sessions | Active-device and session visibility, individual revocation, and sign-out controls |
 | Connected identities | ID Binds for connecting and disconnecting supported social sign-in providers |
 | Connected apps | Review OIDC grants and revoke an application's access |
-| Security | Security checkup, sign-in anomaly alerts, recovery contact, and security activity |
-| Activity | Search and filter sign-in/security history; export audit history as JSON or CSV |
-| ID lifecycle | Switch IDs, freeze and restore an ID, and permanently delete an ID |
-| Preferences | Light/dark theme, language, and haptic feedback, saved per device |
+| Security | Security checkup with a protection score, sign-in anomaly alerts, recovery contacts, password breach check, and security activity |
+| Activity | Search and filter sign-in, security, account and notification history; export the audit log as JSON or CSV |
+| Webhooks | Signed real-time alerts about your ID, delivered to a standard JSON, Discord, or Slack endpoint |
+| ID lifecycle | Switch IDs, freeze and restore an ID, name a memorialisation nominee, and permanently delete an ID |
+| Preferences | Light/dark theme and haptic feedback, saved per device |
 | Email notices | Optional welcome, birthday, and new-sign-in notices, plus essential security and recovery messages |
 | Privacy | Privacy policy, terms, and self-service ID deletion |
 
@@ -2091,13 +2118,16 @@ Email verification confirms control of the address. Verification links are desig
 You can sign in with:
 
 - Email address and password
+- A magic link emailed to your address, or the six-digit code in the same message
 - GitHub
 - Microsoft
 - Discord
 - A registered passkey
 - An authenticator code when multi-factor authentication is enabled
+- A trusted browser that is allowed to sign in without a password
+- A temporary guest session
 
-Vercel and X are retired sign-in providers. They are not presented as current sign-in options.
+Federated OpenID Connect providers appear on the sign-in page only when the deployment has configured them. Vercel and X are retired sign-in providers. They are not presented as current sign-in options.
 
 If you forget your password, use the password-reset flow. A frozen ID has a separate email-based restore flow. Restoring a frozen ID does not silently sign it in; sign in normally afterward and complete any required security checks.
 
@@ -2108,7 +2138,8 @@ Ace ID is an OpenID Connect identity provider built around OAuth 2.0. Applicatio
 - **Issuer:** `https://identity.ace-base.cc`
 - **Discovery:** [OpenID configuration](https://identity.ace-base.cc/.well-known/openid-configuration)
 - **Common scopes:** `openid`, `profile`, and `email`
-- **Flow:** Authorization Code; use PKCE with S256 where supported by the client.
+- **Flow:** Authorization Code only. The provider does not offer implicit or hybrid response types, public clients must use PKCE with `S256`, and ID tokens are signed with `RS256`.
+- **Logout:** Back-Channel Logout for clients that register a `backchannel_logout_uri`.
 
 When an application requests access, review its consent request and the identity scopes it asks for. Connected applications can be reviewed later, and an individual grant can be revoked.
 
@@ -2126,6 +2157,15 @@ The Profile area lets you manage:
 
 Profile pictures can be selected from a device, supplied as a URL, generated with DiceBear, or loaded through Gravatar. Upload support accepts PNG, JPEG, WebP, and GIF images, subject to deployment storage configuration and upload limits.
 
+## Public profile
+
+Ace ID can publish a read-only public profile for an ID at `https://identity.ace-base.cc/profile/{username}`. The profile is on by default and can be hidden from **Privacy → Public profile settings**; showing your Ace ID number on the card is a separate switch that is off by default.
+
+- **Content:** a signature (Markdown, up to 200 words), up to 10 social badges, and up to three featured links. Ace ID fetches each link's Open Graph title, description, and preview image.
+- **Themes:** server-owned presets — Ace (default), Midnight, Paper, Forest, Sunset, Ocean, Mono, and a seasonal Christmas preset that is available until 31 December 2026, 23:59 UTC. Every preset has a light and a dark palette, and both keep WCAG contrast.
+- **Custom CSS:** up to 1 KB, validated on save. `@import` and `url()` must use an HTTPS stylesheet on `cdn.jsdelivr.net`, `unpkg.com`, or `cdnjs.cloudflare.com`; the profile page's CSP adds only the CDN origins that the CSS actually uses.
+- **Sharing:** the Share button shows a QR code and profile link. You can also create temporary share links, which expire on the database clock and can be revoked at any time.
+
 ## Sign-in protection
 
 ### Passkeys
@@ -2142,24 +2182,23 @@ One-time recovery codes provide a fallback when the authenticator is unavailable
 
 Sign-in approval can require confirmation from a device that is already trusted. The approval flow supports QR scanning and matching-number confirmation, so you can check that the sign-in request on the new device matches the request shown on the trusted device.
 
-### Trusted devices and sessions
+### Trusted browsers and sessions
 
-The Devices area shows active sessions and device information. You can trust or revoke devices, sign out an individual session, and sign out other sessions. Sensitive actions may require you to verify your identity again.
+**Trusted browsers** lists the browsers that can sign in to your ID without a password, and removing trust requires your current password. Removing trust does not sign the browser out; use **Devices** to end a session. Devices shows active sessions and device information, marks your current session, and lets you sign out an individual session or all other devices. Sensitive actions may require you to verify your identity again.
 
 Changing important authentication factors can revoke existing trusted-device status so an old trust decision does not bypass the updated security setup.
 
 ## Security checkup and recovery contact
 
-The Security Checkup brings important security signals together, including:
+The Security Checkup brings important security signals together as a protection score (points out of 100), built from five weighted checks:
 
 - Whether the email address is verified
-- Whether a passkey is configured
+- Whether a passkey or security key is configured for phishing-resistant sign-in
 - Whether an authenticator is enabled
-- Whether new-device approval is enabled
-- Whether a backup recovery contact is configured
-- The number of active sessions and remaining recovery codes
+- Whether new-device login approval is enabled
+- Whether a backup recovery contact is configured — a recovery email or a verified recovery contact
 
-Ace ID can also flag sign-in anomalies based on recent security events and session activity. You can set a separate recovery email address from the primary Ace ID email address.
+The page also shows the number of active sessions and the remaining recovery codes, and a failed checkup says why and offers **Try again**. Ace ID can also flag sign-in anomalies — an unusual sign-in location or environment, an automated block on repeated failed sign-ins, or a password found in a public breach. You can set a separate recovery email address from the primary Ace ID email address, and add recovery contacts that must confirm a recovery request.
 
 These checks help you review your setup; they are not a guarantee that an ID or device is risk-free.
 
@@ -2169,28 +2208,37 @@ ID Binds lets you connect another supported social sign-in identity while alread
 
 A provider identity is linked to the current ID rather than silently replacing the current session. Ace ID prevents removal of the last usable sign-in method, and sensitive linking or unlinking actions are subject to re-authentication and request checks.
 
-Current supported social providers are GitHub, Microsoft, and Discord.
+Current supported social providers are GitHub, Microsoft, and Discord. The same page manages bound email accounts, lets you make a bound address primary, and holds the backup recovery email.
 
 ## Activity and audit export
 
-The Activity area provides a chronological view of sign-in and security events. You can search and filter the history, then export the audit log as JSON or CSV.
+The Activity area provides a chronological view of sign-in and security events. You can search and filter the history (all, login, security, account, apps, ID, and notifications), then export the audit log as JSON or CSV.
+
+Notifications live in Activity: the bell in the account header carries an unread badge, and the Notifications filter lists the same items. Activity older than the retention window is moved to an archive table.
 
 The export is intended to help you review activity associated with your ID. Keep downloaded exports private because they may contain device and security-event information.
 
+## Webhooks
+
+Webhooks let you receive signed real-time alerts about your ID without opening the site. Add up to five HTTPS endpoints under **Privacy → Webhooks**, choose the events each one receives, and pick a payload format: standard JSON signed with HMAC-SHA256 in the `X-AceID-Signature` header, Discord incoming webhook, or Slack incoming webhook. The signing secret is shown once and can be rotated; each webhook can send a test event and keeps a delivery log. Endpoints pause automatically after 10 consecutive failed deliveries, and localhost, private addresses, and redirect hops are blocked.
+
 ## ID settings and preferences
 
-The ID area includes Profile, Security, Configs, Devices, Connected Services, and Danger sections.
+The account area is organised into three tabs: **Me**, **Security**, and **Configs**.
 
-- **Configs:** choose light or dark appearance, set language, toggle haptic feedback, and manage optional email notifications.
-- **Language:** English, Mandarin, and Hindi are supported; device-language matching is available. Untranslated content can remain in English.
+- **Me:** your profile card (display name, username, email and status, birthday, gender, Ace ID), the Share and Edit profile buttons, then **Privacy** (Public profile settings and Webhooks) and **ID Management** (memorialisation, freeze, delete).
+- **Security:** Sign-in & credentials, ID Binds & recovery email, Authenticator & recovery, Connected Services, Devices, and Trusted browsers.
+- **Configs:** Theme, Haptics, and Email notifications, plus support links for the Ace ID app and help.
+- **Theme:** choose light or dark appearance.
 - **Haptics:** optional feedback for supported interactions. It respects the device's reduced-motion preference.
 - **Email notifications:** manage optional notices for welcome, birthday, and new sign-in events.
-- **ID switching:** switch between IDs available in the current browser.
+- **ID switching:** switch between IDs already signed in in the current browser, or add another ID.
 - **Desktop keyboard navigation:** use `1`–`3`, `g` navigation chords (`g p`, `g s`, `g c`, `g a`, `g d`, `g v`), arrow keys on the tab bar, and `?` to open the shortcuts overlay.
 - **Freeze and restore:** freeze an ID to stop new sign-ins and remove active devices, then restore it through the email recovery flow.
-- **Delete ID:** start deletion from the Danger area or use the standalone [Delete My ID](https://identity.ace-base.cc/delete-my-id) page.
+- **Memorialisation:** name a trusted nominee who can ask Ace ID support to memorialise your ID (read-only) or close it. The nominee never receives your password, active sessions, or private data, and support verifies each request before acting on it.
+- **Delete ID:** start deletion from ID Management or use the standalone [Delete My ID](https://identity.ace-base.cc/delete-my-id) page.
 
-Theme, language, and haptic preferences are stored per device. Changing them does not change the security policy applied to the ID.
+The Ace ID interface is in English. Theme and haptic preferences are stored per device, and changing them does not change the security policy applied to the ID.
 
 ## Email and birthday messages
 
@@ -2204,9 +2252,11 @@ Unsubscribing from optional notices does not disable verification, password rese
 
 Freezing an ID is reversible. It blocks new sign-ins and removes active device sessions. Use the email restore flow to unfreeze it, then sign in again.
 
-Permanent deletion is different: it cannot be undone. The self-service deletion flow is available in the Danger section and through the standalone [Delete My ID](https://identity.ace-base.cc/delete-my-id) route.
+Permanent deletion is different: it cannot be undone. The self-service deletion flow is available in ID Management and through the standalone [Delete My ID](https://identity.ace-base.cc/delete-my-id) route.
 
-Deletion removes the ID's profile data, authentication credentials, passkeys, authenticator secrets, recovery codes, sessions, trusted devices, linked social sign-in identities, connected-app grants, email preferences, and pending verification or reset tokens. Uploaded profile imagery associated with the ID is also removed. Read the on-screen confirmation carefully before proceeding.
+Deletion removes the ID's profile data, authentication credentials, passkeys, authenticator secrets, recovery codes, sessions, trusted devices, linked social sign-in identities, bound emails, webhooks, connected-app grants, email preferences, and pending verification or reset tokens. Uploaded profile imagery associated with the ID is also removed. Read the on-screen confirmation carefully before proceeding.
+
+An ID can also be **memorialised** instead of deleted: the nominee you named in ID Management can ask support to turn the ID into a read-only memorial.
 
 You can also read the [Privacy Policy](https://identity.ace-base.cc/privacy) and [Terms](https://identity.ace-base.cc/terms).
 
@@ -2217,6 +2267,7 @@ These public health routes are intended for service monitoring, not user sign-in
 - `GET /health/live` — process liveness.
 - `GET /health/ready` — service readiness.
 - `GET /api/health` — application health response.
+- `GET /metrics` — runtime metrics: event-loop delay and utilization, heap and external memory, and CPU.
 
 ## Availability notes
 
@@ -2437,6 +2488,14 @@ sudo apt update && sudo apt install aid
 
 The repository carries `amd64`, `arm64` and `armhf` packages and is signed with the `ace-base.gpg` key.
 
+### Termux (Android)
+
+```bash
+pkg install aid
+```
+
+The Termux package installs the same `aid` binary as the standalone Android assets below.
+
 ### Homebrew (macOS, Linux)
 
 ```bash
@@ -2484,7 +2543,7 @@ aid --version
 
 On macOS, use `shasum -a 256 -c -` in place of `sha256sum -c -`.
 
-**Android (Termux):** these are command-line programs for Termux, not APK apps.
+**Android (Termux):** these are command-line programs for Termux, not APK apps. You can install the Termux package with `pkg install aid`, or download the binary directly:
 
 ```bash
 pkg update && pkg install curl coreutils
@@ -2493,7 +2552,7 @@ chmod +x "$PREFIX/bin/aid"
 aid --version
 ```
 
-Use the ARMv7 or x86_64 asset for other Android devices. A Termux package (`pkg install aid`) is in review; until it lands, use the command above.
+Use the ARMv7 or x86_64 asset for other Android devices.
 
 ### Shell completions
 
@@ -2681,7 +2740,7 @@ The catalog is derived from the font assets published by the deployment. Use the
 | `GET` | `/api/openapi.json` | Read the OpenAPI contract |
 | `POST` | `/mcp` | Model Context Protocol endpoint (JSON-RPC 2.0) |
 
-All documented endpoints respond to `GET`, `HEAD`, and `OPTIONS` for cross-origin preflight. `HEAD` returns the same headers with no body. Unsupported methods return `405 Method Not Allowed` with an `Allow` header and a machine-readable error where the response is JSON. API endpoints are limited to **60 requests per minute per client IP** by default; set the `TYPACE_RATE_LIMIT` environment variable to change it. Excess requests receive `429 Too Many Requests`, `Retry-After`, `RateLimit-Limit`, `RateLimit-Remaining`, and `RateLimit-Reset` headers, plus a JSON error with code `RATE_LIMIT_EXCEEDED`. CORS preflight requests are not counted. The limiter is in-memory per serverless runtime, so this is best-effort across multiple Vercel instances rather than a globally coordinated quota.
+All documented endpoints other than the MCP endpoint respond to `GET`, `HEAD`, and `OPTIONS` for cross-origin preflight. `HEAD` returns the same headers with no body. Unsupported methods return `405 Method Not Allowed` with an `Allow` header and a machine-readable error where the response is JSON. API endpoints are limited to **60 requests per minute per client IP** by default; set the `TYPACE_RATE_LIMIT` environment variable to change it. Excess requests receive `429 Too Many Requests`, `Retry-After`, `RateLimit-Limit`, `RateLimit-Remaining`, and `RateLimit-Reset` headers, plus a JSON error with code `RATE_LIMIT_EXCEEDED`. CORS preflight requests are not counted. The limiter is in-memory per serverless runtime, so this is best-effort across multiple Vercel instances rather than a globally coordinated quota; `/api/health` reports whether a shared limiter is configured.
 
 ## List fonts
 
@@ -2720,12 +2779,14 @@ const total = Number(response.headers.get("X-Total-Count"));
 | `file` | string | Repository-relative asset path |
 | `type` | string | File extension: `ttf`, `otf`, or `woff2` |
 | `format` | string | CSS format label: `truetype`, `opentype`, or `woff2` |
-| `category` | string | `serif`, `sans-serif`, or `unknown` |
+| `style` | object or null | Measurable attributes read from the font binary; `null` when the container could not be parsed (WOFF2) |
 | `url` | string | Relative URL for the published asset |
 | `sizeBytes` | number or null | Published asset size in bytes |
 | `createdAt` | string or null | Source creation timestamp from the generated Git-history manifest, when available |
 | `updatedAt` | string or null | Source update timestamp from the generated Git-history manifest, when available |
 | `isNew` | boolean | True for assets added in a recent catalog batch |
+
+The `style` object has `weight` and `width` (numeric classes), `weightClass` (`light`, `regular`, `medium`, `bold`, `black`), `widthClass` (`condensed`, `normal`, `expanded`), `italic`, `bold`, `monospace`, `allCaps`, and `glyphs` (glyph count). Records do not carry a `category`: Typace publishes no category, designer, or foundry metadata and does not guess one from the filename.
 
 `createdAt` and `updatedAt` are populated from the generated Git-history manifest when source timestamps are available. They may be `null` for assets without reliable history. Use these timestamps for newest-first sorting, and handle null values explicitly. `sizeBytes` reports the published file size and may be `null` when it cannot be read. `isNew` marks assets from a recent catalog batch and should not be read as a popularity or quality signal.
 
@@ -2872,12 +2933,15 @@ The response is cached for 10 seconds.
 
 ## MCP endpoint
 
-`POST https://typace.ace-base.cc/mcp` accepts JSON-RPC 2.0 requests for the Model Context Protocol. It is stateless: no session ID is issued.
+`POST https://typace.ace-base.cc/mcp` accepts JSON-RPC 2.0 requests for the Model Context Protocol. It is stateless: no session ID is issued, and batches are capped at 25 messages.
 
 - Supported protocol versions: `2025-06-18` (latest) and `2025-03-26`. An unsupported `MCP-Protocol-Version` header returns an error that lists the supported versions.
 - Tools: `search_fonts`, `list_fonts`, `get_font`, `get_font_css`, `list_formats`, `catalog_health`.
+- Resources: `typace://catalog`, `typace://formats`, `typace://fonts/{slug}` and `typace://font/{slug}.css`.
+- Prompt: `pick-a-font`, which takes a design brief.
+- Rate limit: 120 requests per minute per IP by default (`TYPACE_MCP_RATE_LIMIT`).
 
-Other methods return `405 Method Not Allowed`. For the full agent-facing description, see `https://typace.ace-base.cc/llms-full.txt`.
+Any other method returns `405 Method Not Allowed` with an `Allow` header and a JSON body that names the tools. For the full agent-facing description, see `https://typace.ace-base.cc/llms-full.txt`.
 
 ## OpenAPI
 
@@ -2964,8 +3028,8 @@ if (!response.ok) {
 }
 
 const fonts = await response.json();
-console.table(fonts.map(({ name, type, format, category, url }) => ({
-  name, type, format, category, url
+console.table(fonts.map(({ name, type, format, url }) => ({
+  name, type, format, url
 })));
 ```
 
@@ -3040,12 +3104,11 @@ If your framework provides a first-party font optimization system, compare its s
 
 ## Metadata accuracy
 
-Catalog records expose the asset's name, path, file type, CSS format, category, URL, size, source dates where reliable data is available, and a `isNew` batch flag.
+Catalog records expose the asset's name, path, file type, CSS format, URL, size, source dates where reliable data is available, a `isNew` batch flag, and a `style` object. `style` is read from the font's own tables — weight class, width class, italic, bold, fixed-pitch, all-caps and the glyph count — and is `null` when the file's container could not be read. WOFF2 files are Brotli-compressed with per-table transforms, so they are not parsed and keep a `null` style.
 
-- Categories are read from supported embedded font metadata. They are not guessed from filenames.
-- `unknown` means there is not enough reliable metadata to classify the font.
-- In the current implementation, `createdAt` and `updatedAt` are `null`; reliable per-asset timestamps are not wired into the catalog yet. Do not use these fields for newest-first sorting until this changes.
-- Typace does not infer licensing, foundry, designer, variable axes, weight, style, or glyph coverage unless those details are explicitly provided by a reliable source.
+- Typace does not publish designer, foundry, or category metadata. A category is not guessed from the filename or from PANOSE.
+- `createdAt` and `updatedAt` come from the generated Git-history manifest. They may be `null` for assets without reliable history, so handle null values explicitly when sorting newest-first.
+- Typace does not infer licensing, variable axes, or glyph coverage beyond what the tables above report.
 
 Treat the API response as authoritative for published assets, but check the applicable license separately before redistribution or commercial use.
 

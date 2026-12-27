@@ -159,13 +159,35 @@ with an AES-256-GCM key in the Android Keystore, scoped per issuer and client ID
 The facade is Java-friendly: `AceID` uses `@JvmOverloads`, models are immutable
 data classes with getters, and `AidNetworkPolicy.standard()` is `@JvmStatic` (it is not called `default()`, which is a Java keyword).
 
+Every suspend function has a Java form that takes a callback, delivered on the
+main thread, and a `...Future` form that returns a `CompletableFuture` (API 24+).
+`AceID.Builder` replaces named arguments, `String` overloads accept a callback
+URL, and `observeSession()` / `observeAccount()` replace `StateFlow` with an
+`AidSessionStatus` callback:
+
 ```java
-AceID client = new AceID(issuer, clientId, redirectUri);
-AidUser user = client.getUser(context);
+AceID aceID = new AceID.Builder(
+        "https://identity.ace-base.cc",
+        "your-public-client-id",
+        "com.example.app:/oauth/callback")
+        .build();
+
+aceID.handleCallback(this, callbackUrl, new AidResultCallback<AidSession>() {
+    @Override
+    public void onSuccess(@NonNull AidSession session) {
+        showDashboard(session.getUser());
+    }
+
+    @Override
+    public void onError(@NonNull Throwable error) {
+        showRetry(error);
+    }
+});
 ```
 
-Suspend functions are Kotlin-only; from Java use the synchronous methods or
-`AidAsync` from a coroutine bridge.
+The complete example is
+[`examples/android-java/LoginActivity.java`](https://github.com/tab-gl/aid-sdk/blob/main/examples/android-java/LoginActivity.java).
+Existing Kotlin and Java code compiles unchanged.
 
 ## Threading
 

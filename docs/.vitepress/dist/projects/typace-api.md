@@ -27,7 +27,7 @@ The catalog is derived from the font assets published by the deployment. Use the
 | `GET` | `/api/openapi.json` | Read the OpenAPI contract |
 | `POST` | `/mcp` | Model Context Protocol endpoint (JSON-RPC 2.0) |
 
-All documented endpoints respond to `GET`, `HEAD`, and `OPTIONS` for cross-origin preflight. `HEAD` returns the same headers with no body. Unsupported methods return `405 Method Not Allowed` with an `Allow` header and a machine-readable error where the response is JSON. API endpoints are limited to **60 requests per minute per client IP** by default; set the `TYPACE_RATE_LIMIT` environment variable to change it. Excess requests receive `429 Too Many Requests`, `Retry-After`, `RateLimit-Limit`, `RateLimit-Remaining`, and `RateLimit-Reset` headers, plus a JSON error with code `RATE_LIMIT_EXCEEDED`. CORS preflight requests are not counted. The limiter is in-memory per serverless runtime, so this is best-effort across multiple Vercel instances rather than a globally coordinated quota.
+All documented endpoints other than the MCP endpoint respond to `GET`, `HEAD`, and `OPTIONS` for cross-origin preflight. `HEAD` returns the same headers with no body. Unsupported methods return `405 Method Not Allowed` with an `Allow` header and a machine-readable error where the response is JSON. API endpoints are limited to **60 requests per minute per client IP** by default; set the `TYPACE_RATE_LIMIT` environment variable to change it. Excess requests receive `429 Too Many Requests`, `Retry-After`, `RateLimit-Limit`, `RateLimit-Remaining`, and `RateLimit-Reset` headers, plus a JSON error with code `RATE_LIMIT_EXCEEDED`. CORS preflight requests are not counted. The limiter is in-memory per serverless runtime, so this is best-effort across multiple Vercel instances rather than a globally coordinated quota; `/api/health` reports whether a shared limiter is configured.
 
 ## List fonts
 
@@ -66,12 +66,14 @@ const total = Number(response.headers.get("X-Total-Count"));
 | `file` | string | Repository-relative asset path |
 | `type` | string | File extension: `ttf`, `otf`, or `woff2` |
 | `format` | string | CSS format label: `truetype`, `opentype`, or `woff2` |
-| `category` | string | `serif`, `sans-serif`, or `unknown` |
+| `style` | object or null | Measurable attributes read from the font binary; `null` when the container could not be parsed (WOFF2) |
 | `url` | string | Relative URL for the published asset |
 | `sizeBytes` | number or null | Published asset size in bytes |
 | `createdAt` | string or null | Source creation timestamp from the generated Git-history manifest, when available |
 | `updatedAt` | string or null | Source update timestamp from the generated Git-history manifest, when available |
 | `isNew` | boolean | True for assets added in a recent catalog batch |
+
+The `style` object has `weight` and `width` (numeric classes), `weightClass` (`light`, `regular`, `medium`, `bold`, `black`), `widthClass` (`condensed`, `normal`, `expanded`), `italic`, `bold`, `monospace`, `allCaps`, and `glyphs` (glyph count). Records do not carry a `category`: Typace publishes no category, designer, or foundry metadata and does not guess one from the filename.
 
 `createdAt` and `updatedAt` are populated from the generated Git-history manifest when source timestamps are available. They may be `null` for assets without reliable history. Use these timestamps for newest-first sorting, and handle null values explicitly. `sizeBytes` reports the published file size and may be `null` when it cannot be read. `isNew` marks assets from a recent catalog batch and should not be read as a popularity or quality signal.
 
@@ -218,12 +220,15 @@ The response is cached for 10 seconds.
 
 ## MCP endpoint
 
-`POST https://typace.ace-base.cc/mcp` accepts JSON-RPC 2.0 requests for the Model Context Protocol. It is stateless: no session ID is issued.
+`POST https://typace.ace-base.cc/mcp` accepts JSON-RPC 2.0 requests for the Model Context Protocol. It is stateless: no session ID is issued, and batches are capped at 25 messages.
 
 - Supported protocol versions: `2025-06-18` (latest) and `2025-03-26`. An unsupported `MCP-Protocol-Version` header returns an error that lists the supported versions.
 - Tools: `search_fonts`, `list_fonts`, `get_font`, `get_font_css`, `list_formats`, `catalog_health`.
+- Resources: `typace://catalog`, `typace://formats`, `typace://fonts/{slug}` and `typace://font/{slug}.css`.
+- Prompt: `pick-a-font`, which takes a design brief.
+- Rate limit: 120 requests per minute per IP by default (`TYPACE_MCP_RATE_LIMIT`).
 
-Other methods return `405 Method Not Allowed`. For the full agent-facing description, see `https://typace.ace-base.cc/llms-full.txt`.
+Any other method returns `405 Method Not Allowed` with an `Allow` header and a JSON body that names the tools. For the full agent-facing description, see `https://typace.ace-base.cc/llms-full.txt`.
 
 ## OpenAPI
 
