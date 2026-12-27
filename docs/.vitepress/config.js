@@ -73,7 +73,11 @@ export default defineConfig({
   lang: LANGUAGE,
   cleanUrls: true,
   lastUpdated: false,
-  sitemap: { hostname: SITE },
+  sitemap: {
+    hostname: SITE,
+    // The /admin panel is private, so it stays out of the public sitemap.
+    transformItems: (items) => items.filter((item) => !new URL(item.url).pathname.startsWith("/admin"))
+  },
   markdown: {
     math: true
   },

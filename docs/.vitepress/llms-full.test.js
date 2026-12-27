@@ -19,11 +19,14 @@ test("buildLlmsFull concatenates pages with canonical URLs and skips 404", async
   await writeFile(path.join(dir, "index.md"), "---\ntitle: Home\n---\n# Welcome\n");
   await writeFile(path.join(dir, "projects", "aidc.md"), "---\ntitle: AIDC\n---\n# AIDC\nConsole.");
   await writeFile(path.join(dir, "404.md"), "# Not found");
-  const text = await buildLlmsFull(dir, ["index.md", "projects/aidc.md", "404.md"]);
+  await mkdir(path.join(dir, "admin"), { recursive: true });
+  await writeFile(path.join(dir, "admin", "news.md"), "---\ntitle: News admin\n---\n# News admin\n");
+  const text = await buildLlmsFull(dir, ["index.md", "projects/aidc.md", "404.md", "admin/news.md"]);
   assert.ok(text.startsWith("# The Ace Base Documentation (full text)"));
   assert.ok(text.includes(`Source: ${SITE}/projects/aidc`));
   assert.ok(text.includes(`Source: ${SITE}/`));
   assert.ok(text.includes("## AIDC"));
   assert.equal(text.includes("Not found"), false);
+  assert.equal(text.includes("News admin"), false, "the private admin panel is not part of llms-full");
   assert.equal(text.includes("title: AIDC"), false);
 });

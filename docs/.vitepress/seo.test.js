@@ -12,6 +12,11 @@ test("404 pages are noindex and do not emit a canonical URL", () => {
   assert.equal(head.some(([tag, attrs]) => tag === "link" && attrs.rel === "canonical"), false);
 });
 
+test("the admin panel is noindex and does not emit a canonical URL", () => {
+  const head = transformHead({ page: "admin/news.md", title: "News admin", description: "Private" });
+  assert.deepEqual(head, [["meta", { name: "robots", content: "noindex,nofollow" }]]);
+});
+
 test("home page uses a website Open Graph type and canonical URL", () => {
   const head = transformHead({ page: "index.md", title: "Home", description: "Documentation" });
   assert.deepEqual(head.find(([tag]) => tag === "link" && true)[1], { rel: "canonical", href: `${SITE}/` });

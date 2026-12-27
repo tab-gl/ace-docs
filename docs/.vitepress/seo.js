@@ -11,6 +11,9 @@ function serializeJSONForHTML(value) {
 /** Build canonical, social, and structured-data metadata for a VitePress page. */
 export function transformHead({ page, title, description }) {
   if (page === "404.md") return [["meta", { name: "robots", content: "noindex,follow" }]];
+  // The /admin panel is a private tool, not a documentation page: keep it out
+  // of search results and give it no canonical URL or structured data.
+  if (page.startsWith("admin/")) return [["meta", { name: "robots", content: "noindex,nofollow" }]];
 
   const cleanPage = page === "index.md"
     ? ""

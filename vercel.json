@@ -92,6 +92,9 @@
     },
     "api/news.js": {
       "maxDuration": 15
+    },
+    "api/news-auth.js": {
+      "maxDuration": 10
     }
   },
   "rewrites": [

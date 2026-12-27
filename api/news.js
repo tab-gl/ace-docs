@@ -6,8 +6,10 @@
  *   PATCH  /api/news            update   { id, title?, body?, url?, pinned? }
  *   DELETE /api/news?id=<id>    delete
  *
- * Writes need `Authorization: Bearer $NEWS_ADMIN_TOKEN`. Without that variable
- * the endpoint stays read-only. Storage is Upstash Redis (UPSTASH_REDIS_REST_URL
+ * Writes need either `Authorization: Bearer $NEWS_ADMIN_TOKEN` (scripts and
+ * agents) or the session cookie set by signing in at /admin/news
+ * (POST /api/news-auth with $NEWS_ADMIN_PASSWORD). With neither variable the
+ * endpoint stays read-only. Storage is Upstash Redis (UPSTASH_REDIS_REST_URL
  * / _TOKEN, or KV_REST_API_URL / _TOKEN); without it the list is empty and
  * writes answer 503. See NEWS.md at the repository root.
  */
@@ -18,6 +20,7 @@ import {
   resolveNewsConfig,
   validateNewsInput
 } from "./_lib/news.js";
+import { hasAdminSession, resolveNewsAuthConfig } from "./_lib/news-auth.js";
 
 export const config = { maxDuration: 15 };
 
@@ -83,11 +86,14 @@ export default async function handler(req, res) {
     return;
   }
 
-  if (!settings.adminToken) {
-    fail(res, 503, "news publishing is not configured (NEWS_ADMIN_TOKEN is not set)");
+  const auth = resolveNewsAuthConfig(process.env);
+  if (!settings.adminToken && !auth.password) {
+    fail(res, 503, "news publishing is not configured (NEWS_ADMIN_TOKEN or NEWS_ADMIN_PASSWORD is not set)");
     return;
   }
-  if (!isAuthorized(req.headers.authorization, settings.adminToken)) {
+  const authorized =
+    isAuthorized(req.headers.authorization, settings.adminToken) || hasAdminSession(req, auth.password);
+  if (!authorized) {
     fail(res, 401, "unauthorized");
     return;
   }

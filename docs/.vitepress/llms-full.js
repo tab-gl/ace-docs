@@ -3,6 +3,12 @@ import path from "node:path";
 import { SITE } from "./site-constants.js";
 
 const EXCLUDED = new Set(["404.md"]);
+const PRIVATE_PREFIXES = ["admin/"];
+
+/** Pages that are part of the site but not part of the public documentation. */
+export function isPublicPage(page) {
+  return !EXCLUDED.has(page) && !PRIVATE_PREFIXES.some((prefix) => page.startsWith(prefix));
+}
 
 export function stripFrontmatter(source) {
   return source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "").trim();
@@ -22,7 +28,7 @@ export function pageTitle(source, fallback) {
  */
 export async function buildLlmsFull(srcDir, pages) {
   const sections = [];
-  for (const page of pages.filter((p) => !EXCLUDED.has(p))) {
+  for (const page of pages.filter(isPublicPage)) {
     const source = await readFile(path.join(srcDir, page), "utf8");
     const clean = page === "index.md" ? "" : page.replace(/\.md$/, "").replace(/\/index$/, "");
     const url = clean ? `${SITE}/${clean}` : `${SITE}/`;

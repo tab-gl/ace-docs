@@ -5,14 +5,17 @@ The `/news` page on docs.ace-base.cc reads its announcements from
 in Upstash Redis (the same store the Ask TAB rate limiter can use), so
 publishing is an API call, not a commit or a deploy.
 
-Only the owner of the site (and an agent acting for them) can publish, because
-every write needs the admin token.
+Only the owner of the site (and an agent acting for them) can publish. There
+are two ways in: the **admin panel** at `/admin/news`, which signs in with a
+password and keeps the session in an HttpOnly cookie, and the bearer token for
+scripts and agents.
 
 ## Configuration (Vercel → Project → Settings → Environment Variables)
 
 | Variable | Required for | Notes |
 | --- | --- | --- |
-| `NEWS_ADMIN_TOKEN` | publishing | A long random string. Send it as `Authorization: Bearer <token>`. Without it the endpoint is read-only and writes answer `503`. |
+| `NEWS_ADMIN_PASSWORD` | publishing from `/admin/news` | The password for the admin panel. Without it the panel cannot sign in and writes answer `503` unless `NEWS_ADMIN_TOKEN` is set. Changing it ends every signed-in session. |
+| `NEWS_ADMIN_TOKEN` | publishing from scripts | A long random string. Send it as `Authorization: Bearer <token>`. Optional once the panel is in use. |
 | `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` | reading and writing | Upstash Redis REST credentials. `KV_REST_API_URL` / `KV_REST_API_TOKEN` (Vercel KV) are accepted instead. Without them `GET /api/news` returns `{ "items": [] }` and writes answer `503`. |
 
 Generate a token with:
@@ -23,6 +26,17 @@ openssl rand -hex 32
 
 Set the variables for Production (and Preview if you want to test there), then
 redeploy so the function picks them up.
+
+## Admin panel
+
+Open `https://docs.ace-base.cc/admin/news` and sign in with
+`NEWS_ADMIN_PASSWORD`. The page posts the password to `POST /api/news-auth`,
+which sets an HttpOnly, `SameSite=Strict` session cookie scoped to `/api` and
+valid for 12 hours. While signed in you can publish, edit and delete
+announcements; signing out clears the cookie.
+
+The panel is not a documentation page: it is `noindex`, left out of the
+sitemap, `llms-full.txt` and the Ask TAB index.
 
 ## API
 
@@ -36,6 +50,11 @@ GET /api/news
 
 Returns `{ "items": [ … ] }` — pinned announcements first, then newest first.
 Cached at the edge for 60 seconds. No token needed.
+
+Writes accept either `Authorization: Bearer $NEWS_ADMIN_TOKEN` or the session
+cookie from `POST /api/news-auth` (`{ "password": "…" }` → `200` and
+`Set-Cookie`; `GET /api/news-auth` reports `{ configured, authenticated }`;
+`DELETE /api/news-auth` signs out). Wrong passwords are rate-limited per IP.
 
 ### Publish
 
@@ -83,7 +102,7 @@ Returns `200 { "deleted": true, "id": "…" }`, or `404` when the id does not ex
 | Status | Body | Meaning |
 | --- | --- | --- |
 | `400` | `{ "error": "title is required" }` | validation failed; the message says which field |
-| `401` | `{ "error": "unauthorized" }` | missing or wrong bearer token |
+| `401` | `{ "error": "unauthorized" }` | missing or wrong bearer token, or no admin session cookie |
 | `404` | `{ "error": "announcement not found" }` | unknown id |
 | `405` | `{ "error": "method not allowed" }` | anything but GET/POST/PATCH/PUT/DELETE |
 | `502` | `{ "error": "news storage is unavailable" }` | Redis refused the call |
