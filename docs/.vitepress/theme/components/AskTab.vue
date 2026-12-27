@@ -48,10 +48,21 @@ const sidebarOpen = ref(false);
 let sidebarObserver = null;
 let lastScrollY = 0;
 let scrollFrame = 0;
+let sidebarFrame = 0;
 
 function updateSidebarState() {
   const isMobile = window.matchMedia("(max-width: 960px)").matches;
   sidebarOpen.value = isMobile && Boolean(document.querySelector(".VPSidebar.open, .VPSidebar.is-open"));
+}
+
+// The observer fires on every DOM mutation, including each streamed token, so
+// the measurement waits for the next frame instead of running per mutation.
+function scheduleSidebarState() {
+  if (sidebarFrame) return;
+  sidebarFrame = requestAnimationFrame(() => {
+    sidebarFrame = 0;
+    updateSidebarState();
+  });
 }
 
 function updateCollapsed() {
@@ -263,18 +274,18 @@ onMounted(() => {
   voiceSupported.value = Boolean(SpeechRecognitionAPI());
   isTouchDevice.value = window.matchMedia("(pointer: coarse)").matches;
   updateSidebarState();
-  sidebarObserver = new MutationObserver(updateSidebarState);
+  sidebarObserver = new MutationObserver(scheduleSidebarState);
   sidebarObserver.observe(document.documentElement, { attributes: true, childList: true, subtree: true, attributeFilter: ["class"] });
-  window.addEventListener("resize", updateSidebarState, { passive: true });
-  loadWebSources();
+  window.addEventListener("resize", scheduleSidebarState, { passive: true });
 });
 
 onBeforeUnmount(() => {
   composerObserver?.disconnect();
   sidebarObserver?.disconnect();
-  window.removeEventListener("resize", updateSidebarState);
+  window.removeEventListener("resize", scheduleSidebarState);
   window.removeEventListener("scroll", onScroll);
   if (scrollFrame) cancelAnimationFrame(scrollFrame);
+  if (sidebarFrame) cancelAnimationFrame(sidebarFrame);
   stopVoice(true);
   clearTimeout(copiedTimer);
 });
@@ -685,7 +696,11 @@ function faviconFor(url = "") {
   return `https://www.google.com/s2/favicons?sz=64&domain=${encodeURIComponent(host)}`;
 }
 
+let webSourcesLoaded = false;
+
 function loadWebSources() {
+  if (webSourcesLoaded) return;
+  webSourcesLoaded = true;
   try {
     const saved = JSON.parse(localStorage.getItem(WEB_CHOICE_KEY) || "null");
     if (Array.isArray(saved)) {
@@ -959,7 +974,10 @@ watch(open, (value) => {
   if (value) {
     dragOffset.value = 0;
     expanded.value = false;
+    // The index and the web-source list are only read inside the panel, so
+    // nothing is fetched for a reader who never opens it.
     refreshSuggestions();
+    loadWebSources();
     if (hasConversation.value) renderConversation();
     nextTick(() => {
       autoGrow();
@@ -979,8 +997,6 @@ watch(
     if (open.value) refreshSuggestions();
   }
 );
-
-refreshSuggestions();
 </script>
 
 <template>

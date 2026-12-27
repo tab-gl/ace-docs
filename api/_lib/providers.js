@@ -13,7 +13,9 @@ import { renderExtractive } from "./answer.js";
  * With no usable configuration the assistant answers in docs-only mode: it
  * quotes the retrieved sections and never generates text.
  *
- * Optional tuning: ASK_TAB_MAX_TOKENS (default 2048), ASK_TAB_TEMPERATURE (default 0.2).
+ * Optional tuning: ASK_TAB_MAX_TOKENS (default 2048), ASK_TAB_TEMPERATURE (default 0.2),
+ * ASK_TAB_TIMEOUT_MS (default 20000 — how long one attempt may wait for the
+ * provider's response headers before it is aborted and retried once).
  */
 
 const OPENAI_DEFAULT_BASE = "https://api.openai.com/v1";
@@ -53,7 +55,8 @@ export function resolveProviderConfig(env = {}) {
     apiKey,
     reason,
     maxTokens: Number(env.ASK_TAB_MAX_TOKENS || 2048),
-    temperature: Number(env.ASK_TAB_TEMPERATURE || 0.2)
+    temperature: Number(env.ASK_TAB_TEMPERATURE || 0.2),
+    timeoutMs: Number(env.ASK_TAB_TIMEOUT_MS || 20000)
   };
 }
 
@@ -182,6 +185,62 @@ function stripThinking() {
 }
 
 /**
+ * One retry for a transient provider failure: a 429 or 5xx answer, a network
+ * error, or no response headers within the timeout. Backoff is exponential with
+ * full jitter so simultaneous readers do not retry in lockstep.
+ */
+const MAX_PROVIDER_ATTEMPTS = 2;
+const RETRYABLE_STATUS = new Set([408, 425, 429, 500, 502, 503, 504]);
+
+function retryDelay(attempt) {
+  const base = 400 * 2 ** attempt;
+  return base + Math.random() * base;
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/** Waits before a retry, and gives up if the reader left during the wait. */
+async function backoff(attempt, signal) {
+  await sleep(retryDelay(attempt));
+  if (signal?.aborted) {
+    const error = new Error("aborted");
+    error.name = "AbortError";
+    throw error;
+  }
+}
+
+/**
+ * The caller's abort signal plus a deadline for the response headers. The
+ * deadline is cleared as soon as the response arrives, so a long streamed
+ * answer is not cut off by it.
+ */
+function linkAbort(signal, timeoutMs) {
+  const controller = new AbortController();
+  let timer = null;
+  const onAbort = () => controller.abort(signal?.reason);
+  if (signal) {
+    if (signal.aborted) onAbort();
+    else signal.addEventListener("abort", onAbort, { once: true });
+  }
+  if (Number.isFinite(timeoutMs) && timeoutMs > 0) {
+    timer = setTimeout(() => {
+      const error = new Error(`provider did not respond within ${timeoutMs} ms`);
+      error.name = "TimeoutError";
+      controller.abort(error);
+    }, timeoutMs);
+  }
+  return {
+    signal: controller.signal,
+    stop() {
+      if (timer) clearTimeout(timer);
+      signal?.removeEventListener("abort", onAbort);
+    }
+  };
+}
+
+/**
  * Newer OpenAI-compatible models reject `max_tokens` (they want
  * `max_completion_tokens`) or any non-default `temperature`. Try the portable
  * request first, then adapt once or twice based on the provider's own error
@@ -204,20 +263,43 @@ async function openChatStream(config, { system, messages, signal }) {
     else body.max_tokens = config.maxTokens;
     if (!variant.omitTemperature) body.temperature = config.temperature;
 
-    const response = await fetch(`${config.baseUrl}/chat/completions`, {
-      method: "POST",
-      signal,
-      headers: {
-        "content-type": "application/json",
-        ...(config.apiKey ? { authorization: `Bearer ${config.apiKey}` } : {})
-      },
-      body: JSON.stringify(body)
-    });
-    if (response.ok) return response;
+    for (let attempt = 0; attempt < MAX_PROVIDER_ATTEMPTS; attempt++) {
+      const link = linkAbort(signal, config.timeoutMs);
+      let response = null;
+      try {
+        response = await fetch(`${config.baseUrl}/chat/completions`, {
+          method: "POST",
+          signal: link.signal,
+          headers: {
+            "content-type": "application/json",
+            ...(config.apiKey ? { authorization: `Bearer ${config.apiKey}` } : {})
+          },
+          body: JSON.stringify(body)
+        });
+      } catch (error) {
+        link.stop();
+        // A reader who left is not a provider failure and must not be retried.
+        if (signal?.aborted) throw error;
+        lastError = error;
+        if (attempt + 1 < MAX_PROVIDER_ATTEMPTS) {
+          await backoff(attempt, signal);
+          continue;
+        }
+        throw lastError;
+      }
+      link.stop();
+      if (response.ok) return response;
 
-    lastError = await httpError("provider", response);
+      lastError = await httpError("provider", response);
+      if (RETRYABLE_STATUS.has(response.status) && attempt + 1 < MAX_PROVIDER_ATTEMPTS) {
+        await backoff(attempt, signal);
+        continue;
+      }
+      break;
+    }
+
     const retryable =
-      (response.status === 400 || response.status === 422) &&
+      (lastError?.status === 400 || lastError?.status === 422) &&
       /max_tokens|max_completion_tokens|temperature|unsupported (?:parameter|value)/i.test(lastError.detail || "");
     if (!retryable) break;
   }

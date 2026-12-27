@@ -61,7 +61,9 @@ async function fetchIndex(req) {
   const proto = String(req.headers["x-forwarded-proto"] || "https").split(",")[0].trim();
   const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim();
   if (!host) throw new Error("assistant index unavailable");
-  const response = await fetch(`${proto}://${host}/ask-tab-index.json`);
+  const response = await fetch(`${proto}://${host}/ask-tab-index.json`, {
+    signal: AbortSignal.timeout(5000)
+  });
   if (!response.ok) throw new Error(`assistant index unavailable (${response.status})`);
   return response.json();
 }

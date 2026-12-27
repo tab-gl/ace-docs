@@ -231,6 +231,48 @@ test("provider streams flush a final frame that has no trailing blank line", asy
   }
 });
 
+test("a transient provider failure is retried once", async () => {
+  const originalFetch = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls += 1;
+    if (calls === 1) return new Response("busy", { status: 503 });
+    return sseResponse(['data: {"choices":[{"delta":{"content":"retried"}}]}\n\n']);
+  };
+  try {
+    const provider = createProvider({ OPENAI_API_KEY: "k", OPENAI_BASE_URL: "https://provider.test/v1", OPENAI_MODEL: "m" });
+    let text = "";
+    for await (const delta of provider.stream({ system: "", messages: [], hits: [] })) text += delta;
+    assert.equal(text, "retried");
+    assert.equal(calls, 2, "one retry after the 503");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("a stalled provider request times out instead of hanging", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = (_url, init) =>
+    new Promise((_resolve, reject) => {
+      init.signal.addEventListener("abort", () => reject(init.signal.reason));
+    });
+  try {
+    assert.equal(resolveProviderConfig({}).timeoutMs, 20000);
+    assert.equal(resolveProviderConfig({ ASK_TAB_TIMEOUT_MS: "1234" }).timeoutMs, 1234);
+    const provider = createProvider({
+      OPENAI_API_KEY: "k",
+      OPENAI_BASE_URL: "https://provider.test/v1",
+      OPENAI_MODEL: "m",
+      ASK_TAB_TIMEOUT_MS: "10"
+    });
+    await assert.rejects(async () => {
+      for await (const delta of provider.stream({ system: "", messages: [], hits: [] })) void delta;
+    }, (error) => error.name === "TimeoutError");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test("client SSE parser handles split chunks, CRLF and an unterminated final frame", () => {
   const events = [];
   const parser = createSseParser((event, payload) => events.push([event, payload]));
@@ -419,6 +461,21 @@ test("the widget is named Ask TAB and ships its logo", async () => {
   assert.ok(logo.size > 5000, "logo asset should be present");
   const index = await readFile(path.join(docsDir, "theme", "index.js"), "utf8").catch(() => "");
   assert.equal(/AceAssistant/.test(index), false);
+});
+
+test("Ask TAB waits for the panel to open before fetching the index", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const component = await readFile(path.join(root, "theme", "components", "AskTab.vue"), "utf8");
+  const script = component.slice(0, component.indexOf("</script>"));
+
+  // The index is ~240 kB and the web-source list is only read inside the panel,
+  // so a reader who never opens Ask TAB must not download either.
+  assert.equal(script.trimEnd().endsWith("refreshSuggestions();"), false, "no index fetch while the module is set up");
+  assert.equal(/onMounted\(\(\) => \{[^}]*loadWebSources/.test(script), false, "no web-source fetch on mount");
+
+  const openWatch = script.slice(script.indexOf("watch(open"), script.indexOf("watch(input"));
+  assert.ok(openWatch.includes("refreshSuggestions()"), "opening the panel loads the index");
+  assert.ok(openWatch.includes("loadWebSources()"), "opening the panel loads the web sources");
 });
 
 test("Ask TAB styles use tokens instead of raw palette values", async () => {

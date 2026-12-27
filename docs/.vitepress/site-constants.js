@@ -76,5 +76,7 @@ export const PROJECTS = Object.freeze([
     ]
   }
 ]);
-export const TYPOGRAPHY_FONT_URL = "https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&display=swap";
+// Only the weights the theme and the Astryx/Rare UI islands actually use (400,
+// 500, 600, 700); requesting 300/800/900 added font files nothing renders.
+export const TYPOGRAPHY_FONT_URL = "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap";
 export const DISPLAY_FONT_URL = process.env.VITEPRESS_DISPLAY_FONT_URL || "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap";

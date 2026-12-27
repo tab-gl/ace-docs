@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import path from "node:path";
-import { readdir, readFile } from "node:fs/promises";
+import { access, readdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -59,4 +59,30 @@ test("the private implementation stays unlinked and is described as private", as
   const aceId = await readFile(path.join(docsDir, "projects", "ace-id.md"), "utf8");
   assert.match(aceId, /private/i, "the Ace ID guide says the implementation is private");
   assert.equal(/github\.com\/tab-gl\/AceID|github\.com\/aceyash-dev\/ace-id/.test(aceId), false);
+});
+
+test("every internal link resolves to a documentation page", async () => {
+  const files = await markdownFiles(docsDir);
+  const broken = [];
+
+  const exists = (candidate) => access(candidate).then(() => true, () => false);
+
+  for (const file of files) {
+    const text = await readFile(file, "utf8");
+    for (const match of text.matchAll(/\]\((\/[^)\s]*)/g)) {
+      const target = match[1].split("#")[0].replace(/\/+$/, "");
+      if (!target) continue;
+      const relative = target.replace(/^\/+/, "");
+      const candidates = [
+        path.join(docsDir, `${relative}.md`),
+        path.join(docsDir, relative, "index.md"),
+        path.join(docsDir, "public", relative)
+      ];
+      if (!(await Promise.all(candidates.map(exists))).some(Boolean)) {
+        broken.push(`${path.relative(docsDir, file)} -> ${match[1]}`);
+      }
+    }
+  }
+
+  assert.deepEqual(broken, [], `internal links with no page behind them:\n${broken.join("\n")}`);
 });
