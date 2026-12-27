@@ -6,7 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { BLUESKY_ICON, INSTAGRAM_ICON, EMAIL_ICON } from "./social-icons.js";
 import {
   AERO_DOCK_URL, BLUESKY, DOCS_PATHS, LANGUAGE, SITE, SITE_ICON,
-  TYPOGRAPHY_FONT_URL, DISPLAY_FONT_URL
+  TYPOGRAPHY_FONT_URL, DISPLAY_FONT_URL, isPrivateRoute
 } from "./site-constants.js";
 import { transformHead } from "./seo.js";
 import { buildLlmsFull } from "./llms-full.js";
@@ -76,7 +76,7 @@ export default defineConfig({
   sitemap: {
     hostname: SITE,
     // The /admin panel is private, so it stays out of the public sitemap.
-    transformItems: (items) => items.filter((item) => !new URL(item.url).pathname.startsWith("/admin"))
+    transformItems: (items) => items.filter((item) => !isPrivateRoute(item.url))
   },
   markdown: {
     math: true

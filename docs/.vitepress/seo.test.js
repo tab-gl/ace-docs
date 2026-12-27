@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { transformHead } from "./seo.js";
-import { SITE } from "./site-constants.js";
+import { SITE, isPrivateRoute } from "./site-constants.js";
 import { readFile } from "node:fs/promises";
 
 const findMeta = (head, property) => head.find(([tag, attrs]) => tag === "meta" && (attrs.property === property || attrs.name === property));
@@ -10,6 +10,13 @@ test("404 pages are noindex and do not emit a canonical URL", () => {
   const head = transformHead({ page: "404.md", title: "Not found", description: "Missing" });
   assert.equal(head.find(([tag, attrs]) => tag === "meta" && attrs.name === "robots")[1].content, "noindex,follow");
   assert.equal(head.some(([tag, attrs]) => tag === "link" && attrs.rel === "canonical"), false);
+});
+
+test("private admin routes stay out of the sitemap", () => {
+  assert.equal(isPrivateRoute("admin/news"), true);
+  assert.equal(isPrivateRoute("admin"), true);
+  assert.equal(isPrivateRoute("news"), false);
+  assert.equal(isPrivateRoute("projects/admin-guide"), false);
 });
 
 test("the admin panel is noindex and does not emit a canonical URL", () => {
