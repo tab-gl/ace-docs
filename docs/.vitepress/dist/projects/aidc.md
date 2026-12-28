@@ -18,11 +18,17 @@ AIDC provides a browser-based interface for the application configuration connec
 - **Applications:** create and manage the applications associated with your Ace ID account
 - **OAuth and OIDC configuration:** configure the identity client settings used by your applications
 - **Redirect URIs:** manage the callback destinations registered for sign-in flows
+- **Post-logout redirect URIs:** choose where Ace ID may send users after sign-out; with none listed, the redirect URIs are used
+- **Scopes:** choose the identity claims each application may request
 - **Credentials:** manage application credentials through the console
 - **Branding:** configure the application-facing identity experience
 - **Activity and health:** review application activity and operational status
 
 The exact operations available depend on the identity service and the permissions of the signed-in account.
+
+## Client types
+
+Applications created in AIDC are public clients: they use Authorization Code with PKCE (`S256`) and have no client secret. Web applications need `https` redirect URIs (`http` is allowed for localhost only). Native applications can also use private-use schemes such as `com.example.app:/callback`.
 
 ## How does AIDC fit into Ace ID?
 
@@ -51,6 +57,10 @@ No. AIDC is the management console. The identity service handles identity operat
 ### Where can I configure OAuth redirect URIs?
 
 Sign in to the [AIDC](https://console.ace-base.cc/) and open the relevant application configuration.
+
+### Where do I set the post-logout redirect URI?
+
+Open the application, go to **Redirect URIs**, and add it under **Post-logout redirect URIs**.
 
 ### Where should I start when integrating Ace ID into an application?
 
