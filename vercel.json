@@ -41,6 +41,16 @@
   ],
   "redirects": [
     {
+      "source": "/admin/news",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/news",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/projects/typace",
       "destination": "/projects",
       "permanent": true
