@@ -95,16 +95,6 @@
     "api/ask-tab.js": {
       "maxDuration": 30,
       "includeFiles": "docs/public/ask-tab-index.json"
-    },
-    "api/mcp.js": {
-      "maxDuration": 30,
-      "includeFiles": "docs/**/*.md"
     }
-  },
-  "rewrites": [
-    {
-      "source": "/mcp",
-      "destination": "/api/mcp"
-    }
-  ]
+  }
 }

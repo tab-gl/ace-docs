@@ -39,14 +39,14 @@ curl -s -X POST http://localhost:3000/mcp \
 
 ## Connect a client
 
-Streamable HTTP client config:
+Local Streamable HTTP client config:
 
 ```json
 {
   "mcpServers": {
     "ace-docs": {
       "type": "http",
-      "url": "https://docs.ace-base.cc/mcp"
+      "url": "http://127.0.0.1:3000/mcp"
     }
   }
 }
