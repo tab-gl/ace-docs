@@ -8,8 +8,6 @@ import CodeBlockIslands from "./components/CodeBlockIslands.vue";
 import RareRailToc from "./components/RareRailToc.vue";
 import RareMobileToc from "./components/RareMobileToc.vue";
 import FaqIslands from "./components/FaqIslands.vue";
-import NewsFeed from "./components/NewsFeed.vue";
-import AdminNews from "./components/AdminNews.vue";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/layout.css";
@@ -22,8 +20,6 @@ import "./styles/typography.css";
 import "./styles/branched-menu.css";
 import "./styles/home-background.css";
 import "./styles/ask-tab.css";
-import "./styles/news.css";
-import "./styles/admin-news.css";
 // Astryx (React) styles, then the ACE token mapping that themes them.
 import "@astryxdesign/core/reset.css";
 import "@astryxdesign/core/astryx.css";
@@ -43,12 +39,7 @@ const Layout = () => h(DefaultTheme.Layout, null, {
 export default {
   ...DefaultTheme,
   Layout,
-  // The news page is Markdown; its feed is a component, registered globally so
-  // docs/news.md can mount it with <NewsFeed />. docs/admin/news.md mounts
-  // <AdminNews /> the same way.
   enhanceApp(context) {
     DefaultTheme.enhanceApp?.(context);
-    context.app.component("NewsFeed", NewsFeed);
-    context.app.component("AdminNews", AdminNews);
   }
 };

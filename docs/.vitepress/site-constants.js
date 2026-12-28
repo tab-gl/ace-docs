@@ -16,7 +16,7 @@ export function isPrivateRoute(url) {
 }
 
 export const DOCS_PATHS = Object.freeze({
-  home: "/", about: "/about", projects: "/projects", news: "/news",
+  home: "/", about: "/about", projects: "/projects",
   aidc: "/projects/aidc",
   aceId: "/projects/ace-id",
   aceIdSdk: "/projects/ace-id-sdk",

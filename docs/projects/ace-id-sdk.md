@@ -1,6 +1,6 @@
 ---
 title: "Ace ID SDK"
-description: "Add Ace ID sign-in to your app: SDKs for JavaScript/TypeScript, React, server, Python, Go, Rust, Dart, Flutter, PHP, Android and iOS using OpenID Connect Authorization Code with PKCE."
+description: "Integrate Ace ID sign-in with JavaScript, React, server apps, Python, Go, Rust, Dart, Flutter, PHP, Android and iOS."
 ---
 
 # Ace ID SDK

@@ -1,6 +1,6 @@
 ---
 title: "Ace ID SDK for Flutter"
-description: "Add Ace ID sign-in to a Flutter app on Android and iOS: install ace_id_flutter, sign a user in with the system browser, keep the session, and configure both platforms."
+description: "Add Ace ID sign-in to Flutter on Android and iOS with browser-based authentication and secure session storage."
 ---
 
 # Ace ID SDK for Flutter

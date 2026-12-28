@@ -1,6 +1,6 @@
 ---
 title: "AI tools and MCP server"
-description: "The ace-docs MCP server URL is https://docs.ace-base.cc/mcp. Read The Ace Base docs with AI tools: MCP, llms.txt, llms-full.txt, per-page Markdown and Ask TAB."
+description: "Connect AI tools to Ace Base docs with the read-only MCP server, llms.txt, Markdown pages and Ask TAB."
 ---
 
 # AI tools and MCP server

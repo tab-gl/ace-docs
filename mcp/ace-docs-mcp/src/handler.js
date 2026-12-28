@@ -44,6 +44,17 @@ export function createHttpHandler(corpus) {
       res.writeHead(204, CORS_HEADERS);
       return res.end();
     }
+    if (req.method === "GET" && url.pathname.endsWith("/mcp")) {
+      return sendJson(res, 200, {
+        name: "ace-docs-mcp",
+        transport: "Streamable HTTP",
+        endpoint: "/mcp",
+        method: "POST",
+        authentication: "none",
+        access: "read-only",
+        tools: ["list_docs", "get_doc", "search_docs"]
+      });
+    }
     if (url.pathname.endsWith("/healthz")) {
       return sendJson(res, 200, { status: "ok", pages: corpus.pages.length });
     }

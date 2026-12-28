@@ -130,15 +130,27 @@
     transform: rotate(-135deg) translateY(-2px);
   }
 
-  /* Positioned against the sticky bar, so it overlays the page. */
+  /* Expand in document flow so the article moves down instead of hiding beneath the TOC. */
+  .VPLocalNav .container:has(.rare-mobile-toc[open]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .rare-mobile-toc[open] {
+    flex: 1 0 100%;
+    min-inline-size: 0;
+    margin-inline-start: 0;
+  }
+
   .rare-mobile-toc__panel {
-    position: absolute;
-    inset-block-start: 100%;
-    inset-inline: 0;
-    max-block-size: 60vh;
+    position: static;
+    inline-size: 100%;
+    max-block-size: min(45svh, 24rem);
     padding: 4px 18px 14px;
     overflow-y: auto;
-    border-block: 1px solid var(--ace-line);
+    overscroll-behavior: contain;
+    border-block-start: 1px solid var(--ace-line);
     background: var(--ace-white);
   }
 

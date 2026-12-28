@@ -110,7 +110,6 @@ export default defineConfig({
     logo: SITE_ICON,
     nav: [
       { text: "Home", link: DOCS_PATHS.home },
-      { text: "News", link: DOCS_PATHS.news },
       { text: "About", link: DOCS_PATHS.about },
       { text: "Projects", link: DOCS_PATHS.projects },
       { text: "Intridium Dock", link: AERO_DOCK_URL, target: "_blank", rel: "noreferrer" }
@@ -121,8 +120,7 @@ export default defineConfig({
         items: [
           { text: "About The Ace Base", link: DOCS_PATHS.about },
           { text: "Projects Overview", link: DOCS_PATHS.projects },
-          { text: "News", link: DOCS_PATHS.news },
-          { text: "Tools for AI assistants", link: "/for-ai-tools" }
+              { text: "Tools for AI assistants", link: "/for-ai-tools" }
         ]
       },
       {

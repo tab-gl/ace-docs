@@ -52,6 +52,18 @@ test("Streamable HTTP transport, no auth", async () => {
     const health = await fetch(`http://127.0.0.1:${port}/healthz`);
     assert.equal(health.status, 200);
 
+    const discovery = await fetch(`http://127.0.0.1:${port}/mcp`);
+    assert.equal(discovery.status, 200);
+    assert.deepEqual(await discovery.json(), {
+      name: "ace-docs-mcp",
+      transport: "Streamable HTTP",
+      endpoint: "/mcp",
+      method: "POST",
+      authentication: "none",
+      access: "read-only",
+      tools: ["list_docs", "get_doc", "search_docs"]
+    });
+
     const client = new Client({ name: "test", version: "1.0.0" });
     await client.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${port}/mcp`)));
     try {
