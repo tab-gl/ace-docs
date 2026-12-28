@@ -1,6 +1,6 @@
 ---
 title: "Ace ID SDK for PHP"
-description: "Add Ace ID sign-in to a PHP 8.2+ app: install tab-gl/ace-id, sign a user in from a web backend, store the session per user, and use the confidential server client."
+description: "Add Ace ID sign-in to PHP 8.2+ with the SDK, server-side sessions and confidential client support."
 ---
 
 # Ace ID SDK for PHP

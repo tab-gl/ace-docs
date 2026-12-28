@@ -1,7 +1,7 @@
 ---
 layout: home
 title: "The Ace Base Documentation"
-description: "Documentation for Ace ID, the AIDC developer console, OAuth 2.0 and OpenID Connect app setup, SDKs and CLI tools from The Ace Base, an independent technology organization based in India."
+description: "Guides for Ace ID, AIDC, OAuth 2.0, OpenID Connect, SDKs and CLI tools from The Ace Base."
 
 hero:
   name: "The Ace Base"
