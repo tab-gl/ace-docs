@@ -32,18 +32,47 @@ export function transformHead({ page, title, description }) {
   const graph = [
     {
       "@type": "Organization",
-      "@id": `${SITE}/#organization`,
+      "@id": `${ORG}/#organization`,
       name: "The Ace Base",
+      alternateName: ["Ace Base", "TAB"],
       url: ORG + "/",
+      description: "The Ace Base is an independent technology organization launched 31 July 2025 and based in India. It builds Ace ID, AIDC, the Ace ID SDK and CLI, and Typace. It is self-funded and not yet a registered entity.",
+      foundingDate: "2025-07-31",
       logo: SITE_ICON,
-      sameAs: [BLUESKY]
+      address: {
+        "@type": "PostalAddress",
+        addressCountry: "IN"
+      },
+      knowsAbout: [
+        "OpenID Connect",
+        "OAuth 2.0",
+        "identity and access management",
+        "passkeys and multi-factor authentication",
+        "developer tooling",
+        "software development kits",
+        "command-line developer tools",
+        "web typography and font delivery"
+      ],
+      sameAs: [BLUESKY, "https://github.com/tab-gl", "https://instagram.com/tab.gl"],
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "general enquiries",
+        email: "hello@ace-base.cc",
+        availableLanguage: "English"
+      },
+      founder: {
+        "@type": "Person",
+        name: "Yash Gupta",
+        alternateName: "Ace Yash",
+        url: "https://github.com/aceyash-dev"
+      }
     },
     {
       "@type": "WebSite",
       "@id": `${SITE}/#website`,
       name: "The Ace Base Documentation",
       url: `${SITE}/`,
-      publisher: { "@id": `${SITE}/#organization` },
+      publisher: { "@id": `${ORG}/#organization` },
       inLanguage: LANGUAGE
     },
     {
@@ -53,7 +82,7 @@ export function transformHead({ page, title, description }) {
       name: title,
       description,
       isPartOf: { "@id": `${SITE}/#website` },
-      publisher: { "@id": `${SITE}/#organization` },
+      publisher: { "@id": `${ORG}/#organization` },
       inLanguage: LANGUAGE
     }
   ];
@@ -66,7 +95,7 @@ export function transformHead({ page, title, description }) {
       applicationCategory: "DeveloperApplication",
       url: project.url,
       documentation: canonical,
-      provider: { "@id": `${SITE}/#organization` }
+      provider: { "@id": `${ORG}/#organization` }
     });
   }
 
@@ -78,7 +107,7 @@ export function transformHead({ page, title, description }) {
       description,
       url: canonical,
       author: { "@type": "Person", name: "Yash Gupta", alternateName: "Ace Yash", url: "https://github.com/aceyash-dev" },
-      publisher: { "@id": `${SITE}/#organization` },
+      publisher: { "@id": `${ORG}/#organization` },
       mainEntityOfPage: { "@id": `${canonical}#webpage` },
       inLanguage: LANGUAGE,
       ...(modified ? { dateModified: modified } : {})
