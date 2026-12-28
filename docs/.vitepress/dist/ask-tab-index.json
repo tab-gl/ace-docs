@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-28T09:13:49.845Z",
+  "generatedAt": "2026-12-28T09:38:23.192Z",
   "site": "https://docs.ace-base.cc",
   "pages": [
     {
@@ -16,7 +16,7 @@
     {
       "path": "/",
       "title": "The Ace Base Documentation",
-      "description": "Clear guides to The Ace Base, its projects, and the tools behind them."
+      "description": "Documentation for Ace ID, the AIDC developer console, OAuth 2.0 and OpenID Connect app setup, SDKs and CLI tools from The Ace Base, an independent technology organization based in India."
     },
     {
       "path": "/news",
@@ -121,7 +121,7 @@
     {
       "path": "/projects/aidc",
       "title": "AIDC | Ace Identity Developer Console",
-      "description": "AIDC is the Ace Identity Developer Console for managing Ace ID apps, OAuth/OIDC clients, redirect URIs, credentials, branding, activity, and health."
+      "description": "AIDC (Ace Identity Developer Console) is the web console for registering Ace ID applications and managing OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding."
     }
   ],
   "chunks": [
@@ -398,7 +398,7 @@
       "path": "/",
       "url": "https://docs.ace-base.cc/#what-is-ace-id-and-what-can-i-do-with-it",
       "title": "The Ace Base Documentation",
-      "description": "Clear guides to The Ace Base, its projects, and the tools behind them.",
+      "description": "Documentation for Ace ID, the AIDC developer console, OAuth 2.0 and OpenID Connect app setup, SDKs and CLI tools from The Ace Base, an independent technology organization based in India.",
       "heading": "What is Ace ID, and what can I do with it?",
       "anchor": "#what-is-ace-id-and-what-can-i-do-with-it",
       "level": 2,
@@ -409,7 +409,7 @@
       "path": "/",
       "url": "https://docs.ace-base.cc/#welcome-and-wherefore-begin",
       "title": "The Ace Base Documentation",
-      "description": "Clear guides to The Ace Base, its projects, and the tools behind them.",
+      "description": "Documentation for Ace ID, the AIDC developer console, OAuth 2.0 and OpenID Connect app setup, SDKs and CLI tools from The Ace Base, an independent technology organization based in India.",
       "heading": "Welcome, and wherefore begin?",
       "anchor": "#welcome-and-wherefore-begin",
       "level": 2,
@@ -420,7 +420,7 @@
       "path": "/",
       "url": "https://docs.ace-base.cc/#what-is-within-these-pages",
       "title": "The Ace Base Documentation",
-      "description": "Clear guides to The Ace Base, its projects, and the tools behind them.",
+      "description": "Documentation for Ace ID, the AIDC developer console, OAuth 2.0 and OpenID Connect app setup, SDKs and CLI tools from The Ace Base, an independent technology organization based in India.",
       "heading": "What is within these pages?",
       "anchor": "#what-is-within-these-pages",
       "level": 2,
@@ -431,7 +431,7 @@
       "path": "/",
       "url": "https://docs.ace-base.cc/#what-is-ace-id",
       "title": "The Ace Base Documentation",
-      "description": "Clear guides to The Ace Base, its projects, and the tools behind them.",
+      "description": "Documentation for Ace ID, the AIDC developer console, OAuth 2.0 and OpenID Connect app setup, SDKs and CLI tools from The Ace Base, an independent technology organization based in India.",
       "heading": "What is Ace ID?",
       "anchor": "#what-is-ace-id",
       "level": 3,
@@ -443,7 +443,7 @@
       "path": "/",
       "url": "https://docs.ace-base.cc/#what-is-aidc",
       "title": "The Ace Base Documentation",
-      "description": "Clear guides to The Ace Base, its projects, and the tools behind them.",
+      "description": "Documentation for Ace ID, the AIDC developer console, OAuth 2.0 and OpenID Connect app setup, SDKs and CLI tools from The Ace Base, an independent technology organization based in India.",
       "heading": "What is AIDC?",
       "anchor": "#what-is-aidc",
       "level": 3,
@@ -455,7 +455,7 @@
       "path": "/",
       "url": "https://docs.ace-base.cc/#where-can-i-find-sdks-and-cli-installation-instructions",
       "title": "The Ace Base Documentation",
-      "description": "Clear guides to The Ace Base, its projects, and the tools behind them.",
+      "description": "Documentation for Ace ID, the AIDC developer console, OAuth 2.0 and OpenID Connect app setup, SDKs and CLI tools from The Ace Base, an independent technology organization based in India.",
       "heading": "Where can I find SDKs and CLI installation instructions?",
       "anchor": "#where-can-i-find-sdks-and-cli-installation-instructions",
       "level": 3,
@@ -467,7 +467,7 @@
       "path": "/",
       "url": "https://docs.ace-base.cc/#how-can-i-use-these-docs-with-an-ai-assistant",
       "title": "The Ace Base Documentation",
-      "description": "Clear guides to The Ace Base, its projects, and the tools behind them.",
+      "description": "Documentation for Ace ID, the AIDC developer console, OAuth 2.0 and OpenID Connect app setup, SDKs and CLI tools from The Ace Base, an independent technology organization based in India.",
       "heading": "How can I use these docs with an AI assistant?",
       "anchor": "#how-can-i-use-these-docs-with-an-ai-assistant",
       "level": 3,
@@ -479,7 +479,7 @@
       "path": "/",
       "url": "https://docs.ace-base.cc/#choose-thy-starting-point",
       "title": "The Ace Base Documentation",
-      "description": "Clear guides to The Ace Base, its projects, and the tools behind them.",
+      "description": "Documentation for Ace ID, the AIDC developer console, OAuth 2.0 and OpenID Connect app setup, SDKs and CLI tools from The Ace Base, an independent technology organization based in India.",
       "heading": "Choose thy starting point",
       "anchor": "#choose-thy-starting-point",
       "level": 2,
@@ -2413,127 +2413,174 @@
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc",
       "title": "AIDC | Ace Identity Developer Console",
-      "description": "AIDC is the Ace Identity Developer Console for managing Ace ID apps, OAuth/OIDC clients, redirect URIs, credentials, branding, activity, and health.",
+      "description": "AIDC (Ace Identity Developer Console) is the web console for registering Ace ID applications and managing OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding.",
       "heading": "AIDC: Ace Identity Developer Console",
       "anchor": "",
       "level": 1,
-      "text": "AIDC (Ace Identity Developer Console) is the web console for managing applications connected to Ace ID. It gives developers one place to configure OAuth 2.0 and OpenID Connect clients, manage redirect URIs and credentials, customize application branding, and review activity and operational health.\n\n- Console: console.ace-base.cc\n- Documentation: Ace ID SDK\n- Identity service: identity.ace-base.cc"
+      "text": "AIDC (Ace Identity Developer Console) is the browser-based developer console for applications that use Ace ID. Developers use it to register applications and manage the OAuth 2.0 and OpenID Connect settings those applications need for sign-in.\n\nACE ID · DEVELOPER CONSOLE\nOne place to register an app, configure its identity client, and manage the settings that connect it to Ace ID.\n\nOpen AIDC ↗\nRead the integration guides →\n\n01 / APPLICATIONS\nRegister your app\nCreate and manage the applications associated with your Ace ID account.\nOpen the console ↗\n\n02 / PROTOCOL\nOAuth 2.0 + OpenID Connect\nConfigure the client settings used by your application during sign-in.\n\n03 / REDIRECTS\nControl callback destinations\nManage sign-in redirect URIs and post-logout redirect URIs.\n\n04 / ACCESS\nScopes and credentials\nChoose requested identity claims and manage application credentials.\n\n05 / OPERATIONS\nBranding, activity and health\nReview the application-facing identity experience, activity and operational status.\n\nAIDC is the management interface. The Ace ID identity service performs identity operations; your application integrates with that service using an SDK or the documented OAuth/OIDC flow."
     },
     {
       "id": "/projects/aidc#1",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#what-can-you-manage-with-aidc",
       "title": "AIDC | Ace Identity Developer Console",
-      "description": "AIDC is the Ace Identity Developer Console for managing Ace ID apps, OAuth/OIDC clients, redirect URIs, credentials, branding, activity, and health.",
+      "description": "AIDC (Ace Identity Developer Console) is the web console for registering Ace ID applications and managing OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding.",
       "heading": "What can you manage with AIDC?",
       "anchor": "#what-can-you-manage-with-aidc",
       "level": 2,
-      "text": "AIDC provides a browser-based interface for the application configuration connected to Ace ID.\n\n- Applications: create and manage the applications associated with your Ace ID account\n- OAuth and OIDC configuration: configure the identity client settings used by your applications\n- Redirect URIs: manage the callback destinations registered for sign-in flows\n- Post-logout redirect URIs: choose where Ace ID may send users after sign-out; with none listed, the redirect URIs are used\n- Scopes: choose the identity claims each application may request\n- Credentials: manage application credentials through the console\n- Branding: configure the application-facing identity experience\n- Activity and health: review application activity and operational status\n\nThe exact operations available depend on the identity service and the permissions of the signed-in account."
+      "text": "AIDC provides a browser-based interface for the application configuration connected to Ace ID:\n\n- Applications: create and manage applications associated with your Ace ID account.\n- OAuth and OIDC configuration: manage the identity client settings used by your applications.\n- Redirect URIs: register the callback destinations used by sign-in flows.\n- Post-logout redirect URIs: choose where Ace ID may send users after sign-out. If none are listed, the redirect URIs are used.\n- Scopes: choose the identity claims each application may request.\n- Credentials: manage application credentials through the console.\n- Branding: configure the application-facing identity experience.\n- Activity and health: review application activity and operational status.\n\nThe exact operations available depend on the identity service and the permissions of the signed-in account."
     },
     {
       "id": "/projects/aidc#2",
       "path": "/projects/aidc",
-      "url": "https://docs.ace-base.cc/projects/aidc#client-types",
+      "url": "https://docs.ace-base.cc/projects/aidc#client-types-and-redirect-uri-rules",
       "title": "AIDC | Ace Identity Developer Console",
-      "description": "AIDC is the Ace Identity Developer Console for managing Ace ID apps, OAuth/OIDC clients, redirect URIs, credentials, branding, activity, and health.",
-      "heading": "Client types",
-      "anchor": "#client-types",
+      "description": "AIDC (Ace Identity Developer Console) is the web console for registering Ace ID applications and managing OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding.",
+      "heading": "Client types and redirect URI rules",
+      "anchor": "#client-types-and-redirect-uri-rules",
       "level": 2,
-      "text": "Applications created in AIDC are public clients: they use Authorization Code with PKCE (S256) and have no client secret. Web applications need https redirect URIs (http is allowed for localhost only). Native applications can also use private-use schemes such as com.example.app:/callback."
+      "text": "Applications created in AIDC are public clients. They use Authorization Code with Proof Key for Code Exchange (PKCE) with the S256 challenge method, and they do not have a client secret.\n\n- Web application redirect URIs must use https.\n- http redirect URIs are allowed for localhost development only.\n- Native applications can use private-use URI schemes, such as com.example.app:/callback.\n\nThese rules are part of the client configuration model. Do not put a client secret in a browser application or treat a public client as a confidential server-side client."
     },
     {
       "id": "/projects/aidc#3",
       "path": "/projects/aidc",
-      "url": "https://docs.ace-base.cc/projects/aidc#how-does-aidc-fit-into-ace-id",
+      "url": "https://docs.ace-base.cc/projects/aidc#how-aidc-fits-into-ace-id",
       "title": "AIDC | Ace Identity Developer Console",
-      "description": "AIDC is the Ace Identity Developer Console for managing Ace ID apps, OAuth/OIDC clients, redirect URIs, credentials, branding, activity, and health.",
-      "heading": "How does AIDC fit into Ace ID?",
-      "anchor": "#how-does-aidc-fit-into-ace-id",
+      "description": "AIDC (Ace Identity Developer Console) is the web console for registering Ace ID applications and managing OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding.",
+      "heading": "How AIDC fits into Ace ID",
+      "anchor": "#how-aidc-fits-into-ace-id",
       "level": 2,
-      "text": "AIDC is the management interface. Your application integrates with the Ace ID identity service using a supported SDK or the documented OAuth/OIDC protocol flow.\n\nFor implementation details, start with the Ace ID SDK guide. It covers JavaScript, TypeScript, React, server-side integration, Android, and related authentication behavior."
+      "text": "AIDC is the management console, not the identity provider or an SDK. Your application integrates with the Ace ID identity service. The service handles identity operations, while a supported SDK or a standards-based OAuth/OIDC flow connects your application to it.\n\nFor implementation details, start with the Ace ID SDK guide. It links to JavaScript, TypeScript, React, server-side, Android and iOS integration documentation."
     },
     {
       "id": "/projects/aidc#4",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#deployment-and-security-model",
       "title": "AIDC | Ace Identity Developer Console",
-      "description": "AIDC is the Ace Identity Developer Console for managing Ace ID apps, OAuth/OIDC clients, redirect URIs, credentials, branding, activity, and health.",
+      "description": "AIDC (Ace Identity Developer Console) is the web console for registering Ace ID applications and managing OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding.",
       "heading": "Deployment and security model",
       "anchor": "#deployment-and-security-model",
       "level": 2,
-      "text": "The React and TypeScript console frontend is separate from the API and identity-sensitive operations, which are maintained and deployed independently.\n\nThe production console uses same-origin /api and /auth proxy routes to communicate with its backend. The backend must be configured for the production console origin and its session/CSRF model.\n\nNever place backend secrets in frontend environment variables. Values exposed through VITE_* variables are delivered to the browser and must be treated as public."
+      "text": "The React and TypeScript console frontend is separate from the API and identity-sensitive operations, which are maintained and deployed independently.\n\nThe production console uses same-origin /api and /auth proxy routes to communicate with its backend. The backend must be configured for the production console origin and its session and CSRF model.\n\nNever place backend secrets in frontend environment variables. Values exposed through VITE_* variables are delivered to the browser and must be treated as public."
     },
     {
       "id": "/projects/aidc#5",
       "path": "/projects/aidc",
-      "url": "https://docs.ace-base.cc/projects/aidc#what-is-aidc",
+      "url": "https://docs.ace-base.cc/projects/aidc#publisher-and-support",
       "title": "AIDC | Ace Identity Developer Console",
-      "description": "AIDC is the Ace Identity Developer Console for managing Ace ID apps, OAuth/OIDC clients, redirect URIs, credentials, branding, activity, and health.",
-      "heading": "What is AIDC?",
-      "anchor": "#what-is-aidc",
-      "level": 3,
-      "parent": "Frequently asked questions",
-      "text": "AIDC is the Ace Identity Developer Console. It is the web interface developers use to manage applications and their Ace ID OAuth/OIDC configuration."
+      "description": "AIDC (Ace Identity Developer Console) is the web console for registering Ace ID applications and managing OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding.",
+      "heading": "Publisher and support",
+      "anchor": "#publisher-and-support",
+      "level": 2,
+      "text": "AIDC is part of the Ace ID developer platform from The Ace Base, an independent technology organization based in India. The console is a web application; this country-level publisher information does not imply that the service is restricted to India.\n\n- Console: console.ace-base.cc\n- Identity service: identity.ace-base.cc\n- SDK documentation: Ace ID SDK"
     },
     {
       "id": "/projects/aidc#6",
       "path": "/projects/aidc",
-      "url": "https://docs.ace-base.cc/projects/aidc#is-aidc-an-identity-provider-or-an-sdk",
+      "url": "https://docs.ace-base.cc/projects/aidc#what-does-aidc-stand-for",
       "title": "AIDC | Ace Identity Developer Console",
-      "description": "AIDC is the Ace Identity Developer Console for managing Ace ID apps, OAuth/OIDC clients, redirect URIs, credentials, branding, activity, and health.",
-      "heading": "Is AIDC an identity provider or an SDK?",
-      "anchor": "#is-aidc-an-identity-provider-or-an-sdk",
+      "description": "AIDC (Ace Identity Developer Console) is the web console for registering Ace ID applications and managing OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding.",
+      "heading": "What does AIDC stand for?",
+      "anchor": "#what-does-aidc-stand-for",
       "level": 3,
       "parent": "Frequently asked questions",
-      "text": "No. AIDC is the management console. The identity service handles identity operations, while the Ace ID SDK provides libraries for integrating sign-in into applications."
+      "text": "AIDC stands for Ace Identity Developer Console. It is the browser-based console developers use to register applications and manage the OAuth 2.0 and OpenID Connect configuration used with Ace ID."
     },
     {
       "id": "/projects/aidc#7",
       "path": "/projects/aidc",
-      "url": "https://docs.ace-base.cc/projects/aidc#where-can-i-configure-oauth-redirect-uris",
+      "url": "https://docs.ace-base.cc/projects/aidc#what-is-aidc-used-for",
       "title": "AIDC | Ace Identity Developer Console",
-      "description": "AIDC is the Ace Identity Developer Console for managing Ace ID apps, OAuth/OIDC clients, redirect URIs, credentials, branding, activity, and health.",
-      "heading": "Where can I configure OAuth redirect URIs?",
-      "anchor": "#where-can-i-configure-oauth-redirect-uris",
+      "description": "AIDC (Ace Identity Developer Console) is the web console for registering Ace ID applications and managing OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding.",
+      "heading": "What is AIDC used for?",
+      "anchor": "#what-is-aidc-used-for",
       "level": 3,
       "parent": "Frequently asked questions",
-      "text": "Sign in to the AIDC and open the relevant application configuration."
+      "text": "Use AIDC to create and manage Ace ID applications, configure OAuth and OIDC client settings, register redirect URIs, choose scopes, manage credentials and configure application branding. It also provides application activity and health information."
     },
     {
       "id": "/projects/aidc#8",
       "path": "/projects/aidc",
-      "url": "https://docs.ace-base.cc/projects/aidc#where-do-i-set-the-post-logout-redirect-uri",
+      "url": "https://docs.ace-base.cc/projects/aidc#is-aidc-an-identity-provider-or-an-sdk",
       "title": "AIDC | Ace Identity Developer Console",
-      "description": "AIDC is the Ace Identity Developer Console for managing Ace ID apps, OAuth/OIDC clients, redirect URIs, credentials, branding, activity, and health.",
-      "heading": "Where do I set the post-logout redirect URI?",
-      "anchor": "#where-do-i-set-the-post-logout-redirect-uri",
+      "description": "AIDC (Ace Identity Developer Console) is the web console for registering Ace ID applications and managing OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding.",
+      "heading": "Is AIDC an identity provider or an SDK?",
+      "anchor": "#is-aidc-an-identity-provider-or-an-sdk",
       "level": 3,
       "parent": "Frequently asked questions",
-      "text": "Open the application, go to Redirect URIs, and add it under Post-logout redirect URIs."
+      "text": "No. AIDC is the application-management console. The Ace ID identity service performs identity operations, while the Ace ID SDK provides libraries and integration guidance for adding sign-in to an application."
     },
     {
       "id": "/projects/aidc#9",
       "path": "/projects/aidc",
-      "url": "https://docs.ace-base.cc/projects/aidc#where-should-i-start-when-integrating-ace-id-into-an-application",
+      "url": "https://docs.ace-base.cc/projects/aidc#where-can-i-configure-oauth-redirect-uris",
       "title": "AIDC | Ace Identity Developer Console",
-      "description": "AIDC is the Ace Identity Developer Console for managing Ace ID apps, OAuth/OIDC clients, redirect URIs, credentials, branding, activity, and health.",
-      "heading": "Where should I start when integrating Ace ID into an application?",
-      "anchor": "#where-should-i-start-when-integrating-ace-id-into-an-application",
+      "description": "AIDC (Ace Identity Developer Console) is the web console for registering Ace ID applications and managing OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding.",
+      "heading": "Where can I configure OAuth redirect URIs?",
+      "anchor": "#where-can-i-configure-oauth-redirect-uris",
       "level": 3,
       "parent": "Frequently asked questions",
-      "text": "Start with the Ace ID SDK documentation and choose the integration guide for your runtime."
+      "text": "Sign in to the AIDC console, open the relevant application and edit its redirect URI settings."
     },
     {
       "id": "/projects/aidc#10",
       "path": "/projects/aidc",
-      "url": "https://docs.ace-base.cc/projects/aidc#does-the-console-handle-identity-operations",
+      "url": "https://docs.ace-base.cc/projects/aidc#where-do-i-configure-a-post-logout-redirect-uri",
       "title": "AIDC | Ace Identity Developer Console",
-      "description": "AIDC is the Ace Identity Developer Console for managing Ace ID apps, OAuth/OIDC clients, redirect URIs, credentials, branding, activity, and health.",
-      "heading": "Does the console handle identity operations?",
-      "anchor": "#does-the-console-handle-identity-operations",
+      "description": "AIDC (Ace Identity Developer Console) is the web console for registering Ace ID applications and managing OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding.",
+      "heading": "Where do I configure a post-logout redirect URI?",
+      "anchor": "#where-do-i-configure-a-post-logout-redirect-uri",
       "level": 3,
       "parent": "Frequently asked questions",
-      "text": "No. The identity service handles identity operations, while the console provides application-management controls. The API and identity-sensitive backend are maintained and deployed separately."
+      "text": "Open the application in AIDC, go to Redirect URIs, and add the destination under Post-logout redirect URIs. If no post-logout redirect URI is listed, the registered redirect URIs are used."
+    },
+    {
+      "id": "/projects/aidc#11",
+      "path": "/projects/aidc",
+      "url": "https://docs.ace-base.cc/projects/aidc#does-an-aidc-application-have-a-client-secret",
+      "title": "AIDC | Ace Identity Developer Console",
+      "description": "AIDC (Ace Identity Developer Console) is the web console for registering Ace ID applications and managing OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding.",
+      "heading": "Does an AIDC application have a client secret?",
+      "anchor": "#does-an-aidc-application-have-a-client-secret",
+      "level": 3,
+      "parent": "Frequently asked questions",
+      "text": "Applications created in AIDC are public clients. They use Authorization Code with PKCE (S256) and do not have a client secret. Do not embed backend secrets in browser code."
+    },
+    {
+      "id": "/projects/aidc#12",
+      "path": "/projects/aidc",
+      "url": "https://docs.ace-base.cc/projects/aidc#which-redirect-uri-schemes-are-supported",
+      "title": "AIDC | Ace Identity Developer Console",
+      "description": "AIDC (Ace Identity Developer Console) is the web console for registering Ace ID applications and managing OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding.",
+      "heading": "Which redirect URI schemes are supported?",
+      "anchor": "#which-redirect-uri-schemes-are-supported",
+      "level": 3,
+      "parent": "Frequently asked questions",
+      "text": "Web application redirect URIs must use HTTPS, with HTTP allowed for localhost development. Native applications can use private-use schemes such as com.example.app:/callback."
+    },
+    {
+      "id": "/projects/aidc#13",
+      "path": "/projects/aidc",
+      "url": "https://docs.ace-base.cc/projects/aidc#where-should-i-start-when-integrating-ace-id-into-an-application",
+      "title": "AIDC | Ace Identity Developer Console",
+      "description": "AIDC (Ace Identity Developer Console) is the web console for registering Ace ID applications and managing OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding.",
+      "heading": "Where should I start when integrating Ace ID into an application?",
+      "anchor": "#where-should-i-start-when-integrating-ace-id-into-an-application",
+      "level": 3,
+      "parent": "Frequently asked questions",
+      "text": "Start with the Ace ID SDK documentation and choose the integration guide for your runtime. AIDC configures the application; the SDK or OAuth/OIDC flow integrates sign-in."
+    },
+    {
+      "id": "/projects/aidc#14",
+      "path": "/projects/aidc",
+      "url": "https://docs.ace-base.cc/projects/aidc#does-the-aidc-frontend-perform-identity-operations",
+      "title": "AIDC | Ace Identity Developer Console",
+      "description": "AIDC (Ace Identity Developer Console) is the web console for registering Ace ID applications and managing OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding.",
+      "heading": "Does the AIDC frontend perform identity operations?",
+      "anchor": "#does-the-aidc-frontend-perform-identity-operations",
+      "level": 3,
+      "parent": "Frequently asked questions",
+      "text": "No. The console frontend is separate from the API and identity-sensitive backend. It manages application settings through the configured same-origin API and authentication routes."
     }
   ]
 }
