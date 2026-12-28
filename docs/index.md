@@ -85,10 +85,6 @@ You will find **Ace ID** for identity and sign-in, **AIDC** for managing connect
 
 ## Frequently asked questions
 
-### What is The Ace Base?
-
-The Ace Base is an independent technology organization launched on 31 July 2025 and based in India. It builds Ace ID, AIDC, the Ace ID SDK and CLI, and Typace. The organization is self-funded and is not yet a registered legal entity. Read the [About page](/about) for the company overview.
-
 ### What is Ace ID?
 
 Ace ID is an OpenID Connect identity provider from The Ace Base. It provides sign-in and account features including passkeys, multi-factor authentication, session management and connected-application security. Start with the [Ace ID guide](/projects/ace-id).
