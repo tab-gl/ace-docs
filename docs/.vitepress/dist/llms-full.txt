@@ -108,7 +108,7 @@ Source: https://docs.ace-base.cc/for-ai-tools
 
 # AI tools and MCP server
 
-The ace-docs MCP server for The Ace Base documentation is at **https://docs.ace-base.cc/mcp**. It uses Streamable HTTP, needs no API key or login, and is read-only.
+The ace-docs MCP server gives AI clients read-only access to The Ace Base documentation. Run it locally over stdio or local HTTP; there is no hosted MCP endpoint on the documentation site. See the [MCP setup guide](/mcp).
 
 These docs are written for people and for AI tools. Pick the option that fits your setup.
 
@@ -118,7 +118,7 @@ These docs are written for people and for AI tools. Pick the option that fits yo
 | `llms-full.txt` | You want the whole documentation in one file | [docs.ace-base.cc/llms-full.txt](https://docs.ace-base.cc/llms-full.txt) |
 | Markdown per page | You want one page as source | Add `.md` to any page URL, for example [/projects/aidc.md](https://docs.ace-base.cc/projects/aidc.md) |
 | Ask TAB | You want answers on the site, with links to sources | The button in the bottom-right corner of every page |
-| ace-docs MCP server | Your AI client supports the Model Context Protocol | `https://docs.ace-base.cc/mcp`, see [MCP server](#mcp-server) below |
+| ace-docs MCP server | Your AI client supports the Model Context Protocol | Run it locally; see the [MCP setup guide](/mcp) |
 
 ## Ask TAB
 
@@ -165,9 +165,9 @@ Add it to a client that uses stdio. For Claude Code, put this in the project's `
 }
 ```
 
-### Run it over HTTP
+### Run it over local HTTP
 
-The hosted MCP server is at `https://docs.ace-base.cc/mcp` (Streamable HTTP, stateless, no authentication, because the content is public). The same endpoint runs locally with `start:http`.
+The HTTP transport is for a server you run yourself. The documentation site does not host this endpoint. It uses Streamable HTTP, is stateless, and needs no authentication because the documentation is public.
 
 ```bash
 cd mcp/ace-docs-mcp
@@ -187,7 +187,7 @@ Point an HTTP-capable client at your server's URL:
   "mcpServers": {
     "ace-docs": {
       "type": "http",
-      "url": "https://docs.ace-base.cc/mcp"
+      "url": "http://127.0.0.1:3000/mcp"
     }
   }
 }
@@ -197,13 +197,13 @@ The docs are loaded once at startup, so restart the server after the docs change
 
 ## Frequently asked questions
 
-### What is the URL of the ace-docs MCP server?
+### What URL should a local HTTP client use?
 
-It is `https://docs.ace-base.cc/mcp`. The endpoint uses Streamable HTTP, requires no authentication, and exposes three read-only tools: `list_docs`, `get_doc` and `search_docs`.
+When you start the local HTTP transport with its default settings, connect to `http://127.0.0.1:3000/mcp`. It exposes three read-only tools: `list_docs`, `get_doc` and `search_docs`.
 
 ### Does the MCP server need an API key?
 
-No. The documentation is public, so the MCP server is open. Run it locally with `npm run start:http` if you want a copy on your own machine.
+No. The documentation is public. The MCP server runs locally on your machine and does not require a key or login.
 
 ### Where can AI assistants read the whole documentation?
 
@@ -288,6 +288,57 @@ Use [llms.txt](https://docs.ace-base.cc/llms.txt) for a linked index, [llms-full
 New to Ace ID? Begin with the [identity guide](/projects/ace-id). Setting up an app? Visit [AIDC](/projects/aidc), then choose the right [SDK guide](/projects/ace-id-sdk).
 
 Fear not if a page feels technical: examples are marked as examples, and each guide aims to explain the steps in plain words. When a public service or package can give a better answer, we point thee there.
+
+---
+
+## Ace Docs MCP Server
+
+Source: https://docs.ace-base.cc/mcp
+
+# Ace Docs MCP Server
+
+`ace-docs-mcp` exposes The Ace Base documentation to MCP-compatible AI clients. It is read-only, loads Markdown from `docs/` at startup, makes no outbound network calls, and requires no API key or account.
+
+**The documentation site does not provide a hosted remote MCP endpoint.** Run the server on your own machine and connect your client to the local process or local HTTP listener.
+
+## Available tools
+
+| Tool | Input | Output |
+| --- | --- | --- |
+| `list_docs` | None | Page titles, paths, URLs and descriptions |
+| `get_doc` | `path` | Raw Markdown for one documentation page |
+| `search_docs` | `query`, optional `limit` (1–20, default 5) | Best matching pages with URLs and snippets |
+
+## Run with stdio
+
+From a checkout of the `tab-gl/ace-docs` repository:
+
+```bash
+cd mcp/ace-docs-mcp
+npm ci
+npm start
+```
+
+Configure your MCP client to launch `node` with the repository's `mcp/ace-docs-mcp/src/index.js` entry point. For Claude Code, add an `ace-docs` server entry to the project's `.mcp.json` using the `stdio` transport.
+
+## Run over local HTTP
+
+```bash
+cd mcp/ace-docs-mcp
+npm ci
+npm run start:http
+```
+
+The default local endpoint is `http://127.0.0.1:3000/mcp`. Set `PORT` and `HOST` to change the listener. The server also exposes `GET /healthz` for a local health check. HTTP requests are stateless and limited to 1 MB.
+
+## Security and data handling
+
+- Read-only access to the public documentation corpus.
+- No API key, login, database or persistent server-side session.
+- The documentation corpus is loaded once at startup; restart the process after updating the checkout.
+- The server does not make outbound network calls.
+
+See [AI tools and documentation formats](/for-ai-tools) for `llms.txt`, Markdown pages and Ask TAB.
 
 ---
 
