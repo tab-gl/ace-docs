@@ -40,7 +40,8 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+# Bulk dataset crawler: no search or citation benefit.
 User-agent: CCBot
-Allow: /
+Disallow: /
 
 Sitemap: https://docs.ace-base.cc/sitemap.xml

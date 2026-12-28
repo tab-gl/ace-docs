@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-28T08:48:48.431Z",
+  "generatedAt": "2026-12-28T09:13:16.924Z",
   "site": "https://docs.ace-base.cc",
   "pages": [
     {
@@ -428,6 +428,54 @@
     },
     {
       "id": "/#3",
+      "path": "/",
+      "url": "https://docs.ace-base.cc/#what-is-ace-id",
+      "title": "The Ace Base Documentation",
+      "description": "Clear guides to The Ace Base, its projects, and the tools behind them.",
+      "heading": "What is Ace ID?",
+      "anchor": "#what-is-ace-id",
+      "level": 3,
+      "parent": "Frequently asked questions",
+      "text": "Ace ID is an OpenID Connect identity provider from The Ace Base. It provides sign-in and account features including passkeys, multi-factor authentication, session management and connected-application security. Start with the Ace ID guide."
+    },
+    {
+      "id": "/#4",
+      "path": "/",
+      "url": "https://docs.ace-base.cc/#what-is-aidc",
+      "title": "The Ace Base Documentation",
+      "description": "Clear guides to The Ace Base, its projects, and the tools behind them.",
+      "heading": "What is AIDC?",
+      "anchor": "#what-is-aidc",
+      "level": 3,
+      "parent": "Frequently asked questions",
+      "text": "AIDC means Ace Identity Developer Console. Developers use it to register applications and manage the OAuth 2.0 and OpenID Connect settings used with Ace ID. See the AIDC guide."
+    },
+    {
+      "id": "/#5",
+      "path": "/",
+      "url": "https://docs.ace-base.cc/#where-can-i-find-sdks-and-cli-installation-instructions",
+      "title": "The Ace Base Documentation",
+      "description": "Clear guides to The Ace Base, its projects, and the tools behind them.",
+      "heading": "Where can I find SDKs and CLI installation instructions?",
+      "anchor": "#where-can-i-find-sdks-and-cli-installation-instructions",
+      "level": 3,
+      "parent": "Frequently asked questions",
+      "text": "The Ace ID SDK documentation covers supported client and server platforms. The Ace ID CLI guide covers installation and command-line usage."
+    },
+    {
+      "id": "/#6",
+      "path": "/",
+      "url": "https://docs.ace-base.cc/#how-can-i-use-these-docs-with-an-ai-assistant",
+      "title": "The Ace Base Documentation",
+      "description": "Clear guides to The Ace Base, its projects, and the tools behind them.",
+      "heading": "How can I use these docs with an AI assistant?",
+      "anchor": "#how-can-i-use-these-docs-with-an-ai-assistant",
+      "level": 3,
+      "parent": "Frequently asked questions",
+      "text": "Use llms.txt for a linked index, llms-full.txt for the full documentation, or the read-only Ace Docs MCP server at https://docs.ace-base.cc/mcp."
+    },
+    {
+      "id": "/#7",
       "path": "/",
       "url": "https://docs.ace-base.cc/#choose-thy-starting-point",
       "title": "The Ace Base Documentation",
