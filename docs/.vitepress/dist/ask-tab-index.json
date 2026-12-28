@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-28T10:28:11.285Z",
+  "generatedAt": "2026-12-28T10:33:32.982Z",
   "site": "https://docs.ace-base.cc",
   "pages": [
     {
@@ -10,8 +10,8 @@
     },
     {
       "path": "/for-ai-tools",
-      "title": "AI tools and MCP server",
-      "description": "Run the read-only Ace Docs MCP server locally over stdio or HTTP, or use llms.txt, Markdown pages and Ask TAB."
+      "title": "AI tools and documentation formats",
+      "description": "Choose how an AI client can read The Ace Base documentation: linked indexes, Markdown pages, Ask TAB or the local read-only MCP server."
     },
     {
       "path": "/",
@@ -21,7 +21,7 @@
     {
       "path": "/mcp",
       "title": "Ace Docs MCP Server",
-      "description": "Connect an AI client to Ace Base documentation with the read-only local MCP server over stdio or Streamable HTTP."
+      "description": "Run the read-only Ace Base documentation MCP server locally with stdio or Streamable HTTP, and connect compatible AI clients."
     },
     {
       "path": "/projects",
@@ -292,106 +292,34 @@
       "id": "/for-ai-tools#0",
       "path": "/for-ai-tools",
       "url": "https://docs.ace-base.cc/for-ai-tools",
-      "title": "AI tools and MCP server",
-      "description": "Run the read-only Ace Docs MCP server locally over stdio or HTTP, or use llms.txt, Markdown pages and Ask TAB.",
-      "heading": "AI tools and MCP server",
+      "title": "AI tools and documentation formats",
+      "description": "Choose how an AI client can read The Ace Base documentation: linked indexes, Markdown pages, Ask TAB or the local read-only MCP server.",
+      "heading": "AI tools and documentation formats",
       "anchor": "",
       "level": 1,
-      "text": "The ace-docs MCP server gives AI clients read-only access to The Ace Base documentation. Run it locally over stdio or local HTTP; there is no hosted MCP endpoint on the documentation site. See the MCP setup guide.\n\nThese docs are written for people and for AI tools. Pick the option that fits your setup.\n\n| Option | Use it when | Where |\n| --- | --- | --- |\n| llms.txt | You want a short, linked index of the docs | docs.ace-base.cc/llms.txt |\n| llms-full.txt | You want the whole documentation in one file | docs.ace-base.cc/llms-full.txt |\n| Markdown per page | You want one page as source | Add .md to any page URL, for example /projects/aidc.md |\n| Ask TAB | You want answers on the site, with links to sources | The button in the bottom-right corner of every page |\n| ace-docs MCP server | Your AI client supports the Model Context Protocol | Run it locally; see the MCP setup guide |"
+      "text": "The Ace Base documentation is available as regular web pages and Markdown source. An AI client can retrieve one page, load the complete corpus, ask the on-site assistant, or connect to a local read-only MCP server.\n\n| Option | Best for | What it provides |\n| --- | --- | --- |\n| llms.txt | Discovering the documentation | A compact index linking to the main project and reference pages. |\n| llms-full.txt | Loading the corpus in one request | The combined documentation in a single Markdown text file. |\n| Markdown pages | Retrieving a focused source page | Append .md to a page URL, for example AIDC Markdown. |\n| Ask TAB | Asking questions while browsing | An on-site retrieval interface that links answers to the documentation sections it uses. |\n| Ace Docs MCP server | Integrating an MCP-compatible client | Three read-only tools for listing, retrieving and searching the local Markdown corpus. |"
     },
     {
       "id": "/for-ai-tools#1",
       "path": "/for-ai-tools",
       "url": "https://docs.ace-base.cc/for-ai-tools#ask-tab",
-      "title": "AI tools and MCP server",
-      "description": "Run the read-only Ace Docs MCP server locally over stdio or HTTP, or use llms.txt, Markdown pages and Ask TAB.",
+      "title": "AI tools and documentation formats",
+      "description": "Choose how an AI client can read The Ace Base documentation: linked indexes, Markdown pages, Ask TAB or the local read-only MCP server.",
       "heading": "Ask TAB",
       "anchor": "#ask-tab",
       "level": 2,
-      "text": "Ask TAB answers questions using only the text of these pages. Each answer links to the sections it used.\n\n- Docs-only mode (default): Ask TAB quotes the best-matching sections. It doesn't generate text.\n- Model mode: when the site is configured with a model provider, Ask TAB writes an answer from the retrieved sections and cites them by number.\n- Questions are sent to the configured provider only when model mode is on. Don't include secrets in a question.\n- Ask TAB only works in a browser on docs.ace-base.cc. It limits each visitor to 20 questions per 10 minutes.\n- If the answer is missing, the docs don't cover it. Check the project page, or contact hello@ace-base.cc."
+      "text": "Ask TAB is embedded in the documentation website. It retrieves relevant sections from the published documentation and links answers to those sources.\n\n- Docs-only mode is the default. It presents matching documentation sections without generating a new answer.\n- Model mode is available when a model provider is configured for the site. It uses retrieved sections as context and cites the sections used.\n- Questions are sent to the configured provider only when model mode is enabled. Do not include passwords, API keys or other secrets in a question.\n- Ask TAB runs in the browser on docs.ace-base.cc and limits each visitor to 20 questions per 10-minute window.\n\nAsk TAB is a retrieval interface for this documentation, not a guarantee that a feature is enabled in every deployment. If the docs do not cover a behaviour, check the relevant project page or contact hello@ace-base.cc."
     },
     {
       "id": "/for-ai-tools#2",
       "path": "/for-ai-tools",
-      "url": "https://docs.ace-base.cc/for-ai-tools#mcp-server",
-      "title": "AI tools and MCP server",
-      "description": "Run the read-only Ace Docs MCP server locally over stdio or HTTP, or use llms.txt, Markdown pages and Ask TAB.",
-      "heading": "MCP server",
-      "anchor": "#mcp-server",
+      "url": "https://docs.ace-base.cc/for-ai-tools#ace-docs-mcp-server",
+      "title": "AI tools and documentation formats",
+      "description": "Choose how an AI client can read The Ace Base documentation: linked indexes, Markdown pages, Ask TAB or the local read-only MCP server.",
+      "heading": "Ace Docs MCP server",
+      "anchor": "#ace-docs-mcp-server",
       "level": 2,
-      "text": "ace-docs-mcp gives an AI client read-only access to the documentation. It reads the Markdown in docs/ and doesn't need an API key."
-    },
-    {
-      "id": "/for-ai-tools#3",
-      "path": "/for-ai-tools",
-      "url": "https://docs.ace-base.cc/for-ai-tools#tools",
-      "title": "AI tools and MCP server",
-      "description": "Run the read-only Ace Docs MCP server locally over stdio or HTTP, or use llms.txt, Markdown pages and Ask TAB.",
-      "heading": "Tools",
-      "anchor": "#tools",
-      "level": 3,
-      "parent": "MCP server",
-      "text": "| Tool | Input | Returns |\n| --- | --- | --- |\n| list_docs | none | Every page: title, path, URL, description |\n| get_doc | path, such as projects/aidc, a path ending in .md, or a full docs URL | The raw Markdown of one page |\n| search_docs | query, optional limit (1–20, default 5) | The best matches, with URL and a snippet |"
-    },
-    {
-      "id": "/for-ai-tools#4",
-      "path": "/for-ai-tools",
-      "url": "https://docs.ace-base.cc/for-ai-tools#run-it-locally-stdio",
-      "title": "AI tools and MCP server",
-      "description": "Run the read-only Ace Docs MCP server locally over stdio or HTTP, or use llms.txt, Markdown pages and Ask TAB.",
-      "heading": "Run it locally (stdio)",
-      "anchor": "#run-it-locally-stdio",
-      "level": 3,
-      "parent": "MCP server",
-      "text": "Clone the repository, then run:\n\n```bash\ncd mcp/ace-docs-mcp\nnpm ci\nnpm start\n```\n\nAdd it to a client that uses stdio. For Claude Code, put this in the project's .mcp.json:\n\n```json\n{\n  \"mcpServers\": {\n    \"ace-docs\": {\n      \"command\": \"node\",\n      \"args\": [\"mcp/ace-docs-mcp/src/index.js\"]\n    }\n  }\n}\n```"
-    },
-    {
-      "id": "/for-ai-tools#5",
-      "path": "/for-ai-tools",
-      "url": "https://docs.ace-base.cc/for-ai-tools#run-it-over-local-http",
-      "title": "AI tools and MCP server",
-      "description": "Run the read-only Ace Docs MCP server locally over stdio or HTTP, or use llms.txt, Markdown pages and Ask TAB.",
-      "heading": "Run it over local HTTP",
-      "anchor": "#run-it-over-local-http",
-      "level": 3,
-      "parent": "MCP server",
-      "text": "The HTTP transport is for a server you run yourself. The documentation site does not host this endpoint. It uses Streamable HTTP, is stateless, and needs no authentication because the documentation is public.\n\n```bash\ncd mcp/ace-docs-mcp\nnpm ci\nnpm run start:http\n```\n\n- Default address: http://0.0.0.0:3000/mcp. Set PORT and HOST to change it.\n- Health check: GET /healthz returns the number of pages loaded.\n- Requests are limited to 1 MB.\n- Set ACE_DOCS_DIR to read a different copy of the docs.\n\nPoint an HTTP-capable client at your server's URL:\n\n```json\n{\n  \"mcpServers\": {\n    \"ace-docs\": {\n      \"type\": \"http\",\n      \"url\": \"http://127.0.0.1:3000/mcp\"\n    }\n  }\n}\n```\n\nThe docs are loaded once at startup, so restart the server after the docs change."
-    },
-    {
-      "id": "/for-ai-tools#6",
-      "path": "/for-ai-tools",
-      "url": "https://docs.ace-base.cc/for-ai-tools#what-url-should-a-local-http-client-use",
-      "title": "AI tools and MCP server",
-      "description": "Run the read-only Ace Docs MCP server locally over stdio or HTTP, or use llms.txt, Markdown pages and Ask TAB.",
-      "heading": "What URL should a local HTTP client use?",
-      "anchor": "#what-url-should-a-local-http-client-use",
-      "level": 3,
-      "parent": "Frequently asked questions",
-      "text": "When you start the local HTTP transport with its default settings, connect to http://127.0.0.1:3000/mcp. It exposes three read-only tools: list_docs, get_doc and search_docs."
-    },
-    {
-      "id": "/for-ai-tools#7",
-      "path": "/for-ai-tools",
-      "url": "https://docs.ace-base.cc/for-ai-tools#does-the-mcp-server-need-an-api-key",
-      "title": "AI tools and MCP server",
-      "description": "Run the read-only Ace Docs MCP server locally over stdio or HTTP, or use llms.txt, Markdown pages and Ask TAB.",
-      "heading": "Does the MCP server need an API key?",
-      "anchor": "#does-the-mcp-server-need-an-api-key",
-      "level": 3,
-      "parent": "Frequently asked questions",
-      "text": "No. The documentation is public. The MCP server runs locally on your machine and does not require a key or login."
-    },
-    {
-      "id": "/for-ai-tools#8",
-      "path": "/for-ai-tools",
-      "url": "https://docs.ace-base.cc/for-ai-tools#where-can-ai-assistants-read-the-whole-documentation",
-      "title": "AI tools and MCP server",
-      "description": "Run the read-only Ace Docs MCP server locally over stdio or HTTP, or use llms.txt, Markdown pages and Ask TAB.",
-      "heading": "Where can AI assistants read the whole documentation?",
-      "anchor": "#where-can-ai-assistants-read-the-whole-documentation",
-      "level": 3,
-      "parent": "Frequently asked questions",
-      "text": "Use llms-full.txt for the complete documentation as one Markdown file, or llms.txt for a short linked index. Every page is also available as Markdown by adding .md to its URL."
+      "text": "The ace-docs-mcp package reads the repository's Markdown files locally, builds an in-memory search index and exposes three read-only tools:\n\n- list_docs returns page titles, paths, public URLs and descriptions.\n- get_doc returns the Markdown body for a page identified by path or documentation URL.\n- search_docs searches titles, descriptions and page bodies, then returns ranked pages with short excerpts.\n\nIt supports stdio, for clients that launch a local process, and Streamable HTTP, for clients that connect to a local HTTP listener. The corpus is loaded at startup; restart the server after changing documentation files. Node.js 18 or newer is required.\n\nThere is no hosted MCP endpoint on docs.ace-base.cc. The HTTP transport has no authentication and permissive CORS headers. Its default bind host is 0.0.0.0, so it listens on all network interfaces unless configured otherwise. For local use, set HOST=127.0.0.1 and keep the listener off untrusted networks.\n\nThe MCP server setup guide is the source of truth for installation, client configuration, environment variables, HTTP routes, request limits, security and test commands. Keeping those implementation details in one guide avoids conflicting copies as the server evolves."
     },
     {
       "id": "/#0",
@@ -490,55 +418,89 @@
       "path": "/mcp",
       "url": "https://docs.ace-base.cc/mcp",
       "title": "Ace Docs MCP Server",
-      "description": "Connect an AI client to Ace Base documentation with the read-only local MCP server over stdio or Streamable HTTP.",
+      "description": "Run the read-only Ace Base documentation MCP server locally with stdio or Streamable HTTP, and connect compatible AI clients.",
       "heading": "Ace Docs MCP Server",
       "anchor": "",
       "level": 1,
-      "text": "ace-docs-mcp exposes The Ace Base documentation to MCP-compatible AI clients. It is read-only, loads Markdown from docs/ at startup, makes no outbound network calls, and requires no API key or account.\n\nThe documentation site does not provide a hosted remote MCP endpoint. Run the server on your own machine and connect your client to the local process or local HTTP listener."
+      "text": "The ace-docs-mcp package exposes this repository's Markdown documentation to MCP-compatible clients. At startup, it reads the documentation files from disk, builds an in-memory page collection and search index, then makes three read-only tools available to an AI client.\n\nThe server does not query the production documentation website for each request, use a database, require an API key, or make outbound network calls. Its documentation snapshot and search index are created once at process startup. Restart the process after changing Markdown files.\n\nThe documentation website does not host an MCP service at docs.ace-base.cc/mcp. Run the package on a machine you control and connect your AI client to that local process or HTTP listener."
     },
     {
       "id": "/mcp#1",
       "path": "/mcp",
-      "url": "https://docs.ace-base.cc/mcp#available-tools",
+      "url": "https://docs.ace-base.cc/mcp#tools",
       "title": "Ace Docs MCP Server",
-      "description": "Connect an AI client to Ace Base documentation with the read-only local MCP server over stdio or Streamable HTTP.",
-      "heading": "Available tools",
-      "anchor": "#available-tools",
+      "description": "Run the read-only Ace Base documentation MCP server locally with stdio or Streamable HTTP, and connect compatible AI clients.",
+      "heading": "Tools",
+      "anchor": "#tools",
       "level": 2,
-      "text": "| Tool | Input | Output |\n| --- | --- | --- |\n| list_docs | None | Page titles, paths, URLs and descriptions |\n| get_doc | path | Raw Markdown for one documentation page |\n| search_docs | query, optional limit (1–20, default 5) | Best matching pages with URLs and snippets |"
+      "text": "| Tool | Arguments | Behaviour |\n| --- | --- | --- |\n| list_docs | None | Lists loaded pages with their title, relative documentation path, public URL and frontmatter description when present. |\n| get_doc | path | Returns the Markdown body for one page. Accepts a path such as projects/aidc, a path ending in .md, or a documentation URL. |\n| search_docs | query, optional limit | Searches page titles, descriptions and Markdown bodies. Returns ranked pages with their paths, URLs and short excerpts. |\n\nSearch is powered by MiniSearch. Titles are weighted more heavily than descriptions, and descriptions more heavily than body text. Prefix and fuzzy matching are enabled to help with partial terms and minor spelling differences. The optional result limit must be an integer from 1 to 20 and defaults to 5. Queries must contain 1–200 characters.\n\nAll three tools are registered with read-only annotations. An unknown page produces a tool error that points the caller to list_docs; a query with no matches returns a plain-text no-results response."
     },
     {
       "id": "/mcp#2",
       "path": "/mcp",
-      "url": "https://docs.ace-base.cc/mcp#run-with-stdio",
+      "url": "https://docs.ace-base.cc/mcp#requirements-and-installation",
       "title": "Ace Docs MCP Server",
-      "description": "Connect an AI client to Ace Base documentation with the read-only local MCP server over stdio or Streamable HTTP.",
-      "heading": "Run with stdio",
-      "anchor": "#run-with-stdio",
+      "description": "Run the read-only Ace Base documentation MCP server locally with stdio or Streamable HTTP, and connect compatible AI clients.",
+      "heading": "Requirements and installation",
+      "anchor": "#requirements-and-installation",
       "level": 2,
-      "text": "From a checkout of the tab-gl/ace-docs repository:\n\n```bash\ncd mcp/ace-docs-mcp\nnpm ci\nnpm start\n```\n\nConfigure your MCP client to launch node with the repository's mcp/ace-docs-mcp/src/index.js entry point. For Claude Code, add an ace-docs server entry to the project's .mcp.json using the stdio transport."
+      "text": "- Node.js 18 or newer.\n- npm.\n- A checkout of the tab-gl/ace-docs repository.\n\nThe MCP package is private to this repository and is not published as a standalone npm package. From the repository root:\n\n```bash\ncd mcp/ace-docs-mcp\nnpm ci\n```\n\nThe committed lockfile makes npm ci the reproducible dependency-installation path."
     },
     {
       "id": "/mcp#3",
       "path": "/mcp",
-      "url": "https://docs.ace-base.cc/mcp#run-over-local-http",
+      "url": "https://docs.ace-base.cc/mcp#stdio-transport",
       "title": "Ace Docs MCP Server",
-      "description": "Connect an AI client to Ace Base documentation with the read-only local MCP server over stdio or Streamable HTTP.",
-      "heading": "Run over local HTTP",
-      "anchor": "#run-over-local-http",
+      "description": "Run the read-only Ace Base documentation MCP server locally with stdio or Streamable HTTP, and connect compatible AI clients.",
+      "heading": "stdio transport",
+      "anchor": "#stdio-transport",
       "level": 2,
-      "text": "```bash\ncd mcp/ace-docs-mcp\nnpm ci\nnpm run start:http\n```\n\nThe default local endpoint is http://127.0.0.1:3000/mcp. Set PORT and HOST to change the listener. The server also exposes GET /healthz for a local health check. HTTP requests are stateless and limited to 1 MB."
+      "text": "stdio is intended for desktop AI clients that launch a local process and communicate with it over standard input and output.\n\nThe package starts this transport with:\n\n```bash\ncd mcp/ace-docs-mcp\nnpm start\n```\n\nThe start script runs node src/index.js. Normally, configure the MCP client to launch the process; starting it manually in a separate terminal does not automatically connect it to the client.\n\nFor Claude Code, add an entry to the project's .mcp.json. This example assumes the client starts in the repository root:\n\n```json\n{\n  \"mcpServers\": {\n    \"ace-docs\": {\n      \"command\": \"node\",\n      \"args\": [\"mcp/ace-docs-mcp/src/index.js\"]\n    }\n  }\n}\n```\n\nIf the client's working directory is different, use the absolute path to src/index.js or configure the client's working directory accordingly."
     },
     {
       "id": "/mcp#4",
       "path": "/mcp",
-      "url": "https://docs.ace-base.cc/mcp#security-and-data-handling",
+      "url": "https://docs.ace-base.cc/mcp#streamable-http-transport",
       "title": "Ace Docs MCP Server",
-      "description": "Connect an AI client to Ace Base documentation with the read-only local MCP server over stdio or Streamable HTTP.",
-      "heading": "Security and data handling",
-      "anchor": "#security-and-data-handling",
+      "description": "Run the read-only Ace Base documentation MCP server locally with stdio or Streamable HTTP, and connect compatible AI clients.",
+      "heading": "Streamable HTTP transport",
+      "anchor": "#streamable-http-transport",
       "level": 2,
-      "text": "- Read-only access to the public documentation corpus.\n- No API key, login, database or persistent server-side session.\n- The documentation corpus is loaded once at startup; restart the process after updating the checkout.\n- The server does not make outbound network calls.\n\nSee AI tools and documentation formats for llms.txt, Markdown pages and Ask TAB."
+      "text": "Use HTTP when your MCP client connects to a URL rather than launching a local process.\n\n```bash\ncd mcp/ace-docs-mcp\nnpm ci\nnpm run start:http\n```\n\nThe server listens on port 3000 by default. The default bind host is 0.0.0.0, which listens on all network interfaces. A client running on the same machine can connect to:\n\n```text\nhttp://127.0.0.1:3000/mcp\n```\n\nFor local-only access, explicitly bind the listener to loopback.\n\nLinux, macOS and Termux:\n\n```bash\nHOST=127.0.0.1 PORT=3000 npm run start:http\n```\n\nPowerShell:\n\n```powershell\n$env:HOST = \"127.0.0.1\"\n$env:PORT = \"3000\"\nnpm run start:http\n```\n\nThe HTTP handler supports:\n\n- GET /mcp: returns endpoint discovery metadata and the available tool names. This is an informational response, not an MCP tool invocation.\n- POST /mcp: handles Streamable HTTP MCP requests.\n- OPTIONS: handles CORS preflight requests.\n- GET /healthz: returns a JSON health response with the number of Markdown pages loaded.\n\nThe transport is stateless. Each request gets a fresh MCP server and transport; no MCP session is retained between requests. The health response has this shape:\n\n```json\n{\"status\":\"ok\",\"pages\":42}\n```\n\nThe page count reflects the corpus loaded at startup. Request bodies are limited to 1 MiB. Oversized bodies receive HTTP 413, while malformed JSON receives HTTP 400."
+    },
+    {
+      "id": "/mcp#5",
+      "path": "/mcp",
+      "url": "https://docs.ace-base.cc/mcp#http-security",
+      "title": "Ace Docs MCP Server",
+      "description": "Run the read-only Ace Base documentation MCP server locally with stdio or Streamable HTTP, and connect compatible AI clients.",
+      "heading": "HTTP security",
+      "anchor": "#http-security",
+      "level": 3,
+      "parent": "Streamable HTTP transport",
+      "text": "The HTTP server has no authentication and sends permissive CORS headers for browser clients. This is appropriate for a local documentation helper, not an internet-facing service. Keep the listener bound to 127.0.0.1 for local use. Do not expose the default all-interface listener directly to an untrusted network."
+    },
+    {
+      "id": "/mcp#6",
+      "path": "/mcp",
+      "url": "https://docs.ace-base.cc/mcp#documentation-loading-and-refresh",
+      "title": "Ace Docs MCP Server",
+      "description": "Run the read-only Ace Base documentation MCP server locally with stdio or Streamable HTTP, and connect compatible AI clients.",
+      "heading": "Documentation loading and refresh",
+      "anchor": "#documentation-loading-and-refresh",
+      "level": 2,
+      "text": "By default, the server reads Markdown from the repository's docs/ directory. Set ACE_DOCS_DIR to load another documentation directory:\n\n```bash\nACE_DOCS_DIR=/absolute/path/to/docs npm start\n```\n\nThe loader walks Markdown files recursively. It ignores hidden directories and the .vitepress, public, node_modules and dist directories. A page's title and description come from YAML frontmatter when available; otherwise, the loader falls back to the first H1 and then the relative file path. Public page URLs are derived from each Markdown file's relative path.\n\nThe page collection and search index are built once at startup. Editing a Markdown file while the process is running does not update the running server; restart it to load the new content."
+    },
+    {
+      "id": "/mcp#7",
+      "path": "/mcp",
+      "url": "https://docs.ace-base.cc/mcp#tests",
+      "title": "Ace Docs MCP Server",
+      "description": "Run the read-only Ace Base documentation MCP server locally with stdio or Streamable HTTP, and connect compatible AI clients.",
+      "heading": "Tests",
+      "anchor": "#tests",
+      "level": 2,
+      "text": "Run the test suite from mcp/ace-docs-mcp:\n\n```bash\nnpm test\n```\n\nThe Node test suite covers frontmatter parsing, page IDs and URL normalization, Markdown discovery and excluded directories, title-aware search, invalid page references, and real MCP client interactions over both transports. The transport integration tests inspect the registered tools and read-only annotations, retrieve a documentation page, execute a search, and check HTTP health, discovery and not-found responses.\n\nSee AI tools and documentation formats for the other ways to consume the documentation: llms.txt, llms-full.txt, individual Markdown pages and Ask TAB."
     },
     {
       "id": "/projects#0",
