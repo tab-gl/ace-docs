@@ -24,7 +24,7 @@ Last reviewed: 2026-12-27.
 
 ## AIDC (Ace Identity Developer Console)
 
-- [AIDC](https://docs.ace-base.cc/projects/aidc): Web console for creating applications, configuring OAuth/OIDC clients, managing redirect URIs and credentials, branding, activity, and health.
+- [AIDC](https://docs.ace-base.cc/projects/aidc): Ace Identity Developer Console for registering Ace ID applications and managing OAuth 2.0/OpenID Connect client settings, sign-in and post-logout redirect URIs, scopes, credentials, branding, activity, and health. Applications are public clients using Authorization Code with PKCE (S256), with no client secret; HTTPS is required for web redirect URIs, while HTTP is limited to localhost development.
 - Console: https://console.ace-base.cc/
 
 ## Ace ID SDK
