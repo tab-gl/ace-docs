@@ -83,11 +83,13 @@ export function transformHead({ page, title, description }) {
       description,
       isPartOf: { "@id": `${SITE}/#website` },
       publisher: { "@id": `${ORG}/#organization` },
+      ...(project ? { mainEntity: { "@id": `${canonical}#software` } } : {}),
       inLanguage: LANGUAGE
     }
   ];
 
   if (project) {
+    const isAidc = project.name === "AIDC";
     graph.push({
       "@type": "SoftwareApplication",
       "@id": `${canonical}#software`,
@@ -95,7 +97,20 @@ export function transformHead({ page, title, description }) {
       applicationCategory: "DeveloperApplication",
       url: project.url,
       documentation: canonical,
-      provider: { "@id": `${ORG}/#organization` }
+      provider: { "@id": `${ORG}/#organization` },
+      ...(isAidc ? {
+        applicationSubCategory: "OAuth 2.0 and OpenID Connect developer console",
+        operatingSystem: "Web browser",
+        audience: { "@type": "Audience", audienceType: "Application developers" },
+        featureList: [
+          "Register and manage Ace ID applications",
+          "Configure OAuth 2.0 and OpenID Connect client settings",
+          "Manage sign-in and post-logout redirect URIs",
+          "Configure requested identity scopes",
+          "Manage application credentials and branding",
+          "Review application activity and operational health"
+        ]
+      } : {})
     });
   }
 

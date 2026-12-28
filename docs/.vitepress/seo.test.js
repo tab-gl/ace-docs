@@ -52,8 +52,17 @@ test("AIDC documentation emits canonical metadata and SoftwareApplication struct
   assert.equal(head.find(([tag, attrs]) => tag === "link" && attrs.rel === "canonical")[1].href, `${SITE}/projects/aidc`);
   const jsonLd = head.find(([tag, attrs]) => tag === "script" && attrs.type === "application/ld+json")[2];
   const parsed = JSON.parse(jsonLd);
-  assert.ok(parsed["@graph"].some((item) => item["@type"] === "SoftwareApplication" && item.name === "AIDC"));
+  const app = parsed["@graph"].find((item) => item["@type"] === "SoftwareApplication" && item.name === "AIDC");
+  assert.ok(app);
+  assert.equal(app.applicationSubCategory, "OAuth 2.0 and OpenID Connect developer console");
+  assert.equal(app.operatingSystem, "Web browser");
+  assert.equal(app.audience.audienceType, "Application developers");
+  assert.equal(app.featureList.length, 6);
+  const page = parsed["@graph"].find((item) => item["@type"] === "WebPage");
+  assert.equal(page.mainEntity["@id"], `${SITE}/projects/aidc#software`);
   assert.ok(parsed["@graph"].some((item) => item["@type"] === "TechArticle"));
+  const faq = parsed["@graph"].find((item) => item["@type"] === "FAQPage");
+  assert.ok(faq && faq.mainEntity.length >= 7);
 });
 
 test("shared head defaults do not duplicate page-specific robots or Open Graph type tags", async () => {

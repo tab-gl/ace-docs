@@ -1,7 +1,7 @@
 ---
 layout: home
 title: "The Ace Base Documentation"
-description: "Clear guides to The Ace Base, its projects, and the tools behind them."
+description: "Documentation for Ace ID, the AIDC developer console, OAuth 2.0 and OpenID Connect app setup, SDKs and CLI tools from The Ace Base, an independent technology organization based in India."
 
 hero:
   name: "The Ace Base"
@@ -17,16 +17,16 @@ hero:
 
 features:
   - title: "Ace ID"
-    details: "One home for sign-in, ID security, passkeys, and connected apps."
+    details: "An OpenID Connect identity service for sign-in, passkeys, multi-factor authentication and secure sessions."
     link: /projects/ace-id
   - title: "AIDC"
-    details: "Manage the apps that use Ace ID and their sign-in settings."
+    details: "Register applications and manage OAuth 2.0, OpenID Connect clients, redirect URIs, scopes and credentials."
     link: /projects/aidc
   - title: "Ace ID SDK"
-    details: "Add Ace ID sign-in to web, server, and mobile apps."
+    details: "Integrate Ace ID into JavaScript, TypeScript, React, server and mobile applications."
     link: /projects/ace-id-sdk
   - title: "Ace ID CLI"
-    details: "Manage your Ace ID apps and projects from the terminal."
+    details: "Manage Ace ID applications and projects from supported terminal environments."
     link: /projects/aid-cli
   - title: "Projects"
     details: "Meet the tools and services built by The Ace Base."

@@ -111,3 +111,18 @@
   --vp-sidebar-bg-color: var(--ace-milk);
   --vp-code-bg: #201e1b;
 }
+
+/* Bento surfaces shared by the docs home and AIDC overview. */
+:root {
+  --ace-bento-surface: var(--ace-white);
+  --ace-bento-line: var(--ace-line);
+  --ace-bento-tint: color-mix(in srgb, var(--ace-orange) 9%, var(--ace-white));
+  --ace-bento-tint-strong: color-mix(in srgb, var(--ace-orange) 16%, var(--ace-white));
+  --ace-bento-shadow: 0 18px 42px color-mix(in srgb, var(--ace-ink) 8%, transparent);
+}
+
+.dark {
+  --ace-bento-tint: color-mix(in srgb, var(--ace-orange) 12%, var(--ace-white));
+  --ace-bento-tint-strong: color-mix(in srgb, var(--ace-orange) 20%, var(--ace-white));
+  --ace-bento-shadow: 0 18px 42px color-mix(in srgb, #000 28%, transparent);
+}

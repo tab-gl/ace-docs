@@ -13,3 +13,16 @@ test("the Copy Markdown control is gone from the aside", () => {
   const index = readFileSync(path.join(root, "theme/index.js"), "utf8");
   assert.equal(index.includes("CopyMarkdownButton"), false, "the aside is the rail only");
 });
+
+
+test("docs home and AIDC use responsive Bento layouts", () => {
+  const components = readFileSync(path.join(styles, "components.css"), "utf8");
+  const responsive = readFileSync(path.join(styles, "responsive.css"), "utf8");
+  const tokens = readFileSync(path.join(styles, "tokens.css"), "utf8");
+  assert.ok(components.includes(".VPHome .VPFeatures .items"));
+  assert.ok(components.includes(".aidc-bento__card--lead"));
+  assert.ok(components.includes(".aidc-action:focus-visible"));
+  assert.ok(responsive.includes("@media (max-width: 640px)"));
+  assert.ok(responsive.includes("prefers-reduced-motion: reduce"));
+  assert.ok(tokens.includes("--ace-bento-surface"));
+});
