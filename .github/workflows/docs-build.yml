@@ -50,3 +50,9 @@ jobs:
             git commit -m "chore: update generated docs [skip ci]"
             git push origin HEAD:main
           fi
+
+      # Ask IndexNow (Bing, Yandex, Seznam, Naver) to recrawl the pages in the new sitemap.
+      # Best effort: a rejected ping must not fail the deploy.
+      - name: Ping IndexNow
+        continue-on-error: true
+        run: node scripts/ping-indexnow.mjs
