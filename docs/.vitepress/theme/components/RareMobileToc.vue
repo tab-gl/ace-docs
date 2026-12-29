@@ -18,13 +18,23 @@ const loadRailToc = () => import("../rareui/rail-toc.tsx");
 const domItems = ref([]);
 
 const items = computed(() => {
-  const fromPage = (page.value.headers || []).map((header) => ({
-    id: header.slug,
-    label: header.title,
-    depth: header.level
-  }));
+  const fromPage = fromHeaders(page.value.headers);
   return fromPage.length ? fromPage : domItems.value;
 });
+
+// page.headers is a tree (h2 with its h3 children); flatten it to the same
+// list the DOM fallback reads.
+function fromHeaders(headers) {
+  const out = [];
+  const walk = (list) => {
+    for (const header of list || []) {
+      if (header.level <= 3) out.push({ id: header.slug, label: header.title, depth: header.level });
+      if (header.children?.length) walk(header.children);
+    }
+  };
+  walk(headers);
+  return out;
+}
 
 function readHeadings() {
   domItems.value = [...document.querySelectorAll(".vp-doc h2[id], .vp-doc h3[id]")].map((heading) => ({

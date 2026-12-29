@@ -22,7 +22,8 @@ function fromHeaders(headers) {
   const out = [];
   const walk = (list) => {
     for (const header of list || []) {
-      out.push({ id: header.slug, label: header.title, depth: header.level });
+      // The same depth the DOM fallback reads: h2 and h3 only.
+      if (header.level <= 3) out.push({ id: header.slug, label: header.title, depth: header.level });
       if (header.children?.length) walk(header.children);
     }
   };

@@ -87,7 +87,10 @@ export default defineConfig({
       })
   },
   markdown: {
-    math: true
+    math: true,
+    // Collect each page's headings into page data, so the "On this page" rail
+    // and the reading-progress pill can name and list the page's sections.
+    headers: true
   },
   vite: {
     server: {
