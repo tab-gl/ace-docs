@@ -26,3 +26,38 @@ test("docs home and AIDC use responsive Bento layouts", () => {
   assert.ok(responsive.includes("prefers-reduced-motion: reduce"));
   assert.ok(tokens.includes("--ace-bento-surface"));
 });
+
+test("page headers are collected, and a heading the page hides is left out of the table of contents", async () => {
+  const config = readFileSync(path.join(root, "config.js"), "utf8");
+  assert.match(config, /headers:\s*true/);
+
+  const { headingsFromPage } = await import("./theme/lib/headings.js");
+  const shown = { getClientRects: () => [{}] };
+  const hidden = { getClientRects: () => [] };
+  globalThis.document = {
+    getElementById: (id) => (id === "hidden-question" ? hidden : shown)
+  };
+  try {
+    const items = headingsFromPage([
+      {
+        level: 2,
+        slug: "faq",
+        title: "Frequently asked questions",
+        children: [{ level: 3, slug: "hidden-question", title: "What is it?", children: [] }]
+      }
+    ]);
+    assert.deepEqual(items, [
+      { id: "faq", label: "Frequently asked questions", depth: 2 }
+    ]);
+  } finally {
+    delete globalThis.document;
+  }
+});
+
+test("the outline, the mobile list and the reading pill read the same headings", () => {
+  for (const name of ["RareRailToc", "RareMobileToc", "RareScrollProgress"]) {
+    const source = readFileSync(path.join(root, "theme/components", `${name}.vue`), "utf8");
+    assert.ok(source.includes("headingsFromDom"), `${name} reads the rendered headings`);
+    assert.ok(source.includes("headingsFromPage"), `${name} reads the page headers`);
+  }
+});

@@ -6,43 +6,40 @@
  * built-in outline is hidden (a11y: it is the same set of links, rendered by the
  * component below), and the component tracks the active section itself.
  */
-import { computed, onMounted, ref } from "vue";
+import { computed, nextTick, onMounted, ref, watch } from "vue";
 import { useData } from "vitepress";
 import AstryxIsland from "./AstryxIsland.vue";
+import { headingsFromDom, headingsFromPage } from "../lib/headings.js";
 
-const { page } = useData();
+const { page, route } = useData();
 
 const loadRailToc = () => import("../rareui/rail-toc.tsx");
 
-// VitePress fills page.headers after hydration, so the rail also reads the
-// rendered headings as a fallback; the island re-renders when either arrives.
+// page.headers is the build-time list of headings; the rendered headings are the
+// fallback. Re-reading the DOM also drops a heading the page has since hidden
+// (the FAQ island hides its questions), because it re-runs the list below.
 const domItems = ref([]);
 
-function fromHeaders(headers) {
-  const out = [];
-  const walk = (list) => {
-    for (const header of list || []) {
-      // The same depth the DOM fallback reads: h2 and h3 only.
-      if (header.level <= 3) out.push({ id: header.slug, label: header.title, depth: header.level });
-      if (header.children?.length) walk(header.children);
-    }
-  };
-  walk(headers);
-  return out;
+function readHeadings() {
+  domItems.value = headingsFromDom();
 }
 
 const items = computed(() => {
-  const fromPage = fromHeaders(page.value.headers);
+  const fromPage = headingsFromPage(page.value.headers);
   return fromPage.length ? fromPage : domItems.value;
 });
 
 onMounted(() => {
-  domItems.value = [...document.querySelectorAll(".vp-doc h2[id], .vp-doc h3[id]")].map((heading) => ({
-    id: heading.id,
-    label: heading.textContent.replace(/​/g, "").trim(),
-    depth: Number(heading.tagName.slice(1))
-  }));
+  readHeadings();
+  // The page content hydrates after this component; read again once it has.
+  setTimeout(readHeadings, 250);
+  setTimeout(readHeadings, 900);
 });
+
+watch(
+  () => route.path,
+  () => nextTick(() => setTimeout(readHeadings, 120))
+);
 
 const islandProps = computed(() => ({
   items: items.value,

@@ -10,38 +10,22 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue";
 import { useData } from "vitepress";
 import AstryxIsland from "./AstryxIsland.vue";
+import { headingsFromDom, headingsFromPage } from "../lib/headings.js";
 
 const { page, route } = useData();
 const loadRailToc = () => import("../rareui/rail-toc.tsx");
 
-// page.headers fills after hydration, so the rendered headings are the fallback.
+// page.headers is the build-time list of headings; the rendered headings are the
+// fallback. Re-reading the DOM also drops a heading the page has since hidden.
 const domItems = ref([]);
 
 const items = computed(() => {
-  const fromPage = fromHeaders(page.value.headers);
+  const fromPage = headingsFromPage(page.value.headers);
   return fromPage.length ? fromPage : domItems.value;
 });
 
-// page.headers is a tree (h2 with its h3 children); flatten it to the same
-// list the DOM fallback reads.
-function fromHeaders(headers) {
-  const out = [];
-  const walk = (list) => {
-    for (const header of list || []) {
-      if (header.level <= 3) out.push({ id: header.slug, label: header.title, depth: header.level });
-      if (header.children?.length) walk(header.children);
-    }
-  };
-  walk(headers);
-  return out;
-}
-
 function readHeadings() {
-  domItems.value = [...document.querySelectorAll(".vp-doc h2[id], .vp-doc h3[id]")].map((heading) => ({
-    id: heading.id,
-    label: heading.textContent.replace(/​/g, "").trim(),
-    depth: Number(heading.tagName.slice(1))
-  }));
+  domItems.value = headingsFromDom();
 }
 
 // The bar is rendered (and removed) by VitePress, so track it as the teleport target.

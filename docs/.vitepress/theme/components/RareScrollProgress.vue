@@ -9,39 +9,22 @@
 import { computed, nextTick, onMounted, ref, watch } from "vue";
 import { useData } from "vitepress";
 import AstryxIsland from "./AstryxIsland.vue";
+import { headingsFromDom, headingsFromPage } from "../lib/headings.js";
 
 const { page, route } = useData();
 const loadScrollProgress = () => import("../rareui/scroll-progress.tsx");
 
-// page.headers holds the headings only when markdown.headers is on and the page
-// data carries them; the rendered headings are the fallback, so the pill still
-// names its sections and opens the jump list when the headers are missing.
-const domSections = ref([]);
-
-function fromHeaders(headers) {
-  const out = [];
-  const walk = (list) => {
-    for (const header of list || []) {
-      if (header.level <= 3) out.push({ id: header.slug, label: header.title });
-      if (header.children?.length) walk(header.children);
-    }
-  };
-  walk(headers);
-  return out;
-}
+// page.headers is the build-time list of headings; the rendered headings are the
+// fallback. Re-reading the DOM also drops a heading the page has since hidden.
+const domItems = ref([]);
 
 function readHeadings() {
-  domSections.value = [...document.querySelectorAll(".vp-doc h2[id], .vp-doc h3[id]")].map(
-    (heading) => ({
-      id: heading.id,
-      label: heading.textContent.replace(/\u200b/g, "").trim()
-    })
-  );
+  domItems.value = headingsFromDom();
 }
 
 const sections = computed(() => {
-  const fromPage = fromHeaders(page.value.headers);
-  return fromPage.length ? fromPage : domSections.value;
+  const fromPage = headingsFromPage(page.value.headers);
+  return (fromPage.length ? fromPage : domItems.value).map(({ id, label }) => ({ id, label }));
 });
 
 onMounted(() => {
