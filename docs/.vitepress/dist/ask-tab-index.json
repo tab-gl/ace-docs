@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T02:56:41.926Z",
+  "generatedAt": "2026-12-29T03:29:28.109Z",
   "site": "https://docs.ace-base.cc",
   "pages": [
     {
@@ -2434,7 +2434,7 @@
       "heading": "Client types and redirect URI rules",
       "anchor": "#client-types-and-redirect-uri-rules",
       "level": 2,
-      "text": "Applications created in AIDC are public clients. They use Authorization Code with Proof Key for Code Exchange (PKCE) with the S256 challenge method, and they do not have a client secret.\n\n- Web application redirect URIs must use https.\n- http redirect URIs are allowed for localhost development only.\n- Native applications can use private-use URI schemes, such as com.example.app:/callback.\n\nThese rules are part of the client configuration model. Do not put a client secret in a browser application or treat a public client as a confidential server-side client."
+      "text": "Applications created in AIDC are public clients by default. They use Authorization Code with Proof Key for Code Exchange (PKCE) with the S256 challenge method, and they do not have a client secret. A web application can be created as a confidential client instead (client_secret_basic): Ace ID issues a client secret, shown once at creation and stored sealed in the client registry. Native applications cannot be confidential.\n\n- Web application redirect URIs must use https.\n- http redirect URIs are allowed for localhost development only.\n- Native applications can use private-use URI schemes, such as com.example.app:/callback.\n\nThese rules are part of the client configuration model. Do not put a client secret in a browser application or treat a public client as a confidential server-side client."
     },
     {
       "id": "/projects/aidc#3",
@@ -2450,6 +2450,17 @@
     {
       "id": "/projects/aidc#4",
       "path": "/projects/aidc",
+      "url": "https://docs.ace-base.cc/projects/aidc#api-access",
+      "title": "AIDC | Ace Identity Developer Console",
+      "description": "Register Ace ID apps and manage OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding in AIDC.",
+      "heading": "API access",
+      "anchor": "#api-access",
+      "level": 2,
+      "text": "Under Settings a signed-in developer can create two kinds of credentials for automation:\n\n- REST API key — a static key (aidc_sk_…, shown once) for the /api/v1/* REST API, sent as Authorization: Bearer . /api/v1/* also accepts an access token from an OAuth client below.\n- OAuth clients (MCP) — an Ace ID client with the client_credentials grant; exchange its id and secret at Ace ID's token endpoint for an access token for /api/v1/* and the MCP server at POST /mcp. The MCP server is OAuth only (API keys are refused) and publishes protected-resource metadata at /api/.well-known/oauth-protected-resource."
+    },
+    {
+      "id": "/projects/aidc#5",
+      "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#deployment-and-security-model",
       "title": "AIDC | Ace Identity Developer Console",
       "description": "Register Ace ID apps and manage OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding in AIDC.",
@@ -2459,7 +2470,7 @@
       "text": "The React and TypeScript console frontend is separate from the API and identity-sensitive operations, which are maintained and deployed independently.\n\nThe production console uses same-origin /api and /auth proxy routes to communicate with its backend. The backend must be configured for the production console origin and its session and CSRF model.\n\nNever place backend secrets in frontend environment variables. Values exposed through VITE_* variables are delivered to the browser and must be treated as public."
     },
     {
-      "id": "/projects/aidc#5",
+      "id": "/projects/aidc#6",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#publisher-and-support",
       "title": "AIDC | Ace Identity Developer Console",
@@ -2470,7 +2481,7 @@
       "text": "AIDC is part of the Ace ID developer platform from The Ace Base, an independent technology organization based in India. The console is a web application; this country-level publisher information does not imply that the service is restricted to India.\n\n- Console: console.ace-base.cc\n- Identity service: identity.ace-base.cc\n- SDK documentation: Ace ID SDK"
     },
     {
-      "id": "/projects/aidc#6",
+      "id": "/projects/aidc#7",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#what-does-aidc-stand-for",
       "title": "AIDC | Ace Identity Developer Console",
@@ -2482,7 +2493,7 @@
       "text": "AIDC stands for Ace Identity Developer Console. It is the browser-based console developers use to register applications and manage the OAuth 2.0 and OpenID Connect configuration used with Ace ID."
     },
     {
-      "id": "/projects/aidc#7",
+      "id": "/projects/aidc#8",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#what-is-aidc-used-for",
       "title": "AIDC | Ace Identity Developer Console",
@@ -2494,7 +2505,7 @@
       "text": "Use AIDC to create and manage Ace ID applications, configure OAuth and OIDC client settings, register redirect URIs, choose scopes, manage credentials and configure application branding. It also provides application activity and health information."
     },
     {
-      "id": "/projects/aidc#8",
+      "id": "/projects/aidc#9",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#is-aidc-an-identity-provider-or-an-sdk",
       "title": "AIDC | Ace Identity Developer Console",
@@ -2506,7 +2517,7 @@
       "text": "No. AIDC is the application-management console. The Ace ID identity service performs identity operations, while the Ace ID SDK provides libraries and integration guidance for adding sign-in to an application."
     },
     {
-      "id": "/projects/aidc#9",
+      "id": "/projects/aidc#10",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#where-can-i-configure-oauth-redirect-uris",
       "title": "AIDC | Ace Identity Developer Console",
@@ -2518,7 +2529,7 @@
       "text": "Sign in to the AIDC console, open the relevant application and edit its redirect URI settings."
     },
     {
-      "id": "/projects/aidc#10",
+      "id": "/projects/aidc#11",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#where-do-i-configure-a-post-logout-redirect-uri",
       "title": "AIDC | Ace Identity Developer Console",
@@ -2530,7 +2541,7 @@
       "text": "Open the application in AIDC, go to Redirect URIs, and add the destination under Post-logout redirect URIs. If no post-logout redirect URI is listed, the registered redirect URIs are used."
     },
     {
-      "id": "/projects/aidc#11",
+      "id": "/projects/aidc#12",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#does-an-aidc-application-have-a-client-secret",
       "title": "AIDC | Ace Identity Developer Console",
@@ -2539,10 +2550,10 @@
       "anchor": "#does-an-aidc-application-have-a-client-secret",
       "level": 3,
       "parent": "Frequently asked questions",
-      "text": "Applications created in AIDC are public clients. They use Authorization Code with PKCE (S256) and do not have a client secret. Do not embed backend secrets in browser code."
+      "text": "Applications created in AIDC are public clients by default: Authorization Code with PKCE (S256) and no client secret. A web application can be created as a confidential client instead, with a client secret shown once at creation. Do not embed backend secrets in browser code."
     },
     {
-      "id": "/projects/aidc#12",
+      "id": "/projects/aidc#13",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#which-redirect-uri-schemes-are-supported",
       "title": "AIDC | Ace Identity Developer Console",
@@ -2554,7 +2565,7 @@
       "text": "Web application redirect URIs must use HTTPS, with HTTP allowed for localhost development. Native applications can use private-use schemes such as com.example.app:/callback."
     },
     {
-      "id": "/projects/aidc#13",
+      "id": "/projects/aidc#14",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#where-should-i-start-when-integrating-ace-id-into-an-application",
       "title": "AIDC | Ace Identity Developer Console",
@@ -2566,7 +2577,7 @@
       "text": "Start with the Ace ID SDK documentation and choose the integration guide for your runtime. AIDC configures the application; the SDK or OAuth/OIDC flow integrates sign-in."
     },
     {
-      "id": "/projects/aidc#14",
+      "id": "/projects/aidc#15",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#does-the-aidc-frontend-perform-identity-operations",
       "title": "AIDC | Ace Identity Developer Console",

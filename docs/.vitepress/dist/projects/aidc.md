@@ -64,7 +64,7 @@ The exact operations available depend on the identity service and the permission
 
 ## Client types and redirect URI rules
 
-Applications created in AIDC are **public clients**. They use Authorization Code with Proof Key for Code Exchange (PKCE) with the `S256` challenge method, and they do not have a client secret.
+Applications created in AIDC are **public clients** by default. They use Authorization Code with Proof Key for Code Exchange (PKCE) with the `S256` challenge method, and they do not have a client secret. A web application can be created as a **confidential client** instead (`client_secret_basic`): Ace ID issues a client secret, shown once at creation and stored sealed in the client registry. Native applications cannot be confidential.
 
 - Web application redirect URIs must use `https`.
 - `http` redirect URIs are allowed for localhost development only.
@@ -77,6 +77,13 @@ These rules are part of the client configuration model. Do not put a client secr
 AIDC is the **management console**, not the identity provider or an SDK. Your application integrates with the Ace ID identity service. The service handles identity operations, while a supported SDK or a standards-based OAuth/OIDC flow connects your application to it.
 
 For implementation details, start with the [Ace ID SDK guide](/projects/ace-id-sdk). It links to JavaScript, TypeScript, React, server-side, Android and iOS integration documentation.
+
+## API access
+
+Under **Settings** a signed-in developer can create two kinds of credentials for automation:
+
+- **REST API key** — a static key (`aidc_sk_…`, shown once) for the `/api/v1/*` REST API, sent as `Authorization: Bearer <key>`. `/api/v1/*` also accepts an access token from an OAuth client below.
+- **OAuth clients (MCP)** — an Ace ID client with the `client_credentials` grant; exchange its id and secret at Ace ID's token endpoint for an access token for `/api/v1/*` and the MCP server at `POST /mcp`. The MCP server is OAuth only (API keys are refused) and publishes protected-resource metadata at `/api/.well-known/oauth-protected-resource`.
 
 ## Deployment and security model
 
@@ -120,7 +127,7 @@ Open the application in AIDC, go to **Redirect URIs**, and add the destination u
 
 ### Does an AIDC application have a client secret?
 
-Applications created in AIDC are public clients. They use Authorization Code with PKCE (`S256`) and do not have a client secret. Do not embed backend secrets in browser code.
+Applications created in AIDC are public clients by default: Authorization Code with PKCE (`S256`) and no client secret. A web application can be created as a confidential client instead, with a client secret shown once at creation. Do not embed backend secrets in browser code.
 
 ### Which redirect URI schemes are supported?
 
