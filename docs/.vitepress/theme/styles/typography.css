@@ -1,35 +1,35 @@
 /* Ace Sans is the site-wide body face, self-hosted; Instrument Serif remains for editorial headings. */
 @font-face {
   font-family: "Ace Sans";
-  src: url("/fonts/AceSans-Regular.woff2") format("woff2");
+  src: url("/fonts/AceSans-Regular.woff2?v=2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: "Ace Sans";
-  src: url("/fonts/AceSans-Medium.woff2") format("woff2");
+  src: url("/fonts/AceSans-Medium.woff2?v=2") format("woff2");
   font-style: normal;
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
   font-family: "Ace Sans";
-  src: url("/fonts/AceSans-SemiBold.woff2") format("woff2");
+  src: url("/fonts/AceSans-SemiBold.woff2?v=2") format("woff2");
   font-style: normal;
   font-weight: 600;
   font-display: swap;
 }
 @font-face {
   font-family: "Ace Sans";
-  src: url("/fonts/AceSans-Bold.woff2") format("woff2");
+  src: url("/fonts/AceSans-Bold.woff2?v=2") format("woff2");
   font-style: normal;
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: "Ace Sans";
-  src: url("/fonts/AceSans-ExtraBold.woff2") format("woff2");
+  src: url("/fonts/AceSans-ExtraBold.woff2?v=2") format("woff2");
   font-style: normal;
   font-weight: 800;
   font-display: swap;
