@@ -339,6 +339,10 @@ div[class*='language-'] > button.copy:hover {
   grid-column: span 4;
   min-width: 0;
   padding: 0;
+  /* VitePress sizes `.item.grid-4` by width (50% at >=640px, 25% at >=960px).
+     That width overrides the grid area and shrinks these cards to slivers, so
+     let the 12-column grid area decide the width instead. */
+  width: auto;
 }
 
 .VPHome .VPFeatures .item:nth-child(1) {
@@ -352,11 +356,11 @@ div[class*='language-'] > button.copy:hover {
 }
 
 .VPHome .VPFeatures .item:nth-child(4) {
-  grid-column: span 4;
+  grid-column: span 5;
 }
 
 .VPHome .VPFeatures .item:nth-child(5) {
-  grid-column: span 3;
+  grid-column: span 7;
 }
 
 .VPHome .VPFeatures .VPFeature {
