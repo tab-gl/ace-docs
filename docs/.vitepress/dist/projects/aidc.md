@@ -83,7 +83,7 @@ For implementation details, start with the [Ace ID SDK guide](/projects/ace-id-s
 Under **Settings** a signed-in developer can create two kinds of credentials for automation:
 
 - **REST API key** — a static key (`aidc_sk_…`, shown once) for the `/api/v1/*` REST API, sent as `Authorization: Bearer <key>`. `/api/v1/*` also accepts an access token from an OAuth client below.
-- **OAuth clients (MCP)** — an Ace ID client with the `client_credentials` grant; exchange its id and secret at Ace ID's token endpoint for an access token for `/api/v1/*` and the MCP server at `POST /mcp`. The MCP server is OAuth only (API keys are refused) and publishes protected-resource metadata at `/api/.well-known/oauth-protected-resource`. MCP clients that only speak stdio (Claude Code, Cursor, Claude Desktop) run the `aidc-mcp` bridge from the AIDC repository's `cli/aidc-mcp` folder, which forwards stdio messages to that endpoint.
+- **OAuth clients (MCP)** — an Ace ID client with the `client_credentials` grant; exchange its id and secret at Ace ID's token endpoint for an access token for `/api/v1/*` and the MCP server at `POST /mcp`. The MCP server is OAuth only (API keys are refused) and publishes protected-resource metadata at `/api/.well-known/oauth-protected-resource`. MCP clients that only speak stdio (Claude Code, Cursor, Claude Desktop) run the `aidc-mcp` bridge from the AIDC repository's `cli/aidc-mcp` folder, which forwards stdio messages to that endpoint. Browser OAuth sign-in from an MCP client is not supported yet (Ace ID does not accept the `resource` parameter), so use the bridge with an OAuth client. Tokens need the `aidc:read` or `aidc:write` scope; the MCP server needs `aidc:write`.
 
 ## Deployment and security model
 
