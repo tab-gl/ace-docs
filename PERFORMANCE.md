@@ -19,7 +19,7 @@ static documentation site with two serverless functions.
 | 27 | A model request had no deadline: one attempt now aborts if the provider has not answered within `ASK_TAB_TIMEOUT_MS` (default 20 s, under the function's 30 s limit). The server-side index fetch got a 5 s timeout. |
 | 28 | A transient provider failure (408/425/429/5xx, network error, timeout) is retried once with exponential backoff and full jitter. A reader who closed the tab is never retried. |
 | 46, 49, 51 | Hashed build assets under `/assets/` now send `Cache-Control: public, max-age=31536000, immutable`; `icon.png` and `ask-tab.png` send `max-age=86400` (see `vercel.json`). |
-| 18 | The Figtree stylesheet requested weights 300–900; the theme and the islands only use 400, 500, 600 and 700, so the other three are no longer requested. |
+| 18 | Body text is self-hosted Ace Sans (woff2, 400–800) in `/fonts/`; the Google Fonts Figtree stylesheet is gone. |
 | SEO 1 | A test now fails the build if an internal `/…` link points at no page. |
 | 99 | Three new tests cover the deferred fetch, the retry, the timeout, and the internal-link check. |
 
@@ -64,7 +64,7 @@ Taken from the committed build in `docs/.vitepress/dist` (unchanged by this pass
 | 15 | Lazy-load offscreen images | done — source favicons use `loading="lazy"` |
 | 16 | Prioritize critical visible images | N/A — no hero image |
 | 17 | Compress videos | N/A |
-| 18 | Optimize fonts, weights and subsets | fixed — Figtree trimmed to the four weights in use; Instrument Serif stays |
+| 18 | Optimize fonts, weights and subsets | fixed — Ace Sans self-hosted at the weights in use; Instrument Serif stays |
 | 19 | SVG for icons | done — Solar icons render as inline SVG |
 | 20 | Avoid autoplay media | N/A |
 

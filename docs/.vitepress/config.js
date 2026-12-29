@@ -6,7 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { BLUESKY_ICON, INSTAGRAM_ICON, EMAIL_ICON } from "./social-icons.js";
 import {
   AERO_DOCK_URL, BLUESKY, DOCS_PATHS, LANGUAGE, SITE, SITE_ICON,
-  TYPOGRAPHY_FONT_URL, DISPLAY_FONT_URL, isPrivateRoute
+  DISPLAY_FONT_URL, isPrivateRoute
 } from "./site-constants.js";
 import { transformHead } from "./seo.js";
 import { lastModified, pageForUrl } from "./seo-data.js";
@@ -108,7 +108,7 @@ export default defineConfig({
     ["link", { rel: "preconnect", href: "https://fonts.googleapis.com" }],
     ["meta", { name: "msvalidate.01", content: "731E9CA64F96E9410C2A9254A25C3F99" }],
     ["link", { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" }],
-    ["link", { rel: "stylesheet", href: TYPOGRAPHY_FONT_URL }],
+    ["link", { rel: "preload", href: "/fonts/AceSans-Regular.woff2", as: "font", type: "font/woff2", crossorigin: "" }],
     ["link", { rel: "stylesheet", href: DISPLAY_FONT_URL }],
     ["link", { rel: "icon", href: SITE_ICON }],
     ["meta", { property: "og:site_name", content: "The Ace Base Documentation" }],
