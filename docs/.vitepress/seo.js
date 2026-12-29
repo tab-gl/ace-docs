@@ -1,5 +1,5 @@
 import { BLUESKY, LANGUAGE, ORG, PROJECTS, ROBOTS, SITE, SITE_ICON } from "./site-constants.js";
-import { extractFaq, lastModified, readPageSource } from "./seo-data.js";
+import { extractFaq, firstPublished, lastModified, readPageSource } from "./seo-data.js";
 
 function serializeJSONForHTML(value) {
   return JSON.stringify(value)
@@ -28,6 +28,7 @@ export function transformHead({ page, title, description }) {
   );
 
   const modified = page === "index.md" ? null : lastModified(page);
+  const published = page === "index.md" ? null : firstPublished(page);
 
   const graph = [
     {
@@ -84,7 +85,8 @@ export function transformHead({ page, title, description }) {
       isPartOf: { "@id": `${SITE}/#website` },
       publisher: { "@id": `${ORG}/#organization` },
       ...(project ? { mainEntity: { "@id": `${canonical}#software` } } : {}),
-      inLanguage: LANGUAGE
+      inLanguage: LANGUAGE,
+      ...(modified ? { dateModified: modified } : {})
     }
   ];
 
@@ -125,6 +127,7 @@ export function transformHead({ page, title, description }) {
       publisher: { "@id": `${ORG}/#organization` },
       mainEntityOfPage: { "@id": `${canonical}#webpage` },
       inLanguage: LANGUAGE,
+      ...(published ? { datePublished: published } : {}),
       ...(modified ? { dateModified: modified } : {})
     });
   }

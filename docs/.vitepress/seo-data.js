@@ -75,3 +75,34 @@ export function lastModified(page) {
     return null;
   }
 }
+
+/** ISO date of the commit that first added the page, or null when git cannot say. */
+export function firstPublished(page) {
+  try {
+    const out = execFileSync("git", ["log", "--diff-filter=A", "--format=%cI", "--", path.join("docs", page)], {
+      cwd: REPO_DIR,
+      stdio: ["ignore", "pipe", "ignore"],
+      encoding: "utf8"
+    }).trim();
+    if (!out) return null;
+    // Newest first; the last line is when the page was added.
+    return out.split(/\r?\n/).filter(Boolean).pop() || null;
+  } catch {
+    return null;
+  }
+}
+
+/** The Markdown source behind a sitemap URL (full URL or path), or null. */
+export function pageForUrl(url) {
+  let pathname = String(url || "");
+  if (/^https?:\/\//i.test(pathname)) {
+    try {
+      pathname = new URL(pathname).pathname;
+    } catch {
+      return null;
+    }
+  }
+  pathname = pathname.replace(/^\/+|\/+$/g, "");
+  if (!pathname) return "index.md";
+  return `${pathname}.md`;
+}

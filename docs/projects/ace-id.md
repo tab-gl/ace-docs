@@ -203,6 +203,32 @@ Some capabilities depend on deployment settings and external credentials. In par
 
 The product guide describes user-facing capabilities. It does not publish private implementation files, internal infrastructure configuration, secrets, or deployment-only endpoints.
 
+## Frequently asked questions
+
+### What is Ace ID?
+
+Ace ID is The Ace Base identity service. It gives people one identity for signing in to connected applications, and those applications connect to it with OpenID Connect (OIDC).
+
+### Does Ace ID support passkeys and two-factor sign-in?
+
+Yes. Ace ID supports WebAuthn passkeys, authenticator (TOTP) codes and one-time recovery codes. New devices can be approved with trusted browsers, QR approval or matching-number confirmation.
+
+### Is Ace ID an OpenID Connect provider?
+
+Yes. Ace ID publishes OIDC discovery, uses Authorization Code with PKCE for public clients, and supports scopes, consent and Back-Channel Logout.
+
+### How do I connect an application to Ace ID?
+
+Create the application in [AIDC](/projects/aidc), register its redirect URIs and scopes, then integrate with the [Ace ID SDK](/projects/ace-id-sdk) or any standards-based OAuth/OIDC client.
+
+### Can I export my activity or delete my ID?
+
+Yes. The audit log exports as JSON or CSV from the activity view. ID Management also has a self-service deletion flow that permanently removes the ID; a nominated recovery contact can instead ask for the ID to be memorialised.
+
+### Which emails does Ace ID send?
+
+Essential messages — email verification, password reset, security changes and sign-in alerts — are always sent. Optional welcome, birthday and new-device notices can be turned off without disabling them.
+
 ## Related guides
 
 - [AIDC: manage connected applications](/projects/aidc)

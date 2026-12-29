@@ -9,6 +9,7 @@ import {
   TYPOGRAPHY_FONT_URL, DISPLAY_FONT_URL, isPrivateRoute
 } from "./site-constants.js";
 import { transformHead } from "./seo.js";
+import { lastModified, pageForUrl } from "./seo-data.js";
 import { buildLlmsFull } from "./llms-full.js";
 
 const DOCS_DIR = fileURLToPath(new URL("..", import.meta.url));
@@ -75,8 +76,15 @@ export default defineConfig({
   lastUpdated: false,
   sitemap: {
     hostname: SITE,
-    // The /admin panel is private, so it stays out of the public sitemap.
-    transformItems: (items) => items.filter((item) => !isPrivateRoute(item.url))
+    // The /admin panel is private, so it stays out of the public sitemap. Each URL carries
+    // the page's last-commit date so a crawler can see what changed since its last visit.
+    transformItems: (items) => items
+      .filter((item) => !isPrivateRoute(item.url))
+      .map((item) => {
+        const page = pageForUrl(item.url);
+        const modified = page ? lastModified(page) : null;
+        return modified ? { ...item, lastmod: modified } : item;
+      })
   },
   markdown: {
     math: true

@@ -83,7 +83,30 @@ test("pages with a FAQ section emit FAQPage structured data with plain-text answ
   const parsed = JSON.parse(head.find(([tag, attrs]) => tag === "script" && attrs.type === "application/ld+json")[2]);
   const faq = parsed["@graph"].find((item) => item["@type"] === "FAQPage");
   assert.ok(faq && faq.mainEntity.length >= 2);
-  const plainHead = transformHead({ page: "projects/ace-id.md", title: "Ace ID", description: "d" });
+  const plainHead = transformHead({ page: "projects/ace-id-sdk-errors.md", title: "Errors", description: "d" });
   const plain = JSON.parse(plainHead.find(([tag, attrs]) => tag === "script" && attrs.type === "application/ld+json")[2]);
   assert.equal(plain["@graph"].some((item) => item["@type"] === "FAQPage"), false);
+});
+
+test("sitemap URLs map to Markdown pages and structured data carries dates", async () => {
+  const { pageForUrl, lastModified } = await import("./seo-data.js");
+  assert.equal(pageForUrl("https://docs.ace-base.cc/projects/aidc"), "projects/aidc.md");
+  assert.equal(pageForUrl("/about"), "about.md");
+  assert.equal(pageForUrl("/"), "index.md");
+  // VitePress hands transformItems the route without a leading slash; the home page is "".
+  assert.equal(pageForUrl("about"), "about.md");
+  assert.equal(pageForUrl(""), "index.md");
+
+  const head = transformHead({ page: "projects/ace-id.md", title: "Ace ID", description: "d" });
+  const parsed = JSON.parse(head.find(([tag, attrs]) => tag === "script" && attrs.type === "application/ld+json")[2]);
+  const faq = parsed["@graph"].find((item) => item["@type"] === "FAQPage");
+  assert.ok(faq && faq.mainEntity.length >= 5, "the Ace ID page has a FAQ section");
+
+  const modified = lastModified("projects/ace-id.md");
+  if (modified) {
+    const article = parsed["@graph"].find((item) => item["@type"] === "TechArticle");
+    assert.equal(article.dateModified, modified);
+    const page = parsed["@graph"].find((item) => item["@type"] === "WebPage");
+    assert.equal(page.dateModified, modified);
+  }
 });

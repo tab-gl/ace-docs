@@ -140,3 +140,21 @@ npm test
 The Node test suite covers frontmatter parsing, page IDs and URL normalization, Markdown discovery and excluded directories, title-aware search, invalid page references, and real MCP client interactions over both transports. The transport integration tests inspect the registered tools and read-only annotations, retrieve a documentation page, execute a search, and check HTTP health, discovery and not-found responses.
 
 See [AI tools and documentation formats](/for-ai-tools) for the other ways to consume the documentation: `llms.txt`, `llms-full.txt`, individual Markdown pages and Ask TAB.
+
+## Frequently asked questions
+
+### Is there a hosted MCP server for the documentation?
+
+No. `docs.ace-base.cc` does not host an MCP endpoint; run `ace-docs-mcp` from the repository on a machine you control and connect your client to that process or its HTTP listener.
+
+### Which tools does the Ace Docs MCP server provide?
+
+Three read-only tools: `list_docs`, `get_doc` and `search_docs`. Search ranks titles above descriptions and descriptions above body text, with prefix and fuzzy matching.
+
+### Does the Ace Docs MCP server need an API key?
+
+No. It reads the Markdown files from disk at startup, makes no outbound network calls and needs no credentials.
+
+### Which transports does it support?
+
+stdio, for clients that launch a local process, and Streamable HTTP on a local port (default 3000) for clients that connect to a URL.
