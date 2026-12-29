@@ -22,6 +22,13 @@ const LAYER_FADE = { duration: 0.24, ease: EASE_IN_OUT } as const
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect
 
+// The collapsed pill's own chrome: pl-2 (8) + the 20px ring + gap-2.5 (10) +
+// pr-4 (16). On phones the pill also leaves room for the Ask TAB launcher at
+// the bottom right; rareui-ace.css sets --scroll-progress-clearance to the
+// width that corner keeps (its 16px edge, the 121px launcher and a 10px gap,
+// plus the pill's 12px left edge) and the label is cut with an ellipsis.
+const PILL_CHROME = 54
+
 type Size = { width: number; height: number }
 
 export type ScrollProgressProps = React.ComponentProps<"div"> & {
@@ -98,16 +105,33 @@ const ScrollProgress = ({
 
   useIsoLayoutEffect(() => {
     const measure = () => {
-      if (labelRef.current) setLabelWidth(labelRef.current.offsetWidth)
+      const clearance = rootRef.current
+        ? parseFloat(
+            getComputedStyle(rootRef.current).getPropertyValue(
+              "--scroll-progress-clearance"
+            )
+          ) || 0
+        : 0
+      const maxPill =
+        clearance > 0 ? Math.max(0, window.innerWidth - clearance) : Infinity
+
+      if (labelRef.current) {
+        setLabelWidth(
+          Math.min(
+            labelRef.current.offsetWidth,
+            Math.max(0, maxPill - PILL_CHROME)
+          )
+        )
+      }
       if (collapsedRef.current) {
         setCollapsedSize({
-          width: collapsedRef.current.offsetWidth,
+          width: Math.min(collapsedRef.current.offsetWidth, maxPill),
           height: collapsedRef.current.offsetHeight,
         })
       }
       if (openRef.current) {
         setOpenSize({
-          width: openRef.current.offsetWidth,
+          width: Math.min(openRef.current.offsetWidth, maxPill),
           height: openRef.current.offsetHeight,
         })
       }
@@ -118,8 +142,12 @@ const ScrollProgress = ({
     if (labelRef.current) ro.observe(labelRef.current)
     if (collapsedRef.current) ro.observe(collapsedRef.current)
     if (openRef.current) ro.observe(openRef.current)
+    window.addEventListener("resize", measure)
     document.fonts?.ready.then(measure).catch(() => {})
-    return () => ro.disconnect()
+    return () => {
+      ro.disconnect()
+      window.removeEventListener("resize", measure)
+    }
   }, [sections])
 
   React.useEffect(() => {
@@ -271,7 +299,7 @@ const ScrollProgress = ({
                           }}
                         />
                         <motion.span
-                          className="relative whitespace-nowrap"
+                          className="relative min-w-0 flex-1 truncate text-left"
                           initial={
                             reduceMotion
                               ? undefined
@@ -341,7 +369,7 @@ const ScrollProgress = ({
                       <motion.span
                         key={labelVersion.current}
                         data-slot="scroll-progress-label"
-                        className="absolute inset-y-0 left-0 flex items-center whitespace-nowrap text-sm font-medium leading-none text-foreground"
+                        className="absolute inset-y-0 left-0 block max-w-full truncate text-sm font-medium leading-5 text-foreground"
                         initial={
                           reduceMotion
                             ? { opacity: 0 }

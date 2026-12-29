@@ -16,6 +16,11 @@
     left: 12px;
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     translate: none;
+    /* The 12px left edge plus the room the Ask TAB launcher keeps at the bottom
+       right (16px edge + its 121px pill + a 10px gap). scroll-progress.tsx reads
+       this and caps the pill's label, so a long section name is cut with an
+       ellipsis before the launcher instead of running under it. */
+    --scroll-progress-clearance: 159px;
   }
 
   [data-slot="scroll-progress-surface"] {
