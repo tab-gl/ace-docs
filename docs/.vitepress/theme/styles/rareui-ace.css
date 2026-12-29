@@ -9,9 +9,18 @@
   bottom: 96px;
 }
 
+/* On phones it sits at the bottom left, beside the Ask TAB launcher, and the
+   pill and its open list grow from that corner instead of the centre. */
 @media (max-width: 768px) {
   [data-slot="scroll-progress"] {
-    display: none;
+    left: 12px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    translate: none;
+  }
+
+  [data-slot="scroll-progress-surface"] {
+    left: 0;
+    translate: none;
   }
 }
 
