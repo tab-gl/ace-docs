@@ -7,26 +7,15 @@
  * it with the same rail the aside uses on desktop, so both viewports show one TOC
  * built from one component.
  */
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue";
 import { useData } from "vitepress";
 import AstryxIsland from "./AstryxIsland.vue";
-import { headingsFromDom, headingsFromPage } from "../lib/headings.js";
+import { useHeadings } from "../lib/headings.js";
 
 const { page, route } = useData();
 const loadRailToc = () => import("../rareui/rail-toc.tsx");
 
-// page.headers is the build-time list of headings; the rendered headings are the
-// fallback. Re-reading the DOM also drops a heading the page has since hidden.
-const domItems = ref([]);
-
-const items = computed(() => {
-  const fromPage = headingsFromPage(page.value.headers);
-  return fromPage.length ? fromPage : domItems.value;
-});
-
-function readHeadings() {
-  domItems.value = headingsFromDom();
-}
+const items = useHeadings(page);
 
 // The bar is rendered (and removed) by VitePress, so track it as the teleport target.
 const bar = shallowRef(null);
@@ -62,13 +51,8 @@ onMounted(() => {
   syncBar();
   document.addEventListener("click", closeOutside);
   document.addEventListener("keydown", closeOnEscape);
-  readHeadings();
-  // The page content hydrates after this component; read again once it has.
-  setTimeout(readHeadings, 250);
-  setTimeout(readHeadings, 900);
 });
 watch(() => route.path, () => (open.value = false));
-watch(() => route.path, () => nextTick(() => setTimeout(readHeadings, 120)));
 
 const islandProps = computed(() => ({ items: items.value, title: "", offset: 144, indent: 14 }));
 </script>

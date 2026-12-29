@@ -57,7 +57,6 @@ test("page headers are collected, and a heading the page hides is left out of th
 test("the outline, the mobile list and the reading pill read the same headings", () => {
   for (const name of ["RareRailToc", "RareMobileToc", "RareScrollProgress"]) {
     const source = readFileSync(path.join(root, "theme/components", `${name}.vue`), "utf8");
-    assert.ok(source.includes("headingsFromDom"), `${name} reads the rendered headings`);
-    assert.ok(source.includes("headingsFromPage"), `${name} reads the page headers`);
+    assert.ok(source.includes("useHeadings"), `${name} reads the shared heading list`);
   }
 });

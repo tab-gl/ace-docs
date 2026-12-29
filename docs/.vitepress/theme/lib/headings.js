@@ -1,3 +1,5 @@
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+
 /**
  * The entries of a page's table of contents: its h2 and h3 headings.
  *
@@ -34,9 +36,54 @@ export function headingsFromPage(headers) {
   return out;
 }
 
-// A heading not rendered yet (before the page hydrates) is kept; one that is in
-// the DOM but has no box is hidden, so it is dropped.
+// A heading not rendered yet (before the page hydrates, or on the server) is
+// kept; one that is in the DOM but has no box is hidden, so it is dropped.
 function isShown(slug) {
+  if (typeof document === "undefined") return true;
   const el = document.getElementById(slug);
   return !el || el.getClientRects().length > 0;
+}
+
+function signature(items) {
+  return items.map((item) => `${item.depth}|${item.id}|${item.label}`).join("\n");
+}
+
+// The page's content changes under us: a route swap, or an island hiding a
+// heading (the FAQ island moves its questions into the hidden native block).
+function observe(read) {
+  if (typeof MutationObserver === "undefined") return () => {};
+  let timer;
+  const observer = new MutationObserver(() => {
+    clearTimeout(timer);
+    timer = setTimeout(read, 150);
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+  return () => {
+    clearTimeout(timer);
+    observer.disconnect();
+  };
+}
+
+/** The page's headings, kept current: the rail, the mobile list and the reading pill all read this. */
+export function useHeadings(page) {
+  const domItems = ref([]);
+
+  function read() {
+    const next = headingsFromDom();
+    if (signature(next) !== signature(domItems.value)) domItems.value = next;
+  }
+
+  let stop;
+  onMounted(() => {
+    read();
+    stop = observe(read);
+  });
+  onBeforeUnmount(() => stop?.());
+
+  return computed(() => {
+    // Reading domItems here makes the list re-run when the headings are re-read.
+    const dom = domItems.value;
+    const fromPage = headingsFromPage(page.value.headers);
+    return fromPage.length ? fromPage : dom;
+  });
 }
