@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T03:29:28.109Z",
+  "generatedAt": "2026-12-29T03:36:09.801Z",
   "site": "https://docs.ace-base.cc",
   "pages": [
     {
@@ -501,6 +501,54 @@
       "anchor": "#tests",
       "level": 2,
       "text": "Run the test suite from mcp/ace-docs-mcp:\n\n```bash\nnpm test\n```\n\nThe Node test suite covers frontmatter parsing, page IDs and URL normalization, Markdown discovery and excluded directories, title-aware search, invalid page references, and real MCP client interactions over both transports. The transport integration tests inspect the registered tools and read-only annotations, retrieve a documentation page, execute a search, and check HTTP health, discovery and not-found responses.\n\nSee AI tools and documentation formats for the other ways to consume the documentation: llms.txt, llms-full.txt, individual Markdown pages and Ask TAB."
+    },
+    {
+      "id": "/mcp#8",
+      "path": "/mcp",
+      "url": "https://docs.ace-base.cc/mcp#is-there-a-hosted-mcp-server-for-the-documentation",
+      "title": "Ace Docs MCP Server",
+      "description": "Run the read-only Ace Base documentation MCP server locally with stdio or Streamable HTTP, and connect compatible AI clients.",
+      "heading": "Is there a hosted MCP server for the documentation?",
+      "anchor": "#is-there-a-hosted-mcp-server-for-the-documentation",
+      "level": 3,
+      "parent": "Frequently asked questions",
+      "text": "No. docs.ace-base.cc does not host an MCP endpoint; run ace-docs-mcp from the repository on a machine you control and connect your client to that process or its HTTP listener."
+    },
+    {
+      "id": "/mcp#9",
+      "path": "/mcp",
+      "url": "https://docs.ace-base.cc/mcp#which-tools-does-the-ace-docs-mcp-server-provide",
+      "title": "Ace Docs MCP Server",
+      "description": "Run the read-only Ace Base documentation MCP server locally with stdio or Streamable HTTP, and connect compatible AI clients.",
+      "heading": "Which tools does the Ace Docs MCP server provide?",
+      "anchor": "#which-tools-does-the-ace-docs-mcp-server-provide",
+      "level": 3,
+      "parent": "Frequently asked questions",
+      "text": "Three read-only tools: list_docs, get_doc and search_docs. Search ranks titles above descriptions and descriptions above body text, with prefix and fuzzy matching."
+    },
+    {
+      "id": "/mcp#10",
+      "path": "/mcp",
+      "url": "https://docs.ace-base.cc/mcp#does-the-ace-docs-mcp-server-need-an-api-key",
+      "title": "Ace Docs MCP Server",
+      "description": "Run the read-only Ace Base documentation MCP server locally with stdio or Streamable HTTP, and connect compatible AI clients.",
+      "heading": "Does the Ace Docs MCP server need an API key?",
+      "anchor": "#does-the-ace-docs-mcp-server-need-an-api-key",
+      "level": 3,
+      "parent": "Frequently asked questions",
+      "text": "No. It reads the Markdown files from disk at startup, makes no outbound network calls and needs no credentials."
+    },
+    {
+      "id": "/mcp#11",
+      "path": "/mcp",
+      "url": "https://docs.ace-base.cc/mcp#which-transports-does-it-support",
+      "title": "Ace Docs MCP Server",
+      "description": "Run the read-only Ace Base documentation MCP server locally with stdio or Streamable HTTP, and connect compatible AI clients.",
+      "heading": "Which transports does it support?",
+      "anchor": "#which-transports-does-it-support",
+      "level": 3,
+      "parent": "Frequently asked questions",
+      "text": "stdio, for clients that launch a local process, and Streamable HTTP on a local port (default 3000) for clients that connect to a URL."
     },
     {
       "id": "/projects#0",
@@ -2080,6 +2128,78 @@
     {
       "id": "/projects/ace-id#20",
       "path": "/projects/ace-id",
+      "url": "https://docs.ace-base.cc/projects/ace-id#what-is-ace-id",
+      "title": "Ace ID",
+      "description": "Complete guide to Ace ID identity, sign-in, OpenID Connect, passkeys, MFA, devices, connected apps, recovery, privacy, and ID controls.",
+      "heading": "What is Ace ID?",
+      "anchor": "#what-is-ace-id",
+      "level": 3,
+      "parent": "Frequently asked questions",
+      "text": "Ace ID is The Ace Base identity service. It gives people one identity for signing in to connected applications, and those applications connect to it with OpenID Connect (OIDC)."
+    },
+    {
+      "id": "/projects/ace-id#21",
+      "path": "/projects/ace-id",
+      "url": "https://docs.ace-base.cc/projects/ace-id#does-ace-id-support-passkeys-and-two-factor-sign-in",
+      "title": "Ace ID",
+      "description": "Complete guide to Ace ID identity, sign-in, OpenID Connect, passkeys, MFA, devices, connected apps, recovery, privacy, and ID controls.",
+      "heading": "Does Ace ID support passkeys and two-factor sign-in?",
+      "anchor": "#does-ace-id-support-passkeys-and-two-factor-sign-in",
+      "level": 3,
+      "parent": "Frequently asked questions",
+      "text": "Yes. Ace ID supports WebAuthn passkeys, authenticator (TOTP) codes and one-time recovery codes. New devices can be approved with trusted browsers, QR approval or matching-number confirmation."
+    },
+    {
+      "id": "/projects/ace-id#22",
+      "path": "/projects/ace-id",
+      "url": "https://docs.ace-base.cc/projects/ace-id#is-ace-id-an-openid-connect-provider",
+      "title": "Ace ID",
+      "description": "Complete guide to Ace ID identity, sign-in, OpenID Connect, passkeys, MFA, devices, connected apps, recovery, privacy, and ID controls.",
+      "heading": "Is Ace ID an OpenID Connect provider?",
+      "anchor": "#is-ace-id-an-openid-connect-provider",
+      "level": 3,
+      "parent": "Frequently asked questions",
+      "text": "Yes. Ace ID publishes OIDC discovery, uses Authorization Code with PKCE for public clients, and supports scopes, consent and Back-Channel Logout."
+    },
+    {
+      "id": "/projects/ace-id#23",
+      "path": "/projects/ace-id",
+      "url": "https://docs.ace-base.cc/projects/ace-id#how-do-i-connect-an-application-to-ace-id",
+      "title": "Ace ID",
+      "description": "Complete guide to Ace ID identity, sign-in, OpenID Connect, passkeys, MFA, devices, connected apps, recovery, privacy, and ID controls.",
+      "heading": "How do I connect an application to Ace ID?",
+      "anchor": "#how-do-i-connect-an-application-to-ace-id",
+      "level": 3,
+      "parent": "Frequently asked questions",
+      "text": "Create the application in AIDC, register its redirect URIs and scopes, then integrate with the Ace ID SDK or any standards-based OAuth/OIDC client."
+    },
+    {
+      "id": "/projects/ace-id#24",
+      "path": "/projects/ace-id",
+      "url": "https://docs.ace-base.cc/projects/ace-id#can-i-export-my-activity-or-delete-my-id",
+      "title": "Ace ID",
+      "description": "Complete guide to Ace ID identity, sign-in, OpenID Connect, passkeys, MFA, devices, connected apps, recovery, privacy, and ID controls.",
+      "heading": "Can I export my activity or delete my ID?",
+      "anchor": "#can-i-export-my-activity-or-delete-my-id",
+      "level": 3,
+      "parent": "Frequently asked questions",
+      "text": "Yes. The audit log exports as JSON or CSV from the activity view. ID Management also has a self-service deletion flow that permanently removes the ID; a nominated recovery contact can instead ask for the ID to be memorialised."
+    },
+    {
+      "id": "/projects/ace-id#25",
+      "path": "/projects/ace-id",
+      "url": "https://docs.ace-base.cc/projects/ace-id#which-emails-does-ace-id-send",
+      "title": "Ace ID",
+      "description": "Complete guide to Ace ID identity, sign-in, OpenID Connect, passkeys, MFA, devices, connected apps, recovery, privacy, and ID controls.",
+      "heading": "Which emails does Ace ID send?",
+      "anchor": "#which-emails-does-ace-id-send",
+      "level": 3,
+      "parent": "Frequently asked questions",
+      "text": "Essential messages — email verification, password reset, security changes and sign-in alerts — are always sent. Optional welcome, birthday and new-device notices can be turned off without disabling them."
+    },
+    {
+      "id": "/projects/ace-id#26",
+      "path": "/projects/ace-id",
       "url": "https://docs.ace-base.cc/projects/ace-id#related-guides",
       "title": "Ace ID",
       "description": "Complete guide to Ace ID identity, sign-in, OpenID Connect, passkeys, MFA, devices, connected apps, recovery, privacy, and ID controls.",
@@ -2456,7 +2576,7 @@
       "heading": "API access",
       "anchor": "#api-access",
       "level": 2,
-      "text": "Under Settings a signed-in developer can create two kinds of credentials for automation:\n\n- REST API key — a static key (aidc_sk_…, shown once) for the /api/v1/* REST API, sent as Authorization: Bearer . /api/v1/* also accepts an access token from an OAuth client below.\n- OAuth clients (MCP) — an Ace ID client with the client_credentials grant; exchange its id and secret at Ace ID's token endpoint for an access token for /api/v1/* and the MCP server at POST /mcp. The MCP server is OAuth only (API keys are refused) and publishes protected-resource metadata at /api/.well-known/oauth-protected-resource."
+      "text": "Under Settings a signed-in developer can create two kinds of credentials for automation:\n\n- REST API key — a static key (aidc_sk_…, shown once) for the /api/v1/* REST API, sent as Authorization: Bearer . /api/v1/* also accepts an access token from an OAuth client below.\n- OAuth clients (MCP) — an Ace ID client with the client_credentials grant; exchange its id and secret at Ace ID's token endpoint for an access token for /api/v1/* and the MCP server at POST /mcp. The MCP server is OAuth only (API keys are refused) and publishes protected-resource metadata at /api/.well-known/oauth-protected-resource. MCP clients that only speak stdio (Claude Code, Cursor, Claude Desktop) run the aidc-mcp bridge from the AIDC repository's cli/aidc-mcp folder, which forwards stdio messages to that endpoint."
     },
     {
       "id": "/projects/aidc#5",

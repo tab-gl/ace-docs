@@ -367,6 +367,24 @@ The Node test suite covers frontmatter parsing, page IDs and URL normalization, 
 
 See [AI tools and documentation formats](/for-ai-tools) for the other ways to consume the documentation: `llms.txt`, `llms-full.txt`, individual Markdown pages and Ask TAB.
 
+## Frequently asked questions
+
+### Is there a hosted MCP server for the documentation?
+
+No. `docs.ace-base.cc` does not host an MCP endpoint; run `ace-docs-mcp` from the repository on a machine you control and connect your client to that process or its HTTP listener.
+
+### Which tools does the Ace Docs MCP server provide?
+
+Three read-only tools: `list_docs`, `get_doc` and `search_docs`. Search ranks titles above descriptions and descriptions above body text, with prefix and fuzzy matching.
+
+### Does the Ace Docs MCP server need an API key?
+
+No. It reads the Markdown files from disk at startup, makes no outbound network calls and needs no credentials.
+
+### Which transports does it support?
+
+stdio, for clients that launch a local process, and Streamable HTTP on a local port (default 3000) for clients that connect to a URL.
+
 ---
 
 ## Projects
@@ -2359,6 +2377,32 @@ Some capabilities depend on deployment settings and external credentials. In par
 
 The product guide describes user-facing capabilities. It does not publish private implementation files, internal infrastructure configuration, secrets, or deployment-only endpoints.
 
+## Frequently asked questions
+
+### What is Ace ID?
+
+Ace ID is The Ace Base identity service. It gives people one identity for signing in to connected applications, and those applications connect to it with OpenID Connect (OIDC).
+
+### Does Ace ID support passkeys and two-factor sign-in?
+
+Yes. Ace ID supports WebAuthn passkeys, authenticator (TOTP) codes and one-time recovery codes. New devices can be approved with trusted browsers, QR approval or matching-number confirmation.
+
+### Is Ace ID an OpenID Connect provider?
+
+Yes. Ace ID publishes OIDC discovery, uses Authorization Code with PKCE for public clients, and supports scopes, consent and Back-Channel Logout.
+
+### How do I connect an application to Ace ID?
+
+Create the application in [AIDC](/projects/aidc), register its redirect URIs and scopes, then integrate with the [Ace ID SDK](/projects/ace-id-sdk) or any standards-based OAuth/OIDC client.
+
+### Can I export my activity or delete my ID?
+
+Yes. The audit log exports as JSON or CSV from the activity view. ID Management also has a self-service deletion flow that permanently removes the ID; a nominated recovery contact can instead ask for the ID to be memorialised.
+
+### Which emails does Ace ID send?
+
+Essential messages — email verification, password reset, security changes and sign-in alerts — are always sent. Optional welcome, birthday and new-device notices can be turned off without disabling them.
+
 ## Related guides
 
 - [AIDC: manage connected applications](/projects/aidc)
@@ -2817,7 +2861,7 @@ For implementation details, start with the [Ace ID SDK guide](/projects/ace-id-s
 Under **Settings** a signed-in developer can create two kinds of credentials for automation:
 
 - **REST API key** — a static key (`aidc_sk_…`, shown once) for the `/api/v1/*` REST API, sent as `Authorization: Bearer <key>`. `/api/v1/*` also accepts an access token from an OAuth client below.
-- **OAuth clients (MCP)** — an Ace ID client with the `client_credentials` grant; exchange its id and secret at Ace ID's token endpoint for an access token for `/api/v1/*` and the MCP server at `POST /mcp`. The MCP server is OAuth only (API keys are refused) and publishes protected-resource metadata at `/api/.well-known/oauth-protected-resource`.
+- **OAuth clients (MCP)** — an Ace ID client with the `client_credentials` grant; exchange its id and secret at Ace ID's token endpoint for an access token for `/api/v1/*` and the MCP server at `POST /mcp`. The MCP server is OAuth only (API keys are refused) and publishes protected-resource metadata at `/api/.well-known/oauth-protected-resource`. MCP clients that only speak stdio (Claude Code, Cursor, Claude Desktop) run the `aidc-mcp` bridge from the AIDC repository's `cli/aidc-mcp` folder, which forwards stdio messages to that endpoint.
 
 ## Deployment and security model
 
