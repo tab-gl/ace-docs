@@ -10,6 +10,8 @@ export const AERO_DOCK_URL = process.env.VITEPRESS_AERO_DOCK_URL || "https://int
 export const LANGUAGE = "en-US";
 export const ROBOTS = "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1";
 export const SITE_ICON = `${SITE}/icon.png`;
+/** Pixel size of public/icon.png, the image behind `og:image` and `twitter:image`. */
+export const SITE_ICON_SIZE = Object.freeze({ width: 640, height: 640 });
 /** Routes under /admin (the news panel) are private and stay out of the sitemap. */
 export function isPrivateRoute(url) {
   return /(^|\/)admin(\/|$)/.test(String(url || ""));

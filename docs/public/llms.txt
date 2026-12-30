@@ -2,7 +2,7 @@
 
 > Technical documentation for The Ace Base, an independent organization that builds Ace ID identity and sign-in infrastructure, the Ace Identity Developer Console (AIDC), cross-platform SDKs, and the Ace ID CLI.
 
-Last reviewed: 2026-12-29.
+Last reviewed: 2026-12-30.
 
 - Complete documentation in one file: https://docs.ace-base.cc/llms-full.txt
 - Any page as Markdown: append `.md` to its URL (for example, https://docs.ace-base.cc/projects/aidc.md)
@@ -20,6 +20,7 @@ Last reviewed: 2026-12-29.
 - [Ace ID](https://docs.ace-base.cc/projects/ace-id): Features of the Ace ID identity service: email/password, magic-link and GitHub, Microsoft, or Discord sign-in, OpenID Connect, profiles, public profiles, passkeys, authenticator and recovery codes, trusted browsers, sessions, webhooks, connected apps, activity export, and ID lifecycle controls.
 - [Ace ID with Clerk and custom OAuth providers](https://docs.ace-base.cc/projects/ace-id-clerk): Add Ace ID as a custom OpenID Connect provider in Clerk or another platform.
 - Identity service: https://identity.ace-base.cc/
+- Resource indicators (RFC 8707): an authorization or token request may name a `resource`; Ace ID accepts AIDC's MCP server (https://console.ace-base.cc/api/mcp, https://console.ace-base.cc/mcp) and binds the access token to that audience. Unknown resources are refused with invalid_target.
 - Source: https://github.com/aceyash-dev/ace-id
 
 ## AIDC (Ace Identity Developer Console)
@@ -27,7 +28,7 @@ Last reviewed: 2026-12-29.
 - [AIDC](https://docs.ace-base.cc/projects/aidc): Register Ace ID applications and manage OAuth 2.0 / OpenID Connect client settings, redirect URIs, scopes, credentials, branding, activity and health. Applications are public clients using Authorization Code with PKCE (S256) by default; a web application can be created as a confidential client (client_secret_basic) instead. HTTPS is required for web redirect URIs, while HTTP is limited to localhost development.
 - Console: https://console.ace-base.cc/
 - AIDC REST API: https://console.ace-base.cc/api/v1/*, with a REST API key (aidc_sk_…) or a service client's client_credentials token.
-- AIDC MCP server: https://console.ace-base.cc/api/mcp — OAuth only (an Ace ID client_credentials or user-delegated access token; API keys are refused), 18 tools for applications, redirect URIs, scopes, branding, credentials, analytics and user search. Protected-resource metadata: https://console.ace-base.cc/api/.well-known/oauth-protected-resource. Run it over stdio for a local MCP client with the aidc-mcp CLI: `claude mcp add aidc -- node cli/aidc-mcp/src/index.js` (AIDC repository).
+- AIDC MCP server: https://console.ace-base.cc/api/mcp — OAuth only (an Ace ID client_credentials or user-delegated access token; API keys are refused), 18 tools for applications, redirect URIs, scopes, branding, credentials, analytics and user search. Protected-resource metadata: https://console.ace-base.cc/api/.well-known/oauth-protected-resource. OAuth discovery works end to end: Ace ID accepts the MCP server as an RFC 8707 resource indicator (resource=https://console.ace-base.cc/api/mcp, scopes aidc:read aidc:write). Settings → OAuth clients (MCP) → Sign in to MCP gives the developer an access token for one hour, and the aidc-mcp CLI bridge runs the server over stdio: `claude mcp add aidc -- node cli/aidc-mcp/src/index.js` (AIDC repository).
 
 ## Ace ID SDK
 

@@ -106,3 +106,17 @@ export function pageForUrl(url) {
   if (!pathname) return "index.md";
   return `${pathname}.md`;
 }
+
+/**
+ * A short human label for a page: its frontmatter title without the site
+ * suffix ("AIDC | Ace Identity Developer Console" -> "AIDC"), else the slug
+ * with its words capitalised. Breadcrumb lists read these instead of the raw
+ * URL segment, so a crawler sees "Ace ID SDK for Dart" and not "Ace Id Sdk Dart".
+ */
+export function pageLabel(page) {
+  const source = readPageSource(page);
+  const title = source.match(/^---\r?\n[\s\S]*?^title:\s*"?([^"\r\n]+?)"?\s*$/m)?.[1]?.trim();
+  if (title) return title.split(/\s+\|\s+/)[0].trim();
+  const slug = String(page || "").replace(/\.md$/, "").split("/").pop() || "";
+  return slug.replace(/-/g, " ").replace(/\b\w/g, (character) => character.toUpperCase());
+}

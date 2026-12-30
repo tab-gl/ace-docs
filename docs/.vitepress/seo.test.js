@@ -110,3 +110,42 @@ test("sitemap URLs map to Markdown pages and structured data carries dates", asy
     assert.equal(page.dateModified, modified);
   }
 });
+
+test("breadcrumbs name each page with its own title, not the URL slug", () => {
+  const head = transformHead({ page: "projects/ace-id-sdk-dart.md", title: "Ace ID SDK for Dart | The Ace Base", description: "d" });
+  const parsed = JSON.parse(head.find(([tag, attrs]) => tag === "script" && attrs.type === "application/ld+json")[2]);
+  const crumbs = parsed["@graph"].find((item) => item["@type"] === "BreadcrumbList").itemListElement;
+  assert.deepEqual(crumbs.map((crumb) => crumb.name), ["Home", "Projects", "Ace ID SDK for Dart"]);
+  assert.deepEqual(crumbs.map((crumb) => crumb.item), [
+    `${SITE}/`,
+    `${SITE}/projects`,
+    `${SITE}/projects/ace-id-sdk-dart`
+  ]);
+
+  const aidc = transformHead({ page: "projects/aidc.md", title: "AIDC | Ace Identity Developer Console", description: "d" });
+  const aidcCrumbs = JSON.parse(aidc.find(([tag, attrs]) => tag === "script" && attrs.type === "application/ld+json")[2])["@graph"]
+    .find((item) => item["@type"] === "BreadcrumbList").itemListElement;
+  assert.equal(aidcCrumbs.at(-1).name, "AIDC", "the site suffix of the title is not a breadcrumb name");
+});
+
+test("article pages carry Open Graph timestamps and locale; the home page does not", () => {
+  const article = transformHead({ page: "projects/aidc.md", title: "AIDC", description: "d" });
+  assert.equal(findMeta(article, "og:locale")[1].content, "en_US");
+  assert.equal(findMeta(article, "og:image:width")[1].content, "640");
+  assert.equal(findMeta(article, "og:image:height")[1].content, "640");
+  const modified = findMeta(article, "article:modified_time");
+  if (modified) assert.match(modified[1].content, /^\d{4}-\d{2}-\d{2}T/);
+
+  const home = transformHead({ page: "index.md", title: "Home", description: "d" });
+  assert.equal(findMeta(home, "article:modified_time"), undefined);
+  assert.equal(findMeta(home, "article:published_time"), undefined);
+});
+
+test("the WebPage node carries the same dates as the article", () => {
+  const head = transformHead({ page: "projects/ace-id.md", title: "Ace ID", description: "d" });
+  const graph = JSON.parse(head.find(([tag, attrs]) => tag === "script" && attrs.type === "application/ld+json")[2])["@graph"];
+  const page = graph.find((item) => item["@type"] === "WebPage");
+  const article = graph.find((item) => item["@type"] === "TechArticle");
+  if (article.dateModified) assert.equal(page.dateModified, article.dateModified);
+  if (article.datePublished) assert.equal(page.datePublished, article.datePublished);
+});

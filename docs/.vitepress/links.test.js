@@ -86,3 +86,40 @@ test("every internal link resolves to a documentation page", async () => {
 
   assert.deepEqual(broken, [], `internal links with no page behind them:\n${broken.join("\n")}`);
 });
+
+test("every internal link with an anchor points at a heading on the target page", async () => {
+  const files = await markdownFiles(docsDir);
+  const slug = (heading) => heading
+    .trim()
+    .toLowerCase()
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/[`*_~]/g, "")
+    .replace(/[^\p{L}\p{N}\s-]/gu, "")
+    .replace(/\s+/g, "-");
+
+  const headings = new Map();
+  for (const file of files) {
+    const text = await readFile(file, "utf8");
+    const slugs = new Set(
+      [...text.matchAll(/^#{1,6}\s+(.+)$/gm)].map((match) => slug(match[1]))
+    );
+    headings.set(path.relative(docsDir, file), slugs);
+  }
+
+  const broken = [];
+  for (const file of files) {
+    const text = await readFile(file, "utf8");
+    for (const match of text.matchAll(/\]\((\/[^)\s]*#[^)\s]+)/g)) {
+      const [target, anchor] = match[1].split("#");
+      const relative = target.replace(/^\/+|\/+$/g, "");
+      const page = relative ? `${relative}.md` : "index.md";
+      const slugs = headings.get(page);
+      if (!slugs) continue; // the page-level link test reports missing pages
+      if (!slugs.has(slug(anchor))) {
+        broken.push(`${path.relative(docsDir, file)} -> ${match[1]}`);
+      }
+    }
+  }
+
+  assert.deepEqual(broken, [], `anchors with no heading behind them:\n${broken.join("\n")}`);
+});

@@ -27,6 +27,8 @@ AIDC is the web console for apps connected to Ace ID. Use it to set up OAuth and
 
 - **Guide:** [/projects/aidc](/projects/aidc)
 - **Console:** https://console.ace-base.cc
+- **REST API:** https://console.ace-base.cc/api/v1/* (REST API key or service client token)
+- **MCP server:** https://console.ace-base.cc/api/mcp (OAuth only, with resource indicators and Sign in to MCP in the console)
 - **State:** Active
 
 ## Ace ID SDK
