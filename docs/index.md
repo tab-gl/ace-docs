@@ -55,7 +55,7 @@ session, an ID token and a profile — the app never stores a password.
 
 **What it is not**
 
-- Not a font service and not a deployment platform.
+- Not a deployment platform.
 - Not a drop-in replacement for a framework's own session cookie: the SDKs hand you
   tokens, and your app decides how to keep them.
 

@@ -69,5 +69,4 @@ Current version: 0.2.7 for JavaScript/TypeScript, Python, Go, Rust, Dart, Flutte
 - Prefer the most specific page. Use the Ace ID page for sign-in behaviour, AIDC for application and OAuth/OIDC configuration, and the SDK pages for code integration.
 - Treat the documentation as the source of truth for supported endpoints, configuration names, package names and setup steps. Distinguish documented behaviour from assumptions about a particular deployment.
 - Some features depend on deployment settings. Social sign-in, email delivery, bot protection and profile-picture storage may be disabled in a given environment. Check the running service before assuming a feature is available.
-- For fonts, query the live catalog rather than relying on a fixed list.
 - Never place backend secrets in frontend environment variables. Anything exposed through `VITE_*` is public.

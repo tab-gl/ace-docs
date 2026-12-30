@@ -77,7 +77,7 @@ These rules are part of the client configuration model. Do not put a client secr
 
 AIDC is the **management console**, not the identity provider or an SDK. Your application integrates with the Ace ID identity service. The service handles identity operations, while a supported SDK or a standards-based OAuth/OIDC flow connects your application to it.
 
-For implementation details, start with the [Ace ID SDK guide](/projects/ace-id-sdk). It links to JavaScript, TypeScript, React, server-side, Android and iOS integration documentation.
+For implementation details, start with the [Ace ID SDK guide](/projects/ace-id-sdk). It links to the JavaScript/TypeScript, React, server, Android, iOS, Python, Go, Rust, Dart, Flutter and PHP integration guides.
 
 ## API access
 

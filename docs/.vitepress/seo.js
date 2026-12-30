@@ -26,7 +26,7 @@ function organizationNode() {
     name: "The Ace Base",
     alternateName: ["Ace Base", "TAB"],
     url: ORG + "/",
-    description: "The Ace Base is an independent technology organization launched 31 July 2025 and based in India. It builds Ace ID, AIDC, the Ace ID SDK and CLI, and Typace. It is self-funded and not yet a registered entity.",
+    description: "The Ace Base is an independent technology organization launched 31 July 2025 and based in India. It builds Ace ID, AIDC, the Ace ID SDK and the Ace ID CLI. It is self-funded and not yet a registered entity.",
     foundingDate: "2025-07-31",
     logo: SITE_ICON,
     address: { "@type": "PostalAddress", addressCountry: "IN" },
@@ -38,7 +38,7 @@ function organizationNode() {
       "developer tooling",
       "software development kits",
       "command-line developer tools",
-      "web typography and font delivery"
+      "developer documentation"
     ],
     sameAs: [BLUESKY, "https://github.com/tab-gl", "https://instagram.com/tab.gl"],
     contactPoint: {

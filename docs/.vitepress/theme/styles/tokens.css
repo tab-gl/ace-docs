@@ -7,6 +7,11 @@
   --ace-orange: #e66f20;
   --ace-orange-hover: #c95d16;
   --ace-orange-soft: #f5e3d5;
+  /* Text selection: the brand orange behind a dark foreground in both themes
+     (5.9:1 on --ace-orange in light, 7.1:1 in dark). --ace-ink flips to a light
+     value in the dark theme, so the selection foreground is its own token. */
+  --ace-selection-bg: var(--ace-orange);
+  --ace-selection-fg: #1a140f;
   /* Text-safe orange. #e66f20 is a 2.8:1 fill colour on --ace-milk, so links
      and other orange *text* use this darker pair (5.7:1 and 7.2:1). Fills,
      borders and large display type keep --ace-orange. */

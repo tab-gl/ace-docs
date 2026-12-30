@@ -60,3 +60,15 @@ test("the outline, the mobile list and the reading pill read the same headings",
     assert.ok(source.includes("useHeadings"), `${name} reads the shared heading list`);
   }
 });
+
+test("text selection and the scrollbar carry the shared custom treatment", () => {
+  const base = readFileSync(path.join(styles, "base.css"), "utf8");
+  const tokens = readFileSync(path.join(styles, "tokens.css"), "utf8");
+  assert.match(base, /::selection\s*\{[^}]*var\(--ace-selection-bg\)/);
+  assert.match(base, /::-moz-selection\s*\{[^}]*var\(--ace-selection-bg\)/);
+  assert.match(base, /scrollbar-color:\s*var\(--ace-line\)/);
+  assert.match(base, /scrollbar-width:\s*thin/);
+  assert.match(base, /::-webkit-scrollbar-thumb\s*\{/);
+  assert.match(tokens, /--ace-selection-bg:\s*var\(--ace-orange\)/);
+  assert.match(tokens, /--ace-selection-fg:/);
+});
