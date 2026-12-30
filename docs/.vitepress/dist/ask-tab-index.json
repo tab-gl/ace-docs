@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T13:11:39.511Z",
+  "generatedAt": "2026-12-30T03:04:23.041Z",
   "site": "https://docs.ace-base.cc",
   "pages": [
     {
@@ -352,7 +352,7 @@
       "heading": "What is within these pages?",
       "anchor": "#what-is-within-these-pages",
       "level": 2,
-      "text": "- Ace ID: IDs, sign-in, OpenID Connect, passkeys, MFA, sessions, and ID settings.\n- AIDC: app setup, OAuth and OIDC clients, redirect addresses, credentials, and activity.\n- Ace ID SDK: guides for JavaScript, TypeScript, React, servers, Android, and iOS.\n- Ace ID CLI: installation, sign-in, app management, and terminal commands.\n- About: who we are, what we build, and the principles behind the work."
+      "text": "- Ace ID: IDs, sign-in, OpenID Connect, passkeys, MFA, sessions, and ID settings.\n- AIDC: app setup, OAuth and OIDC clients, redirect addresses, credentials, and activity.\n- Ace ID SDK: guides for JavaScript, TypeScript, React, servers, Android, iOS, Python, Go, Rust, Dart, Flutter, and PHP.\n- Ace ID CLI: installation, sign-in, app management, and terminal commands.\n- About: who we are, what we build, and the principles behind the work."
     },
     {
       "id": "/#3",
@@ -400,7 +400,7 @@
       "anchor": "#how-can-i-use-these-docs-with-an-ai-assistant",
       "level": 3,
       "parent": "Frequently asked questions",
-      "text": "Use llms.txt for a linked index, llms-full.txt for the full documentation, or the read-only Ace Docs MCP server at https://docs.ace-base.cc/mcp."
+      "text": "Use llms.txt for a linked index, llms-full.txt for the full documentation, or any page as Markdown by appending .md to its URL. The Ace Docs MCP server is a local, read-only server you run from the documentation repository; the documentation website does not host an MCP endpoint."
     },
     {
       "id": "/#7",
@@ -583,7 +583,7 @@
       "anchor": "#manage-apps-that-use-ace-id",
       "level": 3,
       "parent": "AIDC",
-      "text": "AIDC is the web console for apps connected to Ace ID. Use it to set up OAuth and OpenID Connect clients, redirect URLs, credentials, app branding, and activity.\n\n- Guide: /projects/aidc\n- Console: https://console.ace-base.cc\n- State: Active"
+      "text": "AIDC is the web console for apps connected to Ace ID. Use it to set up OAuth and OpenID Connect clients, redirect URLs, credentials, app branding, and activity.\n\n- Guide: /projects/aidc\n- Console: https://console.ace-base.cc\n- REST API: https://console.ace-base.cc/api/v1/* (REST API key or service client token)\n- MCP server: https://console.ace-base.cc/api/mcp (OAuth only, with resource indicators and Sign in to MCP in the console)\n- State: Active"
     },
     {
       "id": "/projects#3",
@@ -1910,7 +1910,7 @@
       "heading": "Ace ID",
       "anchor": "",
       "level": 1,
-      "text": "Ace ID is The Ace Base identity service. It gives people one identity for signing in to connected applications and lets those applications use Ace ID through OpenID Connect (OIDC).\n\n- Service: identity.ace-base.cc\n- App management: AIDC\n- Developer integration: Ace ID SDK\n- Custom OIDC provider setup: Ace ID with Clerk\n\nThe implementation repository is private and is intentionally not linked from this public-facing product guide. This page describes the implementation reviewed on 27 December 2026. Some integrations require deployment credentials or configuration, so code support does not guarantee that every option is enabled in every environment."
+      "text": "Ace ID is The Ace Base identity service. It gives people one identity for signing in to connected applications and lets those applications use Ace ID through OpenID Connect (OIDC).\n\n- Service: identity.ace-base.cc\n- App management: AIDC\n- Developer integration: Ace ID SDK\n- Custom OIDC provider setup: Ace ID with Clerk\n\nThe implementation repository is private and is intentionally not linked from this public-facing product guide. This page describes the implementation reviewed on 30 December 2026. Some integrations require deployment credentials or configuration, so code support does not guarantee that every option is enabled in every environment."
     },
     {
       "id": "/projects/ace-id#1",
@@ -1954,7 +1954,7 @@
       "heading": "OpenID Connect and connected applications",
       "anchor": "#openid-connect-and-connected-applications",
       "level": 2,
-      "text": "Ace ID is an OpenID Connect identity provider built around OAuth 2.0. Applications can use the standard discovery document to find the authorization, token, UserInfo, and signing-key endpoints.\n\n- Issuer: https://identity.ace-base.cc\n- Discovery: OpenID configuration\n- Common scopes: openid, profile, and email\n- Flow: Authorization Code only. The provider does not offer implicit or hybrid response types, public clients must use PKCE with S256, and ID tokens are signed with RS256.\n- Logout: Back-Channel Logout for clients that register a backchannel_logout_uri.\n\nWhen an application requests access, review its consent request and the identity scopes it asks for. Connected applications can be reviewed later, and an individual grant can be revoked.\n\nUse AIDC to create and manage applications and their OAuth/OIDC clients, credentials, branding, and redirect URIs. Use the Ace ID SDK for supported web, server, and mobile integrations."
+      "text": "Ace ID is an OpenID Connect identity provider built around OAuth 2.0. Applications can use the standard discovery document to find the authorization, token, UserInfo, and signing-key endpoints.\n\n- Issuer: https://identity.ace-base.cc\n- Discovery: OpenID configuration\n- Common scopes: openid, profile, and email\n- Flow: Authorization Code only. The provider does not offer implicit or hybrid response types, public clients must use PKCE with S256, and ID tokens are signed with RS256.\n- Logout: Back-Channel Logout for clients that register a backchannel_logout_uri.\n- Resource indicators (RFC 8707): an authorization or token request may name a resource (an API URL). Ace ID accepts the registered resources — AIDC's MCP server (https://console.ace-base.cc/api/mcp and …/mcp) — and binds the access token to that audience with the resource's scopes. An unknown resource is refused with invalid_target.\n\nWhen an application requests access, review its consent request and the identity scopes it asks for. Connected applications can be reviewed later, and an individual grant can be revoked.\n\nUse AIDC to create and manage applications and their OAuth/OIDC clients, credentials, branding, and redirect URIs. Use the Ace ID SDK for supported web, server, and mobile integrations."
     },
     {
       "id": "/projects/ace-id#5",
@@ -2543,7 +2543,7 @@
       "heading": "What can you manage with AIDC?",
       "anchor": "#what-can-you-manage-with-aidc",
       "level": 2,
-      "text": "AIDC provides a browser-based interface for the application configuration connected to Ace ID:\n\n- Applications: create and manage applications associated with your Ace ID account.\n- OAuth and OIDC configuration: manage the identity client settings used by your applications.\n- Redirect URIs: register the callback destinations used by sign-in flows.\n- Post-logout redirect URIs: choose where Ace ID may send users after sign-out. If none are listed, the redirect URIs are used.\n- Scopes: choose the identity claims each application may request.\n- Credentials: manage application credentials through the console.\n- Branding: configure the application-facing identity experience.\n- Activity and health: review application activity and operational status.\n\nThe exact operations available depend on the identity service and the permissions of the signed-in account."
+      "text": "AIDC provides a browser-based interface for the application configuration connected to Ace ID:\n\n- Applications: create and manage applications associated with your Ace ID account.\n- OAuth and OIDC configuration: manage the identity client settings used by your applications.\n- Redirect URIs: register the callback destinations used by sign-in flows.\n- Post-logout redirect URIs: choose where Ace ID may send users after sign-out. If none are listed, the redirect URIs are used.\n- Scopes: choose the identity claims each application may request.\n- Credentials: manage application credentials through the console.\n- Branding: configure the application-facing identity experience.\n- Activity and health: review application activity and operational status.\n- API access: create a REST API key, service clients, and sign in to the MCP server under Settings.\n\nThe exact operations available depend on the identity service and the permissions of the signed-in account."
     },
     {
       "id": "/projects/aidc#2",
@@ -2576,10 +2576,46 @@
       "heading": "API access",
       "anchor": "#api-access",
       "level": 2,
-      "text": "Under Settings a signed-in developer can create two kinds of credentials for automation:\n\n- REST API key — a static key (aidc_sk_…, shown once) for the /api/v1/* REST API, sent as Authorization: Bearer . /api/v1/* also accepts an access token from an OAuth client below.\n- OAuth clients (MCP) — an Ace ID client with the client_credentials grant; exchange its id and secret at Ace ID's token endpoint for an access token for /api/v1/* and the MCP server at POST /mcp. The MCP server is OAuth only (API keys are refused) and publishes protected-resource metadata at /api/.well-known/oauth-protected-resource. MCP clients that only speak stdio (Claude Code, Cursor, Claude Desktop) run the aidc-mcp bridge from the AIDC repository's cli/aidc-mcp folder, which forwards stdio messages to that endpoint. Browser OAuth sign-in from an MCP client is not supported yet (Ace ID does not accept the resource parameter), so use the bridge with an OAuth client. Tokens need the aidc:read or aidc:write scope; the MCP server needs aidc:write."
+      "text": "A signed-in developer manages API access under Settings. The console's own /api/* routes take the session cookie and a CSRF token; the public REST API and the MCP server take a bearer token."
     },
     {
       "id": "/projects/aidc#5",
+      "path": "/projects/aidc",
+      "url": "https://docs.ace-base.cc/projects/aidc#rest-api",
+      "title": "AIDC | Ace Identity Developer Console",
+      "description": "Register Ace ID apps and manage OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding in AIDC.",
+      "heading": "REST API",
+      "anchor": "#rest-api",
+      "level": 3,
+      "parent": "API access",
+      "text": "The REST API is served under /api/v1/* and accepts Authorization: Bearer with either credential:\n\n- REST API key — a static key (aidc_sk_…, shown once) created under Settings → REST API key. A developer holds one live key: creating another replaces the previous one, and rotating or revoking stops the old key immediately. It has full read and write access to the developer's applications.\n- Service client token — an Ace ID client_credentials access token from an OAuth client created under Settings → OAuth clients (MCP). Its aidc:read and aidc:write scopes decide what it may do: reads need aidc:read, changes need aidc:write."
+    },
+    {
+      "id": "/projects/aidc#6",
+      "path": "/projects/aidc",
+      "url": "https://docs.ace-base.cc/projects/aidc#mcp-server",
+      "title": "AIDC | Ace Identity Developer Console",
+      "description": "Register Ace ID apps and manage OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding in AIDC.",
+      "heading": "MCP server",
+      "anchor": "#mcp-server",
+      "level": 3,
+      "parent": "API access",
+      "text": "AIDC serves an MCP server at POST https://console.ace-base.cc/api/mcp (the backend also answers POST /mcp). It is OAuth only: a REST API key is refused with 401 OAUTH_TOKEN_REQUIRED. It accepts either:\n\n- a user-delegated access token for the developer's own Ace ID account — from Sign in to MCP in the console, or from an MCP client's own OAuth sign-in — or\n- a client_credentials access token of a service client, which is what the aidc-mcp stdio bridge uses.\n\nThe server is stateless Streamable HTTP (JSON-RPC 2.0) and exposes 18 tools over applications, redirect URIs, scopes, branding, credentials, analytics and user search.\n\nOAuth discovery works end to end:\n\n1. A call without a token answers 401 with WWW-Authenticate: Bearer resource_metadata=\"https://console.ace-base.cc/api/.well-known/oauth-protected-resource\".\n2. That RFC 9728 document names Ace ID (https://identity.ace-base.cc) as the authorization server and lists the scopes openid, aidc:read, aidc:write and offline_access.\n3. The client signs the developer in at Ace ID with authorization code + PKCE and names the MCP server as its resource indicator (RFC 8707): resource=https://console.ace-base.cc/api/mcp. Ace ID accepts the MCP server's URL as a resource and binds the access token to it (its audience and its aidc:read / aidc:write scopes); an unknown resource is refused with invalid_target.\n4. Every call sends Authorization: Bearer ."
+    },
+    {
+      "id": "/projects/aidc#7",
+      "path": "/projects/aidc",
+      "url": "https://docs.ace-base.cc/projects/aidc#mcp-server",
+      "title": "AIDC | Ace Identity Developer Console",
+      "description": "Register Ace ID apps and manage OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding in AIDC.",
+      "heading": "MCP server",
+      "anchor": "#mcp-server",
+      "level": 3,
+      "parent": "API access",
+      "text": "Sign in to MCP (Settings → OAuth clients (MCP)) runs the same flow from the console: it creates a dedicated public client in Ace ID for the developer (scopes openid aidc:read aidc:write, redirect URI /api/mcp/oauth/callback), keeps the resulting access token on the console session and shows it with its one-hour expiry so it can be copied into an MCP client. Tokens expire after an hour; sign in again to renew one.\n\nA client that only speaks stdio (Claude Code, Cursor, Claude Desktop) runs the aidc-mcp bridge from the AIDC repository's cli/aidc-mcp folder, which forwards stdio messages to the MCP endpoint with a bearer token:\n\n```sh\nclaude mcp add aidc -- node cli/aidc-mcp/src/index.js\n```\n\nSet AIDC_CLIENT_ID and AIDC_CLIENT_SECRET from Settings → OAuth clients (MCP) for the bridge to fetch and refresh a client_credentials token, or pass a token directly with AIDC_MCP_TOKEN."
+    },
+    {
+      "id": "/projects/aidc#8",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#deployment-and-security-model",
       "title": "AIDC | Ace Identity Developer Console",
@@ -2590,7 +2626,7 @@
       "text": "The React and TypeScript console frontend is separate from the API and identity-sensitive operations, which are maintained and deployed independently.\n\nThe production console uses same-origin /api and /auth proxy routes to communicate with its backend. The backend must be configured for the production console origin and its session and CSRF model.\n\nNever place backend secrets in frontend environment variables. Values exposed through VITE_* variables are delivered to the browser and must be treated as public."
     },
     {
-      "id": "/projects/aidc#6",
+      "id": "/projects/aidc#9",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#publisher-and-support",
       "title": "AIDC | Ace Identity Developer Console",
@@ -2601,7 +2637,7 @@
       "text": "AIDC is part of the Ace ID developer platform from The Ace Base, an independent technology organization based in India. The console is a web application; this country-level publisher information does not imply that the service is restricted to India.\n\n- Console: console.ace-base.cc\n- Identity service: identity.ace-base.cc\n- SDK documentation: Ace ID SDK"
     },
     {
-      "id": "/projects/aidc#7",
+      "id": "/projects/aidc#10",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#what-does-aidc-stand-for",
       "title": "AIDC | Ace Identity Developer Console",
@@ -2613,7 +2649,7 @@
       "text": "AIDC stands for Ace Identity Developer Console. It is the browser-based console developers use to register applications and manage the OAuth 2.0 and OpenID Connect configuration used with Ace ID."
     },
     {
-      "id": "/projects/aidc#8",
+      "id": "/projects/aidc#11",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#what-is-aidc-used-for",
       "title": "AIDC | Ace Identity Developer Console",
@@ -2625,7 +2661,7 @@
       "text": "Use AIDC to create and manage Ace ID applications, configure OAuth and OIDC client settings, register redirect URIs, choose scopes, manage credentials and configure application branding. It also provides application activity and health information."
     },
     {
-      "id": "/projects/aidc#9",
+      "id": "/projects/aidc#12",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#is-aidc-an-identity-provider-or-an-sdk",
       "title": "AIDC | Ace Identity Developer Console",
@@ -2637,7 +2673,7 @@
       "text": "No. AIDC is the application-management console. The Ace ID identity service performs identity operations, while the Ace ID SDK provides libraries and integration guidance for adding sign-in to an application."
     },
     {
-      "id": "/projects/aidc#10",
+      "id": "/projects/aidc#13",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#where-can-i-configure-oauth-redirect-uris",
       "title": "AIDC | Ace Identity Developer Console",
@@ -2649,7 +2685,7 @@
       "text": "Sign in to the AIDC console, open the relevant application and edit its redirect URI settings."
     },
     {
-      "id": "/projects/aidc#11",
+      "id": "/projects/aidc#14",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#where-do-i-configure-a-post-logout-redirect-uri",
       "title": "AIDC | Ace Identity Developer Console",
@@ -2661,7 +2697,7 @@
       "text": "Open the application in AIDC, go to Redirect URIs, and add the destination under Post-logout redirect URIs. If no post-logout redirect URI is listed, the registered redirect URIs are used."
     },
     {
-      "id": "/projects/aidc#12",
+      "id": "/projects/aidc#15",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#does-an-aidc-application-have-a-client-secret",
       "title": "AIDC | Ace Identity Developer Console",
@@ -2673,7 +2709,7 @@
       "text": "Applications created in AIDC are public clients by default: Authorization Code with PKCE (S256) and no client secret. A web application can be created as a confidential client instead, with a client secret shown once at creation. Do not embed backend secrets in browser code."
     },
     {
-      "id": "/projects/aidc#13",
+      "id": "/projects/aidc#16",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#which-redirect-uri-schemes-are-supported",
       "title": "AIDC | Ace Identity Developer Console",
@@ -2685,7 +2721,7 @@
       "text": "Web application redirect URIs must use HTTPS, with HTTP allowed for localhost development. Native applications can use private-use schemes such as com.example.app:/callback."
     },
     {
-      "id": "/projects/aidc#14",
+      "id": "/projects/aidc#17",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#where-should-i-start-when-integrating-ace-id-into-an-application",
       "title": "AIDC | Ace Identity Developer Console",
@@ -2697,7 +2733,7 @@
       "text": "Start with the Ace ID SDK documentation and choose the integration guide for your runtime. AIDC configures the application; the SDK or OAuth/OIDC flow integrates sign-in."
     },
     {
-      "id": "/projects/aidc#15",
+      "id": "/projects/aidc#18",
       "path": "/projects/aidc",
       "url": "https://docs.ace-base.cc/projects/aidc#does-the-aidc-frontend-perform-identity-operations",
       "title": "AIDC | Ace Identity Developer Console",
@@ -2707,6 +2743,30 @@
       "level": 3,
       "parent": "Frequently asked questions",
       "text": "No. The console frontend is separate from the API and identity-sensitive backend. It manages application settings through the configured same-origin API and authentication routes."
+    },
+    {
+      "id": "/projects/aidc#19",
+      "path": "/projects/aidc",
+      "url": "https://docs.ace-base.cc/projects/aidc#how-do-i-connect-an-mcp-client-to-aidc",
+      "title": "AIDC | Ace Identity Developer Console",
+      "description": "Register Ace ID apps and manage OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding in AIDC.",
+      "heading": "How do I connect an MCP client to AIDC?",
+      "anchor": "#how-do-i-connect-an-mcp-client-to-aidc",
+      "level": 3,
+      "parent": "Frequently asked questions",
+      "text": "Use the MCP server at https://console.ace-base.cc/api/mcp. An MCP client that supports OAuth discovery signs in at Ace ID with authorization code + PKCE and requests that URL as its resource indicator. Otherwise, open Settings → OAuth clients (MCP) and use Sign in to MCP to get an access token, or run the aidc-mcp stdio bridge with a service client's client id and secret."
+    },
+    {
+      "id": "/projects/aidc#20",
+      "path": "/projects/aidc",
+      "url": "https://docs.ace-base.cc/projects/aidc#does-the-aidc-mcp-server-accept-a-rest-api-key",
+      "title": "AIDC | Ace Identity Developer Console",
+      "description": "Register Ace ID apps and manage OAuth 2.0, OpenID Connect, redirect URIs, scopes, credentials and branding in AIDC.",
+      "heading": "Does the AIDC MCP server accept a REST API key?",
+      "anchor": "#does-the-aidc-mcp-server-accept-a-rest-api-key",
+      "level": 3,
+      "parent": "Frequently asked questions",
+      "text": "No. The MCP server takes OAuth access tokens only — a user-delegated token or a service client's client_credentials token. A REST API key (aidc_sk_…) is refused there with 401 OAUTH_TOKEN_REQUIRED; use it with the /api/v1/* REST API instead."
     }
   ]
 }

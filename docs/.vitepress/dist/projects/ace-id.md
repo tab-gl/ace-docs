@@ -12,7 +12,7 @@ Ace ID is The Ace Base identity service. It gives people one identity for signin
 - **Developer integration:** [Ace ID SDK](/projects/ace-id-sdk)
 - **Custom OIDC provider setup:** [Ace ID with Clerk](/projects/ace-id-clerk)
 
-The implementation repository is private and is intentionally not linked from this public-facing product guide. This page describes the implementation reviewed on **27 December 2026**. Some integrations require deployment credentials or configuration, so code support does not guarantee that every option is enabled in every environment.
+The implementation repository is private and is intentionally not linked from this public-facing product guide. This page describes the implementation reviewed on **30 December 2026**. Some integrations require deployment credentials or configuration, so code support does not guarantee that every option is enabled in every environment.
 
 ## Feature overview
 
@@ -68,6 +68,7 @@ Ace ID is an OpenID Connect identity provider built around OAuth 2.0. Applicatio
 - **Common scopes:** `openid`, `profile`, and `email`
 - **Flow:** Authorization Code only. The provider does not offer implicit or hybrid response types, public clients must use PKCE with `S256`, and ID tokens are signed with `RS256`.
 - **Logout:** Back-Channel Logout for clients that register a `backchannel_logout_uri`.
+- **Resource indicators (RFC 8707):** an authorization or token request may name a `resource` (an API URL). Ace ID accepts the registered resources — AIDC's MCP server (`https://console.ace-base.cc/api/mcp` and `…/mcp`) — and binds the access token to that audience with the resource's scopes. An unknown resource is refused with `invalid_target`.
 
 When an application requests access, review its consent request and the identity scopes it asks for. Connected applications can be reviewed later, and an individual grant can be revoked.
 

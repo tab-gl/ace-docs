@@ -1,6 +1,7 @@
 ---
 layout: home
 title: "The Ace Base Documentation"
+titleTemplate: false
 description: "Guides for Ace ID, AIDC, OAuth 2.0, OpenID Connect, SDKs and CLI tools from The Ace Base."
 
 hero:
@@ -79,7 +80,7 @@ You will find **Ace ID** for identity and sign-in, **AIDC** for managing connect
 
 - **Ace ID:** IDs, sign-in, OpenID Connect, passkeys, MFA, sessions, and ID settings.
 - **AIDC:** app setup, OAuth and OIDC clients, redirect addresses, credentials, and activity.
-- **Ace ID SDK:** guides for JavaScript, TypeScript, React, servers, Android, and iOS.
+- **Ace ID SDK:** guides for JavaScript, TypeScript, React, servers, Android, iOS, Python, Go, Rust, Dart, Flutter, and PHP.
 - **Ace ID CLI:** installation, sign-in, app management, and terminal commands.
 - **About:** who we are, what we build, and the principles behind the work.
 
@@ -99,7 +100,7 @@ The [Ace ID SDK documentation](/projects/ace-id-sdk) covers supported client and
 
 ### How can I use these docs with an AI assistant?
 
-Use [llms.txt](https://docs.ace-base.cc/llms.txt) for a linked index, [llms-full.txt](https://docs.ace-base.cc/llms-full.txt) for the full documentation, or the read-only [Ace Docs MCP server](https://docs.ace-base.cc/for-ai-tools#mcp-server) at `https://docs.ace-base.cc/mcp`.
+Use [llms.txt](https://docs.ace-base.cc/llms.txt) for a linked index, [llms-full.txt](https://docs.ace-base.cc/llms-full.txt) for the full documentation, or any page as Markdown by appending `.md` to its URL. The [Ace Docs MCP server](/mcp) is a local, read-only server you run from the documentation repository; the documentation website does not host an MCP endpoint.
 
 ## Choose thy starting point
 
