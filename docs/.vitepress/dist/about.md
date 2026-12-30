@@ -7,7 +7,7 @@ description: "Meet The Ace Base, learn what it builds, and find its projects and
 
 **Independent software. Useful tools. Thoughtful design.**
 
-The Ace Base is an independent technology group. We build software, identity services, developer tools, web experiences, and typography products. Our aim is simple: make useful technology easier to understand, use, and maintain.
+The Ace Base is an independent technology group. We build software, identity services, developer tools, and web experiences. Our aim is simple: make useful technology easier to understand, use, and maintain.
 
 > Where Better Begins.
 
@@ -15,8 +15,8 @@ The Ace Base is an independent technology group. We build software, identity ser
 
 - **Identity and sign-in:** accounts, sessions, and app identity.
 - **App infrastructure:** settings, secure connections, and tools for connected apps.
-- **Developer tools:** APIs, SDKs, command-line tools, and clear guides.
-- **Fonts and the web:** font discovery and delivery through Typace.
+- **Developer tools:** APIs, SDKs and command-line tools.
+- **Documentation:** clear guides, runnable examples and machine-readable formats for people and AI assistants.
 - **New ideas:** small experiments that may grow into lasting projects.
 
 ## Our projects
@@ -83,7 +83,7 @@ For a technical question, begin with the project guide, then check its source or
 
 ### What is The Ace Base?
 
-An independent technology group building software, identity and app infrastructure, developer tools, typography products, and web experiences.
+An independent technology group building software, identity and app infrastructure, developer tools, and web experiences.
 
 ### Where can I find current technical details?
 

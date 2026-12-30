@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-30T03:04:23.041Z",
+  "generatedAt": "2026-12-30T07:56:14.487Z",
   "site": "https://docs.ace-base.cc",
   "pages": [
     {
@@ -134,7 +134,7 @@
       "heading": "About The Ace Base",
       "anchor": "",
       "level": 1,
-      "text": "Independent software. Useful tools. Thoughtful design.\n\nThe Ace Base is an independent technology group. We build software, identity services, developer tools, web experiences, and typography products. Our aim is simple: make useful technology easier to understand, use, and maintain.\n\nWhere Better Begins."
+      "text": "Independent software. Useful tools. Thoughtful design.\n\nThe Ace Base is an independent technology group. We build software, identity services, developer tools, and web experiences. Our aim is simple: make useful technology easier to understand, use, and maintain.\n\nWhere Better Begins."
     },
     {
       "id": "/about#1",
@@ -145,7 +145,7 @@
       "heading": "What we build",
       "anchor": "#what-we-build",
       "level": 2,
-      "text": "- Identity and sign-in: accounts, sessions, and app identity.\n- App infrastructure: settings, secure connections, and tools for connected apps.\n- Developer tools: APIs, SDKs, command-line tools, and clear guides.\n- Fonts and the web: font discovery and delivery through Typace.\n- New ideas: small experiments that may grow into lasting projects."
+      "text": "- Identity and sign-in: accounts, sessions, and app identity.\n- App infrastructure: settings, secure connections, and tools for connected apps.\n- Developer tools: APIs, SDKs and command-line tools.\n- Documentation: clear guides, runnable examples and machine-readable formats for people and AI assistants.\n- New ideas: small experiments that may grow into lasting projects."
     },
     {
       "id": "/about#2",
@@ -262,7 +262,7 @@
       "anchor": "#what-is-the-ace-base",
       "level": 3,
       "parent": "A few common questions",
-      "text": "An independent technology group building software, identity and app infrastructure, developer tools, typography products, and web experiences."
+      "text": "An independent technology group building software, identity and app infrastructure, developer tools, and web experiences."
     },
     {
       "id": "/about#12",
@@ -330,7 +330,7 @@
       "heading": "What is Ace ID, and what can I do with it?",
       "anchor": "#what-is-ace-id-and-what-can-i-do-with-it",
       "level": 2,
-      "text": "Ace ID is The Ace Base's identity service: the thing that signs people in. It is an\nOpenID Connect provider, so an app asks Ace ID who the person is and gets back a\nsession, an ID token and a profile — the app never stores a password.\n\nWhat you can do with it\n\n- Sign people in with email and password, configured social providers, or\npasskeys, on web, server, Android and iOS.\n- Keep sessions safe with short-lived access tokens, refresh tokens, trusted\ndevices, session revocation and per-app sign-out.\n- Recover accounts through self-service flows for forgotten passwords, lost\npasskeys and lost authenticator devices.\n- Add a second factor with authenticator codes, and manage connected apps the\nperson has granted access to.\n- Register your own apps in AIDC, the developer console, to get a client ID,\nredirect URIs and credentials for each environment.\n\nWhat it is not\n\n- Not a font service and not a deployment platform.\n- Not a drop-in replacement for a framework's own session cookie: the SDKs hand you\ntokens, and your app decides how to keep them.\n\nWhere to start\n\n| If you want to | Go to |\n| --- | --- |\n| Understand the identity model | Ace ID |\n| Register an app and get credentials | AIDC |\n| Add sign-in to a web app | Ace ID SDK for React |\n| Add sign-in on a phone | Android · iOS |\n| Sign in from a terminal | Ace ID CLI |\n| Verify tokens on your server | Server SDK |"
+      "text": "Ace ID is The Ace Base's identity service: the thing that signs people in. It is an\nOpenID Connect provider, so an app asks Ace ID who the person is and gets back a\nsession, an ID token and a profile — the app never stores a password.\n\nWhat you can do with it\n\n- Sign people in with email and password, configured social providers, or\npasskeys, on web, server, Android and iOS.\n- Keep sessions safe with short-lived access tokens, refresh tokens, trusted\ndevices, session revocation and per-app sign-out.\n- Recover accounts through self-service flows for forgotten passwords, lost\npasskeys and lost authenticator devices.\n- Add a second factor with authenticator codes, and manage connected apps the\nperson has granted access to.\n- Register your own apps in AIDC, the developer console, to get a client ID,\nredirect URIs and credentials for each environment.\n\nWhat it is not\n\n- Not a deployment platform.\n- Not a drop-in replacement for a framework's own session cookie: the SDKs hand you\ntokens, and your app decides how to keep them.\n\nWhere to start\n\n| If you want to | Go to |\n| --- | --- |\n| Understand the identity model | Ace ID |\n| Register an app and get credentials | AIDC |\n| Add sign-in to a web app | Ace ID SDK for React |\n| Add sign-in on a phone | Android · iOS |\n| Sign in from a terminal | Ace ID CLI |\n| Verify tokens on your server | Server SDK |"
     },
     {
       "id": "/#1",
@@ -2565,7 +2565,7 @@
       "heading": "How AIDC fits into Ace ID",
       "anchor": "#how-aidc-fits-into-ace-id",
       "level": 2,
-      "text": "AIDC is the management console, not the identity provider or an SDK. Your application integrates with the Ace ID identity service. The service handles identity operations, while a supported SDK or a standards-based OAuth/OIDC flow connects your application to it.\n\nFor implementation details, start with the Ace ID SDK guide. It links to JavaScript, TypeScript, React, server-side, Android and iOS integration documentation."
+      "text": "AIDC is the management console, not the identity provider or an SDK. Your application integrates with the Ace ID identity service. The service handles identity operations, while a supported SDK or a standards-based OAuth/OIDC flow connects your application to it.\n\nFor implementation details, start with the Ace ID SDK guide. It links to the JavaScript/TypeScript, React, server, Android, iOS, Python, Go, Rust, Dart, Flutter and PHP integration guides."
     },
     {
       "id": "/projects/aidc#4",
